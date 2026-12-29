@@ -385,18 +385,68 @@ function buildTerrainLOD(D){
    p.rocks.push({x,z,radius,height});rockCount++;
   }
  }
+ // CP013: source-informed, fictional fractured ice ridge ensemble, not surveyed.
+ // Geographic underlying surface and historical extent unchanged. Separate
+ // terrain-conforming 3D volumes, no panorama projection or real-route claim.
+ const iceStudy={cx:(299-origin)*s,cz:(498-origin)*s,rocks:[],volumes:[],radius:58};
+ const iceStart=triangles.length/3;
+ function iceRidge(i,x,z,length,width,height,angle){
+   const ca=Math.cos(angle),sa=Math.sin(angle),n=Math.max(7,Math.ceil(length/.18)),bands=14,rows=[];
+   const seed=i+46211,baseWidth=width,th=(u)=>Math.pow(Math.max(0,Math.sin(Math.PI*u)),.55);
+   for(let j=0;j<=n;j++){
+     let u=j/n,along=(u-.5)*length,curve=(noise(seed*.11+u*5,22.8)-.5)*width*.75,peak=height*th(u)*(.55+.38*noise(seed*.14+u*8,7.1)+.39*noise(seed*.2+u*31,12.3));
+     let sideW=baseWidth*(.3+.7*th(u))*(.68+.55*noise(seed+u*7,4.2));let row=[];
+     for(let k=0;k<=bands;k++){
+       let v=k/bands*2-1,sg=Math.sign(v),dd=Math.abs(v),profile=(1-Math.pow(dd,2.8))*(.85+.15*noise(seed+u*24,sg+9.1));
+       // Narrow, nearly upright fractured shoulders; irregular leaning top.
+       let roll=(noise(seed+u*10,15.7)-.5)*.64*sideW*profile;
+       let lateral=curve+v*sideW+roll;
+       let xx=x+along*ca-lateral*sa,zz=z+along*sa+lateral*ca;
+       let relief=Math.max(0,profile*peak+(noise(seed+u*53,k*.7+4)-.5)*Math.min(.15,height*.10)*profile);
+       let yy=sample(xx,zz)+relief-.055;
+       if(j===0||j===n||k===0||k===bands)yy=sample(xx,zz)-.07;
+       row.push([xx,yy,zz]);
+     }rows.push(row)
+   }
+   for(let j=0;j<n;j++)for(let k=0;k<bands;k++){
+      let a=rows[j][k],b=rows[j+1][k],c=rows[j][k+1],q=rows[j+1][k+1];
+      rockFace(a,c,b,shAt(x,z),null,0,3);rockFace(c,q,b,shAt(x,z),null,0,3);
+   }
+   iceStudy.volumes.push({x,z,length,width,height,angle});
+   // Cast and contact shade proxies: several overlapping ellipsoidal sections
+   // along each sculpted volume, not measured illumination or hazard mapping.
+   for(let j=0;j<Math.ceil(length/Math.max(1,width));j++){
+      let a=(j+.5)/Math.ceil(length/Math.max(1,width)),u=(a-.5)*length;iceStudy.rocks.push({x:x+u*ca,z:z+u*sa,radius:width*.78,height:height*th(a)*.77});
+   }
+ }
+ // Dense heterogeneous bands are informed by the Savage CC BY reference;
+ // positions and profiles are authored, not source measurements. The small
+ // display area near the camera is reserved only for virtual observation.
+ for(let i=0;i<165;i++){
+   let ang=hash(i+320,16)*Math.PI*2,rad=9+Math.pow(hash(i+111,92),.83)*47;
+   let x=iceStudy.cx+rad*Math.cos(ang),z=iceStudy.cz+rad*Math.sin(ang);
+   let length=2.7+Math.pow(hash(i+14,8),1.4)*12.5,width=.30+hash(i+85,16)*1.65;
+   let height=.55+Math.pow(hash(i+29,18),1.3)*5.5,axis=-.42+1.20*(hash(i+21,91)-.5);
+   if(rad-length*.5-width<7)continue;
+   if(iceStudy.volumes.some(q=>Math.hypot(q.x-x,q.z-z)<.48*(q.length+length)))continue;
+   iceRidge(i,x,z,length,width,height,axis);
+ }
+ // A few prominent discontinuous blue ice banks, no mapped crevasses.
+ [[14,-16,18,1.8,6.1,-.43],[22,-4,23,2.2,5.4,-.65],[-10,-16,12,1.4,4.5,-.1],[7,19,14,1.6,5.2,.20]].forEach((v,i)=>iceRidge(180+i,iceStudy.cx+v[0],iceStudy.cz+v[1],v[2],v[3],v[4],v[5]));
+ iceStudy.triangleCount=triangles.length/3-iceStart;
+
  // Inferred projected nearfield rock shadows and contact shading. The
  // footprint is a tapered projected capsule of the modeled rock, not a
  // measured shadow or operational illumination model. 512-square per patch.
- const shadowN=512,shadowPixels=new Uint8Array(shadowN*shadowN*patches.length*2).fill(255),shadowStep=2*s/shadowN;
- for(let k=0;k<patches.length;k++){
-  const p=patches[k],x0=p.cx-s,z0=p.cz-s;
+ const shadowN=512,shadowPixels=new Uint8Array(shadowN*shadowN*(patches.length+1)*2).fill(255),shadowStep=2*s/shadowN;
+ for(let k=0;k<patches.length+1;k++){
+  const p=k===patches.length?iceStudy:patches[k],pRadius=k===patches.length?iceStudy.radius:s,localStep=2*pRadius/shadowN,x0=p.cx-pRadius,z0=p.cz-pRadius;
   for(const rock of p.rocks){
    let light=D.sun_east_up_south||[.76,.69,-.42],dx=-light[0]/light[1]*rock.height,dz=-light[2]/light[1]*rock.height,dd=dx*dx+dz*dz,rad=rock.radius;
-   let minx=Math.max(0,Math.floor((Math.min(rock.x,rock.x+dx)-rad-.25-x0)/shadowStep)),maxx=Math.min(shadowN-1,Math.ceil((Math.max(rock.x,rock.x+dx)+rad+.25-x0)/shadowStep));
-   let minz=Math.max(0,Math.floor((Math.min(rock.z,rock.z+dz)-rad-.25-z0)/shadowStep)),maxz=Math.min(shadowN-1,Math.ceil((Math.max(rock.z,rock.z+dz)+rad+.25-z0)/shadowStep));
+   let minx=Math.max(0,Math.floor((Math.min(rock.x,rock.x+dx)-rad-.25-x0)/localStep)),maxx=Math.min(shadowN-1,Math.ceil((Math.max(rock.x,rock.x+dx)+rad+.25-x0)/localStep));
+   let minz=Math.max(0,Math.floor((Math.min(rock.z,rock.z+dz)-rad-.25-z0)/localStep)),maxz=Math.min(shadowN-1,Math.ceil((Math.max(rock.z,rock.z+dz)+rad+.25-z0)/localStep));
    for(let j=minz;j<=maxz;j++)for(let i=minx;i<=maxx;i++){
-    let xx=x0+(i+.5)*shadowStep-rock.x,zz=z0+(j+.5)*shadowStep-rock.z,t=clamp((xx*dx+zz*dz)/Math.max(dd,1e-6),0,1),d=Math.hypot(xx-t*dx,zz-t*dz),rr=rad*(.87-.30*t);
+    let xx=x0+(i+.5)*localStep-rock.x,zz=z0+(j+.5)*localStep-rock.z,t=clamp((xx*dx+zz*dz)/Math.max(dd,1e-6),0,1),d=Math.hypot(xx-t*dx,zz-t*dz),rr=rad*(.87-.30*t);
     let cast=1-.87*(1-sm(rr*.60,rr+.16,d)),contact=1-.49*(1-sm(rad*.55,rad+.19,Math.hypot(xx,zz))),id=((k*shadowN+j)*shadowN+i)*2;
     shadowPixels[id]=Math.min(shadowPixels[id],Math.round(cast*255));shadowPixels[id+1]=Math.min(shadowPixels[id+1],Math.round(contact*255));
    }
@@ -404,6 +454,6 @@ function buildTerrainLOD(D){
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
  const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):sample(x,z);
- return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,iceStudy,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

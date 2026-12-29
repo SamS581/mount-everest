@@ -21,16 +21,19 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp011-close" if "--close" in __import__("sys").argv else ("egl-cp011-geometry-only" if mountain_ablation else ("egl-cp011-ablation" if ablation else "egl-cp011"))
+prefix="egl-cp013-close" if "--close" in __import__("sys").argv else ("egl-cp013-geometry-only" if mountain_ablation else ("egl-cp013-ablation" if ablation else "egl-cp013"))
 close="--close" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
-if vista:prefix="egl-cp011-vista-wide" if wide else "egl-cp011-vista"
+if vista:prefix="egl-cp013-vista-wide" if wide else "egl-cp013-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
 context_mask="--context-mask" in __import__("sys").argv
 moraine="--moraine" in __import__("sys").argv or context_mask
-if moraine:prefix="egl-cp011-context-mask" if context_mask else "egl-cp011-moraine"
-if vista and west_ablation:prefix="egl-cp011-vista-ablation"
+ice="--ice" in __import__("sys").argv
+if ice:moraine=True
+if moraine:prefix="egl-cp013-context-mask" if context_mask else "egl-cp013-moraine"
+if ice:prefix="egl-cp013-ice"
+if vista and west_ablation:prefix="egl-cp013-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -122,7 +125,7 @@ for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])
 tx,tz=camera['target']
 reports=[]
-for j,view in enumerate(camera['moraine'] if moraine else camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
+for j,view in enumerate(camera['ice'] if ice else camera['moraine'] if moraine else camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
     px,pz,eye=view['x'],view['z'],view['eye']
     if vista or moraine:yaw=view["yaw"];pitch=view["pitch"]
     else:yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
@@ -143,7 +146,7 @@ for j,view in enumerate(camera['moraine'] if moraine else camera['vista'] if vis
         if env:
             uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);uInt(getuni(program_,b'MountainMask'),6);uInt(getuni(program_,b'MountainTint'),7);uInt(getuni(program_,b'CliffTex'),8);uInt(getuni(program_,b'WestMask'),9);uInt(getuni(program_,b'WestTint'),10);uInt(getuni(program_,b'WestShadow'),11);uInt(getuni(program_,b'GritColor'),12);uInt(getuni(program_,b'GritNormal'),13);uInt(getuni(program_,b'GritAux'),14);uInt(getuni(program_,b'GlacierContext'),15);u1(getuni(program_,b'CliffMedian'),cliff['median_luminance']);u1(getuni(program_,b'MountainStrength'),0 if mountain_ablation else 1);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
             for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
-            u1(getuni(program_,b'PatchRadius'),camera['patchRadius'])
+            u1(getuni(program_,b'PatchRadius'),camera['patchRadius']);u2(getuni(program_,b'IceCenter'),*camera['iceCenter'])
             u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])
             drawEl(4,idx.size,0x1405,None)
         else:drawArr(4,0,3)
