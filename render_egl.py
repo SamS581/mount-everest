@@ -23,11 +23,13 @@ satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablati
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
 prefix="egl-cp006-close" if "--close" in __import__("sys").argv else ("egl-cp006-geometry-only" if mountain_ablation else ("egl-cp006-ablation" if ablation else "egl-cp006"))
 close="--close" in __import__("sys").argv
+depthPass="--projection-depth" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
-vista="--vista" in __import__("sys").argv or wide
+vista="--vista" in __import__("sys").argv or wide or depthPass
 if vista:prefix="egl-cp006-vista-wide" if wide else "egl-cp006-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
 if vista and west_ablation:prefix="egl-cp006-vista-ablation"
+if depthPass:prefix="egl-cp007-source-depth"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -60,6 +62,16 @@ def shader(k,s):
     return sh
 def program(name):
     vs,fs=re.search(r'const '+name+r'=prog\(header\+`(.*?)`,header\+`(.*?)`\);',src,re.S).groups()
+    if depthPass and name=="terrain":
+        # Actual source-pose mesh depth, encoded uint16 forward z in metres.
+        # Linear depth testing improves distant source visibility precision;
+        # this changes no mesh positions or projection.
+        fs='''in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 E,F;
+        void main(){float z=dot(p-E,F);if(z<=0.)discard;
+        gl_FragDepth=clamp(z/42000.,0.,1.);
+        float q=clamp(floor(z+.5),1.,65535.);float hi=floor(q/256.);float lo=q-hi*256.;
+        float facing=clamp(dot(normalize(nrm),normalize(E-p)),0.,1.);
+        color=vec4(hi/255.,lo/255.,facing,1.);}'''
     p=createProgram();attachShader(p,shader(0x8B31,vs));attachShader(p,shader(0x8B30,fs));linkProgram(p)
     ok=I();getProgramiv(p,0x8B82,C.byref(ok))
     if not ok.value:
@@ -105,7 +117,7 @@ for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])
 tx,tz=camera['target']
 reports=[]
-for j,view in enumerate(camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
+for j,view in enumerate(camera['vista'][:1] if depthPass else camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
     px,pz,eye=view['x'],view['z'],view['eye']
     if vista:yaw=view["yaw"];pitch=view["pitch"]
     else:yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
@@ -113,8 +125,9 @@ for j,view in enumerate(camera['vista'] if vista else camera['views'] if not clo
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
     if vista:
         roll=0 if wide else view["roll"];right,up=right*math.cos(roll)+up*math.sin(roll),up*math.cos(roll)-right*math.sin(roll)
-    viewport(0,0,W,H);clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
-    for program_,env in [(sky,False),(terrain,True)]:
+    viewport(0,0,W,H);clearColor(0.,0.,0.,1.) if depthPass else clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
+    if depthPass:disable(0x0BD0)
+    for program_,env in ([(terrain,True)] if depthPass else [(sky,False),(terrain,True)]):
         use(program_)
         if env:enable(0x0B71)
         else:disable(0x0B71)
