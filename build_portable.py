@@ -9,6 +9,8 @@ for name in ['inner','coarse','seam']:
 data['mountain']=json.loads((root/'data/mountain-dem.json').read_text())
 data['nuptse']=json.loads((root/'data/nuptse-dem.json').read_text())
 data['west']=json.loads((root/'data/west-vista-terrain.json').read_text())
+grit=json.loads((root/'data/grit-material.json').read_text())
+data['gritHeight']={**grit['height'],'amplitude_m':grit['height_amplitude_m']}
 data['moraine']=json.loads((root/'data/moraine-scene.json').read_text())
 data['scenicVista']=json.loads((root/'data/scenic-vista.json').read_text())
 materials=json.loads((root/'data/materials.json').read_text())
@@ -16,6 +18,7 @@ materials['satellite']=json.loads((root/'data/satellite-appearance.json').read_t
 materials['localSnow']=json.loads((root/'data/local-snow.json').read_text())
 materials['mountainMaterial']=json.loads((root/'data/mountain-material.json').read_text())
 materials['cliff']=json.loads((root/'data/cliff-material.json').read_text())
+materials['grit']={k:grit[k] for k in ('color','normal','aux','physical_width_m')}
 materials['westVista']=json.loads((root/'data/west-vista-material.json').read_text())
 payloads={'TERRAIN_JSON_PLACEHOLDER':json.dumps(data,separators=(',',':')).replace('</','<\\/'),'MATERIAL_JSON_PLACEHOLDER':json.dumps(materials,separators=(',',':')).replace('</','<\\/'),'MESH_LOD_PLACEHOLDER':(root/'mesh-lod.js').read_text()}
 for k,v in payloads.items():assert t.count(k)==1,k;t=t.replace(k,v)

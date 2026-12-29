@@ -1,0 +1,80 @@
+{
+  "asset": "https://polyhaven.com/a/rock_ground",
+  "credit": "Rob Tuytel / Poly Haven",
+  "license": "CC0 https://polyhaven.com/license",
+  "api_dimensions_mm": [
+    1500,
+    1500
+  ],
+  "legacy_api_scale_tag": "2Mx2M",
+  "physical_width_m": 1.5,
+  "source_resolution": [
+    1024,
+    1024
+  ],
+  "maps": {
+    "Diffuse": {
+      "size": 817925,
+      "md5": "5e897f7e2bcf857250bf74be878584b2",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_diff_1k.jpg",
+      "sha256": "bec2573bc8aa9c714b690df753730e41f2077a1f0bbca83b13e055c86b4d5626"
+    },
+    "nor_gl": {
+      "size": 1430284,
+      "md5": "f0831bc095636c0019e44adbacdc09e7",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_nor_gl_1k.jpg",
+      "sha256": "eea3e980653ff19938326fe6416c717f69c1493d16caec54ce2797460157efbf"
+    },
+    "Displacement": {
+      "size": 257866,
+      "md5": "f89ce9115ebd7d00070a42480e28295d",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_disp_1k.jpg",
+      "sha256": "e4582d578857ec4dc2c1324b28d3595ec9f5dba94f0ebeb6ecfef6d3c8a9a221"
+    },
+    "Rough": {
+      "size": 521080,
+      "md5": "67be099b9edb59d2fcb3377c5fccbf88",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_rough_1k.jpg",
+      "sha256": "2585e6eda380d10b081448fd98bc4e8c37b3e8947a26ec7d95d361920d36b2e7"
+    },
+    "AO": {
+      "size": 675144,
+      "md5": "c4486e873ea54ca370a20cea7aca2562",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_ao_1k.jpg",
+      "sha256": "eb68293741f23c975c9285698a4a9cef5dc02d03b1d82e17d97f647ef21a65d0"
+    }
+  },
+  "stored_texture_shapes": {
+    "color": [
+      1024,
+      1024,
+      3
+    ],
+    "normal_xy_rough": [
+      1024,
+      1024,
+      3
+    ],
+    "aux_ao_height_rough": [
+      256,
+      256,
+      3
+    ],
+    "geometry_height": [
+      256,
+      256
+    ]
+  },
+  "stored_checksums": {
+    "color": "e4d3946ecc0349b788155ab2252637f1979246237ed9465f688189ca0a31524c",
+    "normal": "cb18269a7d0730ac80cbb7f6af2ad50c267eed5c64235b71bdf678f954a5a536",
+    "aux": "cb33a67713357cd55949390763b247a57a69dd0aebc29071633c683aa2c94f15",
+    "height": "8654474d88cc19b0a2ff81c34ddf35092c161521a6d0247fc27763b289e34449"
+  },
+  "inferred_height_amplitude_m": 0.062,
+  "source_quantiles": [
+    42.0,
+    141.0
+  ],
+  "limits": "Generic high resolution CC0 scan is not an Everest survey, not mapped local stones. The published width 1.5m and API 1500mm dimensions take precedence over legacy 2Mx2M scale tag. Height amplitude inferred for plausible pebble material, no real geological measurement. Authored rotation/blend and edge constraints use world-space coordinates."
+}
