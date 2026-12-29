@@ -362,7 +362,13 @@ void main(){
     for(int panel=0;panel<4;panel++){
       vec2 uv=(p.xz-coords[panel])/(2.*PatchRadius)+.5;
       if(all(greaterThanEqual(uv,vec2(0.)))&&all(lessThanEqual(uv,vec2(1.)))){
-        vec2 localSh=texture(ContactTex,vec2(uv.x,(uv.y+float(panel))/4.)).rg;
+        vec2 localSh=texture(ContactTex,vec2(uv.x,(uv.y+float(panel))/5.)).rg;
+        if(panel==3){vec2 nearUV=(p.xz-Patch3)/12.+.5;
+          if(all(greaterThanEqual(nearUV,vec2(0.)))&&all(lessThanEqual(nearUV,vec2(1.)))){
+            float edge=smoothstep(0.,.15,min(min(nearUV.x,1.-nearUV.x),min(nearUV.y,1.-nearUV.y)));
+            localSh=mix(localSh,texture(ContactTex,vec2(nearUV.x,(4.+nearUV.y)/5.)).rg,edge);
+          }
+        }
         direct*=localSh.x;sky*=localSh.y;break;
       }
     }
@@ -397,7 +403,7 @@ const ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ib);G.bufferData(G
 function uploadTexture(mat,unit,wrap=G.REPEAT){let tex=G.createTexture(),pixels=Uint8Array.from(atob(mat.b64),c=>c.charCodeAt(0));if(pixels.length!==mat.width*mat.height*3)throw Error('Invalid packed material');
  G.activeTexture(G.TEXTURE0+unit);G.bindTexture(G.TEXTURE_2D,tex);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RGB8,mat.width,mat.height,0,G.RGB,G.UNSIGNED_BYTE,pixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,wrap);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,wrap);G.generateMipmap(G.TEXTURE_2D);return tex}
 uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);uploadTexture(materials.westVista.mask,9,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.tint,10,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.shadow,11,G.CLAMP_TO_EDGE);uploadTexture(materials.grit.color,12);uploadTexture(materials.grit.normal,13);uploadTexture(materials.grit.aux,14);uploadTexture(materials.glacierContext,15,G.CLAMP_TO_EDGE);
-const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*4,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*mesh.shadowTiles,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
 const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T','VistaMode']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','WestMask','WestTint','WestShadow','GritColor','GritNormal','GritAux','GlacierContext','VistaMode','GlacierMode','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','Patch3','PatchRadius']);
 // Pin CP001 camera positions and target exactly for matched images. These are
 // fictional scenic render checks and are not surveyed climbable locations.

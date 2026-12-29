@@ -55,6 +55,96 @@ function buildBaseTerrainLOD(D){
 /* Three deliberately bounded, fictional scenic patches. Geometry is modeled,
  * not surveyed snow/rock at these coordinates. Replace the source-plane cells
  * instead of drawing over them; stitch the adjacent untouched DEM triangles. */
+/* Local geometric lighting for the fictional moraine. The source rock
+ * meshes and modeled terrain actually cast the illustrated sun shadows.
+ * Fixed-world orthographic depth maps and actual triangle footprints;
+ * no present illumination or accessible/safe foothold claim. */
+function moraineGeometryLighting(V,I,terrainTriCount,p,N,s,sample,sun0,legacy){
+ const norm=(a)=>{let l=Math.hypot(...a)||1;return a.map(x=>x/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const S=norm(sun0),U=norm(cross([0,1,0],S)),W=cross(S,U),cy=sample(p.cx,p.cz),center=[p.cx,cy,p.cz];
+ const Vn=V.length/8,xyz=new Float32Array(Vn*3),pr=new Float32Array(Vn*3);
+ for(let k=0;k<Vn;k++){let x=V[k*8]-center[0],y=V[k*8+1]-center[1],z=V[k*8+2]-center[2];xyz.set([x,y,z],k*3);pr[k*3]=x*U[0]+y*U[1]+z*U[2];pr[k*3+1]=x*W[0]+y*W[1]+z*W[2];pr[k*3+2]=x*S[0]+y*S[1]+z*S[2]}
+ const nearRadius=6,makeMap=(n,half)=>({n,half,step:2*half/n,data:new Float32Array(n*n).fill(-1e20)}),broad=makeMap(1024,58),near=makeMap(1024,11),footBroad=makeMap(N,s),footNear=makeMap(N,nearRadius);
+ const BU=64,bins=Array.from({length:BU*BU},()=>[]),binStep=2*broad.half/BU;
+ let localTri=0,localRockTri=0,terrainCaster=0;
+ function raster(map,A,B,C,coord,topdown=false){
+  let u0=coord[A*3],v0=coord[A*3+1],d0=coord[A*3+2],u1=coord[B*3],v1=coord[B*3+1],d1=coord[B*3+2],u2=coord[C*3],v2=coord[C*3+1],d2=coord[C*3+2];
+  if(topdown){v0=coord[A*3+2];d0=coord[A*3+1];v1=coord[B*3+2];d1=coord[B*3+1];v2=coord[C*3+2];d2=coord[C*3+1]}
+  const k=1/map.step,n=map.n,half=map.half,x0=(u0+half)*k-.5,y0=(v0+half)*k-.5,x1=(u1+half)*k-.5,y1=(v1+half)*k-.5,x2=(u2+half)*k-.5,y2=(v2+half)*k-.5;
+  let minx=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),maxx=Math.min(n-1,Math.floor(Math.max(x0,x1,x2))),miny=Math.max(0,Math.ceil(Math.min(y0,y1,y2))),maxy=Math.min(n-1,Math.floor(Math.max(y0,y1,y2)));
+  if(minx>maxx||miny>maxy)return;
+  let bx=x1-x0,by=y1-y0,cx=x2-x0,cy2=y2-y0,det=bx*cy2-by*cx;if(Math.abs(det)<1e-8)return;let inv=1/det;
+  for(let y=miny;y<=maxy;y++)for(let x=minx;x<=maxx;x++){let ax=x-x0,ay=y-y0,b=(ax*cy2-ay*cx)*inv,c=(bx*ay-by*ax)*inv;if(b>=-1e-5&&c>=-1e-5&&b+c<=1.00001){let dep=d0+(d1-d0)*b+(d2-d0)*c,id=y*n+x;if(dep>map.data[id])map.data[id]=dep}}
+ }
+ function addBins(t,A,B,C){
+  let a=Math.max(0,Math.min(BU-1,Math.floor((Math.min(pr[A*3],pr[B*3],pr[C*3])+broad.half)/binStep))),b=Math.max(0,Math.min(BU-1,Math.floor((Math.max(pr[A*3],pr[B*3],pr[C*3])+broad.half)/binStep)));
+  let c=Math.max(0,Math.min(BU-1,Math.floor((Math.min(pr[A*3+1],pr[B*3+1],pr[C*3+1])+broad.half)/binStep))),d=Math.max(0,Math.min(BU-1,Math.floor((Math.max(pr[A*3+1],pr[B*3+1],pr[C*3+1])+broad.half)/binStep)));
+  for(let j=c;j<=d;j++)for(let i=a;i<=b;i++)bins[j*BU+i].push(t)
+ }
+ const margin=s+6;
+ for(let t=0;t<I.length;t+=3){
+  let A=I[t],B=I[t+1],C=I[t+2],x0=xyz[A*3],x1=xyz[B*3],x2=xyz[C*3],z0=xyz[A*3+2],z1=xyz[B*3+2],z2=xyz[C*3+2];
+  if(Math.max(x0,x1,x2)<-margin||Math.min(x0,x1,x2)>margin||Math.max(z0,z1,z2)<-margin||Math.min(z0,z1,z2)>margin)continue;
+  localTri++;raster(broad,A,B,C,pr);raster(near,A,B,C,pr);addBins(t,A,B,C);
+  if(t>=terrainTriCount*3){localRockTri++;raster(footBroad,A,B,C,xyz,true);raster(footNear,A,B,C,xyz,true)}else terrainCaster++;
+ }
+ function project(x,y,z){const a=[x-center[0],y-center[1],z-center[2]];return [dot(a,U),dot(a,W),dot(a,S)]}
+ function mapFor(x,z){return Math.max(Math.abs(x-p.cx),Math.abs(z-p.cz))<=nearRadius+1?near:broad}
+ function visibility(map,x,y,z,biasFactor=1){
+  let v=project(x,y,z),u=(v[0]+map.half)/map.step-.5,w=(v[1]+map.half)/map.step-.5;
+  if(u<0||w<0||u>=map.n-1||w>=map.n-1)return 1;
+  let i=Math.floor(u),j=Math.floor(w),f=u-i,g=w-j;let sum=0;
+  // Ground and same-triangle depth slope bias bounded by source raster resolution.
+  let bias=map.step*1.05*biasFactor+.005;
+  for(let k=0;k<4;k++){let ii=i+(k&1),jj=j+(k>>1),weight=(k&1?f:1-f)*(k>>1?g:1-g);sum+=weight*(map.data[jj*map.n+ii] <=v[2]+bias?1:0)}
+  return sum
+ }
+ function exactRay(x,y,z,map){
+  const q=[x-center[0],y-center[1],z-center[2]],v=project(x,y,z),u=Math.max(0,Math.min(BU-1,Math.floor((v[0]+broad.half)/binStep))),w=Math.max(0,Math.min(BU-1,Math.floor((v[1]+broad.half)/binStep))),list=bins[w*BU+u],eps=map.step*1.05+.005;
+  // Independent Moller-Trumbore ray/actual triangle intersection; no reuse
+  // of the shadow raster interpolation at the tested points.
+  for(let t of list){
+   const A=I[t]*3,B=I[t+1]*3,C=I[t+2]*3;
+   let a=[xyz[A],xyz[A+1],xyz[A+2]],e1=[xyz[B]-a[0],xyz[B+1]-a[1],xyz[B+2]-a[2]],e2=[xyz[C]-a[0],xyz[C+1]-a[1],xyz[C+2]-a[2]],h=cross(S,e2),det=dot(e1,h);
+   if(Math.abs(det)<1e-10)continue;let inv=1/det,f=[q[0]-a[0],q[1]-a[1],q[2]-a[2]],u=inv*dot(f,h);if(u<0||u>1)continue;let k=cross(f,e1),v=inv*dot(S,k);if(v<0||u+v>1)continue;let ray=inv*dot(e2,k);if(ray>eps)return 0;
+  }return 1
+ }
+ function makeTile(half,map,foot){
+  const tile=new Uint8Array(N*N*2).fill(255),dist=new Float32Array(N*N),step=2*half/N,root2=Math.SQRT2;
+  let blocked=0,occupied=0;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let x=p.cx-half+(i+.5)*step,z=p.cz-half+(j+.5)*step,y=sample(x,z),q=j*N+i,v=visibility(map,x,y,z);tile[q*2]=Math.round(v*255);if(v<.5)blocked++;let inside=foot.data[q] > y-center[1]+Math.max(.006,step*.06);dist[q]=inside?0:1e5;if(inside)occupied++}
+  // Chamfer transform measures distance to the exact projected mesh silhouette,
+  // not a circular stand-in. Bounded approximation to local diffuse occlusion.
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let q=j*N+i,d=dist[q];if(i)d=Math.min(d,dist[q-1]+1);if(j){d=Math.min(d,dist[q-N]+1);if(i)d=Math.min(d,dist[q-N-1]+root2);if(i<N-1)d=Math.min(d,dist[q-N+1]+root2)}dist[q]=d}
+  for(let j=N-1;j>=0;j--)for(let i=N-1;i>=0;i--){let q=j*N+i,d=dist[q];if(i<N-1)d=Math.min(d,dist[q+1]+1);if(j<N-1){d=Math.min(d,dist[q+N]+1);if(i)d=Math.min(d,dist[q+N-1]+root2);if(i<N-1)d=Math.min(d,dist[q+N+1]+root2)}dist[q]=d}
+  const fall=half===nearRadius?.115:.27;
+  for(let q=0;q<N*N;q++){let t=Math.max(0,Math.min(1,dist[q]*step/fall));t=t*t*(3-2*t);tile[q*2+1]=Math.round((.57+.43*t)*255)}
+  return {tile,blocked,occupied}
+ }
+ const broadTile=makeTile(s,broad,footBroad),nearTile=makeTile(nearRadius,near,footNear);
+ // Update rock vertices' source illumination using actual local geometry.
+ // The original terrain shadow and source AO still contribute independently.
+ let litRockVerts=0,shadowedRockVerts=0;
+ const rockSet=new Uint8Array(Vn);
+ for(let t=terrainTriCount*3;t<I.length;t+=3){for(let q=0;q<3;q++){let i=I[t+q];if(Math.abs(xyz[i*3])<=s+1&&Math.abs(xyz[i*3+2])<=s+1)rockSet[i]=1}}
+ for(let i=0;i<Vn;i++)if(rockSet[i]){let x=V[i*8],y=V[i*8+1],z=V[i*8+2],m=mapFor(x,z),vis=visibility(m,x,y,z,1.2);V[i*8+6]*=vis;litRockVerts++;if(vis<.5)shadowedRockVerts++}
+ // Fixed independent validation positions, stratified near random and about
+ // actual rock silhouettes. Compare old proxy and geometric raster to actual rays.
+ function rr(k){let x=Math.imul(k^0x6a09e667,0x45d9f3b);x=Math.imul(x^(x>>>16),0x45d9f3b);return ((x^(x>>>16))>>>0)/4294967295}
+ const stats={count:0,exactShadowed:0,proxyMAE:0,geometryMAE:0,proxyAgreement:0,geometryAgreement:0,nearCount:0,nearGeometryMAE:0};
+ for(let k=0;k<480;k++){
+  let x,z;if(k<160){x=p.cx+(rr(k*3+1)-.5)*2*nearRadius;z=p.cz+(rr(k*3+2)-.5)*2*nearRadius}
+  else if(k<320){const a=p.rocks[Math.min(p.rocks.length-1,Math.floor(rr(k*3+3)*p.rocks.length))];x=a.x+(rr(k*3+1)-.5)*4*a.radius-S[0]/S[1]*a.height*.55;z=a.z+(rr(k*3+2)-.5)*4*a.radius-S[2]/S[1]*a.height*.55}
+  else{x=p.cx+(rr(k*3+1)-.5)*2*s;z=p.cz+(rr(k*3+2)-.5)*2*s}
+  if(Math.abs(x-p.cx)>=s||Math.abs(z-p.cz)>=s)continue;
+  const y=sample(x,z),m=mapFor(x,z),truth=exactRay(x,y,z,m),cand=visibility(m,x,y,z),i=Math.max(0,Math.min(N-1,Math.floor((x-p.cx+s)/ (2*s/N)))),j=Math.max(0,Math.min(N-1,Math.floor((z-p.cz+s)/(2*s/N)))),prev=legacy[((3*N+j)*N+i)*2]/255;
+  stats.count++;stats.exactShadowed+=truth===0;stats.proxyMAE+=Math.abs(prev-truth);stats.geometryMAE+=Math.abs(cand-truth);stats.proxyAgreement+=(prev>.5)===(truth>.5);stats.geometryAgreement+=(cand>.5)===(truth>.5);
+  if(m===near){stats.nearCount++;stats.nearGeometryMAE+=Math.abs(cand-truth)}
+ }
+ for(const k of ['proxyMAE','geometryMAE','proxyAgreement','geometryAgreement'])stats[k]/=stats.count;stats.nearGeometryMAE/=Math.max(1,stats.nearCount);
+ return {broadTile:broadTile.tile,nearTile:nearTile.tile,stats:{...stats,localTriangles:localTri,terrainCasterTriangles:terrainCaster,rockCasterTriangles:localRockTri,broadDepthResolution:broad.n,nearDepthResolution:near.n,broadDepthSpacing_m:broad.step,nearDepthSpacing_m:near.step,groundBroadTileSpacing_m:2*s/N,groundNearTileSpacing_m:2*nearRadius/N,broadShadowPixels:broadTile.blocked,nearShadowPixels:nearTile.blocked,broadActualFootprintPixels:broadTile.occupied,nearActualFootprintPixels:nearTile.occupied,rockVerticesTested:litRockVerts,rockVerticesShadowed:shadowedRockVerts,scope:'Illustrative frozen sun, actual rendered geometry; independent local ray agreement only, not measured real-world illumination. Ambient contact approximate distance to true projected shape.'}};
+}
+
 function buildTerrainLOD(D){
  const base=buildBaseTerrainLOD(D),A=D.inner_start_px,N=D.inner_N,origin=D.origin_px,s=D.step_m,sub=64,L=sub*2+1,ds=s/sub;
  const oldWorld=base.oldWorld,oldId=(r,c)=>(r-A)*N+c-A,terrainPoints=[[178,174],[44,134],[100,56],[(D.moraine.virtual_grid_row-A)/2,(D.moraine.virtual_grid_col-A)/2]],patches=[];
@@ -365,7 +455,7 @@ function buildTerrainLOD(D){
    for(let j=0;j<a.vertices;j++){
      let q=xyz[j],V=a.normal[j*3]/sx,W=a.normal[j*3+1]/sy,U=a.normal[j*3+2]/sz;
      let nn=nrm(X[0]*V+Y[0]*W+Z[0]*U,X[1]*V+Y[1]*W+Z[1]*U,X[2]*V+Y[2]*W+Z[2]*U),yy=q[1]+base;
-     let id=vadd(q[0],yy,q[2],nn,shade,1);scanWrites.push([id,a.color[j*4],a.color[j*4+1],a.color[j*4+2],a.color[j*4+3]]);
+     let id=vadd(q[0],yy,q[2],nn,shade,1);let contact=.65+.35*sm(0,radius*.28,Math.max(0,yy-sample(q[0],q[2])));scanWrites.push([id,a.color[j*4],a.color[j*4+1],a.color[j*4+2],Math.max(1,Math.round(a.color[j*4+3]*contact))]);
      maxHeight=Math.max(maxHeight,yy-ground);
    }
    for(let j=0;j<a.indices.length;j+=3)tr(start+a.indices[j],start+a.indices[j+1],start+a.indices[j+2]);
@@ -446,7 +536,7 @@ function buildTerrainLOD(D){
  // Inferred projected nearfield rock shadows and contact shading. The
  // footprint is a tapered projected capsule of the modeled rock, not a
  // measured shadow or operational illumination model. 512-square per patch.
- const shadowN=512,shadowPixels=new Uint8Array(shadowN*shadowN*patches.length*2).fill(255),shadowStep=2*s/shadowN;
+ const shadowN=512,legacyShadow=new Uint8Array(shadowN*shadowN*patches.length*2).fill(255),shadowStep=2*s/shadowN;
  for(let k=0;k<patches.length;k++){
   const p=patches[k],x0=p.cx-s,z0=p.cz-s;
   for(const rock of p.rocks){
@@ -456,12 +546,14 @@ function buildTerrainLOD(D){
    for(let j=minz;j<=maxz;j++)for(let i=minx;i<=maxx;i++){
     let xx=x0+(i+.5)*shadowStep-rock.x,zz=z0+(j+.5)*shadowStep-rock.z,t=clamp((xx*dx+zz*dz)/Math.max(dd,1e-6),0,1),d=Math.hypot(xx-t*dx,zz-t*dz),rr=rad*(.87-.30*t);
     let cast=1-.87*(1-sm(rr*.60,rr+.16,d)),contact=1-.49*(1-sm(rad*.55,rad+.19,Math.hypot(xx,zz))),id=((k*shadowN+j)*shadowN+i)*2;
-    shadowPixels[id]=Math.min(shadowPixels[id],Math.round(cast*255));shadowPixels[id+1]=Math.min(shadowPixels[id+1],Math.round(contact*255));
+    legacyShadow[id]=Math.min(legacyShadow[id],Math.round(cast*255));legacyShadow[id+1]=Math.min(legacyShadow[id+1],Math.round(contact*255));
    }
   }
  }
+ const local=moraineGeometryLighting(vertices,triangles,terrainTriangleCount,patches.find(q=>q.moraine),shadowN,s,sample,D.sun_east_up_south,legacyShadow),shadowTiles=5,shadowPixels=new Uint8Array(shadowN*shadowN*shadowTiles*2);
+ shadowPixels.set(legacyShadow);shadowPixels.set(local.broadTile,shadowN*shadowN*3*2);shadowPixels.set(local.nearTile,shadowN*shadowN*4*2);
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles),scanColors=new Uint8Array(vb.length/8*4);for(const [id,r,g,b,a] of scanWrites)scanColors.set([r,g,b,a],id*4);
  const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):sample(x,z);
- return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,scanColors,scanCount,scanTriangles,scanStats,sample,microStep:ds}
+ return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowTiles,shadowPixels,geometryShadowStats:local.stats,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,scanColors,scanCount,scanTriangles,scanStats,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};
