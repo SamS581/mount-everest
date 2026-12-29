@@ -1,0 +1,93 @@
+{
+  "frames": [
+    {
+      "frame": "egl-cp015-moraine-view-1.png",
+      "sha256": "19c1685a85692987d71b94d9a1414a78280951431be0e0e054f24dd149f3d417",
+      "prior_sha256": "010f82b17f5e9da171d1d96abc225d3af7940ce0df1a83f7b4ea8fb039c5be33",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.8609583333333334,
+      "changed_gt_10_channel_fraction": 0.012066666666666667
+    },
+    {
+      "frame": "egl-cp015-moraine-view-2.png",
+      "sha256": "06af7591e4ae718fbd4d12a33fe3f2dd6bb93b411d8911c815052bc0a79cbc55",
+      "prior_sha256": "73fd09429bb5a6ce003904f03dff55b0936cfe2d99a41b909ca8436a399c46fa",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.8815120370370371,
+      "changed_gt_10_channel_fraction": 0.012311111111111111
+    },
+    {
+      "frame": "egl-cp015-moraine-view-3.png",
+      "sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+      "prior_sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp015-moraine-view-4.png",
+      "sha256": "db0261170fc8b40c99568401468b8cb838104f3aa5b9aa7c56b9bad9f4bdd342",
+      "prior_sha256": "c3ab7e68b454ab482cc04dcc409ba9b6d3ad6fa11de97d40efda151bbae2d67b",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.4190083333333333,
+      "changed_gt_10_channel_fraction": 0.004505555555555555
+    },
+    {
+      "frame": "egl-cp015-moraine-view-5.png",
+      "sha256": "d4659a4b3e0fa77796705f207284afdb0eeda2891eb1507f0c3a860e014f6ca4",
+      "prior_sha256": "d056400778a000d41291d7ed6bc22eb2ec4b741bc6abcd908917e3cee94e9cf8",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.4280777777777778,
+      "changed_gt_10_channel_fraction": 0.004488888888888889
+    },
+    {
+      "frame": "egl-cp015-view-1.png",
+      "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "prior_sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp015-view-2.png",
+      "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "prior_sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp015-view-3.png",
+      "sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+      "prior_sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp015-view-4.png",
+      "sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+      "prior_sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp015-vista-view-1.png",
+      "sha256": "d1a6ba784b815c15c04d1962b672e8622b7a8befb82a6bab9079b4273b75bd7d",
+      "prior_sha256": "5791d35d48c5ad4354c8b73ce80f10acc2f937439f82e8941172dde9b0186a66",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.9570973451327434,
+      "changed_gt_10_channel_fraction": 0.0045
+    },
+    {
+      "frame": "egl-cp015-vista-view-2.png",
+      "sha256": "2b637b41e785cb1dbbe1c9701b37a267b2d1cd7c9cb317dfccf25406bcde7ac6",
+      "prior_sha256": "7c0b420d435d3e872b6084f50cce2148cfaacc328da74b95e0feab79cf35edf4",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.9573812684365782,
+      "changed_gt_10_channel_fraction": 0.004411504424778761
+    }
+  ],
+  "limits": "Same geometry, camera and shader pipeline; not source photo RGB comparison, not browser runtime or visually meaningful realism improvement."
+}
