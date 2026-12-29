@@ -355,7 +355,7 @@ function buildTerrainLOD(D){
    if(!bottom.length||!Number.isFinite(base))throw Error('No rock contact points');
    // A small inferred embed prevents floating. Model slope and actual rock
    // shape are not instructions about safe real-world footholds.
-   base-=radius*.13;let minGap=Infinity,maxGap=-Infinity,maxHeight=0,embedded=0;
+   base-=radius*.18;let minGap=Infinity,maxGap=-Infinity,maxHeight=0,embedded=0;
    for(const b of bottom){let gap=base-b.h;minGap=Math.min(minGap,gap);maxGap=Math.max(maxGap,gap);if(gap<=0)embedded++}
    if(!embedded||minGap>0)throw Error('Unembedded generic scan');
    const start=vertices.length/8;
@@ -425,6 +425,19 @@ function buildTerrainLOD(D){
    // Orientation is outward and upward; side facets are flat shaded.
    for(let j=0;j<sides;j++){let q=(j+1)%sides;rockFace(lower[j],upper[j],lower[q],shade);rockFace(lower[q],upper[j],upper[q],shade);rockFace(upper[j],top,upper[q],shade)}
    p.rocks.push({x,z,radius,height});rockCount++;
+  }
+ }
+ // A bounded fictional rubble apron around the visual camera, informed
+ // by the documented moraine close-rock visual reference. All objects are
+ // scaled generic scan shapes, not surveyed positions or safe footholds.
+ if(scanModels.length){
+  const p=patches.find(q=>q.moraine),k=3;
+  for(let j=0;j<540;j++){
+   const i=19000+j,phase=hash(i+37,k+101)*Math.PI*2,angle=hash(i+5,k+19)*Math.PI*2;
+   const rad=.85+4.25*Math.sqrt(hash(i+53,k+61)),x=p.cx+rad*Math.cos(angle),z=p.cz+rad*Math.sin(angle);
+   const radius=.033+.145*Math.pow(hash(i+111,k+23),2.15);
+   if(noise((x-p.cx)*1.05+7,(z-p.cz)*1.05-3)<.34||p.rocks.some(q=>Math.hypot(q.x-x,q.z-z)<.84*(q.radius+radius)))continue;
+   const ground=sample(x,z),scan=addScanRock(p,i,k,x,z,radius,phase,shAt(x,z),ground);scan.rubble=true;p.rocks.push(scan);rockCount++;
   }
  }
  // Inferred projected nearfield rock shadows and contact shading. The

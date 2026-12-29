@@ -348,15 +348,15 @@ void main(){
    albedo=mix(albedo,lithic*clamp(lm,.39,1.55),.79);
    vec2 dx=X.gb*2.-1.,dy=Y.gb*2.-1.,dz=Z.gb*2.-1.;
    vec3 perturb=vec3(0.,dx.y,dx.x)*weights.x+vec3(dy.x,0.,dy.y)*weights.y+vec3(dz.x,dz.y,0.)*weights.z;
-   N=normalize(N+(perturb-N*dot(perturb,N))*.52);
+   N=normalize(N+(perturb-N*dot(perturb,N))*(scannedRock.a>.001?.24:.52));
   }
   // Real generic CC0 scanned diffuse samples in linear RGB. Source mesh
   // normals are retained and shaded physically; not local Everest lithology.
-  if(scannedRock.a>.001){float lum=dot(scannedRock.rgb,vec3(.2126,.7152,.0722));vec3 rockTone=mix(vec3(lum),scannedRock.rgb,.34);albedo=mix(albedo,rockTone,.86);}
+  if(scannedRock.a>.001){float lum=dot(scannedRock.rgb,vec3(.2126,.7152,.0722));vec3 rockTone=mix(vec3(lum),scannedRock.rgb,.20);rockTone=vec3(.028)+rockTone*1.18;albedo=mix(albedo,rockTone,.69);}
   float visibleShade=shade;
   if(VistaMode>.5)visibleShade=texture(WestShadow,vec2(uv.x*.5,uv.y/3.)).r;
   float direct=max(dot(N,S),0.)*visibleShade;
-  float sky=(mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.))*gritAO;if(scannedRock.a>.001)sky*=mix(.72,1.,scannedRock.a);
+  float sky=(mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.))*gritAO;if(scannedRock.a>.001)sky*=mix(.84,1.,scannedRock.a);
   if(kind<.5){
     vec2 coords[4]=vec2[4](Patch0,Patch1,Patch2,Patch3);
     for(int panel=0;panel<4;panel++){
