@@ -21,7 +21,7 @@ materials['mountainMaterial']=json.loads((root/'data/mountain-material.json').re
 materials['cliff']=json.loads((root/'data/cliff-material.json').read_text())
 materials['glacierContext']=json.loads((root/'data/glacier-context-material.json').read_text())
 materials['grit']={k:grit[k] for k in ('color','normal','aux','physical_width_m')}
-materials['westVista']=json.loads((root/'data/west-vista-material.json').read_text())
+materials['westVista']=json.loads((root/'data/west-spectral-material.json').read_text())
 payloads={'TERRAIN_JSON_PLACEHOLDER':json.dumps(data,separators=(',',':')).replace('</','<\\/'),'MATERIAL_JSON_PLACEHOLDER':json.dumps(materials,separators=(',',':')).replace('</','<\\/'),'MESH_LOD_PLACEHOLDER':(root/'mesh-lod.js').read_text()}
 for k,v in payloads.items():assert t.count(k)==1,k;t=t.replace(k,v)
 (root/'everest.html').write_text(t)

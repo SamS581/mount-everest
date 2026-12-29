@@ -21,16 +21,16 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp011-close" if "--close" in __import__("sys").argv else ("egl-cp011-geometry-only" if mountain_ablation else ("egl-cp011-ablation" if ablation else "egl-cp011"))
+prefix="egl-cp014-close" if "--close" in __import__("sys").argv else ("egl-cp014-geometry-only" if mountain_ablation else ("egl-cp014-ablation" if ablation else "egl-cp014"))
 close="--close" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
-if vista:prefix="egl-cp011-vista-wide" if wide else "egl-cp011-vista"
+if vista:prefix="egl-cp014-vista-wide" if wide else "egl-cp014-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
 context_mask="--context-mask" in __import__("sys").argv
 moraine="--moraine" in __import__("sys").argv or context_mask
-if moraine:prefix="egl-cp011-context-mask" if context_mask else "egl-cp011-moraine"
-if vista and west_ablation:prefix="egl-cp011-vista-ablation"
+if moraine:prefix="egl-cp014-context-mask" if context_mask else "egl-cp014-moraine"
+if vista and west_ablation:prefix="egl-cp014-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -97,7 +97,7 @@ for unit,asset in enumerate(('snow_02','rocks_ground_01')):
 local=json.loads((root/"data/local-snow.json").read_text())
 mountain=json.loads((root/"data/mountain-material.json").read_text())
 cliff=json.loads((root/"data/cliff-material.json").read_text())
-west=json.loads((root/"data/west-vista-material.json").read_text())
+west=json.loads((root/"data/west-spectral-material.json").read_text())
 for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mountain-tint"),(8,"cliff"),(9,"west-mask"),(10,"west-tint"),(11,"west-shadow")]:
     m=west[key.split("-")[1]] if key.startswith("west-") else cliff if key=="cliff" else local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
     tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)

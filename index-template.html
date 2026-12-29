@@ -130,8 +130,8 @@ void main(){
   if((VistaMode>.5||GlacierMode>.5)&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
    vec3 wm=texture(WestMask,westUV).rgb;
    float fade=smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
-   westConf=wm.b*fade;westTint=.42+1.16*texture(WestTint,westUV).rgb;
-   snow=mix(snow,wm.r,wm.g*fade*.95);
+   westConf=wm.b*fade;westTint=texture(WestTint,westUV).rgb;
+   snow=mix(snow,wm.r,wm.g*fade*.985*smoothstep(70.,200.,d));
   }
   float nearPatch=1.-smoothstep(PatchRadius*.75,PatchRadius,length(p.xz-Patch0));
   // Independent historical geographic data, not a photograph projection.
@@ -197,9 +197,13 @@ void main(){
   albedo=mix(albedo,albedo*mix(vec3(.73,.78,.84),vec3(.96,.99,1.),granular),exposedGrain*.75);
   vec3 broadTint=.55+.90*texture(SatelliteTint,uv).rgb;
   vec3 relativeTint=mix(broadTint,mtint,mconf*.94);
-  relativeTint=mix(relativeTint,westTint,westConf*.95);
+  // Absolute spectral reflectance is applied below, not as a relative tint.
   relativeTint=mix(relativeTint,vec3(1.),historicDebris*(1.-gc.b)*.72);
-  albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-clamp(kind,0.,1.))*mix(.75,.92,VistaMode));
+  albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-clamp(kind,0.,1.))*mix(.75,.92,VistaMode)*(1.-westConf));
+  // Source-constrained autumn surface reflectance retains cross-class contrast.
+  // Preserve physical near materials and historic debris extent; no projected photograph.
+  float spectralBlend=westConf*smoothstep(130.,380.,d)*(1.-clamp(kind,0.,1.))*(1.-historicDebris*.75)*.86;
+  albedo=mix(albedo,westTint,spectralBlend);
   // Real source tint is independent of the authored smaller-than-source
   // relief; keep the latter strictly a material lighting approximation.
   float detailWeight=max(1.-smoothstep(75.,650.,d),rockySlope*.44*(1.-smoothstep(600.,1600.,d)));
