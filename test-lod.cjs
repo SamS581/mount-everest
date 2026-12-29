@@ -1,10 +1,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),vm=require('node:vm');
 const {buildTerrainLOD,buildBaseTerrainLOD}=require('./mesh-lod.js'),html=fs.readFileSync('everest.html','utf8'),tag=id=>JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)<\\/script>'))[1]);
 const d=tag('terrain-data'),m=tag('material-data'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-for(let p of [d.inner,d.coarse,d.seam,d.mountain,d.west])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
+for(let p of [d.inner,d.coarse,d.seam,d.mountain,d.nuptse,d.west])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
 for(let p of [m.snow_02,m.rocks_ground_01,m.satellite.mask,m.satellite.tint,m.localSnow,m.mountainMaterial.mask,m.mountainMaterial.tint,m.cliff,m.westVista.mask,m.westVista.tint,m.westVista.shadow])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
 assert.ok(d.sun_east_up_south.every((v,i)=>Math.abs(v-m.satellite.sun_east_up_south[i])<1e-12));
-const mesh=buildTerrainLOD(d),{vb,idx,vertexCount,triangleCount}=mesh;assert.ok(mesh.terrainVertexCount>362496&&mesh.terrainVertexCount<450000);assert.ok(mesh.terrainTriangleCount>723970&&mesh.terrainTriangleCount<900000);assert.ok(mesh.rockCount>100);const terrainV=mesh.terrainVertexCount,terrainT=mesh.terrainTriangleCount,stride=8;
+const mesh=buildTerrainLOD(d),{vb,idx,vertexCount,triangleCount}=mesh;assert.ok(mesh.terrainVertexCount>362496&&mesh.terrainVertexCount<550000);assert.ok(mesh.terrainTriangleCount>723970&&mesh.terrainTriangleCount<1100000);assert.ok(mesh.rockCount>100);const terrainV=mesh.terrainVertexCount,terrainT=mesh.terrainTriangleCount,stride=8;
 const origin=d.origin_px,s=d.step_m;
 const positions=new Set();for(let i=0;i<terrainV;i++){let r=Math.round((vb[i*stride+2]/s+origin)*512),c=Math.round((vb[i*stride]/s+origin)*512),key=r*1048576+c;assert.ok(!positions.has(key),'duplicate vertex');positions.add(key)}
 const keys=new Float64Array(terrainT*3),V=terrainV;
@@ -24,7 +24,7 @@ assert.equal(outerBoundary,4*(d.outer_N-1));assert.equal(nonmanifold,0);assert.e
 // inside central mesh including random positions near the seam.
 let maxContactDelta=0,seed=91473;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/2**32;
 for(let i=0;i<10000;i++){
- let r=Math.floor(rnd()*(d.inner_N-1)),c=Math.floor(rnd()*(d.inner_N-1)),u=rnd(),v=rnd();if([...mesh.patches,mesh.mountain].some(p=>r+d.inner_start_px>=p.r0&&r+d.inner_start_px<p.r1&&c+d.inner_start_px>=p.c0&&c+d.inner_start_px<p.c1)){i--;continue}
+ let r=Math.floor(rnd()*(d.inner_N-1)),c=Math.floor(rnd()*(d.inner_N-1)),u=rnd(),v=rnd();if([...mesh.patches,mesh.mountain,mesh.nuptse].some(p=>r+d.inner_start_px>=p.r0&&r+d.inner_start_px<p.r1&&c+d.inner_start_px>=p.c0&&c+d.inner_start_px<p.c1)){i--;continue}
  let j=r*d.inner_N+c, a=vb[j*stride+1],b=vb[(j+1)*stride+1],q=vb[(j+d.inner_N)*stride+1],z=vb[(j+d.inner_N+1)*stride+1];
  let exact=u+v<=1?(1-u-v)*a+u*b+v*q:(u+v-1)*z+(1-u)*q+(1-v)*b;
  let x=(c+u+d.inner_start_px-origin)*s,Z=(r+v+d.inner_start_px-origin)*s;
@@ -63,6 +63,16 @@ for(let i=0;i<5000;i++){
  maxMountainDelta=Math.max(maxMountainDelta,Math.abs(mesh.sample((md.C0+(c+u)/md.sub-origin)*s,(md.R0+(r+v)/md.sub-origin)*s)-exact));
 }
 assert.ok(maxMountainDelta<1e-5&&maxMountainBorderDelta<.001&&maxMountainSourceDelta>20);
+const nt=mesh.nuptse,nd=d.nuptse,nw=nd.width,nh=nd.height;let maxNuptseDelta=0,maxNuptseBorder=0,maxNuptseChange=0;
+for(let r=0;r<nh;r++)for(let c=0;c<nw;c++){
+ let x=(nd.C0+c/nd.sub-origin)*s,z=(nd.R0+r/nd.sub-origin)*s,delta=Math.abs(nt.height[r*nw+c]-base.sample(x,z));maxNuptseChange=Math.max(maxNuptseChange,delta);
+ if(r===0||c===0||r===nh-1||c===nw-1)maxNuptseBorder=Math.max(maxNuptseBorder,delta);
+}
+for(let i=0;i<5000;i++){
+ let r=Math.floor(rnd()*(nh-1)),c=Math.floor(rnd()*(nw-1)),u=rnd(),v=rnd(),j=r*nw+c,a=vb[nt.ids[j]*stride+1],b=vb[nt.ids[j+1]*stride+1],q=vb[nt.ids[j+nw]*stride+1],z=vb[nt.ids[j+nw+1]*stride+1],exact=u+v<=1?(1-u-v)*a+u*b+v*q:(u+v-1)*z+(1-u)*q+(1-v)*b;
+ maxNuptseDelta=Math.max(maxNuptseDelta,Math.abs(mesh.sample((nd.C0+(c+u)/nd.sub-origin)*s,(nd.R0+(r+v)/nd.sub-origin)*s)-exact));
+}
+assert.ok(maxNuptseDelta<1e-5&&maxNuptseBorder<.001&&maxNuptseChange>20);
 const wt=mesh.western,ws=d.west;let maxWestDelta=0;
 for(let i=0;i<4000;i++){
  let r=Math.floor(rnd()*(ws.height-1)),c=Math.floor(rnd()*(ws.width-1)),u=rnd(),v=rnd(),j=r*ws.width+c;
@@ -87,7 +97,7 @@ const views=[];const ev={preventDefault(){}};for(let i=1;i<=4;i++){globalEvents.
 globalEvents.keydown({...ev,key:'1'});let before=get();globalEvents.keydown({...ev,key:'w'});for(let i=1;i<20;i++)raf(i*50);globalEvents.keyup({...ev,key:'w'});let after=get();let travel=Math.hypot(after.position[0]-before.position[0],after.position[1]-before.position[1]);assert.ok(travel>0&&travel<2);
 canvas.events.pointerdown({clientX:200,clientY:150,pointerId:1});canvas.events.pointermove({clientX:240,clientY:125});canvas.events.pointerup({});let dragged=get();assert.ok(Math.abs(dragged.yaw-after.yaw)>.1);
 globalEvents.keydown({...ev,key:'4'});let vBefore=get();globalEvents.keydown({...ev,key:'w'});for(let i=20;i<39;i++)raf(i*50);globalEvents.keyup({...ev,key:'w'});let vAfter=get();let vistaTravel=Math.hypot(vAfter.position[0]-vBefore.position[0],vAfter.position[1]-vBefore.position[1]);assert.ok(vistaTravel>.1&&vistaTravel<2&&Math.abs(vAfter.cameraHeight_m-1.65)<1e-8);
-let report={status:'passed',vertices:vertexCount,triangles:triangleCount,centralNativeVertices:mesh.innerCount,outerExclusiveVertices:mesh.outerCount,seamFanCenters:mesh.seamCount,outerBoundaryEdges:outerBoundary,interiorPairedEdges:interior,unexpectedBoundaryEdges:unexpectedEdge,nonmanifoldEdges:nonmanifold,contactSamples:10000,maxContactDelta_m:maxContactDelta,microContactSamples:10500,maxMicroContactDelta_m:maxMicroDelta,microStep_m:mesh.microStep,nestedContactSamples:3000,maxNestedContactDelta_m:maxFineDelta,maxNestedBorderDelta_m:maxFineBorder,maxNestedRelief_m:maxFineRelief,nestedStep_m:fine.step,modeledMicroReliefRange_m:[minRelief,maxRelief],maxMicroBorderDelta_m:maxBoundaryDelta,mountainContactSamples:5000,maxMountainContactDelta_m:maxMountainDelta,maxMountainBorderDelta_m:maxMountainBorderDelta,maxMountainSourceChange_m:maxMountainSourceDelta,westContactSamples:4000,maxWestContactDelta_m:maxWestDelta,terrainVertices:terrainV,terrainTriangles:terrainT,rockCount:mesh.rockCount,minRockDistanceFromViewCenter_m:minRockRadius,views,simulatedKeyboardTravel_m:travel,simulatedVistaTravel_m:vistaTravel,simulatedDragYawDelta:dragged.yaw-after.yaw,modeledShadowTiles:mesh.patches.length,modeledShadowResolution:mesh.shadowN,shadowRasterBytes:mesh.shadowPixels.length,scope:'Node code/data and mocked browser entry/input validation, no real browser test. Exact same mesh and GLSL used by native EGL rendering.'};
+let report={status:'passed',vertices:vertexCount,triangles:triangleCount,centralNativeVertices:mesh.innerCount,outerExclusiveVertices:mesh.outerCount,seamFanCenters:mesh.seamCount,outerBoundaryEdges:outerBoundary,interiorPairedEdges:interior,unexpectedBoundaryEdges:unexpectedEdge,nonmanifoldEdges:nonmanifold,contactSamples:10000,maxContactDelta_m:maxContactDelta,microContactSamples:10500,maxMicroContactDelta_m:maxMicroDelta,microStep_m:mesh.microStep,nestedContactSamples:3000,maxNestedContactDelta_m:maxFineDelta,maxNestedBorderDelta_m:maxFineBorder,maxNestedRelief_m:maxFineRelief,nestedStep_m:fine.step,modeledMicroReliefRange_m:[minRelief,maxRelief],maxMicroBorderDelta_m:maxBoundaryDelta,mountainContactSamples:5000,maxMountainContactDelta_m:maxMountainDelta,maxMountainBorderDelta_m:maxMountainBorderDelta,maxMountainSourceChange_m:maxMountainSourceDelta,nuptseContactSamples:5000,maxNuptseContactDelta_m:maxNuptseDelta,maxNuptseBorderDelta_m:maxNuptseBorder,maxNuptseSourceChange_m:maxNuptseChange,westContactSamples:4000,maxWestContactDelta_m:maxWestDelta,terrainVertices:terrainV,terrainTriangles:terrainT,rockCount:mesh.rockCount,minRockDistanceFromViewCenter_m:minRockRadius,views,simulatedKeyboardTravel_m:travel,simulatedVistaTravel_m:vistaTravel,simulatedDragYawDelta:dragged.yaw-after.yaw,modeledShadowTiles:mesh.patches.length,modeledShadowResolution:mesh.shadowN,shadowRasterBytes:mesh.shadowPixels.length,scope:'Node code/data and mocked browser entry/input validation, no real browser test. Exact same mesh and GLSL used by native EGL rendering.'};
 fs.writeFileSync('lod-test-report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 // Temporary exact JS geometry for native GLES proof; not committed.
 fs.writeFileSync('mesh-vb.bin',Buffer.from(vb.buffer));fs.writeFileSync('mesh-idx.bin',Buffer.from(idx.buffer));fs.writeFileSync('shadow-raster.bin',Buffer.from(mesh.shadowPixels.buffer));

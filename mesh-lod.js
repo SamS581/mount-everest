@@ -70,7 +70,8 @@ function buildTerrainLOD(D){
  // Alternate public Copernicus DSM in a bounded mountain patch (visual
  // reconstruction only). Actual 1 arcsecond source is oversampled, not
  // a claim of finer source measurements or survey-grade elevation.
- const M=D.mountain,msub=M.sub,mw=M.width,mh=M.height;
+ function addSourcePatch(M){
+ const msub=M.sub,mw=M.width,mh=M.height;
  const bytes=Uint8Array.from(atob(M.b64),c=>c.charCodeAt(0));
  if(bytes.length!==mw*mh*5||mw!==(M.C1-M.C0)*msub+1||mh!==(M.R1-M.R0)*msub+1)throw Error('Mountain dataset shape');
  const dat=new DataView(bytes.buffer),mt={r0:M.R0,r1:M.R1,c0:M.C0,c1:M.C1,sub:msub,ids:new Int32Array(mw*mh),height:new Float32Array(mw*mh)};
@@ -94,8 +95,11 @@ function buildTerrainLOD(D){
  }
  mt.id=(r,c)=>mt.ids[Math.round((r-M.R0)*msub)*mw+Math.round((c-M.C0)*msub)];
  mt.sample=(x,z)=>{let u=clamp((x/s+origin-M.C0)*msub,0,mw-1),v=clamp((z/s+origin-M.R0)*msub,0,mh-1),i=Math.min(Math.floor(u),mw-2),j=Math.min(Math.floor(v),mh-2),f=u-i,g=v-j,k=j*mw+i,a=mt.height[k],b=mt.height[k+1],c=mt.height[k+mw],q=mt.height[k+mw+1];return f+g<=1?a+(b-a)*f+(c-a)*g:q+(c-q)*(1-f)+(b-q)*(1-g)};
- const patchByCell=(r,c)=>[...patches,mt].find(p=>r>=p.r0&&r<p.r1&&c>=p.c0&&c<p.c1);
- const boundaryPatch=(a,b)=>[...patches,mt].find(p=>a[0]>=p.r0&&a[0]<=p.r1&&a[1]>=p.c0&&a[1]<=p.c1&&b[0]>=p.r0&&b[0]<=p.r1&&b[1]>=p.c0&&b[1]<=p.c1);
+ mt.width=mw;mt.heightCount=mh;return mt;
+ }
+ const mt=addSourcePatch(D.mountain),nuptse=addSourcePatch(D.nuptse),sourcePatches=[mt,nuptse];
+ const patchByCell=(r,c)=>[...patches,...sourcePatches].find(p=>r>=p.r0&&r<p.r1&&c>=p.c0&&c<p.c1);
+ const boundaryPatch=(a,b)=>[...patches,...sourcePatches].find(p=>a[0]>=p.r0&&a[0]<=p.r1&&a[1]>=p.c0&&a[1]<=p.c1&&b[0]>=p.r0&&b[0]<=p.r1&&b[1]>=p.c0&&b[1]<=p.c1);
  for(const [rr,cc] of terrainPoints){
   const R=A+2*rr,C=A+2*cc,r0=R-1,r1=R+1,c0=C-1,c1=C+1,cx=(C-origin)*s,cz=(R-origin)*s;
   const p={r0,r1,c0,c1,cx,cz,enhanced:patches.length===0,ids:new Int32Array(L*L),height:new Float32Array(L*L),rocks:[]};
@@ -151,7 +155,7 @@ function buildTerrainLOD(D){
   let po=[[r,c],[r+1,c],[r+1,c+1],[r,c+1]],poly=[],split=false;
   for(let j=0;j<4;j++){
     let a=po[j],b=po[(j+1)%4];poly.push(oldId(...a));let p=boundaryPatch(a,b);
-    if(p){split=true;let subdivisions=p===mt?msub:sub;for(let q=1;q<subdivisions;q++)poly.push(p.id(a[0]+(b[0]-a[0])*q/subdivisions,a[1]+(b[1]-a[1])*q/subdivisions))}
+    if(p){split=true;let subdivisions=p.sub??sub;for(let q=1;q<subdivisions;q++)poly.push(p.id(a[0]+(b[0]-a[0])*q/subdivisions,a[1]+(b[1]-a[1])*q/subdivisions))}
   }
   if(split){const x=(c+.5-origin)*s,z=(r+.5-origin)*s,y=base.sample(x,z);const dx=(base.sample(x+ds,z)-base.sample(x-ds,z))/(2*ds),dz=(base.sample(x,z+ds)-base.sample(x,z-ds))/(2*ds);let o=vadd(x,y,z,nrm(-dx,1,-dz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length]);adapters++}
   else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
@@ -210,7 +214,7 @@ function buildTerrainLOD(D){
    else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2])}
  }
  for(let r=0;r<fineN-1;r++)for(let c=0;c<fineN-1;c++){let i=r*fineN+c;tr(fine.ids[i],fine.ids[i+fineN],fine.ids[i+1]);tr(fine.ids[i+1],fine.ids[i+fineN],fine.ids[i+fineN+1])}
- for(let r=0;r<mh-1;r++)for(let c=0;c<mw-1;c++){let i=r*mw+c;tr(mt.ids[i],mt.ids[i+mw],mt.ids[i+1]);tr(mt.ids[i+1],mt.ids[i+mw],mt.ids[i+mw+1])}
+ for(const mp of sourcePatches){let mw=mp.width,mh=mp.heightCount;for(let r=0;r<mh-1;r++)for(let c=0;c<mw-1;c++){let i=r*mw+c;tr(mp.ids[i],mp.ids[i+mw],mp.ids[i+1]);tr(mp.ids[i+1],mp.ids[i+mw],mp.ids[i+mw+1])}}
  // Extend the original native source into a small western sector. It
  // shares the old native east edge exactly and reuses all retained coarse
  // and old adapter vertices. Rebuild only the relevant outer-ring cells.
@@ -261,7 +265,7 @@ function buildTerrainLOD(D){
   }else{tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
  }
  const terrainVertexCount=vertices.length/8,terrainTriangleCount=triangles.length/3;
- function sample(x,z){if(western.contains(x,z))return western.sample(x,z);if(mt.contains(x,z))return mt.sample(x,z);const p=patches.find(p=>Math.abs(x-p.cx)<=s&&Math.abs(z-p.cz)<=s);return p?p.sample(x,z):base.sample(x,z)}
+ function sample(x,z){if(western.contains(x,z))return western.sample(x,z);for(const mp of sourcePatches)if(mp.contains(x,z))return mp.sample(x,z);const p=patches.find(p=>Math.abs(x-p.cx)<=s&&Math.abs(z-p.cz)<=s);return p?p.sample(x,z):base.sample(x,z)}
  // Sparse terrain-conforming angular proxy rocks. The assets' scanned
  // maps inform texture/normal detail; actual rock locations and shapes
  // are illustrative. The 4m near camera zone is clear.
@@ -338,6 +342,6 @@ function buildTerrainLOD(D){
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
  const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):sample(x,z);
- return {...base,vb,idx,western,mountain:mt,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ return {...base,vb,idx,western,mountain:mt,nuptse,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

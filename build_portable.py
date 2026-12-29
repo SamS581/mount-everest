@@ -7,6 +7,7 @@ data=json.loads((root/'data/lod-report.json').read_text())
 for name in ['inner','coarse','seam']:
  data[name]=json.loads((root/'data'/f'lod-{name}.json').read_text())
 data['mountain']=json.loads((root/'data/mountain-dem.json').read_text())
+data['nuptse']=json.loads((root/'data/nuptse-dem.json').read_text())
 data['west']=json.loads((root/'data/west-vista-terrain.json').read_text())
 data['scenicVista']=json.loads((root/'data/scenic-vista.json').read_text())
 materials=json.loads((root/'data/materials.json').read_text())
