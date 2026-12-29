@@ -110,16 +110,35 @@ function moraineGeometryLighting(V,I,terrainTriCount,p,N,s,sample,sun0,legacy){
   }return 1
  }
  function makeTile(half,map,foot){
-  const tile=new Uint8Array(N*N*2).fill(255),dist=new Float32Array(N*N),step=2*half/N,root2=Math.SQRT2;
+  const tile=new Uint8Array(N*N*2).fill(255),step=2*half/N,ground=new Float32Array(N*N),height=new Float32Array(N*N);
   let blocked=0,occupied=0;
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let x=p.cx-half+(i+.5)*step,z=p.cz-half+(j+.5)*step,y=sample(x,z),q=j*N+i,v=visibility(map,x,y,z);tile[q*2]=Math.round(v*255);if(v<.5)blocked++;let inside=foot.data[q] > y-center[1]+Math.max(.006,step*.06);dist[q]=inside?0:1e5;if(inside)occupied++}
-  // Chamfer transform measures distance to the exact projected mesh silhouette,
-  // not a circular stand-in. Bounded approximation to local diffuse occlusion.
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let q=j*N+i,d=dist[q];if(i)d=Math.min(d,dist[q-1]+1);if(j){d=Math.min(d,dist[q-N]+1);if(i)d=Math.min(d,dist[q-N-1]+root2);if(i<N-1)d=Math.min(d,dist[q-N+1]+root2)}dist[q]=d}
-  for(let j=N-1;j>=0;j--)for(let i=N-1;i>=0;i--){let q=j*N+i,d=dist[q];if(i<N-1)d=Math.min(d,dist[q+1]+1);if(j<N-1){d=Math.min(d,dist[q+N]+1);if(i)d=Math.min(d,dist[q+N-1]+root2);if(i<N-1)d=Math.min(d,dist[q+N+1]+root2)}dist[q]=d}
-  const fall=half===nearRadius?.115:.27;
-  for(let q=0;q<N*N;q++){let t=Math.max(0,Math.min(1,dist[q]*step/fall));t=t*t*(3-2*t);tile[q*2+1]=Math.round((.57+.43*t)*255)}
-  return {tile,blocked,occupied}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let x=p.cx-half+(i+.5)*step,z=p.cz-half+(j+.5)*step,y=sample(x,z),q=j*N+i,v=visibility(map,x,y,z);tile[q*2]=Math.round(v*255);if(v<.5)blocked++;
+   ground[q]=y-center[1];height[q]=Math.max(ground[q],foot.data[q]);if(height[q]>ground[q]+Math.max(.006,step*.06))occupied++;
+  }
+  // Top-down actual terrain+rock height field gives a bounded local
+  // projected hemisphere horizon. Normalize against bare local terrain
+  // horizon to avoid double-counting slope shading. Not a measured HDRI.
+  const maxStep=half===nearRadius?32:8,radial=half===nearRadius?[1,2,4,8,12,20,32]:[1,2,3,4,6,8];
+  function offsets(n,steps){return Array.from({length:n},(_,j)=>{let a=j*2*Math.PI/n;
+    return steps.map(k=>{let dx=Math.round(Math.cos(a)*k),dz=Math.round(Math.sin(a)*k);return [dx,dz,1/Math.max(step,Math.hypot(dx,dz)*step)]})})}
+  const dirs=offsets(8,radial),dense=offsets(16,Array.from({length:maxStep},(_,i)=>i+1));
+  function ambient(i,j,seq){let q=j*N+i,y=ground[q],total=0,bare=0;
+   for(const d of seq){let mh=0,mg=0;for(const [dx,dz,idist] of d){let xx=i+dx,zz=j+dz;if(xx<0||zz<0||xx>=N||zz>=N)continue;let k=zz*N+xx;mh=Math.max(mh,(height[k]-y-.004)*idist);mg=Math.max(mg,(ground[k]-y-.004)*idist)}
+    total+=1/(1+mh*mh);bare+=1/(1+mg*mg)}
+   total/=seq.length;bare/=seq.length;
+   return Math.max(.38,Math.min(1,(.10+.90*total/Math.max(.15,bare))*(.85+.15*bare)))
+  }
+  let avg=0,minAO=1,lowAO=0;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let q=j*N+i,v=ambient(i,j,dirs);avg+=v;minAO=Math.min(minAO,v);if(v<.65)lowAO++;tile[q*2+1]=Math.round(v*255)}
+  // Independent dense-direction and dense-distance integration of exact
+  // projected geometry height support, not independent measured irradiance.
+  let sum=0,prior=0,count=0;const margin=maxStep+1;
+  for(let k=0;k<240;k++){let x=(Math.imul(k+137,0x9e3779b1)>>>0)%(N-2*margin)+margin,z=(Math.imul(k+413,0x7f4a7c15)>>>0)%(N-2*margin)+margin;
+   let exact=ambient(x,z,dense),candidate=tile[(z*N+x)*2+1]/255;
+   let wx=p.cx-half+(x+.5)*step,wz=p.cz-half+(z+.5)*step,bx=Math.max(0,Math.min(N-1,Math.floor((wx-p.cx+s)/(2*s/N)))),bz=Math.max(0,Math.min(N-1,Math.floor((wz-p.cz+s)/(2*s/N)))),old=legacy[((3*N+bz)*N+bx)*2+1]/255;
+   sum+=Math.abs(candidate-exact);prior+=Math.abs(old-exact);count++;
+  }
+  return {tile,blocked,occupied,ambient:{checkCount:count,MAE_to_dense:sum/count,oldProxyMAE_to_dense:prior/count,meanAO:avg/(N*N),minAO,below065Pixels:lowAO,directions:8,denseDirections:16,maxDistance_m:maxStep*step}};
  }
  const broadTile=makeTile(s,broad,footBroad),nearTile=makeTile(nearRadius,near,footNear);
  // Update rock vertices' source illumination using actual local geometry.
@@ -142,7 +161,7 @@ function moraineGeometryLighting(V,I,terrainTriCount,p,N,s,sample,sun0,legacy){
   if(m===near){stats.nearCount++;stats.nearGeometryMAE+=Math.abs(cand-truth)}
  }
  for(const k of ['proxyMAE','geometryMAE','proxyAgreement','geometryAgreement'])stats[k]/=stats.count;stats.nearGeometryMAE/=Math.max(1,stats.nearCount);
- return {broadTile:broadTile.tile,nearTile:nearTile.tile,stats:{...stats,localTriangles:localTri,terrainCasterTriangles:terrainCaster,rockCasterTriangles:localRockTri,broadDepthResolution:broad.n,nearDepthResolution:near.n,broadDepthSpacing_m:broad.step,nearDepthSpacing_m:near.step,groundBroadTileSpacing_m:2*s/N,groundNearTileSpacing_m:2*nearRadius/N,broadShadowPixels:broadTile.blocked,nearShadowPixels:nearTile.blocked,broadActualFootprintPixels:broadTile.occupied,nearActualFootprintPixels:nearTile.occupied,rockVerticesTested:litRockVerts,rockVerticesShadowed:shadowedRockVerts,scope:'Illustrative frozen sun, actual rendered geometry; independent local ray agreement only, not measured real-world illumination. Ambient contact approximate distance to true projected shape.'}};
+ return {broadTile:broadTile.tile,nearTile:nearTile.tile,stats:{...stats,localTriangles:localTri,terrainCasterTriangles:terrainCaster,rockCasterTriangles:localRockTri,broadDepthResolution:broad.n,nearDepthResolution:near.n,broadDepthSpacing_m:broad.step,nearDepthSpacing_m:near.step,groundBroadTileSpacing_m:2*s/N,groundNearTileSpacing_m:2*nearRadius/N,broadShadowPixels:broadTile.blocked,nearShadowPixels:nearTile.blocked,broadActualFootprintPixels:broadTile.occupied,nearActualFootprintPixels:nearTile.occupied,broadAmbient:broadTile.ambient,nearAmbient:nearTile.ambient,rockVerticesTested:litRockVerts,rockVerticesShadowed:shadowedRockVerts,scope:'Illustrative frozen sun, actual rendered geometry; independent local ray agreement only, not measured real-world illumination. Ambient contact approximate eight-direction local horizon visibility over actual terrain and projected rock height, normalized against bare terrain. Not measured real irradiance.'}};
 }
 
 function buildTerrainLOD(D){
