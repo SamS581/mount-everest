@@ -1,0 +1,779 @@
+{
+  "held_reference_appearance": {
+    "holdout-sovernigo-everest-2019.jpg": {
+      "clear_sky": {
+        "n": 36000,
+        "median_RGB_255": [
+          0.302,
+          0.4745,
+          0.7569
+        ],
+        "median_B_minus_R": 0.4549019607843138,
+        "luma_p10_p50_p90": [
+          0.4256862745098039,
+          0.45819607843137256,
+          0.4937890196078431
+        ],
+        "luma_p90_minus_p10": 0.06810274509803921
+      },
+      "broad_terrain_luma": {
+        "n": 414720,
+        "median_RGB_255": [
+          0.5176,
+          0.5529,
+          0.6431
+        ],
+        "median_B_minus_R": 0.0784313725490196,
+        "luma_p10_p50_p90": [
+          0.2438964705882353,
+          0.5518980392156863,
+          0.9171749019607842
+        ],
+        "luma_p90_minus_p10": 0.673278431372549
+      }
+    },
+    "holdout-savage-everest-2007.jpg": {
+      "clear_sky": {
+        "n": 14450,
+        "median_RGB_255": [
+          0.1529,
+          0.3255,
+          0.4902
+        ],
+        "median_B_minus_R": 0.3372549019607843,
+        "luma_p10_p50_p90": [
+          0.2682086274509804,
+          0.30153176470588233,
+          0.3443701960784314
+        ],
+        "luma_p90_minus_p10": 0.07616156862745099
+      },
+      "broad_terrain_luma": {
+        "n": 414720,
+        "median_RGB_255": [
+          0.1176,
+          0.2039,
+          0.2824
+        ],
+        "median_B_minus_R": 0.16470588235294115,
+        "luma_p10_p50_p90": [
+          0.1219913725490196,
+          0.19129411764705884,
+          0.348156862745098
+        ],
+        "luma_p90_minus_p10": 0.2261654901960784
+      }
+    }
+  },
+  "same_camera": [
+    {
+      "view": "view-1.png",
+      "whole_rgb_mae_255": 13.73389074074074,
+      "sky_pixel_count": 147854,
+      "baseline_sky": {
+        "n": 147854,
+        "median_RGB_255": [
+          0.251,
+          0.4039,
+          0.6078
+        ],
+        "median_B_minus_R": 0.3568627450980392,
+        "luma_p10_p50_p90": [
+          0.33908627450980394,
+          0.3861294117647059,
+          0.4690172549019607
+        ],
+        "luma_p90_minus_p10": 0.12993098039215678
+      },
+      "hdr_sky": {
+        "n": 147854,
+        "median_RGB_255": [
+          0.1882,
+          0.2588,
+          0.4392
+        ],
+        "median_B_minus_R": 0.25098039215686274,
+        "luma_p10_p50_p90": [
+          0.23497882352941177,
+          0.2568407843137255,
+          0.3630109803921569
+        ],
+        "luma_p90_minus_p10": 0.12803215686274513
+      },
+      "baseline_land": {
+        "n": 212146,
+        "median_RGB_255": [
+          0.7608,
+          0.7765,
+          0.7882
+        ],
+        "median_B_minus_R": 0.0117647058823529,
+        "luma_p10_p50_p90": [
+          0.29213098039215685,
+          0.7737019607843136,
+          0.8033709803921568
+        ],
+        "luma_p90_minus_p10": 0.5112399999999999
+      },
+      "hdr_land": {
+        "n": 212146,
+        "median_RGB_255": [
+          0.7529,
+          0.7686,
+          0.7882
+        ],
+        "median_B_minus_R": 0.03137254901960784,
+        "luma_p10_p50_p90": [
+          0.29244549019607846,
+          0.7667082352941177,
+          0.8025529411764706
+        ],
+        "luma_p90_minus_p10": 0.5101074509803921
+      },
+      "land_rgb_mae_255": 2.1041169760447986,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "view-2.png",
+      "whole_rgb_mae_255": 21.75056574074075,
+      "sky_pixel_count": 172511,
+      "baseline_sky": {
+        "n": 172511,
+        "median_RGB_255": [
+          0.302,
+          0.4431,
+          0.6392
+        ],
+        "median_B_minus_R": 0.34117647058823525,
+        "luma_p10_p50_p90": [
+          0.3785694117647058,
+          0.4295341176470588,
+          0.49590196078431364
+        ],
+        "luma_p90_minus_p10": 0.11733254901960782
+      },
+      "hdr_sky": {
+        "n": 172511,
+        "median_RGB_255": [
+          0.5333,
+          0.6314,
+          0.7569
+        ],
+        "median_B_minus_R": 0.22745098039215683,
+        "luma_p10_p50_p90": [
+          0.49381176470588234,
+          0.6217043137254902,
+          0.7224807843137255
+        ],
+        "luma_p90_minus_p10": 0.2286690196078432
+      },
+      "baseline_land": {
+        "n": 187489,
+        "median_RGB_255": [
+          0.5647,
+          0.6078,
+          0.6549
+        ],
+        "median_B_minus_R": 0.08235294117647063,
+        "luma_p10_p50_p90": [
+          0.2942682352941176,
+          0.6020698039215686,
+          0.7541098039215686
+        ],
+        "luma_p90_minus_p10": 0.45984156862745096
+      },
+      "hdr_land": {
+        "n": 187489,
+        "median_RGB_255": [
+          0.5647,
+          0.5961,
+          0.651
+        ],
+        "median_B_minus_R": 0.07843137254901955,
+        "luma_p10_p50_p90": [
+          0.2821796078431373,
+          0.5933725490196078,
+          0.7507545098039214
+        ],
+        "luma_p90_minus_p10": 0.46857490196078416
+      },
+      "land_rgb_mae_255": 2.4041197083562236,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "view-3.png",
+      "whole_rgb_mae_255": 17.955031481481473,
+      "sky_pixel_count": 152471,
+      "baseline_sky": {
+        "n": 152471,
+        "median_RGB_255": [
+          0.2588,
+          0.4078,
+          0.6118
+        ],
+        "median_B_minus_R": 0.35294117647058826,
+        "luma_p10_p50_p90": [
+          0.335164705882353,
+          0.39005098039215685,
+          0.4572525490196078
+        ],
+        "luma_p90_minus_p10": 0.12208784313725485
+      },
+      "hdr_sky": {
+        "n": 152471,
+        "median_RGB_255": [
+          0.4627,
+          0.549,
+          0.6745
+        ],
+        "median_B_minus_R": 0.23137254901960785,
+        "luma_p10_p50_p90": [
+          0.40027607843137253,
+          0.5411898039215687,
+          0.6605898039215685
+        ],
+        "luma_p90_minus_p10": 0.260313725490196
+      },
+      "baseline_land": {
+        "n": 207529,
+        "median_RGB_255": [
+          0.4235,
+          0.502,
+          0.5725
+        ],
+        "median_B_minus_R": 0.0627450980392157,
+        "luma_p10_p50_p90": [
+          0.16814431372549019,
+          0.48984784313725493,
+          0.7935929411764704
+        ],
+        "luma_p90_minus_p10": 0.6254486274509802
+      },
+      "hdr_land": {
+        "n": 207529,
+        "median_RGB_255": [
+          0.451,
+          0.4863,
+          0.5647
+        ],
+        "median_B_minus_R": 0.05098039215686276,
+        "luma_p10_p50_p90": [
+          0.15465568627450982,
+          0.48443372549019603,
+          0.7905207843137254
+        ],
+        "luma_p90_minus_p10": 0.6358650980392155
+      },
+      "land_rgb_mae_255": 2.88843326314234,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "view-4.png",
+      "whole_rgb_mae_255": 13.741671296296293,
+      "sky_pixel_count": 147965,
+      "baseline_sky": {
+        "n": 147965,
+        "median_RGB_255": [
+          0.251,
+          0.4039,
+          0.6078
+        ],
+        "median_B_minus_R": 0.3568627450980392,
+        "luma_p10_p50_p90": [
+          0.33908627450980394,
+          0.3861294117647059,
+          0.4690172549019607
+        ],
+        "luma_p90_minus_p10": 0.12993098039215678
+      },
+      "hdr_sky": {
+        "n": 147965,
+        "median_RGB_255": [
+          0.1882,
+          0.2588,
+          0.4392
+        ],
+        "median_B_minus_R": 0.25098039215686274,
+        "luma_p10_p50_p90": [
+          0.23497882352941177,
+          0.2568407843137255,
+          0.3630109803921569
+        ],
+        "luma_p90_minus_p10": 0.12803215686274513
+      },
+      "baseline_land": {
+        "n": 212035,
+        "median_RGB_255": [
+          0.7608,
+          0.7725,
+          0.7843
+        ],
+        "median_B_minus_R": 0.0117647058823529,
+        "luma_p10_p50_p90": [
+          0.29184784313725487,
+          0.7714478431372549,
+          0.8033709803921568
+        ],
+        "luma_p90_minus_p10": 0.511523137254902
+      },
+      "hdr_land": {
+        "n": 212035,
+        "median_RGB_255": [
+          0.749,
+          0.7686,
+          0.7882
+        ],
+        "median_B_minus_R": 0.03137254901960784,
+        "luma_p10_p50_p90": [
+          0.29244549019607846,
+          0.7658745098039216,
+          0.8025529411764706
+        ],
+        "luma_p90_minus_p10": 0.5101074509803921
+      },
+      "land_rgb_mae_255": 2.099775980380597,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "vista-view-1.png",
+      "whole_rgb_mae_255": 22.590482300884943,
+      "sky_pixel_count": 123553,
+      "baseline_sky": {
+        "n": 123553,
+        "median_RGB_255": [
+          0.1373,
+          0.2471,
+          0.3922
+        ],
+        "median_B_minus_R": 0.2549019607843137,
+        "luma_p10_p50_p90": [
+          0.20951858823529612,
+          0.23419058823529412,
+          0.2678329411764706
+        ],
+        "luma_p90_minus_p10": 0.058314352941174485
+      },
+      "hdr_sky": {
+        "n": 123553,
+        "median_RGB_255": [
+          0.4314,
+          0.5216,
+          0.6157
+        ],
+        "median_B_minus_R": 0.1843137254901961,
+        "luma_p10_p50_p90": [
+          0.4747435294117647,
+          0.5091882352941176,
+          0.5604203921568627
+        ],
+        "luma_p90_minus_p10": 0.085676862745098
+      },
+      "baseline_land": {
+        "n": 328447,
+        "median_RGB_255": [
+          0.7098,
+          0.7176,
+          0.7294
+        ],
+        "median_B_minus_R": 0.015686274509803866,
+        "luma_p10_p50_p90": [
+          0.44593568627450975,
+          0.7173796078431373,
+          0.8386650980392157
+        ],
+        "luma_p90_minus_p10": 0.392729411764706
+      },
+      "hdr_land": {
+        "n": 328447,
+        "median_RGB_255": [
+          0.749,
+          0.7294,
+          0.7059
+        ],
+        "median_B_minus_R": -0.039215686274509776,
+        "luma_p10_p50_p90": [
+          0.45370196078431374,
+          0.7326839215686274,
+          0.851515294117647
+        ],
+        "luma_p90_minus_p10": 0.3978133333333333
+      },
+      "land_rgb_mae_255": 5.683763286009613,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "vista-view-2.png",
+      "whole_rgb_mae_255": 22.57376991150441,
+      "sky_pixel_count": 123437,
+      "baseline_sky": {
+        "n": 123437,
+        "median_RGB_255": [
+          0.1373,
+          0.2471,
+          0.3922
+        ],
+        "median_B_minus_R": 0.2549019607843137,
+        "luma_p10_p50_p90": [
+          0.2089576470588235,
+          0.23419058823529412,
+          0.2678329411764706
+        ],
+        "luma_p90_minus_p10": 0.05887529411764711
+      },
+      "hdr_sky": {
+        "n": 123437,
+        "median_RGB_255": [
+          0.4314,
+          0.5216,
+          0.6157
+        ],
+        "median_B_minus_R": 0.1843137254901961,
+        "luma_p10_p50_p90": [
+          0.4747435294117647,
+          0.5091882352941176,
+          0.5604203921568627
+        ],
+        "luma_p90_minus_p10": 0.085676862745098
+      },
+      "baseline_land": {
+        "n": 328563,
+        "median_RGB_255": [
+          0.7098,
+          0.7176,
+          0.7294
+        ],
+        "median_B_minus_R": 0.015686274509803866,
+        "luma_p10_p50_p90": [
+          0.44670823529411763,
+          0.7172807843137254,
+          0.8386650980392157
+        ],
+        "luma_p90_minus_p10": 0.3919568627450981
+      },
+      "hdr_land": {
+        "n": 328563,
+        "median_RGB_255": [
+          0.749,
+          0.7294,
+          0.7059
+        ],
+        "median_B_minus_R": -0.039215686274509776,
+        "luma_p10_p50_p90": [
+          0.45392078431372557,
+          0.7326682352941176,
+          0.851515294117647
+        ],
+        "luma_p90_minus_p10": 0.39759450980392147
+      },
+      "land_rgb_mae_255": 5.681740386673686,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "moraine-view-1.png",
+      "whole_rgb_mae_255": 8.372563888888896,
+      "sky_pixel_count": 85354,
+      "baseline_sky": {
+        "n": 85354,
+        "median_RGB_255": [
+          0.2941,
+          0.4431,
+          0.6392
+        ],
+        "median_B_minus_R": 0.3450980392156863,
+        "luma_p10_p50_p90": [
+          0.39088470588235297,
+          0.42561254901960777,
+          0.47265568627450977
+        ],
+        "luma_p90_minus_p10": 0.0817709803921568
+      },
+      "hdr_sky": {
+        "n": 85354,
+        "median_RGB_255": [
+          0.3294,
+          0.4039,
+          0.549
+        ],
+        "median_B_minus_R": 0.21960784313725495,
+        "luma_p10_p50_p90": [
+          0.34562117647058815,
+          0.3980062745098039,
+          0.6236078431372548
+        ],
+        "luma_p90_minus_p10": 0.27798666666666666
+      },
+      "baseline_land": {
+        "n": 274646,
+        "median_RGB_255": [
+          0.4627,
+          0.4392,
+          0.4039
+        ],
+        "median_B_minus_R": -0.039215686274509776,
+        "luma_p10_p50_p90": [
+          0.23815607843137254,
+          0.4427396078431372,
+          0.6936423529411764
+        ],
+        "luma_p90_minus_p10": 0.45548627450980383
+      },
+      "hdr_land": {
+        "n": 274646,
+        "median_RGB_255": [
+          0.4471,
+          0.4353,
+          0.4118
+        ],
+        "median_B_minus_R": -0.01568627450980392,
+        "luma_p10_p50_p90": [
+          0.23357490196078431,
+          0.4352580392156863,
+          0.6843866666666666
+        ],
+        "luma_p90_minus_p10": 0.45081176470588225
+      },
+      "land_rgb_mae_255": 2.8527425607266577,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "moraine-view-2.png",
+      "whole_rgb_mae_255": 8.32739074074074,
+      "sky_pixel_count": 85399,
+      "baseline_sky": {
+        "n": 85399,
+        "median_RGB_255": [
+          0.2941,
+          0.4431,
+          0.6392
+        ],
+        "median_B_minus_R": 0.3450980392156863,
+        "luma_p10_p50_p90": [
+          0.39088470588235297,
+          0.42561254901960777,
+          0.47293882352941174
+        ],
+        "luma_p90_minus_p10": 0.08205411764705878
+      },
+      "hdr_sky": {
+        "n": 85399,
+        "median_RGB_255": [
+          0.3294,
+          0.4039,
+          0.549
+        ],
+        "median_B_minus_R": 0.21960784313725495,
+        "luma_p10_p50_p90": [
+          0.34562117647058815,
+          0.3980062745098039,
+          0.6236078431372548
+        ],
+        "luma_p90_minus_p10": 0.27798666666666666
+      },
+      "baseline_land": {
+        "n": 274601,
+        "median_RGB_255": [
+          0.4667,
+          0.4471,
+          0.4118
+        ],
+        "median_B_minus_R": -0.03529411764705881,
+        "luma_p10_p50_p90": [
+          0.2693882352941176,
+          0.44732627450980395,
+          0.6961043137254901
+        ],
+        "luma_p90_minus_p10": 0.4267160784313725
+      },
+      "hdr_land": {
+        "n": 274601,
+        "median_RGB_255": [
+          0.451,
+          0.4392,
+          0.4235
+        ],
+        "median_B_minus_R": -0.011764705882352955,
+        "luma_p10_p50_p90": [
+          0.2632439215686274,
+          0.4411192156862745,
+          0.6863576470588234
+        ],
+        "luma_p90_minus_p10": 0.423113725490196
+      },
+      "land_rgb_mae_255": 2.7895067145907446,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "moraine-view-3.png",
+      "whole_rgb_mae_255": 2.8947916666666678,
+      "sky_pixel_count": 0,
+      "baseline_sky": null,
+      "hdr_sky": null,
+      "baseline_land": {
+        "n": 360000,
+        "median_RGB_255": [
+          0.3804,
+          0.349,
+          0.3059
+        ],
+        "median_B_minus_R": -0.06666666666666671,
+        "luma_p10_p50_p90": [
+          0.15851450980392157,
+          0.3517411764705882,
+          0.49204784313725486
+        ],
+        "luma_p90_minus_p10": 0.3335333333333333
+      },
+      "hdr_land": {
+        "n": 360000,
+        "median_RGB_255": [
+          0.3608,
+          0.3373,
+          0.3137
+        ],
+        "median_B_minus_R": -0.04313725490196074,
+        "luma_p10_p50_p90": [
+          0.15123764705882353,
+          0.34171137254901957,
+          0.4837058823529411
+        ],
+        "luma_p90_minus_p10": 0.33246823529411756
+      },
+      "land_rgb_mae_255": 2.8947916666666678,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "moraine-view-4.png",
+      "whole_rgb_mae_255": 7.367034259259256,
+      "sky_pixel_count": 58867,
+      "baseline_sky": {
+        "n": 58867,
+        "median_RGB_255": [
+          0.298,
+          0.4471,
+          0.6431
+        ],
+        "median_B_minus_R": 0.3450980392156862,
+        "luma_p10_p50_p90": [
+          0.40236627450980395,
+          0.4295341176470588,
+          0.4690172549019607
+        ],
+        "luma_p90_minus_p10": 0.06665098039215678
+      },
+      "hdr_sky": {
+        "n": 58867,
+        "median_RGB_255": [
+          0.3098,
+          0.3882,
+          0.5412
+        ],
+        "median_B_minus_R": 0.2274509803921569,
+        "luma_p10_p50_p90": [
+          0.28599529411764707,
+          0.38233568627450976,
+          0.6325364705882353
+        ],
+        "luma_p90_minus_p10": 0.3465411764705882
+      },
+      "baseline_land": {
+        "n": 301133,
+        "median_RGB_255": [
+          0.4824,
+          0.4471,
+          0.4
+        ],
+        "median_B_minus_R": -0.07058823529411762,
+        "luma_p10_p50_p90": [
+          0.3102870588235294,
+          0.4497803921568627,
+          0.6566054901960784
+        ],
+        "luma_p90_minus_p10": 0.346318431372549
+      },
+      "hdr_land": {
+        "n": 301133,
+        "median_RGB_255": [
+          0.4627,
+          0.4431,
+          0.4118
+        ],
+        "median_B_minus_R": -0.039215686274509776,
+        "luma_p10_p50_p90": [
+          0.3044305882352941,
+          0.4450564705882353,
+          0.650115294117647
+        ],
+        "luma_p90_minus_p10": 0.3456847058823529
+      },
+      "land_rgb_mae_255": 2.9422381472638337,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    },
+    {
+      "view": "moraine-view-5.png",
+      "whole_rgb_mae_255": 7.315672222222219,
+      "sky_pixel_count": 58971,
+      "baseline_sky": {
+        "n": 58971,
+        "median_RGB_255": [
+          0.298,
+          0.4471,
+          0.6431
+        ],
+        "median_B_minus_R": 0.3450980392156862,
+        "luma_p10_p50_p90": [
+          0.40236627450980395,
+          0.4295341176470588,
+          0.4690172549019607
+        ],
+        "luma_p90_minus_p10": 0.06665098039215678
+      },
+      "hdr_sky": {
+        "n": 58971,
+        "median_RGB_255": [
+          0.3098,
+          0.3882,
+          0.5412
+        ],
+        "median_B_minus_R": 0.2274509803921569,
+        "luma_p10_p50_p90": [
+          0.28599529411764707,
+          0.38233568627450976,
+          0.6325364705882353
+        ],
+        "luma_p90_minus_p10": 0.3465411764705882
+      },
+      "baseline_land": {
+        "n": 301029,
+        "median_RGB_255": [
+          0.4784,
+          0.4431,
+          0.3961
+        ],
+        "median_B_minus_R": -0.06666666666666665,
+        "luma_p10_p50_p90": [
+          0.3156290196078431,
+          0.44752627450980387,
+          0.6574235294117646
+        ],
+        "luma_p90_minus_p10": 0.3417945098039215
+      },
+      "hdr_land": {
+        "n": 301029,
+        "median_RGB_255": [
+          0.4588,
+          0.4392,
+          0.4118
+        ],
+        "median_B_minus_R": -0.039215686274509776,
+        "luma_p10_p50_p90": [
+          0.310323137254902,
+          0.44225176470588234,
+          0.6504454901960784
+        ],
+        "luma_p90_minus_p10": 0.34012235294117643
+      },
+      "land_rgb_mae_255": 2.8709470959054904,
+      "scope": "Same rendered camera and geometry; sky mask found by exact analytic baseline shader output. Distribution not photographic error."
+    }
+  ]
+}

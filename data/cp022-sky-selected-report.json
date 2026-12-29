@@ -1,0 +1,226 @@
+[
+  {
+    "asset": "kloofendal_48d_partly_cloudy_puresky",
+    "credit": "Greg Zaal (original / photography), Jarod Guest (sky edits / processing)",
+    "license": "CC0 1.0 https://polyhaven.com/license",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "source_sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+    "source_bytes": 5451493,
+    "source_dimensions": [
+      2048,
+      1024
+    ],
+    "source_sun_elevation_deg": 47.88857691437585,
+    "existing_target_sun_elevation_deg": 43.668901420832206,
+    "source_sun_azimuth_deg": 34.25710151015878,
+    "target_sun_azimuth_deg": 161.7615624393805,
+    "source_normalization": 0.21962455697546537,
+    "solar_rgb": [
+      0.9780376535190051,
+      0.9864727976533432,
+      0.8995849723765831
+    ],
+    "diffuse_axes": [
+      [
+        0.13474763923465594,
+        0.16217251151642345,
+        0.24196080721685453
+      ],
+      [
+        0.08834835124474465,
+        0.1041834508158307,
+        0.15635180784125427
+      ],
+      [
+        0.2946659389053207,
+        0.3368513628398499,
+        0.4819165032445572
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.21749219690298774,
+        0.25356096625939695,
+        0.3591295292845249
+      ],
+      [
+        0.07962535240767736,
+        0.09128594324386251,
+        0.1368862345928612
+      ]
+    ],
+    "held_64_normal_irradiance_mae": 0.02926035069862361,
+    "held_mean_exact": 0.24932400436022792,
+    "sh_coefficients": [
+      [
+        0.13705897180978652,
+        0.1589281667974729,
+        0.22909920976565312
+      ],
+      [
+        0.023256949546532416,
+        0.02904664977971587,
+        0.04285617990341423
+      ],
+      [
+        0.14731931713764695,
+        0.1684212206179899,
+        0.2409658330340162
+      ],
+      [
+        0.06896359884844246,
+        0.08116667653836364,
+        0.1111551786791649
+      ],
+      [
+        0.020828004143952545,
+        0.025785552342624352,
+        0.03858485512208944
+      ],
+      [
+        0.0661653704595869,
+        0.0748928744672576,
+        0.1010368756330102
+      ],
+      [
+        0.010991433669048992,
+        0.014599542441269448,
+        0.023908133469532435
+      ],
+      [
+        -0.01571955306427289,
+        -0.017000942933427816,
+        -0.021675470231340817
+      ],
+      [
+        0.006347616157368804,
+        0.005691170328428254,
+        0.005797088226231066
+      ]
+    ],
+    "held_64_normal_sh_mae": 0.0022121048195978387,
+    "exposure_target_luma": 1.0139360362221557,
+    "upper_hemisphere_display_medians": [
+      108.0,
+      135.0,
+      188.0
+    ],
+    "scope": "Pure sky generic HDRI, no geographic backdrop or exact local weather/time. Reoriented to existing illustrative sun; six-axis approximation. Not measured Everest radiometry."
+  },
+  {
+    "asset": "qwantani_late_afternoon_puresky",
+    "credit": "Greg Zaal (original / photography), Jarod Guest (sky edits / processing)",
+    "license": "CC0 1.0 https://polyhaven.com/license",
+    "page": "https://polyhaven.com/a/qwantani_late_afternoon_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_late_afternoon_puresky_2k.hdr",
+    "source_sha256": "d1c4d610811b7b94328d67fa48fc107078af21318197e5b937310c825d72074d",
+    "source_bytes": 4429634,
+    "source_dimensions": [
+      2048,
+      1024
+    ],
+    "source_sun_elevation_deg": 19.075421514768223,
+    "existing_target_sun_elevation_deg": 23.870392039055528,
+    "source_sun_azimuth_deg": 36.126820340478176,
+    "target_sun_azimuth_deg": -116.41018079107643,
+    "source_normalization": 0.1534857289646457,
+    "solar_rgb": [
+      1.429696140082612,
+      1.1511745579854054,
+      0.8174938303855995
+    ],
+    "diffuse_axes": [
+      [
+        0.06299240592177548,
+        0.08220763911460494,
+        0.11267210215805834
+      ],
+      [
+        0.2561520741833075,
+        0.28196432510595554,
+        0.29932687823542864
+      ],
+      [
+        0.17489212108997373,
+        0.22364496663896463,
+        0.293428616466865
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.16529314748822854,
+        0.18744064825265738,
+        0.21063685590975031
+      ],
+      [
+        0.0771210695922539,
+        0.09706435030632515,
+        0.12553770126041947
+      ]
+    ],
+    "held_64_normal_irradiance_mae": 0.03178320688456873,
+    "held_mean_exact": 0.20001990105395287,
+    "sh_coefficients": [
+      [
+        0.12354499280185843,
+        0.14568067130726772,
+        0.17291395788157285
+      ],
+      [
+        -0.09658626719067664,
+        -0.09988100242378653,
+        -0.09332280844299487
+      ],
+      [
+        0.08737908149935196,
+        0.11175803544207166,
+        0.1466614902902796
+      ],
+      [
+        0.04409683474344549,
+        0.04519819379855569,
+        0.04256028205810843
+      ],
+      [
+        -0.05662215462720019,
+        -0.062419286226119405,
+        -0.06387612330232091
+      ],
+      [
+        0.02708834081317242,
+        0.02968437722442461,
+        0.030435711036563826
+      ],
+      [
+        -0.05144457597447909,
+        -0.04964002656573772,
+        -0.04349041722120952
+      ],
+      [
+        0.020265473109616218,
+        0.02076299157927354,
+        0.019433245648262584
+      ],
+      [
+        -0.016891685762916806,
+        -0.016545943160480733,
+        -0.013959881304018578
+      ]
+    ],
+    "held_64_normal_sh_mae": 0.0023058050079419307,
+    "exposure_target_luma": 0.6983760108291799,
+    "upper_hemisphere_display_medians": [
+      91.0,
+      124.0,
+      171.0
+    ],
+    "scope": "Pure sky generic HDRI, no geographic backdrop or exact local weather/time. Reoriented to existing illustrative sun; six-axis approximation. Not measured Everest radiometry."
+  }
+]
