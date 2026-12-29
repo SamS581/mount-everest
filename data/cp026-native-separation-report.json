@@ -1,0 +1,68 @@
+{
+  "training_dates": [
+    "2024-10-28",
+    "2024-11-07"
+  ],
+  "heldout_date": "2024-11-17",
+  "native_green_nir_m": 10,
+  "native_scl_m": 20,
+  "class_training_rows": 80000,
+  "score_all": {
+    "count": 430879,
+    "baseline_Brier": 0.05742986647753848,
+    "candidate_Brier": 0.059001496863687476,
+    "baseline_agreement": 0.9207550147489202,
+    "candidate_agreement": 0.919831321554311
+  },
+  "score_boundary": {
+    "count": 40056,
+    "baseline_Brier": 0.20974605255101156,
+    "candidate_Brier": 0.21354673353030984,
+    "baseline_agreement": 0.7071849410824845,
+    "candidate_agreement": 0.7069352905931695
+  },
+  "score_held_rock": {
+    "count": 102105,
+    "baseline_Brier": 0.12111161095206859,
+    "candidate_Brier": 0.1246009051675139,
+    "baseline_agreement": 0.8463248616620146,
+    "candidate_agreement": 0.8436217619117575
+  },
+  "score_held_snow": {
+    "count": 328774,
+    "baseline_Brier": 0.037652680569979224,
+    "candidate_Brier": 0.03862875575623313,
+    "baseline_agreement": 0.9438702573804498,
+    "candidate_agreement": 0.9434991818087805
+  },
+  "supported_cells": 470104,
+  "mean_abs_fraction_change": 0.004735693877988265,
+  "mean_fraction_change": -0.00028248807562567435,
+  "coarse_45m_MAE": 0.0021418359493290645,
+  "fit_coefficients": [
+    1.3150671243732035,
+    1.103853773986329,
+    1.6347665767290727,
+    -1.4144340240826752,
+    -0.026296524905028314,
+    -0.2964018419458331,
+    0.2707455950825706
+  ],
+  "feature_center": [
+    -1.2630377456674151,
+    -1.2048840445903297,
+    -0.058153701075084975,
+    -0.02511814443038278,
+    0.044857722594588034,
+    2.0610746243504083
+  ],
+  "feature_std": [
+    0.817402362208859,
+    0.6721982156905074,
+    0.20365625368576476,
+    0.2940308662384352,
+    0.08402263383203418,
+    1.8357129505450929
+  ],
+  "scope": "Temporally withheld source SCL comparison, not calibrated reflectance, true subpixel snow or actual camera-image error. Native 10m optical and 20m SCL; no new measured geometry."
+}
