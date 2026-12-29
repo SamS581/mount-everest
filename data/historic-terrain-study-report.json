@@ -1,0 +1,54 @@
+{
+  "doi": "https://doi.org/10.5281/zenodo.7529395",
+  "author": "Owen King",
+  "license": "CC BY 4.0",
+  "scan_year": 1984,
+  "source_md5": "a374ce38bc967b2b22d7533ce3515937",
+  "source_sha256": "1ec33d274ec9d06e7d7522c5f402a61c908cfbcdb3bab5eb25359aaed22e1952",
+  "source_shape": [
+    2115,
+    1863
+  ],
+  "source_spacing_m": [
+    1.9998286524822497,
+    1.9994331186257854
+  ],
+  "source_valid_count": 3878355,
+  "source_invalid_count": 61890,
+  "mesh_interval_m": 4.218337266791777,
+  "mesh_grid_shape": [
+    1057,
+    929
+  ],
+  "historical_full_support_pixels": 707387,
+  "alignment_offset_m": -14.68994140625,
+  "empirical_steep_alignment_proxy": {
+    "train_count": 7149,
+    "test_count": 1761,
+    "before": {
+      "MAE_m": 36.54970932006836,
+      "median_abs_m": 33.33544921875,
+      "p95_abs_m": 88.1064453125
+    },
+    "after": {
+      "MAE_m": 34.72233200073242,
+      "median_abs_m": 26.77685546875,
+      "p95_abs_m": 96.87060546875
+    }
+  },
+  "interpolation_holdout": {
+    "count": 15847,
+    "historic_33m": {
+      "MAE_m": 2.888490159843812,
+      "median_abs_m": 1.1898814540991225,
+      "p95_abs_m": 10.523331252335783
+    },
+    "historic_4m": {
+      "MAE_m": 0.7041797014877579,
+      "median_abs_m": 0.41570331609182176,
+      "p95_abs_m": 2.1340176541307283
+    }
+  },
+  "exact_prequantization_perimeter_max_error_m": 0.0,
+  "limits": "Historic 1984 surface with current broader terrain context and 200m fade. Empirical datum alignment is not vertical datum conversion; steep agreement is only a proxy, not confirmed stable bedrock. Source fine details include stereo errors. No present-day surface, surveyed accessibility, route, or actual navigation information."
+}
