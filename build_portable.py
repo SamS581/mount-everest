@@ -7,6 +7,7 @@ data=json.loads((root/'data/lod-report.json').read_text())
 for name in ['inner','coarse','seam']:
  data[name]=json.loads((root/'data'/f'lod-{name}.json').read_text())
 materials=json.loads((root/'data/materials.json').read_text())
+materials['satellite']=json.loads((root/'data/satellite-appearance.json').read_text())
 payloads={'TERRAIN_JSON_PLACEHOLDER':json.dumps(data,separators=(',',':')).replace('</','<\\/'),'MATERIAL_JSON_PLACEHOLDER':json.dumps(materials,separators=(',',':')).replace('</','<\\/'),'MESH_LOD_PLACEHOLDER':(root/'mesh-lod.js').read_text()}
 for k,v in payloads.items():assert t.count(k)==1,k;t=t.replace(k,v)
 (root/'everest.html').write_text(t)

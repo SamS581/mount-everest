@@ -15,7 +15,7 @@ Z=12;X0=3035;Y0=1714;TILES=4;N=1024;A=256;B=768;STRIDE=4;END=1020
 # Preserve CP001 local origin and scale exactly for matched cameras.
 old_data=json.loads((d/'terrain.json').read_text());s=old_data['step_m']/2
 origin=256+(old_data['width']-1) # global pixel index for original scene origin: 511
-SUN=np.array([.76,.69,-.42]);SUN/=np.linalg.norm(SUN)
+SUN=np.array(json.loads((d/"satellite-appearance.json").read_text())["sun_east_up_south"] if (d/"satellite-appearance.json").exists() else [.76,.69,-.42]);SUN/=np.linalg.norm(SUN)
 H=np.array([SUN[0],SUN[2]]);H/=np.linalg.norm(H);TAN=SUN[1]/np.hypot(SUN[0],SUN[2])
 def load(i):
  x,y=i;path=cache/f'{Z}-{x}-{y}.png';url=old.SOURCE.format(z=Z,x=x,y=y)
@@ -44,6 +44,7 @@ def horizon(r,c,a):
  return np.round(np.clip((TAN-h+.02)/.045,0,1)*255).astype(np.uint8)
 
 def main():
+ cache.mkdir(parents=True,exist_ok=True)
  a=np.zeros((N,N),dtype=np.float32);sources=[]
  seq=[(x,y) for y in range(Y0,Y0+TILES) for x in range(X0,X0+TILES)]
  with ThreadPoolExecutor(max_workers=2)as pool:
@@ -83,7 +84,7 @@ def main():
  # Downsampling reconstruction comparison within the original scene footprint.
  old_bilinear=np.empty((511,511),dtype=np.float32);old_bilinear[::2,::2]=before;old_bilinear[::2,1::2]=(before[:,:-1].astype(float)+before[:,1:])/2;old_bilinear[1::2,::2]=(before[:-1].astype(float)+before[1:])/2;old_bilinear[1::2,1::2]=(before[:-1,:-1].astype(float)+before[:-1,1:]+before[1:,:-1]+before[1:,1:])/4
  exact=a[A:A+511,A:A+511];e1=np.abs(old_bilinear-exact);e2=np.abs(central[:511,:511]-exact)
- P=dict(schema=2,step_m=s,origin_px=origin,outer_end_px=END,outer_stride=STRIDE,inner_start_px=A,inner_end_px=B,inner_N=B-A+1,outer_N=END//STRIDE+1,
+ P=dict(schema=2,sun_east_up_south=SUN.tolist(),step_m=s,origin_px=origin,outer_end_px=END,outer_stride=STRIDE,inner_start_px=A,inner_end_px=B,inner_N=B-A+1,outer_N=END//STRIDE+1,
    channels="5 bytes each: little-endian int16 height meters, int8 nx*127, int8 nz*127, uint8 shadow*255",inner=inner,coarse=coarse,seam=seam,seam_count=len(seams),
    source_access_date=datetime.datetime.now(datetime.timezone.utc).date().isoformat(),tiles=sources,attribution=old.ATTRIBUTION,
    full_source_samples=int(a.size),central_native_samples=int(central.size),coarse_outer_grid_samples=int(outer.size),source_range_m=[float(a.min()),float(a.max())],

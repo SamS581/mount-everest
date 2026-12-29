@@ -149,7 +149,7 @@ function buildTerrainLOD(D){
  for(let k=0;k<patches.length;k++){
   const p=patches[k],x0=p.cx-s,z0=p.cz-s;
   for(const rock of p.rocks){
-   let dx=-.76/.69*rock.height,dz=.42/.69*rock.height,dd=dx*dx+dz*dz,rad=rock.radius;
+   let light=D.sun_east_up_south||[.76,.69,-.42],dx=-light[0]/light[1]*rock.height,dz=-light[2]/light[1]*rock.height,dd=dx*dx+dz*dz,rad=rock.radius;
    let minx=Math.max(0,Math.floor((Math.min(rock.x,rock.x+dx)-rad-.25-x0)/shadowStep)),maxx=Math.min(shadowN-1,Math.ceil((Math.max(rock.x,rock.x+dx)+rad+.25-x0)/shadowStep));
    let minz=Math.max(0,Math.floor((Math.min(rock.z,rock.z+dz)-rad-.25-z0)/shadowStep)),maxz=Math.min(shadowN-1,Math.ceil((Math.max(rock.z,rock.z+dz)+rad+.25-z0)/shadowStep));
    for(let j=minz;j<=maxz;j++)for(let i=minx;i<=maxx;i++){

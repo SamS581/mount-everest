@@ -2,7 +2,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require(
 const {buildTerrainLOD,buildBaseTerrainLOD}=require('./mesh-lod.js'),html=fs.readFileSync('everest.html','utf8'),tag=id=>JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)<\\/script>'))[1]);
 const d=tag('terrain-data'),m=tag('material-data'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 for(let p of [d.inner,d.coarse,d.seam])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
-for(let p of Object.values(m))assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
+for(let p of [m.snow_02,m.rocks_ground_01,m.satellite.mask,m.satellite.tint])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
+assert.deepEqual(d.sun_east_up_south,m.satellite.sun_east_up_south);
 const mesh=buildTerrainLOD(d),{vb,idx,vertexCount,triangleCount}=mesh;assert.equal(mesh.terrainVertexCount,362496);assert.equal(mesh.terrainTriangleCount,723970);assert.ok(mesh.rockCount>100);const terrainV=mesh.terrainVertexCount,terrainT=mesh.terrainTriangleCount,stride=8;
 const origin=d.origin_px,s=d.step_m;
 const positions=new Set();for(let i=0;i<terrainV;i++){let r=Math.round((vb[i*stride+2]/s+origin)*64),c=Math.round((vb[i*stride]/s+origin)*64),key=r*65536+c;assert.ok(!positions.has(key),'duplicate vertex');positions.add(key)}
