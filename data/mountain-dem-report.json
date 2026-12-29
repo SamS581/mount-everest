@@ -1,0 +1,84 @@
+{
+  "sources": [
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E086_00_DEM/Copernicus_DSM_COG_10_N27_00_E086_00_DEM.tif",
+      "crop_bytes": 75329,
+      "sha256": "bd18f68b20dfeb79898622680c1c5ae8dc298428cf26a9835be775a0b0a82704",
+      "shape": [
+        120,
+        184
+      ],
+      "geotransform": [
+        86.90319444444445,
+        0.0002777777777777778,
+        0.0,
+        28.000138888888888,
+        0.0,
+        -0.0002777777777777778
+      ],
+      "source_native_arcseconds": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_E086_00_DEM/Copernicus_DSM_COG_10_N28_00_E086_00_DEM.tif",
+      "crop_bytes": 21305,
+      "sha256": "fde5d57b217e56879b649458aebd51b142336415e1970b363431fb67cafb4bb0",
+      "shape": [
+        34,
+        184
+      ],
+      "geotransform": [
+        86.90319444444445,
+        0.0002777777777777778,
+        0.0,
+        28.00958333333333,
+        0.0,
+        -0.0002777777777777778
+      ],
+      "source_native_arcseconds": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "credit": "Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+  "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+  "bias_calibration_m": -5.000860368033045,
+  "calibration_samples": 19002,
+  "source_interval": "1 arc second; varying metric scale ~27x31m",
+  "mesh_interval_m": 16.87334906716711,
+  "mesh_extent_m": [
+    4454.564153732116,
+    4184.590568657443
+  ],
+  "source_update_max_m": 70.625,
+  "boundary_max_delta_m": 0.0,
+  "holdout_mapzen": {
+    "count": 3166,
+    "MAE_m": 9.92358524677143,
+    "median_m": 7.356348276557128,
+    "p90_m": 21.10982187048421
+  },
+  "holdout_candidate": {
+    "count": 3166,
+    "MAE_m": 3.4726745975017006,
+    "median_m": 2.123445524352519,
+    "p90_m": 7.219703883974489
+  },
+  "holdout_interior_mapzen": {
+    "count": 2411,
+    "MAE_m": 9.7213713987834,
+    "median_m": 7.5199616080280975,
+    "p90_m": 20.37294375514921
+  },
+  "holdout_interior_candidate": {
+    "count": 2411,
+    "MAE_m": 2.5145554709854867,
+    "median_m": 1.8543913352677919,
+    "p90_m": 5.618625241750124
+  },
+  "limit": "Comparison to withheld Copernicus DSM pixels, not independent absolute vertical truth. Bias aligns local averages; it is not a vertical datum conversion. Source dates and snow/ice surface changes differ. Mesh oversamples the source, with capped source residual and a smooth edge. Not navigation data."
+}
