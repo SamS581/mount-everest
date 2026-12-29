@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "vertices": 385014,
-  "triangles": 731476,
+  "vertices": 424146,
+  "triangles": 771880,
   "centralNativeVertices": 263169,
   "outerExclusiveVertices": 48895,
   "seamFanCenters": 512,
   "outerBoundaryEdges": 1020,
-  "interiorPairedEdges": 1085445,
+  "interiorPairedEdges": 1134693,
   "unexpectedBoundaryEdges": 0,
   "nonmanifoldEdges": 0,
   "contactSamples": 10000,
@@ -14,14 +14,19 @@
   "microContactSamples": 10500,
   "maxMicroContactDelta_m": 4.547473508864641e-13,
   "microStep_m": 0.5272921583489721,
+  "nestedContactSamples": 3000,
+  "maxNestedContactDelta_m": 4.547473508864641e-13,
+  "maxNestedBorderDelta_m": 0.00006103515625,
+  "maxNestedRelief_m": 0.074249267578125,
+  "nestedStep_m": 0.06591151979362152,
   "modeledMicroReliefRange_m": [
     0,
-    0.408935546875
+    0.677490234375
   ],
   "maxMicroBorderDelta_m": 0,
-  "terrainVertices": 362496,
-  "terrainTriangles": 723970,
-  "rockCount": 417,
+  "terrainVertices": 378912,
+  "terrainTriangles": 756802,
+  "rockCount": 463,
   "minRockDistanceFromViewCenter_m": 3.9424839267861214,
   "views": [
     {

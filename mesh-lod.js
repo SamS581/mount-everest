@@ -129,7 +129,60 @@ function buildTerrainLOD(D){
   if(split){const x=(c+.5-origin)*s,z=(r+.5-origin)*s,y=base.sample(x,z);const dx=(base.sample(x+ds,z)-base.sample(x-ds,z))/(2*ds),dz=(base.sample(x,z+ds)-base.sample(x,z-ds))/(2*ds);let o=vadd(x,y,z,nrm(-dx,1,-dz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length]);adapters++}
   else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
  }
- for(let p of patches)for(let r=0;r<L-1;r++)for(let c=0;c<L-1;c++){let i=r*L+c;tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1])}
+ // One nested high-resolution nearfield tile. Existing terrain cell boundaries,
+ // anchors and camera heights are preserved; only centimeter-scale authored
+ // relief is added inside the bounded tile. No site-specific snow measurement.
+ const micro=patches[0],loFine=56,hiFine=72,refine=8,fineN=(hiFine-loFine)*refine+1,fineStep=ds/refine;
+ const fine={r0:loFine,r1:hiFine,c0:loFine,c1:hiFine,N:fineN,step:fineStep,ids:new Int32Array(fineN*fineN),height:new Float32Array(fineN*fineN),
+ x0:micro.cx+(loFine-sub)*ds,z0:micro.cz+(loFine-sub)*ds};
+ const coarseSample=micro.sample;
+ const fadeEdge=(x,z)=>sm(0,.55,Math.min(x-fine.x0,z-fine.z0,fine.x0+(fineN-1)*fineStep-x,fine.z0+(fineN-1)*fineStep-z));
+ function fineRelief(x,z){
+   let u=x-fine.x0,v=z-fine.z0;
+   let anchor=sm(0,.3,Math.hypot(x-micro.cx,z-micro.cz)),edge=fadeEdge(x,z);
+   let warp=(noise(u*1.2,v*.8)-.5)*.58,coat=noise((u+v*.24)*4.3+warp,(v-u*.15)*6.4);
+   let ridge=Math.pow(1-Math.abs(2*noise(u*6.1+warp,v*2.8-u*.85)-1),2.1);
+   return edge*anchor*(.008+.037*coat+.025*ridge+.008*noise(u*13.9+5,v*12.9-7))
+ }
+ const fineH=(x,z)=>coarseSample(x,z)+fineRelief(x,z);
+ for(let r=0;r<fineN;r++)for(let c=0;c<fineN;c++){
+   let j=r*fineN+c,x=fine.x0+c*fineStep,z=fine.z0+r*fineStep;
+   if(r%refine===0&&c%refine===0){
+     let id=micro.ids[(loFine+r/refine)*L+loFine+c/refine];fine.ids[j]=id;
+     // Existing interior modeled (non-DEM) vertices may be refined, unlike
+     // the measured center and shared boundary. This avoids periodic pits.
+     let border=r===0||c===0||r===fineN-1||c===fineN-1,sourceCenter=r===64&&c===64;
+     if(!border&&!sourceCenter){let h=fineH(x,z),gx=(fineH(x+fineStep*.5,z)-fineH(x-fineStep*.5,z))/fineStep,gz=(fineH(x,z+fineStep*.5)-fineH(x,z-fineStep*.5))/fineStep;
+       vertices[id*8+1]=h;let nn=nrm(-gx,1,-gz);vertices[id*8+3]=nn[0];vertices[id*8+4]=nn[1];vertices[id*8+5]=nn[2]}
+     fine.height[j]=vertices[id*8+1];
+   }
+   else {let h=fineH(x,z),gx=(fineH(x+fineStep*.5,z)-fineH(x-fineStep*.5,z))/fineStep,gz=(fineH(x,z+fineStep*.5)-fineH(x,z-fineStep*.5))/fineStep;
+     fine.height[j]=h;let m=fadeEdge(x,z)*.12*sm(.65,.88,noise((x-fine.x0)*4.6,(z-fine.z0)*6.2));fine.ids[j]=vadd(x,h,z,nrm(-gx,1,-gz),shAt(x,z),m)}
+ }
+ fine.at=(r,c)=>fine.ids[Math.round((r-loFine)*refine)*fineN+Math.round((c-loFine)*refine)];
+ fine.sample=(x,z)=>{
+   let u=clamp((x-fine.x0)/fineStep,0,fineN-1),v=clamp((z-fine.z0)/fineStep,0,fineN-1),i=Math.min(Math.floor(u),fineN-2),j=Math.min(Math.floor(v),fineN-2),f=u-i,g=v-j,k=j*fineN+i;
+   let a=fine.height[k],b=fine.height[k+1],c=fine.height[k+fineN],d=fine.height[k+fineN+1];
+   return f+g<=1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
+ };
+ fine.contains=(x,z)=>x>=fine.x0&&z>=fine.z0&&x<=fine.x0+(fineN-1)*fineStep&&z<=fine.z0+(fineN-1)*fineStep;
+ micro.coarseSample=coarseSample;micro.sample=(x,z)=>fine.contains(x,z)?fine.sample(x,z):coarseSample(x,z);
+ micro.fine=fine;
+ for(let p of patches)for(let r=0;r<L-1;r++)for(let c=0;c<L-1;c++){
+   let i=r*L+c;
+   if(p!==micro){tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1]);continue}
+   if(r>=loFine&&r<hiFine&&c>=loFine&&c<hiFine)continue;
+   let pts=[[r,c],[r+1,c],[r+1,c+1],[r,c+1]],poly=[],split=false;
+   for(let j=0;j<4;j++){
+     let a=pts[j],b=pts[(j+1)%4];poly.push(p.ids[a[0]*L+a[1]]);
+     if(a.every(q=>q>=loFine&&q<=hiFine)&&b.every(q=>q>=loFine&&q<=hiFine)){
+       split=true;for(let k=1;k<refine;k++)poly.push(fine.at(a[0]+(b[0]-a[0])*k/refine,a[1]+(b[1]-a[1])*k/refine));
+     }
+   }
+   if(split){let x=p.cx+(c+.5-sub)*ds,z=p.cz+(r+.5-sub)*ds,y=coarseSample(x,z),gx=(coarseSample(x+fineStep,z)-coarseSample(x-fineStep,z))/(2*fineStep),gz=(coarseSample(x,z+fineStep)-coarseSample(x,z-fineStep))/(2*fineStep);let o=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length])}
+   else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2])}
+ }
+ for(let r=0;r<fineN-1;r++)for(let c=0;c<fineN-1;c++){let i=r*fineN+c;tr(fine.ids[i],fine.ids[i+fineN],fine.ids[i+1]);tr(fine.ids[i+1],fine.ids[i+fineN],fine.ids[i+fineN+1])}
  // Append the already verified terrain LOD ring exactly, no alteration.
  let start=(N-1)**2*6;for(let k=start;k<base.idx.length;k++)triangles.push(base.idx[k]);
  const terrainVertexCount=vertices.length/8,terrainTriangleCount=triangles.length/3;
@@ -209,6 +262,7 @@ function buildTerrainLOD(D){
   }
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
- return {...base,vb,idx,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):sample(x,z);
+ return {...base,vb,idx,movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};
