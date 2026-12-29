@@ -1,0 +1,81 @@
+{
+  "scope": "Actual prior and current native GLES3 fixed-pose pixels. Sky-color contour is a visual diagnostic, not calibrated geographical accuracy. Same reference photo includes reserved marks. No browser or real climbing verification.",
+  "sibling_comparisons": {
+    "view-1": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "p99": 0.0
+    },
+    "view-2": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "p99": 0.0
+    },
+    "view-3": {
+      "mean_abs_RGB": 2.4341583333333334,
+      "changed_pixels": 79181,
+      "p99": 41.0
+    },
+    "view-4": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "p99": 0.0
+    }
+  },
+  "vista_comparisons": {
+    "vista-view-1": {
+      "mean_abs_RGB": 3.6011946902654866,
+      "changed_pixels": 222039,
+      "p99": 41.0,
+      "prior_ridge": {
+        "selection_ridge_marks_in_800x565": {
+          "count": 20,
+          "RMS_px": 11.88696765369537,
+          "MAE_px": 9.8
+        },
+        "reserved_ridge_marks_in_800x565": {
+          "count": 11,
+          "RMS_px": 12.515445003529184,
+          "MAE_px": 11.0
+        }
+      },
+      "candidate_ridge": {
+        "selection_ridge_marks_in_800x565": {
+          "count": 20,
+          "RMS_px": 11.745211790342479,
+          "MAE_px": 9.75
+        },
+        "reserved_ridge_marks_in_800x565": {
+          "count": 11,
+          "RMS_px": 12.24744871391589,
+          "MAE_px": 10.909090909090908
+        }
+      }
+    },
+    "vista-view-2": {
+      "mean_abs_RGB": 3.6201253687315633,
+      "changed_pixels": 222499,
+      "p99": 41.0
+    },
+    "vista-wide-view-1": {
+      "mean_abs_RGB": 3.3070833333333334,
+      "changed_pixels": 160535,
+      "p99": 38.0
+    },
+    "vista-wide-view-2": {
+      "mean_abs_RGB": 3.311186111111111,
+      "changed_pixels": 160853,
+      "p99": 38.0
+    }
+  },
+  "raw_sha256": {
+    "CP008-prior-vista-view-1.png": "370e82daebc83d3a0526a51072d8fcea75aa115e4dc52949ad0d3e2ecf349a98",
+    "CP008-candidate-vista-view-1.png": "bce52ca11c10e64295d5af7bb89e388c9f94dbcabbdfd849761ae10c487ab167",
+    "CP008-prior-vista-view-2.png": "8772c9e65ed6a4bf1ae3ab6a730d3bdf2aad5fd4264d31e85a53cd1d8190e8d0",
+    "CP008-candidate-vista-view-2.png": "97878a171f9e5a3e857238fe751de967a471f940e4804c457683e855d666031b",
+    "CP008-prior-vista-wide-view-1.png": "21f981f8abd3e5e573ce65e363cced9f93cd75e7e6c24dfee3e0dc907e569a12",
+    "CP008-candidate-vista-wide-view-1.png": "653689da15e22a93311a155e5123fe95a87009e5ea270f6776fef0e417a6e0b0",
+    "CP008-prior-view-3.png": "ee1b95547a93ed9797949241d71804d5aee517d772bdca78398ad9aa622f9739",
+    "CP008-candidate-view-3.png": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42"
+  }
+}
