@@ -1,0 +1,63 @@
+{
+  "original_vertices_byte_exact": true,
+  "retained_terrain_indices_byte_exact": true,
+  "all_water_vertices_and_indices_exact": true,
+  "retained_plane_source_footprint_area_m2": 82816.41825500941,
+  "refined_projected_area_m2": 4270.623046875,
+  "expected_rectangle_area_m2": 4270.648631137047,
+  "consistent_winding": true,
+  "actual_camera_ray_clearances": [
+    {
+      "baseline_m": 1.6500114656067808,
+      "candidate_m": 1.6340317714999628,
+      "translated_m": 0.0
+    },
+    {
+      "baseline_m": 1.6500131357750547,
+      "candidate_m": 1.661048569609818,
+      "translated_m": 2.0
+    },
+    {
+      "baseline_m": 1.6500119458957556,
+      "candidate_m": 1.6865575042311889,
+      "translated_m": 2.0
+    }
+  ],
+  "source_patch_scene_grid_cells": 40,
+  "outside_common_water_cells": 35,
+  "outside_common_water_source_class_counts": {
+    "2024-10-28": {
+      "5": 21,
+      "6": 8,
+      "11": 6
+    },
+    "2024-11-07": {
+      "11": 35
+    },
+    "2024-11-17": {
+      "5": 25,
+      "6": 10
+    }
+  },
+  "same_camera_actual_render_pairs": [
+    {
+      "pair": 1,
+      "whole_rgb_MAE_255": 22.80527314814815,
+      "lower_third_rgb_MAE_255": 64.95236666666666,
+      "upper_40percent_rgb_MAE_255": 0.0
+    },
+    {
+      "pair": 2,
+      "whole_rgb_MAE_255": 24.51236111111111,
+      "lower_third_rgb_MAE_255": 68.08333055555556,
+      "upper_40percent_rgb_MAE_255": 0.0
+    },
+    {
+      "pair": 3,
+      "whole_rgb_MAE_255": 20.866882407407406,
+      "lower_third_rgb_MAE_255": 60.50901944444445,
+      "upper_40percent_rgb_MAE_255": 0.0
+    }
+  ],
+  "scope": "Source optical SCL broad classes and held date mixed; 10.12m scene sampling, SCL native20m; no exact stone/bank/location or weather claims. Actual native EGL, not browser."
+}
