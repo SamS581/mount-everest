@@ -1,0 +1,95 @@
+{
+  "grid_shape": [
+    280,
+    248
+  ],
+  "grid_local_interval_m": 16.87334906716711,
+  "RGI_historic_mask_cells": 45090,
+  "valid_historic_source_cells": 54539,
+  "GEM_native_measurements_finite": [
+    44247,
+    0
+  ],
+  "GEM_valid_plausible_after_overlap_and_source_filter": 43806,
+  "GEM_1984_geographic_overlap_valid_points": 36019,
+  "source_screen": [
+    {
+      "training_dates": [
+        "2024-10-28",
+        "2024-11-07"
+      ],
+      "held_whole_date": "2024-11-17",
+      "class_counts": [
+        {
+          "2": 2807,
+          "5": 79,
+          "6": 14,
+          "7": 73,
+          "11": 66467
+        },
+        {
+          "2": 3953,
+          "5": 598,
+          "6": 21,
+          "11": 64868
+        },
+        {
+          "2": 7740,
+          "5": 907,
+          "6": 30,
+          "11": 60763
+        }
+      ],
+      "common_bare_cells": 39,
+      "bare_train_iou": 0.061128526645768025,
+      "common_bare_outside_RGI_buffer_cells": 18,
+      "common_bare_outside_RGI_with_valid_1984_cells": 18,
+      "max_connected_valid_historic_cells": 16,
+      "interior_over_30m_cells": 2,
+      "independent_GEM_eligible_native_points": 0,
+      "reserved_whole_date_common_bare_agreement_count": 18,
+      "reserved_whole_date_agreement_fraction": 1.0,
+      "selection_gate": false
+    },
+    {
+      "training_dates": [
+        "2024-09-18",
+        "2024-10-13"
+      ],
+      "held_whole_date": "2024-10-08",
+      "class_counts": [
+        {
+          "2": 50,
+          "5": 92,
+          "8": 191,
+          "9": 132,
+          "11": 68975
+        },
+        {
+          "2": 427,
+          "5": 52,
+          "8": 8452,
+          "9": 2745,
+          "11": 57764
+        },
+        {
+          "2": 595,
+          "5": 1,
+          "11": 68844
+        }
+      ],
+      "common_bare_cells": 0,
+      "bare_train_iou": 0.0,
+      "common_bare_outside_RGI_buffer_cells": 0,
+      "common_bare_outside_RGI_with_valid_1984_cells": 0,
+      "max_connected_valid_historic_cells": 0,
+      "interior_over_30m_cells": 0,
+      "independent_GEM_eligible_native_points": 0,
+      "reserved_whole_date_common_bare_agreement_count": 0,
+      "reserved_whole_date_agreement_fraction": null,
+      "selection_gate": false
+    }
+  ],
+  "disposition": "Rejected before alignment/mesh/render; independent evidence does not support modern stable rock replacement. No fine historic surface transferred into modern viewer. CP016 dated source remains optional.",
+  "scope": "Optical class/old glacier exclusion not a geological bedrock survey or modern weather/access claims. No real terrain navigation."
+}
