@@ -1,0 +1,62 @@
+{
+  "source_native_m": 15,
+  "mesh_interval_m": 8.436674533583554,
+  "source_crop_shape": [
+    360,
+    434
+  ],
+  "source_valid_combined": 82617,
+  "source_both_tile_pixels": 15779,
+  "source_overlap_conflicts_rejected": 848,
+  "conservative_non_glacier_source_count": 5528,
+  "train_native_count": 4736,
+  "heldout_native_count": 734,
+  "empirical_prior_alignment_offset_m": -6.765355140255451,
+  "selected_support_mesh_points": 11309,
+  "full_support_mesh_points": 1310,
+  "boundary_prequantization_delta_m": 0.0,
+  "all_native_holdout_prior": {
+    "count": 734,
+    "MAE_m": 13.36272852665818,
+    "median_abs_m": 8.311203944511817,
+    "p95_abs_m": 39.85612627476872
+  },
+  "all_native_holdout_candidate": {
+    "count": 734,
+    "MAE_m": 11.414346155523123,
+    "median_abs_m": 6.175636871338156,
+    "p95_abs_m": 39.19487266864981
+  },
+  "strong_native_holdout_prior": {
+    "count": 109,
+    "MAE_m": 5.82808758902752,
+    "median_abs_m": 3.932326134617142,
+    "p95_abs_m": 19.56272416631745
+  },
+  "strong_native_holdout_candidate": {
+    "count": 109,
+    "MAE_m": 1.6195368874157776,
+    "median_abs_m": 1.074648065537076,
+    "p95_abs_m": 4.569969640849558
+  },
+  "max_selected_change_m": 29.75,
+  "limits": "Derived experimental optical DSM, two dates not fixed, EGM2008 official. Robust offset to previous pre-aligned surface on conservative non-glacier source proxy is not new vertical datum conversion, direct measured bedrock confirmation, actual ice condition or navigation data. Source voids remain prior context. Same-source withheld native points measure interpolation only.",
+  "dated_independent_1984_overlap": {
+    "train_count": 117,
+    "test_count": 16,
+    "empirical_1984_offset_m": -27.8809342211689,
+    "prior": {
+      "count": 16,
+      "MAE_m": 16.873028275526792,
+      "median_abs_m": 11.045639212826245,
+      "p95_abs_m": 63.97547779019396
+    },
+    "modern_candidate_vs_1984": {
+      "count": 16,
+      "MAE_m": 16.939198542172846,
+      "median_abs_m": 11.044606264510094,
+      "p95_abs_m": 64.71600340733085
+    },
+    "limit": "Different dated surface, not independent present-day truth or verified bedrock stability."
+  }
+}

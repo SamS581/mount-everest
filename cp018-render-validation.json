@@ -1,0 +1,94 @@
+{
+  "frames": [
+    {
+      "frame": "egl-cp018-moraine-view-1.png",
+      "sha256": "2c204131134499d0222329e906d0c8516f21e60429973af5a58bbf5a685fd013",
+      "prior_sha256": "60d36f8893cafc2a2cb7aa47fbadef66097823123ae41c2f8baaef2cb8f25c96",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.028581481481481482,
+      "changed_gt_10_channel_fraction": 2.777777777777778e-05
+    },
+    {
+      "frame": "egl-cp018-moraine-view-2.png",
+      "sha256": "08e9664dc4a30eaf287e66b25048a95b3aef6f6b748b6b8abfb13ac1c2ba38b2",
+      "prior_sha256": "53073926b646b1840a77446217c88b94c88a9192aad2bd03866327e7a787a268",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.028468518518518518,
+      "changed_gt_10_channel_fraction": 1.388888888888889e-05
+    },
+    {
+      "frame": "egl-cp018-moraine-view-3.png",
+      "sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+      "prior_sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp018-moraine-view-4.png",
+      "sha256": "391c5d19e8f9f24a4fe364cf3651112770e53c00b285e9ed63063b60061b3baa",
+      "prior_sha256": "391c5d19e8f9f24a4fe364cf3651112770e53c00b285e9ed63063b60061b3baa",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp018-moraine-view-5.png",
+      "sha256": "18d08e5fcf804f902e9c53e72f17a8db6c408511f81f806fe02a658c7bb073e3",
+      "prior_sha256": "18d08e5fcf804f902e9c53e72f17a8db6c408511f81f806fe02a658c7bb073e3",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp018-view-1.png",
+      "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "prior_sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp018-view-2.png",
+      "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "prior_sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp018-view-3.png",
+      "sha256": "6a88901e470a07e24dbb026ee9b4f370ebe868ea84ac5eec97d4fe44838c376c",
+      "prior_sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.07262407407407408,
+      "changed_gt_10_channel_fraction": 1.1111111111111112e-05
+    },
+    {
+      "frame": "egl-cp018-view-4.png",
+      "sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+      "prior_sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0
+    },
+    {
+      "frame": "egl-cp018-vista-view-1.png",
+      "sha256": "ad0d5388267147bfe12aaa101102a451f1df967ca59f7483424b319680e48d98",
+      "prior_sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.12833407079646017,
+      "changed_gt_10_channel_fraction": 0.0004247787610619469
+    },
+    {
+      "frame": "egl-cp018-vista-view-2.png",
+      "sha256": "91790c24813a660ca7e51778a4c79c77f3f83aacbdce9d8ce0d56c43b5668aa1",
+      "prior_sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.1276268436578171,
+      "changed_gt_10_channel_fraction": 0.0003915929203539823
+    }
+  ],
+  "selection": "reject marginal visual change and excessive whole-patch tessellation; current CP017 unchanged",
+  "limits": "Same camera and shader; not photographic error or modern bedrock certainty."
+}
