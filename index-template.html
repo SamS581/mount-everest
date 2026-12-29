@@ -206,6 +206,17 @@ void main(){
   // Preserve physical near materials and historic debris extent; no projected photograph.
   float spectralBlend=newConf*(1.-clamp(kind,0.,1.))*(1.-historicDebris*.75)*.86;
   albedo=mix(albedo,westRGB,spectralBlend);
+  // Independent near-native green/NIR corroborated contrast. Source illumination
+  // can remain in radiometric data; this is an approximate world-fixed appearance
+  // prior, not recovered shape or calibrated intrinsic albedo. Near detail untouched.
+  if((VistaMode>.5||GlacierMode>.5)&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
+   vec2 duv=vec2(westUV.x*(800./1024.),(512.+westUV.y*800.)/1536.);
+   vec2 native=texture(WestShadow,duv).rg;
+   float fade=smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
+   float w=fade*smoothstep(300.,650.,d)*(1.-clamp(kind,0.,1.))*native.g;
+   float logcontrast=native.r*1.55-.90;
+   albedo*=exp(clamp(logcontrast*w*1.40,-.86,.48));
+  }
   // Real source tint is independent of the authored smaller-than-source
   // relief; keep the latter strictly a material lighting approximation.
   float detailWeight=max(1.-smoothstep(75.,650.,d),rockySlope*.44*(1.-smoothstep(600.,1600.,d)));
@@ -340,7 +351,7 @@ void main(){
    N=normalize(N+(perturb-N*dot(perturb,N))*.52);
   }
   float visibleShade=shade;
-  if(VistaMode>.5)visibleShade=texture(WestShadow,uv).r;
+  if(VistaMode>.5)visibleShade=texture(WestShadow,vec2(uv.x*.5,uv.y/3.)).r;
   float direct=max(dot(N,S),0.)*visibleShade;
   float sky=(mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.))*gritAO;
   if(kind<.5){
