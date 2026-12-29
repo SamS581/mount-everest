@@ -1,3 +1,5 @@
+> **Current selected CP010:** download [everest-cp010.html.gz](everest-cp010.html.gz), extract, and open the resulting self-contained HTML. Choose view 5 for the high-resolution physical moraine update. The direct tracked everest.html remains the previous verified CP009 fallback; run `python3 build_portable.py` to rebuild the exact CP010 HTML locally. [Actual fixed/translated render comparison](proof/CP010-grit-fixed-translated.jpg) · [CP010 source, tests and exact checksums](CP010_GRIT_PHYSICAL_MATERIAL.md). Realism is not yet achieved.
+
 # Everest — source terrain and physical visual pilot
 
 **Checkpoint 006: recognizable source-guided Everest/Nuptse vista, native western terrain and independently tested source appearance. Not a finished lifelike experience.**
