@@ -1,6 +1,6 @@
 # CP007 experimental source-photo projection (NOT SELECTED)
 
-This branch is a diagnostic experiment, not the selected experience. The physical CP006 preview remains default; in the fourth vista only, P toggles the approximate world-fixed projected color layer. See [CP007 experiment report](CP007_EXPERIMENT.md). The experiment improves central color detail but has unmatched ridge/valley and translated fade artifacts. It is not photoreal or a true multi-view reconstruction. Browser runtime remains unverified.
+This branch is a diagnostic experiment, not the selected experience. The physical CP006 preview remains default; in the fourth vista only, P toggles the approximate world-fixed projected color layer. The trial portable is supplied in losslessly compressed form as `everest-experimental.html.gz`; decompress to a separate HTML or rebuild with `python build_portable.py`. The branch’s unchanged historical `everest.html` is still CP006 until rebuilt. See [CP007 experiment report](CP007_EXPERIMENT.md). The experiment improves central color detail but has unmatched ridge/valley and translated fade artifacts. It is not photoreal or a true multi-view reconstruction. Browser runtime remains unverified.
 
 # Everest — source terrain and physical visual pilot
 

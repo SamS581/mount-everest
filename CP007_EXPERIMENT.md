@@ -23,3 +23,7 @@ The actual source is *Everest, Nuptse, Khumbu Glacier, Nepal, Himalayas.jpg* by 
 The earlier aggressive mask had obvious white gaps and thin projection lines, softened masks and continuous-depth interpolation reduce these. The bounded registration aligns some major ridges but is an approximate visual texture correction, not geometric camera calibration. A photo-detailed central crop is not proof of completed lifelike geometry. Further work should use independently corroborated source terrain/glacier shape and physical surface materials or true multi-view reconstruction instead of forcing a single reference image to cover unmatched surfaces.
 
 No real-life climbing directions or location recommendations are supplied.
+
+## Reproducing the optional trial
+
+The 14.73 MB experimental portable is preserved losslessly as `everest-experimental.html.gz` because the uncompressed connector transfer exceeded its supported size. Run `gzip -dc everest-experimental.html.gz > everest-experimental.html`, or run `python build_portable.py` on the experimental branch. The extracted portable SHA256 must be `e3e031e0283a6744c7fcfb1a1bd60b6999fd3a5bd090d1f8ba81ef3510187029`. The branch's historical `everest.html` stays the original CP006 physical page until explicitly rebuilt; it is not an experimental output. In the extracted/rebuilt experiment, P toggles the trial only at viewpoint 4. Default remains physical.
