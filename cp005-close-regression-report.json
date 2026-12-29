@@ -1,0 +1,10 @@
+{
+  "1": {
+    "mean_abs_RGB_0to255": 0.012365740740740741,
+    "identical": false
+  },
+  "2": {
+    "mean_abs_RGB_0to255": 0.03428888888888889,
+    "identical": false
+  }
+}

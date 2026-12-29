@@ -10,8 +10,8 @@ gdal.UseExceptions();gdal.SetConfigOption('GDAL_DISABLE_READDIR_ON_OPEN','EMPTY_
 root=Path(__file__).parent;d=root/'data';cache=d/'satellite-cache';cache.mkdir(exist_ok=True)
 report=json.loads((d/'satellite-acquisition.json').read_text()); xmin,ymin,xmax,ymax=report['grid']['bounds']
 step=(xmax-xmin)/1024
-# First existing fictional scenic camera area, 128 source grid cells wide.
-# Use native 20m equivalent (Mercator resolution ~22.7 m at Everest).
+# Bounded distant mountain region, 152 source grid cells wide.
+# Approximate 10m-equivalent regional source resolution; classification native 20m is sampled on same grid.
 R,C=532,526;window=76;bounds=(xmin+(C+.5-window)*step,ymax-(R+.5+window)*step,xmin+(C+.5+window)*step,ymax-(R+.5-window)*step)
 size=512
 out={'credit':report['credit'],'license':report['license'],'bounds':bounds,'crs':'EPSG:3857','size':size,'dem_pixel_center':[C,R],'dem_window':window,'dates':{}}

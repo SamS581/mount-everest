@@ -1,8 +1,30 @@
 # Everest — source terrain and physical visual pilot
 
-**Checkpoint 004: fine local spectral evidence, natural modeled close terrain and nested centimeter-scale 3D relief. Not a finished lifelike experience.**
+**Checkpoint 005: source-constrained distant mountain geometry, finer spectral atlas and real cliff-scan material detail. Not a finished lifelike experience.**
 
 The goal is a near-lifelike, immersive virtual Everest journey with minimal UI and free visual exploration. The current preview is a source-elevation landscape with three fictional scenic viewpoints. It is not a real climbing route, navigation service or safety guide, and it does not reproduce current snow/ice conditions.
+
+## CP005 mountain view improvement (actual native proof)
+
+![CP004 vs CP005 actual native matched views](proof/CP005-selected-comparison.jpg)
+
+[Same-geometry material ablation](proof/CP005-material-ablation.jpg) · [Close-ground regression comparison](proof/CP005-close-regression.jpg) · [Source DEM-only hillshade](proof/CP005-dem-comparison.jpg) · [Direct source and held-out satellite crops](proof/CP005-satellite-source.jpg)
+
+Four normal-view actual Mesa GLES3 render pairs compare the same pinned camera positions and directions, including the 2 m translated pose. Four additional same-geometry appearance ablation views and two close-ground views also passed. The unchanged close scenery's mean absolute RGB difference is only 0.012 and 0.034 on a 0–255 scale at the two tested positions. The new slopes and rock surfaces have more source-supported mountain detail, but are clearly still synthetic, not photoreal. An excessively corrugated authored rock relief test was rejected.
+
+### Actual alternative source topography
+
+The bounded 4.45 × 4.18 km mountain region incorporates two public **Copernicus GLO-30 DSM** native 1-arcsecond (approximately 27 × 31 m) source windows: 96.6 KB of regional native crops. The 16.87 m mesh grid is oversampling, not a finer measured survey. Paired native windows are geographically stitched before interpolation; the 8-cell blend at the patch perimeter retains exactly the prior surface position. The median -5.00 m offset is a local bias calibration, **not** vertical datum conversion. Interior source altitude changes reach 70.625 m and are not forced to any advertised summit height.
+
+On 3,166 predeclared withheld native samples from the alternate dataset, mean absolute elevation difference decreases 9.92 m → 3.47 m; for 2,411 interior points, 9.72 m → 2.51 m. These are comparisons against reserved Copernicus DSM observations, not independent absolute truth, or terrain measurements sufficient for navigation. Date, surface-season and vertical reference differences remain. See [source report](data/mountain-dem-report.json).
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. See [redistribution obligations and notice](COPERNICUS_DEM_NOTICE.md), including source licence.
+
+### Fine source spectral appearance and physical-scale cliff material
+
+The 512 × 512 regional RGB and classifier maps consume actual 2024 Sentinel source color at approximately 10 m ground scale. A bounded local incidence correction based on modified DSM normals provides relative brightness/color to the existing source material field. The independent November 17 observation was not used to fit it. Across 148,245 same-class, sufficiently illuminated, positive-reflectance comparison pixels, mean normalized reflectance-ratio error decreases **0.3352 → 0.1930** (42.4%). This is a relative source-data comparison, not calibrated physical albedo or a held-out ground photo render benchmark. Unknown/shadowed areas remain explicitly unsupported.
+
+Actual **Marble Cliff 06** generic CC0 scan (Amal Kumar, Poly Haven, 8.1 m physical width, luminance/normal channels) adds natural weathered cliff-scale surface detail; smaller-than-source rock/ice bump relief is artistic, not measured glacier morphology. The cliff scan is not Everest-specific rock or a geological identification. [Color report](data/mountain-material-report.json) · [Cliff material provenance](data/cliff-material-report.json). Contains modified Copernicus Sentinel data 2024; source: Sentinel-2 L2A COGs, Element 84 Earth Search.
 
 ## Actual close and translated comparisons
 
@@ -24,7 +46,7 @@ Two 256 × 256 regional 20 m-equivalent Sentinel-2 observations around this patc
 
 ## Open the preview
 
-Download `everest.html` (about 4.33 MB) and open in a WebGL 2-capable desktop browser. It embeds all elevation/texture/shader data with no external runtime request. Drag to look, WASD to move locally, and use 1–3 to switch between independent fictional scenic views. Arrow-key look/forward movement is also supported. The background terrain is explicitly not a real-world navigational model.
+Download `everest.html` (about 7.93 MB) and open in a WebGL 2-capable desktop browser. It embeds all elevation/texture/shader data with no external runtime request. Drag to look, WASD to move locally, and use 1–3 to switch between independent fictional scenic views. Arrow-key look/forward movement is also supported. The background terrain is explicitly not a real-world navigational model.
 
 **Browser runtime is still unverified:** the current cloud workstation has Chromium and Playwright wrappers but no actual executable. The official Playwright headless download returned HTTP 403. The exact JavaScript geometry and input handlers pass in Node with mocked DOM/GL; the exact exported JS mesh, packed texture data and browser shaders render successfully in actual native EGL. A true Chromium entry-point test remains outstanding.
 
@@ -54,13 +76,13 @@ Generic CC0 photoscanned Snow 02 and Rocks Ground 01 by Rob Tuytel at [Poly Have
 
 ## Verified engineering checks
 
-- Full scene: **424,146 vertices / 771,880 triangles**, including 463 modeled rocks.
-- Terrain only: **378,912 vertices / 756,802 triangles**. Every internal terrain edge is paired (1,134,693); only the 1,020 exterior edge segments are open. Zero unexpected boundary or nonmanifold edges. Every terrain vertex has a unique horizontal source-grid or subdivision position.
-- 10,000 native triangle contact samples and 10,500 mid-resolution and 3,000 nested geometry triangle contact samples compare independent barycentric interpolation with the camera terrain-height function. Maximum test discrepancy 4.55×10⁻¹³ m numerically; this is internal geometry consistency, not real-world accuracy. Mid-resolution edge height matches the base triangle exactly; nested edge max mismatch is 0.061 mm due to float storage.
-- All three base scenic stations and 2 m translation preserve 1.65 m eye height. Actual source shaders compile and link in GLES3 with six selected rendered frames, zero GL errors. Simulated movement and look execute the real portable JS in a mock harness.
+- Full scene: **474,018 vertices / 871,624 triangles**, including 463 modeled rocks.
+- Terrain only: **428,784 vertices / 856,546 triangles**. Every internal terrain edge is paired (1,284,309); only the 1,020 exterior edge segments are open. Zero unexpected boundary or nonmanifold edges. Every terrain vertex has a unique horizontal source-grid or subdivision position.
+- 10,000 native triangle contact samples and 10,500 mid-resolution, 3,000 nested geometry and 5,000 mountain source triangle contact samples compare independent barycentric interpolation with the camera terrain-height function. Maximum test discrepancy 4.55×10⁻¹³ m numerically; this is internal geometry consistency, not real-world accuracy. Mid-resolution edge height matches the base triangle exactly; nested edge max mismatch is 0.061 mm due to float storage.
+- All three base scenic stations and 2 m translation preserve 1.65 m eye height. Actual source shaders compile and link in GLES3 with ten selected and ablation rendered frames, zero GL errors. Simulated movement and look execute the real portable JS in a mock harness.
 - Native software performance, actual Chromium runtime and physical mobile GPU performance remain unverified.
 
-Reports: [source terrain](data/lod-report.json), [material provenance](data/materials-report.json), [geometry checks](lod-test-report.json), [actual render results](egl-cp004-report.json), [close-render results](egl-cp004-close-report.json), [matched-lighting ablation](egl-cp003-ablation-report.json), [independent satellite classifier report](data/satellite-appearance-report.json).
+Reports: [source terrain](data/lod-report.json), [material provenance](data/materials-report.json), [geometry checks](lod-test-report.json), [actual render results](egl-cp005-report.json), [material ablation](egl-cp005-geometry-only-report.json), [close render](egl-cp005-close-report.json), [matched-lighting ablation](egl-cp003-ablation-report.json), [independent satellite classifier report](data/satellite-appearance-report.json).
 
 ## Rebuild and test
 
@@ -68,14 +90,16 @@ Reports: [source terrain](data/lod-report.json), [material provenance](data/mate
 1. `python prepare_terrain.py` — initial source terrain cache/report; existing `data/terrain.json` is the preserved CP001 dataset.
 2. `python prepare_lod.py` — sixteen tile mosaic, source-native central/coarse ring channels, source normals and broad shadow estimate.
 3a. `/usr/bin/python3 acquire_local_snow.py` and `/usr/bin/python3 prepare_local_snow.py` — optional fine source atlas regeneration.
-3b. `python prepare_materials.py` — exact CC0 asset retrieval with source hashes and compact texture derivatives.
+3b. `/usr/bin/python3 prepare_mountain_dem.py`, `/usr/bin/python3 acquire_mountain_spectral.py`, and `/usr/bin/python3 prepare_mountain_material.py` — optional public-source mountain mesh and visual atlas regeneration.
+3c. `python prepare_cliff_material.py` — optional actual CC0 cliff texture regeneration.
+3d. `python prepare_materials.py` — exact CC0 asset retrieval with source hashes and compact texture derivatives.
 4. `python build_portable.py` — portable HTML.
 5. `node test-lod.cjs` — source integrity, geometry, edge and contact checks; temporary exact JS mesh exported for native EGL.
-6. `python render_egl.py` and `python render_egl.py --close` — six actual raw framebuffer views; needs NumPy, Pillow, EGL/GLES3 and Mesa/compatible libraries.
+6. `python render_egl.py`, `python render_egl.py --mountain-ablation` and `python render_egl.py --close` — ten actual raw framebuffer views; needs NumPy, Pillow, EGL/GLES3 and Mesa/compatible libraries.
 7. `CHROMIUM_PATH=/path/to/chromium node test-preview.cjs` — true browser test when an executable is available. Not yet passed.
 
 Terrain and material provenance/limits: [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md).
 
 ## Next quality gate
 
-Improve glacier/debris strata using more finely registered source data, validate silhouettes and independent camera regions, and refine distant horizon layers. Scale the selected close geometry only after substantially improving its small-shape variety, material/sky realism and distant mountain silhouette fidelity. Retain raw matched plus translated render evidence and prioritize scene-wide visual realism ahead of gameplay or interface. Actual browser/device performance and the complete guided virtual experience remain future work.
+Establish more compelling real mountain landmark vistas from appropriately licensed source references and improve actual glacier/debris geometry and broad distant horizon layers. Refrain from inventing specific unseen glacial morphology. Scale the selected close geometry only after substantially improving its small-shape variety, material/sky realism and distant mountain silhouette fidelity. Retain raw matched plus translated render evidence and prioritize scene-wide visual realism ahead of gameplay or interface. Actual browser/device performance and the complete guided virtual experience remain future work.
