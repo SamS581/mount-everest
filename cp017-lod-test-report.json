@@ -1,0 +1,87 @@
+{
+  "glacierContactSamples": 6000,
+  "maxGlacierContactDelta_m": 0,
+  "maxGlacierBorderDelta_m": 0,
+  "gritContactSamples": 6000,
+  "maxGritContactDelta_m": 4.547473508864641e-13,
+  "maxGritBorderDelta_m": 0.0000152587890625,
+  "maxGritRelief_m": 0.06201171875011369,
+  "gritStep_m": 0.06591151979362152,
+  "gritPatchWidth_m": 16.87334906716711,
+  "moraineAnchorDelta_m": 0,
+  "moraineReliefRange_m": [
+    0,
+    1.495147705078125
+  ],
+  "moraineRocks": 1541,
+  "modeledIceBlocks": 6,
+  "moraineTravel_m": 1.3299999999998153,
+  "status": "passed",
+  "vertices": 861992,
+  "triangles": 1377847,
+  "centralNativeVertices": 263169,
+  "outerExclusiveVertices": 48895,
+  "seamFanCenters": 512,
+  "outerBoundaryEdges": 1020,
+  "interiorPairedEdges": 1962726,
+  "unexpectedBoundaryEdges": 0,
+  "nonmanifoldEdges": 0,
+  "contactSamples": 10000,
+  "maxContactDelta_m": 0,
+  "microContactSamples": 14000,
+  "maxMicroContactDelta_m": 4.547473508864641e-13,
+  "microStep_m": 0.5272921583489721,
+  "nestedContactSamples": 3000,
+  "maxNestedContactDelta_m": 4.547473508864641e-13,
+  "maxNestedBorderDelta_m": 0.00006103515625,
+  "maxNestedRelief_m": 0.074249267578125,
+  "nestedStep_m": 0.06591151979362152,
+  "modeledMicroReliefRange_m": [
+    0,
+    1.495147705078125
+  ],
+  "maxMicroBorderDelta_m": 0,
+  "mountainContactSamples": 5000,
+  "maxMountainContactDelta_m": 0,
+  "maxMountainBorderDelta_m": 0,
+  "maxMountainSourceChange_m": 70.625,
+  "nuptseContactSamples": 5000,
+  "maxNuptseContactDelta_m": 0,
+  "maxNuptseBorderDelta_m": 0,
+  "maxNuptseSourceChange_m": 150,
+  "westContactSamples": 4000,
+  "maxWestContactDelta_m": 7.389644451905042e-13,
+  "terrainVertices": 654923,
+  "terrainTriangles": 1308824,
+  "rockCount": 2004,
+  "minRockDistanceFromViewCenter_m": 3.1672313114677046,
+  "views": [
+    {
+      "view": 1,
+      "eyeHeight_m": 1.650000000000091
+    },
+    {
+      "view": 2,
+      "eyeHeight_m": 1.650000000000091
+    },
+    {
+      "view": 3,
+      "eyeHeight_m": 1.6499999999999773
+    },
+    {
+      "view": 4,
+      "eyeHeight_m": 1.6499999999999773
+    },
+    {
+      "view": 5,
+      "eyeHeight_m": 1.6499999999999773
+    }
+  ],
+  "simulatedKeyboardTravel_m": 1.3300000000001,
+  "simulatedVistaTravel_m": 1.3300000000053818,
+  "simulatedDragYawDelta": -0.16000000000000003,
+  "modeledShadowTiles": 4,
+  "modeledShadowResolution": 512,
+  "shadowRasterBytes": 2097152,
+  "scope": "Node code/data and mocked browser entry/input validation, no real browser test. Exact same mesh and GLSL used by native EGL rendering."
+}

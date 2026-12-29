@@ -89,5 +89,26 @@
       "changed_gt_10_channel_fraction": 0.15201548672566373
     }
   ],
-  "limits": "Same geometry, camera and renderer; source detail is approximate visual appearance and actual pixel differences are not source photographic error. No actual browser test."
+  "limits": "Same geometry, camera and renderer; source detail is approximate visual appearance and actual pixel differences are not source photographic error. No actual browser test.",
+  "portable_sha256": "c201184576cc6a361a2ebf7fe99ce23ec35f1b3ab5f861bd2d8eea3b2a2c78b9",
+  "historical_1984_rebuild_sha256": "7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e",
+  "historical_1984_rebuild_matches": true,
+  "extraction_identical": true,
+  "archive_parts": [
+    {
+      "file": "everest-cp017.html.gz.part-00",
+      "bytes": 6500000,
+      "sha256": "fc2cb6d22d30910e29ab1edac31274e4fd99c37ff98220ce9bfb1c6db59b92f9"
+    },
+    {
+      "file": "everest-cp017.html.gz.part-01",
+      "bytes": 6500000,
+      "sha256": "85b922f837a6e19fff120ec911dded2f5e89178543f78cef47ea02a8084790be"
+    },
+    {
+      "file": "everest-cp017.html.gz.part-02",
+      "bytes": 678521,
+      "sha256": "6b10ceea3ee293c3d5361b0842b8f17fbe7678be0e43b553210dfa101b969bbd"
+    }
+  ]
 }

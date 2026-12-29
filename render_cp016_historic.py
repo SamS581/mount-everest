@@ -59,7 +59,7 @@ compileShader=g('CompileShader',None,[U]);getShaderiv=g('GetShaderiv',None,[U,U,
 shaderLog=g('GetShaderInfoLog',None,[U,I,C.POINTER(I),P])
 createProgram=g('CreateProgram',U,[]);attachShader=g('AttachShader',None,[U,U]);linkProgram=g('LinkProgram',None,[U]);getProgramiv=g('GetProgramiv',None,[U,U,C.POINTER(I)]);programLog=g('GetProgramInfoLog',None,[U,I,C.POINTER(I),P])
 header='#version 300 es\nprecision highp float;\n'
-src=(root/'index-template.html').read_text()
+src=(root/'historic-1984-template.html').read_text()
 def shader(k,s):
     sh=createShader(k);p=C.c_char_p((header+s).encode());shaderSource(sh,1,C.byref(p),None);compileShader(sh)
     ok=I();getShaderiv(sh,0x8B81,C.byref(ok))

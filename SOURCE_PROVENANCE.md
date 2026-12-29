@@ -66,3 +66,7 @@ The three small scenic patches are generated geometry: locally modeled drift rel
 ## CP016 optional historical 1984 study
 
 Owen King (2023), *Digital Elevation Model (DEM) generated from 1984 aerial photographs over the Western Cwm of Mt Everest*, v2, DOI https://doi.org/10.5281/zenodo.7529395, CC BY 4.0. Exact publisher file 1984_AP_DEM.tif, MD5 a374ce38bc967b2b22d7533ce3515937. Modified by invalid-value masking, projected world registration, empirical offset (not datum conversion), resampling and blending to broad current source context. Separate historical optional scenic study, not real modern conditions or operational climb route. Source and measurements documented in CP016_HISTORICAL_TERRAIN_STUDY.md.
+
+## CP017 near-native modern optical contrast
+
+Contains modified Copernicus Sentinel data 2024. Sentinel-2 L2A Earth Search green/NIR 10m, SCL 20m, regional output 10.124m world scene spacing. Training October 28 and November 7 2024; November 17 wholly held out. Contrast/validity transformations in prepare_cp017_native_contrast.py and exact public-source asset metadata/hashes in data/cp017-native-acquisition.json. Approximate surface appearance, not measured intrinsic illumination-free albedo, photographs of current conditions, or geometry/navigation data.
