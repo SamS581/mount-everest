@@ -15,6 +15,7 @@ materials['localSnow']=json.loads((root/'data/local-snow.json').read_text())
 materials['mountainMaterial']=json.loads((root/'data/mountain-material.json').read_text())
 materials['cliff']=json.loads((root/'data/cliff-material.json').read_text())
 materials['westVista']=json.loads((root/'data/west-vista-material.json').read_text())
+materials['projected']=json.loads((root/'data/projected-appearance.json').read_text())
 payloads={'TERRAIN_JSON_PLACEHOLDER':json.dumps(data,separators=(',',':')).replace('</','<\\/'),'MATERIAL_JSON_PLACEHOLDER':json.dumps(materials,separators=(',',':')).replace('</','<\\/'),'MESH_LOD_PLACEHOLDER':(root/'mesh-lod.js').read_text()}
 for k,v in payloads.items():assert t.count(k)==1,k;t=t.replace(k,v)
 (root/'everest.html').write_text(t)

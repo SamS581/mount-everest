@@ -1,0 +1,53 @@
+{
+  "reference": "\u00a9 Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons; VISTA_REFERENCE.md",
+  "reference_resize": [
+    800,
+    565
+  ],
+  "camera": {
+    "E": [
+      -9449.07547761358,
+      468.65,
+      573.6938682836817
+    ],
+    "F": [
+      0.9922628624432456,
+      0.10989086855721215,
+      0.05777896523544115
+    ],
+    "R": [
+      -0.05608111259720702,
+      -0.01848146540764138,
+      0.9982551498721385
+    ],
+    "U": [
+      -0.1107669654084474,
+      0.9937718211159582,
+      0.012175669594570167
+    ],
+    "aspect": 1.415929203539823,
+    "tanV": 0.38798236478388287
+  },
+  "source_mask_pixel_count": 320344,
+  "geometry_pixel_count": 328586,
+  "nonzero_projected_confidence_count": 250943,
+  "strong_projected_confidence_count": 170038,
+  "mean_confidence_on_geometry": 0.5521037216401202,
+  "depth_range_m": [
+    9.0,
+    10672.0
+  ],
+  "eligible_depth_range_m": [
+    602.0,
+    9467.0
+  ],
+  "source_sky_projected_count": 0,
+  "geometry_sky_projected_count": 0,
+  "source_depth_sha256": "23d338c99c6b8875c08e4bfcccf30a79f0bfd08c43ee7980e8a9a8680ce78a62",
+  "maximum_source_color_blend": 0.86,
+  "distance_fade_m": [
+    15,
+    60
+  ],
+  "limits": "Approximate source-camera silhouette fit, source image lighting baked, no recovered physical albedo, no precise location-specific surface reconstruction below DEM resolution. Geographic fixed world projection on actual mesh only, never a camera-facing photo backdrop."
+}

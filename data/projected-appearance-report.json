@@ -30,21 +30,21 @@
   },
   "source_mask_pixel_count": 320344,
   "geometry_pixel_count": 328586,
-  "nonzero_projected_confidence_count": 250943,
-  "strong_projected_confidence_count": 170038,
-  "mean_confidence_on_geometry": 0.5521037216401202,
+  "nonzero_projected_confidence_count": 296363,
+  "strong_projected_confidence_count": 251189,
+  "mean_confidence_on_geometry": 0.7775675974051958,
   "depth_range_m": [
     9.0,
     10672.0
   ],
   "eligible_depth_range_m": [
-    602.0,
-    9467.0
+    540.0,
+    9982.0
   ],
   "source_sky_projected_count": 0,
   "geometry_sky_projected_count": 0,
   "source_depth_sha256": "23d338c99c6b8875c08e4bfcccf30a79f0bfd08c43ee7980e8a9a8680ce78a62",
-  "maximum_source_color_blend": 0.86,
+  "maximum_source_color_blend": 0.9,
   "distance_fade_m": [
     15,
     60
