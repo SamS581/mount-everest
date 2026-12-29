@@ -1,0 +1,68 @@
+{
+  "extent_m": [
+    84.36674533583573,
+    50.620047201501336
+  ],
+  "mesh_step_m": 0.26364607917448607,
+  "matching_boundary_edges": 64,
+  "original_source_patch_triangles_replaced": 480,
+  "refined_ground_triangles": 121920,
+  "added_scan_instances": 330,
+  "scan_triangles": 175627,
+  "scan_contact_all_embedded": true,
+  "scan_max_gap_m": 0.07780741153158033,
+  "scan_min_gap_m": -0.22308226432329548,
+  "max_dry_microrelief_m": 0.18976655801385733,
+  "unchanged_water_triangle_count": 9966,
+  "water_vertices_and_indices_exact": true,
+  "terrain_index_count": 6802767,
+  "water_index_count": 29898,
+  "baseline_terrain_index_count": 5911566,
+  "baseline_water_index_count": 29898,
+  "new_vertex_count": 145615,
+  "ground_bounds": [
+    -8841.634911195564,
+    -354.3403304105093,
+    -8757.268165859728,
+    -303.72028320900796
+  ],
+  "rock_first_triangle": 2091962,
+  "rock_triangles": 175627,
+  "estimated_water_surface_m": 5309.8,
+  "views": [
+    {
+      "x": -8816.325,
+      "z": -329.0303,
+      "eye": 315.7158994560441,
+      "baseline_ground_delta_m": 0.0,
+      "yaw": 1.6319771298853607,
+      "pitch": 0.01,
+      "vfov": 63,
+      "translated_m": 0.0,
+      "virtual_only": true
+    },
+    {
+      "x": -8816.325,
+      "z": -327.0303,
+      "eye": 315.6647712860116,
+      "baseline_ground_delta_m": 5.684341886080802e-14,
+      "yaw": 1.6211150629256619,
+      "pitch": 0.01,
+      "vfov": 63,
+      "translated_m": 2.0,
+      "virtual_only": true
+    },
+    {
+      "x": -8816.325,
+      "z": -331.0303,
+      "eye": 315.75710688292475,
+      "baseline_ground_delta_m": 0.0,
+      "yaw": 1.642824761809117,
+      "pitch": 0.01,
+      "vfov": 63,
+      "translated_m": 2.0,
+      "virtual_only": true
+    }
+  ],
+  "source_scope": "Dated CP021 optical footprint/estimated basin. All near bank sub-source geometry and generic scan placement inferred. No current conditions or real access."
+}
