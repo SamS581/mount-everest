@@ -1,0 +1,178 @@
+{
+  "virtual_grid_col": 285,
+  "virtual_grid_row": 499,
+  "native_step_m": 33.74669813433422,
+  "physical_extent_m": [
+    67.49339626866843,
+    67.49339626866843
+  ],
+  "source_anchors_m": [
+    [
+      5270,
+      5263,
+      5263
+    ],
+    [
+      5264,
+      5261,
+      5264
+    ],
+    [
+      5262,
+      5263,
+      5266
+    ]
+  ],
+  "observations": {
+    "2024-10-28": {
+      "source_sha256": "a467ee0097f0fa41a852b23577dbce9147fcb01c1895c488ec9ba5ce7bcc0fa8",
+      "window_xy": [
+        136,
+        187,
+        141,
+        192
+      ],
+      "class_counts": {
+        "5": 22,
+        "11": 3
+      },
+      "values": [
+        [
+          5,
+          5,
+          5,
+          5,
+          11
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          11
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          11
+        ]
+      ]
+    },
+    "2024-11-07": {
+      "source_sha256": "cdb72e3c28bdd69fd797f2643b68858bc674c8d5840fc823d46564bf77c0d1ab",
+      "window_xy": [
+        136,
+        187,
+        141,
+        192
+      ],
+      "class_counts": {
+        "5": 24,
+        "11": 1
+      },
+      "values": [
+        [
+          5,
+          5,
+          5,
+          5,
+          11
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    "2024-11-17": {
+      "source_sha256": "899af9265892325bf7d0cdbc5a7b1bd433d50146042005685faf4ce650a1ace2",
+      "window_xy": [
+        136,
+        187,
+        141,
+        192
+      ],
+      "class_counts": {
+        "5": 25
+      },
+      "values": [
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    }
+  },
+  "limits": "Fictional scenic composition on coarse real geography, same public Mapzen/CP008 source DEM and registered Sentinel observations. SCL class 5 bare/nonvegetated and class 11 snow/ice are only broad appearance proxy; not local crevasse positions, geometry or fresh conditions. All sub-grid relief, rock and ice block geometry inferred. No real route or access recommendation."
+}

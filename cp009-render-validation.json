@@ -1,0 +1,75 @@
+{
+  "scope": "Native GLES3 actual prior and current fixed/translated virtual scene. Camera eye 1.65m above each physical terrain; no independent photographic match or browser runtime claim.",
+  "sibling_comparisons": {
+    "view-1": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-2": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-3": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-4": {
+      "mean_abs_RGB": 2.777777777777778e-06,
+      "changed_pixels": 2,
+      "changed_channel_values": 3,
+      "maximum": 1.0
+    },
+    "vista-view-1": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "vista-view-2": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    }
+  },
+  "moraine_comparisons": {
+    "moraine-view-1": {
+      "mean_abs_RGB": 26.097893518518518,
+      "changed_pixels": 267732,
+      "changed_channel_values": 789876,
+      "maximum": 168.0,
+      "before_camera_y_relative_5000m": 262.65,
+      "after_camera_y_relative_5000m": 262.65000000000003
+    },
+    "moraine-view-2": {
+      "mean_abs_RGB": 23.901060185185184,
+      "changed_pixels": 271354,
+      "changed_channel_values": 797400,
+      "maximum": 168.0,
+      "before_camera_y_relative_5000m": 262.827795172023,
+      "after_camera_y_relative_5000m": 263.4137581218024
+    },
+    "moraine-view-3": {
+      "mean_abs_RGB": 50.28658333333333,
+      "changed_pixels": 360000,
+      "changed_channel_values": 1077378,
+      "maximum": 167.0,
+      "before_camera_y_relative_5000m": 262.65,
+      "after_camera_y_relative_5000m": 262.65000000000003
+    }
+  },
+  "raw_sha256": {
+    "CP009-prior-moraine-view-1.png": "a110ab4d27834d0cd791943fbaf5cef816b8357a244c92524df45c800cc60a67",
+    "CP009-candidate-moraine-view-1.png": "52f1dc01f6d9072e86de102774110ef22b9ef64fa4e8f24107009278f44c3897",
+    "CP009-prior-moraine-view-2.png": "0e9431e566cf21706cf42600be824d36c7218c36dc2c4e6ed2f304a1a0bc33e6",
+    "CP009-candidate-moraine-view-2.png": "90b567ee6c71c5eb09b1ebaf0931c8070b69d486a928980b886b0b69c14793ad",
+    "CP009-prior-moraine-view-3.png": "f77504791c2cdad94a7dcd6a7efa50e775223115e4d93a6c8fd7af2425a76b16",
+    "CP009-candidate-moraine-view-3.png": "d9ea9b645e316bd77236f208b5ce11a28a80c36d6fda30282f611ee9ac920f9f"
+  }
+}
