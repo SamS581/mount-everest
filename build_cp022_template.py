@@ -27,7 +27,7 @@ func='vec3 hdrIrradiance(vec3 N){return max(vec3(0.),'+ '+'.join(terms)+');}\n'
 for i,k in enumerate(['normal','vista']):
  rows=atlas[256*i+244:256*i+256].reshape(12,8,128,3)
  rgb=np.median(rows,axis=(0,2))/255.
- func+=f'vec3 hdrHorizon{i}(float az){{vec3 v[8]=vec3[8]('+','.join(gl(v) for v in rgb)+');float u=fract(az)*8.-.5;float a=floor(u);return mix(v[int(mod(a,8.))],v[int(mod(a+1.,8.))],fract(u));}}\n'
+ func+=f'vec3 hdrHorizon{i}(float az){{vec3 v[8]=vec3[8]('+','.join(gl(v) for v in rgb)+');float u=fract(az)*8.-.5;float a=floor(u);return mix(v[int(mod(a,8.))],v[int(mod(a+1.,8.))],fract(u));}\n'
 func+='vec3 hdrHorizon(vec3 ray){float az=atan(ray.x,-ray.z)/(2.*3.14159265)+.5;return mix(hdrHorizon0(az),hdrHorizon1(az),VistaMode);}\n'
 t=s.index('void main(){\n  vec3 N=');s=s[:t]+func+s[t:]
 old='vec3 energy=albedo*(mix(vec3(.52,.73,1.),vec3(.44,.65,.93),VistaMode)*sky+mix(vec3(1.2,1.10,.96),vec3(1.40,1.26,1.09),VistaMode)*direct);'
@@ -36,6 +36,6 @@ assert old in s;s=s.replace(old,new)
 old='mix(vec3(.53,.68,.86),vec3(.39,.53,.73),VistaMode)+vec3(.13,.08,.025)*mie'
 assert old in s;s=s.replace(old,'hdrHorizon(ray)')
 old="uploadTexture(materials.glacierContext,15,G.CLAMP_TO_EDGE);"
-assert old in s;s=s.replace(old,old+"uploadTexture(materials.hdrSky,16,G.REPEAT);")
+assert old in s;s=s.replace(old,old+"uploadTexture(materials.hdrSky,16,G.REPEAT);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);")
 s=s.replace("su=uniforms(sky,['F','R','U','S','A','T','VistaMode'])","su=uniforms(sky,['F','R','U','S','A','T','VistaMode','HdrSky'])").replace('G.uniform1f(su.VistaMode,viewIndex===3?1:0);','G.uniform1i(su.HdrSky,16);G.uniform1f(su.VistaMode,viewIndex===3?1:0);')
 (root/'cp022-hdr-template.html').write_text(s)
