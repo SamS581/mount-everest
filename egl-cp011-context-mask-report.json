@@ -1,0 +1,54 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 1377847,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 73.89752603295103,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 75.8814518187589,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 0.0,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 4,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 67.84750525766484,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 5,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 70.0839207567699,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    }
+  ],
+  "scope": "Actual native diagnostic material mask output on exact selected geometry; intentionally false color, not physical render."
+}

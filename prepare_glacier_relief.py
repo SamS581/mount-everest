@@ -22,15 +22,15 @@ rng=np.random.default_rng(38042)
 def noise(x,y,sx,sy):
  z=rng.random((256,256));return map_coordinates(z,[y/sy+96,x/sx+96],order=1,mode='wrap')
 def sm(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
-fade=sm(0,4,np.minimum(np.minimum(cc-C0,C1-cc),np.minimum(rr-R0,R1-rr)))
+fade=sm(0,1.35,np.minimum(np.minimum(cc-C0,C1-cc),np.minimum(rr-R0,R1-rr)))
 anchor=sm(0,.38,np.hypot(cc-np.round(cc),rr-np.round(rr)))
-debris_hummock=1.7*noise(u,v,12,29)**2+.35*noise(u,v,7,14)
+debris_hummock=2.4*noise(u,v,12,29)**2+.55*noise(u,v,7,14)
 ice_ridge=(1-np.abs(2*noise(u+3*noise(u,v,24,37),v,10,26)-1))**2.5
-ice_fold=2.75*ice_ridge+.65*noise(u,v,16,18)-.45
+ice_fold=3.3*ice_ridge+.78*noise(u,v,16,18)-.45
 relief=fade*anchor*G*(Dc*debris_hummock+(1-Dc)*ice_fold)
 # Quantized art modification separate from original geographic source pack.
 height=src+relief;quant=np.round((height-m['height_offset'])/m['height_scale']).astype('<u2');height=quant*m['height_scale']+m['height_offset'];delta=height-src
-assert np.max(abs(delta[::sub,::sub]))<1e-7 and np.max(abs(delta[fade==0]))<1e-7 and np.max(abs(delta))<3.4
+assert np.max(abs(delta[::sub,::sub]))<1e-7 and np.max(abs(delta[fade==0]))<1e-7 and np.max(abs(delta))<4.3
 gy,gx=np.gradient(height,s/sub);norm=np.sqrt(1+gx*gx+gy*gy);nx=np.round(-gx/norm*127).astype(np.int8);nz=np.round(-gy/norm*127).astype(np.int8)
 # Local sculpted geometry contributes real directional heightfield cast shadow
 # on top of the broad source shadow estimate. Not physically measured.

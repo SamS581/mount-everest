@@ -1,0 +1,111 @@
+{
+  "scope": "Actual native EGL matched/translated physical scene; no calibrated camera reconstruction or photographic holdout. Historic reference and seasonal geography differ in date.",
+  "siblings": {
+    "view-1": {
+      "mean_abs_RGB": 4.6296296296296296e-06,
+      "changed_pixels": 5,
+      "changed_channel_values": 5,
+      "maximum": 1.0
+    },
+    "view-2": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-3": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-4": {
+      "mean_abs_RGB": 9.259259259259259e-07,
+      "changed_pixels": 1,
+      "changed_channel_values": 1,
+      "maximum": 1.0
+    },
+    "vista-view-1": {
+      "mean_abs_RGB": 5.097293510324484,
+      "changed_pixels": 164550,
+      "changed_channel_values": 435221,
+      "maximum": 91.0
+    },
+    "vista-view-2": {
+      "mean_abs_RGB": 5.0968783185840705,
+      "changed_pixels": 164538,
+      "changed_channel_values": 434832,
+      "maximum": 92.0
+    }
+  },
+  "moraine": {
+    "moraine-view-1": {
+      "mean_abs_RGB": 3.1183259259259257,
+      "changed_pixels": 60340,
+      "changed_channel_values": 167930,
+      "maximum": 110.0
+    },
+    "moraine-view-2": {
+      "mean_abs_RGB": 4.238050925925926,
+      "changed_pixels": 72322,
+      "changed_channel_values": 202961,
+      "maximum": 113.0
+    },
+    "moraine-view-3": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "moraine-view-4": {
+      "status": "additional actual turned scene; no same-pose CP010 reference"
+    },
+    "moraine-view-5": {
+      "status": "additional actual turned scene; no same-pose CP010 reference"
+    }
+  },
+  "raw_sha256": {
+    "CP011-prior-vista-view-1.png": "bce52ca11c10e64295d5af7bb89e388c9f94dbcabbdfd849761ae10c487ab167",
+    "CP011-candidate-vista-view-1.png": "c30e601372fd5e01d6f603efc6312ee5e94172a6ddf0d18198605e209b3d6841",
+    "CP011-prior-vista-view-2.png": "97878a171f9e5a3e857238fe751de967a471f940e4804c457683e855d666031b",
+    "CP011-candidate-vista-view-2.png": "862dcbc435113e7d396c34b60991946ef53339b9d28ba0988ab1f9fe4e59d8c4",
+    "CP011-candidate-moraine-view-1.png": "8c64e60649fafd4ae6e64fdd49dbbd2e6df188c7d9ce5370062b982b6c97ef4d",
+    "CP011-prior-moraine-view-1.png": "41e51125c96363ea1ad29c80893d0d87a4310c8a66a093b3eb4f6d3ee9f09fc9",
+    "CP011-diagnostic-mask-moraine-view-1.png": "447ee5b52814790b80445afad774f12941407e968cf7961c660ef6080ac9b787",
+    "CP011-candidate-moraine-view-2.png": "1c6dd3dc3b462f1a06208ef9712df9016419ea556839041a8da3492d680b96f6",
+    "CP011-prior-moraine-view-2.png": "ce3a52f2141501b9ed96b7cb34f712e392f13f117176013fcecfcdf28af2a91d",
+    "CP011-diagnostic-mask-moraine-view-2.png": "20c7f86b4a616460bdc57bfa5e317e50f4a673933d75b541c350005bbb4832ed",
+    "CP011-candidate-moraine-view-3.png": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+    "CP011-prior-moraine-view-3.png": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+    "CP011-candidate-moraine-view-4.png": "2b1d05b302df527cbeb333326181d161bd2419b0539e6fb8bba48e3f69ed7ac7",
+    "CP011-diagnostic-mask-moraine-view-4.png": "11502b8a60f537acba4e2fb642e8e361a4c66a3d5bb13cdb755b96ebfde4f54a",
+    "CP011-candidate-moraine-view-5.png": "110d04f7617a4dcb4103ee03314ac572a03d2a1f10e948ae6032c009a55ab75c",
+    "CP011-diagnostic-mask-moraine-view-5.png": "e271b3493ef3af2157826873e88baa99e277ed32b1cd7c4312b92c442da0f561"
+  },
+  "vista_approximate_photo_diagnostic": {
+    "region_y0_y1_x0_x1": [
+      430,
+      550,
+      180,
+      790
+    ],
+    "prior_MAE_RGB": 65.00389344262295,
+    "candidate_MAE_RGB": 49.051407103825134,
+    "prior_mean_RGB": [
+      164.8475956284153,
+      166.50689890710382,
+      168.948456284153
+    ],
+    "candidate_mean_RGB": [
+      143.4604918032787,
+      143.29849726775956,
+      144.14483606557377
+    ],
+    "reference_mean_RGB": [
+      111.61774590163934,
+      113.44852459016393,
+      110.48010928961749
+    ],
+    "limit": "Broad fixed lower image region of same reference used in CP006 approximate landmark composition. Uncalibrated pose, reference 2009 vs source historical data dates. Not independent accuracy or photoreal score."
+  }
+}

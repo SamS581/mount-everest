@@ -27,8 +27,9 @@ wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
 if vista:prefix="egl-cp011-vista-wide" if wide else "egl-cp011-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
-moraine="--moraine" in __import__("sys").argv
-if moraine:prefix="egl-cp011-moraine"
+context_mask="--context-mask" in __import__("sys").argv
+moraine="--moraine" in __import__("sys").argv or context_mask
+if moraine:prefix="egl-cp011-context-mask" if context_mask else "egl-cp011-moraine"
 if vista and west_ablation:prefix="egl-cp011-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
@@ -62,6 +63,8 @@ def shader(k,s):
     return sh
 def program(name):
     vs,fs=re.search(r'const '+name+r'=prog\(header\+`(.*?)`,header\+`(.*?)`\);',src,re.S).groups()
+    if context_mask and name=="terrain":
+        fs=fs.replace("color=vec4(clamp(rgb,0.,1.),1.);","color=vec4(GlacierMode>.5?vec3(historicDebris,historicGlacier*(1.-historicDebris),historicIce):clamp(rgb,0.,1.),1.);")
     p=createProgram();attachShader(p,shader(0x8B31,vs));attachShader(p,shader(0x8B30,fs));linkProgram(p)
     ok=I();getProgramiv(p,0x8B82,C.byref(ok))
     if not ok.value:
@@ -145,8 +148,8 @@ for j,view in enumerate(camera['moraine'] if moraine else camera['vista'] if vis
             drawEl(4,idx.size,0x1405,None)
         else:drawArr(4,0,3)
     finish();pix=np.empty((H,W,4),dtype=np.uint8);readPix(0,0,W,H,0x1908,0x1401,P(pix.ctypes.data));assert getError()==0
-    rgb=np.flipud(pix[:,:,:3]);assert np.std(rgb)>10
+    rgb=np.flipud(pix[:,:,:3]);assert context_mask or np.std(rgb)>10
     Image.fromarray(rgb).save(root/f'{prefix}-view-{j+1}.png')
     reports.append({'view':j+1,'cameraHeight_m':1.65,'width':W,'height':H,'stdRGB':float(np.std(rgb)),'glError':0,'horizontalTranslation_m':view.get('translated_m',0)})
-report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 and source-guided virtual CP006 scenic camera positions. Not browser interaction or hardware performance verification.'}
+report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':('Actual native diagnostic material mask output on exact selected geometry; intentionally false color, not physical render.' if context_mask else 'Native EGL GLES3 using byte-exact JS mesh, packed material textures and browser GLSL. Not browser interaction or hardware performance verification.')}
 (root/f'{prefix}-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

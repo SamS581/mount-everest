@@ -11,7 +11,7 @@ root=Path(__file__).parent;data=root/'data';cache=data/'satellite-cache';cache.m
 gdal.UseExceptions();gdal.SetConfigOption('GDAL_DISABLE_READDIR_ON_OPEN','EMPTY_DIR');gdal.SetConfigOption('CPL_VSIL_CURL_ALLOWED_EXTENSIONS','.tif');gdal.SetConfigOption('GDAL_HTTP_MAX_RETRY','2')
 m=json.loads((data/'satellite-acquisition.json').read_text())['grid']['bounds']
 x0,y0,x1,y1=m;mercstep=(x1-x0)/1024;D=json.loads((data/'lod-report.json').read_text())
-step=D['step_m'];R0,R1,C0,C1=480,530,288,308
+step=D['step_m'];R0,R1,C0,C1=480,530,287,308
 pad=8;sub=8
 def ll(c,r):
  x=x0+(c+.5)*mercstep;y=y1-(r+.5)*mercstep
