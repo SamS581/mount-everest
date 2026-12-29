@@ -23,9 +23,11 @@ insert='''    if name=="terrain" and lake:
     vec2 wave=vec2(.55*sin(p.x*2.8+p.z*.91)+.28*sin(p.z*5.1-p.x*1.4),.42*sin(p.z*3.7+p.x*.43)+.31*sin(p.x*4.2-p.z*1.1));
     vec3 n=normalize(vec3(wave.x*.035,1.,wave.y*.035));
     float fresnel=.0204+.9796*pow(1.-clamp(dot(view,n),0.,1.),5.);
-    vec2 uv=clamp(gl_FragCoord.xy/LakeSize+wave*.002,vec2(.001),vec2(.999));
-    vec3 reflected=texture(ContactTex,uv).rgb;
-    vec3 body=vec3(.27,.50,.39);
+    vec2 uv=clamp(gl_FragCoord.xy/LakeSize+wave*.0015,vec2(.001),vec2(.999));
+    vec3 reflected=texture(ContactTex,uv).rgb*.40;
+    vec2 px=1./LakeSize;
+    reflected+=.15*(texture(ContactTex,uv+vec2(px.x,0.)).rgb+texture(ContactTex,uv-vec2(px.x,0.)).rgb+texture(ContactTex,uv+vec2(0.,px.y)).rgb+texture(ContactTex,uv-vec2(0.,px.y)).rgb);
+    vec3 body=vec3(.35,.59,.47);
     // Approximate turbid glacial color guided by the two satellite dates;
     // not an inferred depth or water chemistry. Low rough sun sparkle.
     vec3 h=normalize(view+S);float spec=pow(max(dot(n,h),0.),120.)*.19;
@@ -66,13 +68,13 @@ for j,view in enumerate(lakeInfo['views']):
                 drawEl(4,lakeInfo['terrain_index_count'] if lake else idx.size,0x1405,None)
             else:drawArr(4,0,3)
         if not reflection and lake:
-            activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value);use(terrain);drawEl(4,lakeInfo['water_index_count'],0x1405,P(lakeInfo['terrain_index_count']*4))
+            activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value);use(terrain);enable(0x8037);g('PolygonOffset',None,[F,F])(-1.,-2.);drawEl(4,lakeInfo['water_index_count'],0x1405,P(lakeInfo['terrain_index_count']*4));disable(0x8037)
         finish();pix=np.empty((H,W,4),dtype=np.uint8);readPix(0,0,W,H,0x1908,0x1401,P(pix.ctypes.data));assert getError()==0
         return pix
     if lake:
         reflection=pass_scene(True);activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value);texImage(0x0DE1,0,0x8058,W,H,0,0x1908,0x1401,P(reflection.ctypes.data))
-        Image.fromarray(np.flipud(reflection[:,:,:3])).save(root/f'egl-cp021-reflection-{j+1}.png')
-    pix=pass_scene(False);rgb=np.flipud(pix[:,:,:3]);prefix='egl-cp021-lake' if lake else 'egl-cp021-baseline';Image.fromarray(rgb).save(root/f'{prefix}-{j+1}.png');reports.append({'frame':j+1,'translation_m':view['translated_m'],'eye_height_on_candidate_m':1.65,'reflection_pass':lake,'gl_error':0});print(reports[-1],flush=True)
+        Image.fromarray(np.flipud(reflection[:,:,:3])).save(root/f'egl-cp021-west-reflection-{j+1}.png')
+    pix=pass_scene(False);rgb=np.flipud(pix[:,:,:3]);prefix='egl-cp021-west-lake' if lake else 'egl-cp021-west-baseline';Image.fromarray(rgb).save(root/f'{prefix}-{j+1}.png');reports.append({'frame':j+1,'translation_m':view['translated_m'],'eye_height_on_candidate_m':1.65,'reflection_pass':lake,'gl_error':0});print(reports[-1],flush=True)
 (root/f'{prefix}-report.json').write_text(json.dumps({'renderer':getstr(0x1F01).decode(),'frames':reports,'scope':'Actual native EGL; no browser runtime verified. Dated visual interpretation only.'},indent=2)+'\\n')
 '''
 exec(compile(src,'<CP021 native EGL>', 'exec'),{'__file__':str(p/'render_egl.py')})

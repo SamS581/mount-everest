@@ -1,0 +1,27 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "frames": [
+    {
+      "frame": 1,
+      "translation_m": 0.0,
+      "eye_height_on_candidate_m": 1.65,
+      "reflection_pass": false,
+      "gl_error": 0
+    },
+    {
+      "frame": 2,
+      "translation_m": 2.0,
+      "eye_height_on_candidate_m": 1.65,
+      "reflection_pass": false,
+      "gl_error": 0
+    },
+    {
+      "frame": 3,
+      "translation_m": 2.0,
+      "eye_height_on_candidate_m": 1.65,
+      "reflection_pass": false,
+      "gl_error": 0
+    }
+  ],
+  "scope": "Actual native EGL; no browser runtime verified. Dated visual interpretation only."
+}

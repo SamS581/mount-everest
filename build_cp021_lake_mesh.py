@@ -99,12 +99,12 @@ cent=np.array([(220+(np.where(mask)[1].mean()+x0+.5)*.3-o)*s,(410+(np.where(mask
 views=[]
 for dx in [0.,2.,-2.]:
  # southern/eastern shoreline, look across the source-supported water.
- pos=cent+np.array([143.+dx,151.]); C=pos[0]/s+o;R=pos[1]/s+o
+ pos=np.array([-8778.359,-329.0303+dx]); C=pos[0]/s+o;R=pos[1]/s+o
  # exact interpolation on interior fine mesh
  u=(C-c0)*sub;j=(R-r0)*sub;i=int(u);k=int(j);a=u-i;b=j-k
  ys=z[k:k+2,i:i+2];ground=float((1-a-b)*ys[0,0]+a*ys[0,1]+b*ys[1,0] if a+b<=1 else (a+b-1)*ys[1,1]+(1-b)*ys[0,1]+(1-a)*ys[1,0])
  yaw=math.atan2(cent[0]-pos[0],-(cent[1]-pos[1]))
- views.append({'x':pos[0],'z':pos[1],'eye':ground+1.65,'yaw':yaw,'pitch':-.10,'vfov':52,'translated_m':abs(dx),'source_virtual_only':True})
+ views.append({'x':pos[0],'z':pos[1],'eye':ground+1.65,'yaw':yaw,'pitch':.16,'vfov':65,'translated_m':abs(dx),'source_virtual_only':True})
 allv.astype('<f4').tofile(p/'lake-vb.bin');out.astype('<u4').tofile(p/'lake-idx.bin');allc.tofile(p/'lake-color.bin')
 area=float(np.sum(abs(np.cross(allv[wf[:,1],:][:,[0,2]]-allv[wf[:,0],:][:,[0,2]],allv[wf[:,2],:][:,[0,2]]-allv[wf[:,0],:][:,[0,2]]))*.5))
 report={'source_footprint_area_m2':q['approx_area_m2'],'modeled_water_area_m2':area,'estimated_water_surface_m':level+5000,'coarse_shore_m_percentiles':(np.percentile(shore,[0,10,50,90,100])+5000).tolist(),'max_inferred_elevation_change_m':float(np.abs(z-old).max()),'matched_boundary_edges':len(boundary(nf)),'removed_terrain_triangles':int(removed.sum()),'replacement_terrain_triangles':len(nf),'water_triangles':len(wf),'terrain_index_count':outf.size,'water_index_count':wf.size,'new_vertices':len(newv)+len(water),'views':views,'scope':'Dated optional visual interpretation only; bounded inferred basin, no surveyed bathymetry or actual access.'}

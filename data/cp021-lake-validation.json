@@ -1,0 +1,15 @@
+{
+  "original_vertices_byte_exact": true,
+  "retained_indices_byte_exact": true,
+  "replacement_projected_area_m2": 491978.625,
+  "expected_area_m2": 491978.72230698663,
+  "consistent_winding": true,
+  "raster_iou_training_footprint": 0.9987623762376238,
+  "camera_height_above_modeled_mesh_m": [
+    1.6498336856171818,
+    1.649834059125169,
+    1.6498500987174793
+  ],
+  "unchanged_selected_portable_sha256": "a48e13428cf55b46776655e452b90413c965c607e9a5acbdc3b708447f2012fb",
+  "unchanged_historical_portable_sha256": "7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e"
+}
