@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Actual EGL optional dated lake proof. Uses exact CP019 shader/mesh and
+source-associated geometry; reflected terrain is actually rendered from a
+mirrored scene camera, not background paint. No browser verification."""
+from pathlib import Path
+import sys
+p=Path(__file__).parent
+src=(p/'render_egl.py').read_text()
+src=src.replace("vb=np.fromfile(root/'mesh-vb.bin'","lake='--baseline' not in __import__('sys').argv\nlakeInfo=json.loads((root/'data/cp021-lake-mesh-report.json').read_text())\nvb=np.fromfile(root/('lake-vb.bin' if lake else 'mesh-vb.bin')")
+src=src.replace("idx=np.fromfile(root/'mesh-idx.bin'","idx=np.fromfile(root/('lake-idx.bin' if lake else 'mesh-idx.bin')")
+src=src.replace("scanColor=np.fromfile(root/'scan-color.bin'","scanColor=np.fromfile(root/('lake-color.bin' if lake else 'scan-color.bin')")
+src=src.replace("sky,terrain=program('sky'),program('terrain')","sky,terrain=program('sky'),program('terrain')")
+# Branch shader is used only in optional scenery test; siblings remain pinned.
+marker='    if context_mask and name=="terrain":'
+insert='''    if name=="terrain" and lake:
+        fs=fs.replace("uniform float SourceStrength", "uniform float ReflectPass,LakeLevel;uniform vec2 LakeSize;uniform float SourceStrength")
+        fs=fs.replace("void main(){\\n  vec3 N=", """void main(){
+  if(ReflectPass>.5&&p.y<LakeLevel+.02)discard;
+  if(kind>2.5){
+    vec3 view=normalize(E-p);
+    // Irregular, world-fixed low-amplitude ripple slope. The reflected
+    // color is a real second scene pass, not a painted mountain silhouette.
+    vec2 wave=vec2(.55*sin(p.x*2.8+p.z*.91)+.28*sin(p.z*5.1-p.x*1.4),.42*sin(p.z*3.7+p.x*.43)+.31*sin(p.x*4.2-p.z*1.1));
+    vec3 n=normalize(vec3(wave.x*.035,1.,wave.y*.035));
+    float fresnel=.0204+.9796*pow(1.-clamp(dot(view,n),0.,1.),5.);
+    vec2 uv=clamp(gl_FragCoord.xy/LakeSize+wave*.002,vec2(.001),vec2(.999));
+    vec3 reflected=texture(ContactTex,uv).rgb;
+    vec3 body=vec3(.27,.50,.39);
+    // Approximate turbid glacial color guided by the two satellite dates;
+    // not an inferred depth or water chemistry. Low rough sun sparkle.
+    vec3 h=normalize(view+S);float spec=pow(max(dot(n,h),0.),120.)*.19;
+    vec3 rgb=mix(body,reflected,clamp(fresnel,.02,.97))+vec3(1.,.94,.79)*spec;
+    color=vec4(clamp(rgb,0.,1.),1.);return;
+  }
+  vec3 N=""")
+'''
+assert marker in src;src=src.replace(marker,insert+marker)
+start=src.index('tx,tz=camera[\'target\']');src=src[:start]+'''
+tx,tz=camera['target']
+reports=[];shadowTex=tex.value
+if lake:
+    reflectionTex=U();genTex(1,C.byref(reflectionTex));activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value)
+    for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
+level=lakeInfo['estimated_water_surface_m']-5000.
+for j,view in enumerate(lakeInfo['views']):
+    px,pz,eye=view['x'],view['z'],view['eye'];yaw=view['yaw'];pitch=view['pitch']
+    forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
+    def pass_scene(reflection):
+        viewport(0,0,W,H);clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
+        vflip=np.array([1,-1,1]);f=forward*vflip if reflection else forward;u=up*vflip if reflection else up;e=(px,2*level-eye,pz) if reflection else (px,eye,pz)
+        activeTex(0x84C2);bindTex(0x0DE1,shadowTex)
+        for program_,env in [(sky,False),(terrain,True)]:
+            use(program_)
+            if env:enable(0x0B71)
+            else:disable(0x0B71)
+            for name,vec in {'F':f,'R':right,'U':u,'S':sun,'E':e}.items():
+                loc=getuni(program_,name.encode())
+                if loc>=0:u3(loc,*vec)
+            u1(getuni(program_,b'VistaMode'),0);u1(getuni(program_,b'GlacierMode'),1);u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*view['vfov']/360))
+            if env:
+                for unit,name in enumerate(('SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','WestMask','WestTint','WestShadow','GritColor','GritNormal','GritAux','GlacierContext')):uInt(getuni(program_,name.encode()),unit)
+                u1(getuni(program_,b'CliffMedian'),cliff['median_luminance']);u1(getuni(program_,b'MountainStrength'),1);u1(getuni(program_,b'SourceStrength'),1)
+                for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
+                u1(getuni(program_,b'PatchRadius'),camera['patchRadius']);u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])
+                if lake:u1(getuni(program_,b'ReflectPass'),float(reflection));u1(getuni(program_,b'LakeLevel'),level);u2(getuni(program_,b'LakeSize'),W,H)
+                drawEl(4,lakeInfo['terrain_index_count'] if lake else idx.size,0x1405,None)
+            else:drawArr(4,0,3)
+        if not reflection and lake:
+            activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value);use(terrain);drawEl(4,lakeInfo['water_index_count'],0x1405,P(lakeInfo['terrain_index_count']*4))
+        finish();pix=np.empty((H,W,4),dtype=np.uint8);readPix(0,0,W,H,0x1908,0x1401,P(pix.ctypes.data));assert getError()==0
+        return pix
+    if lake:
+        reflection=pass_scene(True);activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value);texImage(0x0DE1,0,0x8058,W,H,0,0x1908,0x1401,P(reflection.ctypes.data))
+        Image.fromarray(np.flipud(reflection[:,:,:3])).save(root/f'egl-cp021-reflection-{j+1}.png')
+    pix=pass_scene(False);rgb=np.flipud(pix[:,:,:3]);prefix='egl-cp021-lake' if lake else 'egl-cp021-baseline';Image.fromarray(rgb).save(root/f'{prefix}-{j+1}.png');reports.append({'frame':j+1,'translation_m':view['translated_m'],'eye_height_on_candidate_m':1.65,'reflection_pass':lake,'gl_error':0});print(reports[-1],flush=True)
+(root/f'{prefix}-report.json').write_text(json.dumps({'renderer':getstr(0x1F01).decode(),'frames':reports,'scope':'Actual native EGL; no browser runtime verified. Dated visual interpretation only.'},indent=2)+'\\n')
+'''
+exec(compile(src,'<CP021 native EGL>', 'exec'),{'__file__':str(p/'render_egl.py')})
