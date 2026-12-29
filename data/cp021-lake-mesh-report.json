@@ -1,0 +1,53 @@
+{
+  "source_footprint_area_m2": 82816.41825500941,
+  "modeled_water_area_m2": 81486.9921875,
+  "estimated_water_surface_m": 5309.8,
+  "coarse_shore_m_percentiles": [
+    5296.3,
+    5300.8,
+    5309.8,
+    5316.825,
+    5321.1
+  ],
+  "max_inferred_elevation_change_m": 16.700000000000102,
+  "matched_boundary_edges": 84,
+  "removed_terrain_triangles": 864,
+  "replacement_terrain_triangles": 54708,
+  "water_triangles": 9966,
+  "terrain_index_count": 5911566,
+  "water_index_count": 29898,
+  "new_vertices": 56499,
+  "views": [
+    {
+      "x": -8778.359,
+      "z": -329.0303,
+      "eye": 316.3557267359461,
+      "yaw": 1.6405298211365305,
+      "pitch": 0.16,
+      "vfov": 65,
+      "translated_m": 0.0,
+      "source_virtual_only": true
+    },
+    {
+      "x": -8778.359,
+      "z": -327.0303,
+      "eye": 316.4342940939577,
+      "yaw": 1.6268089064955276,
+      "pitch": 0.16,
+      "vfov": 65,
+      "translated_m": 2.0,
+      "source_virtual_only": true
+    },
+    {
+      "x": -8778.359,
+      "z": -331.0303,
+      "eye": 316.25783980936114,
+      "yaw": 1.6542244885443078,
+      "pitch": 0.16,
+      "vfov": 65,
+      "translated_m": 2.0,
+      "source_virtual_only": true
+    }
+  ],
+  "scope": "Dated optional visual interpretation only; bounded inferred basin, no surveyed bathymetry or actual access."
+}
