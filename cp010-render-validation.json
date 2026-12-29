@@ -1,0 +1,80 @@
+{
+  "scope": "Actual fixed-camera native GLES3 previous/new framebuffer comparison, not photographic holdout. Physical eye 1.65m; +2m view follows local surface and absolute camera height may differ slightly. No browser or hardware verification.",
+  "siblings": {
+    "view-1": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-2": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-3": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "view-4": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "vista-view-1": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    },
+    "vista-view-2": {
+      "mean_abs_RGB": 0.0,
+      "changed_pixels": 0,
+      "changed_channel_values": 0,
+      "maximum": 0.0
+    }
+  },
+  "moraine": {
+    "moraine-view-1": {
+      "mean_abs_RGB": 10.810798148148148,
+      "changed_pixels": 239626,
+      "changed_channel_values": 641695,
+      "maximum": 148.0
+    },
+    "moraine-view-2": {
+      "mean_abs_RGB": 9.736200925925926,
+      "changed_pixels": 252030,
+      "changed_channel_values": 668441,
+      "maximum": 193.0
+    },
+    "moraine-view-3": {
+      "mean_abs_RGB": 32.134347222222225,
+      "changed_pixels": 359871,
+      "changed_channel_values": 1069201,
+      "maximum": 153.0
+    }
+  },
+  "raw_sha256": {
+    "CP010-prior-moraine-view-1.png": "52f1dc01f6d9072e86de102774110ef22b9ef64fa4e8f24107009278f44c3897",
+    "CP010-candidate-moraine-view-1.png": "41e51125c96363ea1ad29c80893d0d87a4310c8a66a093b3eb4f6d3ee9f09fc9",
+    "CP010-prior-moraine-view-2.png": "90b567ee6c71c5eb09b1ebaf0931c8070b69d486a928980b886b0b69c14793ad",
+    "CP010-candidate-moraine-view-2.png": "ce3a52f2141501b9ed96b7cb34f712e392f13f117176013fcecfcdf28af2a91d",
+    "CP010-prior-moraine-view-3.png": "d9ea9b645e316bd77236f208b5ce11a28a80c36d6fda30282f611ee9ac920f9f",
+    "CP010-candidate-moraine-view-3.png": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833"
+  },
+  "downward_grit_pixel_detail": {
+    "prior_vertical_horizontal": [
+      6.039391577452152,
+      6.457216487070571
+    ],
+    "candidate_vertical_horizontal": [
+      14.82855265550239,
+      15.677570018630302
+    ],
+    "limit": "Mean neighboring luminance differences in one fixed nearfield crop. Material contrast/detail diagnostic, not accuracy or photorealism score."
+  }
+}

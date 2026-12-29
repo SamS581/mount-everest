@@ -215,21 +215,65 @@ function buildTerrainLOD(D){
  fine.contains=(x,z)=>x>=fine.x0&&z>=fine.z0&&x<=fine.x0+(fineN-1)*fineStep&&z<=fine.z0+(fineN-1)*fineStep;
  micro.coarseSample=coarseSample;micro.sample=(x,z)=>fine.contains(x,z)?fine.sample(x,z):coarseSample(x,z);
  micro.fine=fine;
+ // Second nested nearfield patch uses a real generic CC0 displacement scan,
+ // at the documented 1.5m map width. Absolute relief scale is inferred.
+ const gm=patches[3],glo=48,ghi=80,gref=8,gN=(ghi-glo)*gref+1,gStep=ds/gref;
+ const gh=D.gritHeight,raw=Uint8Array.from(atob(gh.b64),c=>c.charCodeAt(0));
+ if(raw.length!==gh.width*gh.height||gh.width!==256||gh.height!==256)throw Error('Grit displacement asset shape');
+ const gf={r0:glo,r1:ghi,c0:glo,c1:ghi,N:gN,step:gStep,refine:gref,ids:new Int32Array(gN*gN),height:new Float32Array(gN*gN),x0:gm.cx+(glo-sub)*ds,z0:gm.cz+(glo-sub)*ds};
+ const gc=gm.sample;
+ function tiledHeight(u,v){
+    const W=gh.width,fu=(u-Math.floor(u))*W-.5,fv=(v-Math.floor(v))*W-.5,i=Math.floor(fu),j=Math.floor(fv),a=fu-i,b=fv-j;
+    const at=(x,y)=>raw[((y%W+W)%W)*W+((x%W+W)%W)]/255;
+    return mix(mix(at(i,j),at(i+1,j),a),mix(at(i,j+1),at(i+1,j+1),a),b);
+ }
+ function gFade(x,z){return sm(0,.85,Math.min(x-gf.x0,z-gf.z0,gf.x0+(gN-1)*gStep-x,gf.z0+(gN-1)*gStep-z))}
+ function gritRelief(x,z){
+    let u=x/1.5,v=z/1.5,baseHeight=tiledHeight(u,v),rot=tiledHeight(u*.8+v*.6+.37,-u*.6+v*.8+.23);
+    // Nonperiodic cross-fade in world meters; keep exact source center.
+    let blend=sm(.25,.75,noise(x*.237+4,z*.211-6)),anchor=sm(0,.36,Math.hypot(x-gm.cx,z-gm.cz));
+    return gFade(x,z)*anchor*gh.amplitude_m*mix(baseHeight,rot,blend);
+ }
+ function gH(x,z){return gc(x,z)+gritRelief(x,z)}
+ function gKind(x,z){
+   let u=clamp((x-(gm.c0-origin)*s)/ds,0,L-1),v=clamp((z-(gm.r0-origin)*s)/ds,0,L-1),i=Math.min(Math.floor(u),L-2),j=Math.min(Math.floor(v),L-2),f=u-i,g=v-j,k=j*L+i;
+   const a=vertices[gm.ids[k]*8+7],b=vertices[gm.ids[k+1]*8+7],c=vertices[gm.ids[k+L]*8+7],d=vertices[gm.ids[k+L+1]*8+7];
+   return f+g<=1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g)
+ }
+ for(let r=0;r<gN;r++)for(let c=0;c<gN;c++){
+   let j=r*gN+c,x=gf.x0+c*gStep,z=gf.z0+r*gStep,h=gH(x,z),gx=(gH(x+gStep*.5,z)-gH(x-gStep*.5,z))/gStep,gz=(gH(x,z+gStep*.5)-gH(x,z-gStep*.5))/gStep,nn=nrm(-gx,1,-gz);
+   if(r%gref===0&&c%gref===0){
+     let id=gm.ids[(glo+r/gref)*L+glo+c/gref];gf.ids[j]=id;
+     let border=r===0||c===0||r===gN-1||c===gN-1,center=r===128&&c===128;
+     if(!border&&!center){vertices[id*8+1]=h;vertices[id*8+3]=nn[0];vertices[id*8+4]=nn[1];vertices[id*8+5]=nn[2]}
+     gf.height[j]=vertices[id*8+1];
+   }else{gf.height[j]=h;gf.ids[j]=vadd(x,h,z,nn,shAt(x,z),gKind(x,z))}
+ }
+ gf.at=(r,c)=>gf.ids[Math.round((r-glo)*gref)*gN+Math.round((c-glo)*gref)];
+ gf.contains=(x,z)=>x>=gf.x0&&z>=gf.z0&&x<=gf.x0+(gN-1)*gStep&&z<=gf.z0+(gN-1)*gStep;
+ gf.sample=(x,z)=>{
+    let u=clamp((x-gf.x0)/gStep,0,gN-1),v=clamp((z-gf.z0)/gStep,0,gN-1),i=Math.min(Math.floor(u),gN-2),j=Math.min(Math.floor(v),gN-2),f=u-i,g=v-j,k=j*gN+i;
+    let a=gf.height[k],b=gf.height[k+1],c=gf.height[k+gN],d=gf.height[k+gN+1];
+    return f+g<=1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
+ };
+ gm.coarseSample=gc;gm.sample=(x,z)=>gf.contains(x,z)?gf.sample(x,z):gc(x,z);gm.fine=gf;
  for(let p of patches)for(let r=0;r<L-1;r++)for(let c=0;c<L-1;c++){
    let i=r*L+c;
-   if(p!==micro){tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1]);continue}
-   if(r>=loFine&&r<hiFine&&c>=loFine&&c<hiFine)continue;
+   if(p!==micro&&p!==gm){tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1]);continue}
+   let tile=p===gm?gf:fine,lo=p===gm?glo:loFine,hi=p===gm?ghi:hiFine,rf=p===gm?gref:refine,cs=p===gm?gc:coarseSample,delta=p===gm?gStep:fineStep;
+   if(r>=lo&&r<hi&&c>=lo&&c<hi)continue;
    let pts=[[r,c],[r+1,c],[r+1,c+1],[r,c+1]],poly=[],split=false;
    for(let j=0;j<4;j++){
      let a=pts[j],b=pts[(j+1)%4];poly.push(p.ids[a[0]*L+a[1]]);
-     if(a.every(q=>q>=loFine&&q<=hiFine)&&b.every(q=>q>=loFine&&q<=hiFine)){
-       split=true;for(let k=1;k<refine;k++)poly.push(fine.at(a[0]+(b[0]-a[0])*k/refine,a[1]+(b[1]-a[1])*k/refine));
+     if(a.every(q=>q>=lo&&q<=hi)&&b.every(q=>q>=lo&&q<=hi)){
+       split=true;for(let k=1;k<rf;k++)poly.push(tile.at(a[0]+(b[0]-a[0])*k/rf,a[1]+(b[1]-a[1])*k/rf));
      }
    }
-   if(split){let x=p.cx+(c+.5-sub)*ds,z=p.cz+(r+.5-sub)*ds,y=coarseSample(x,z),gx=(coarseSample(x+fineStep,z)-coarseSample(x-fineStep,z))/(2*fineStep),gz=(coarseSample(x,z+fineStep)-coarseSample(x,z-fineStep))/(2*fineStep);let o=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length])}
+   if(split){let x=p.cx+(c+.5-sub)*ds,z=p.cz+(r+.5-sub)*ds,y=cs(x,z),gx=(cs(x+delta,z)-cs(x-delta,z))/(2*delta),gz=(cs(x,z+delta)-cs(x,z-delta))/(2*delta);let o=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z),p===gm?gKind(x,z):0);for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length])}
    else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2])}
  }
  for(let r=0;r<fineN-1;r++)for(let c=0;c<fineN-1;c++){let i=r*fineN+c;tr(fine.ids[i],fine.ids[i+fineN],fine.ids[i+1]);tr(fine.ids[i+1],fine.ids[i+fineN],fine.ids[i+fineN+1])}
+ for(let r=0;r<gN-1;r++)for(let c=0;c<gN-1;c++){let i=r*gN+c;tr(gf.ids[i],gf.ids[i+gN],gf.ids[i+1]);tr(gf.ids[i+1],gf.ids[i+gN],gf.ids[i+gN+1])}
  for(const mp of sourcePatches){let mw=mp.width,mh=mp.heightCount;for(let r=0;r<mh-1;r++)for(let c=0;c<mw-1;c++){let i=r*mw+c;tr(mp.ids[i],mp.ids[i+mw],mp.ids[i+1]);tr(mp.ids[i+1],mp.ids[i+mw],mp.ids[i+mw+1])}}
  // Extend the original native source into a small western sector. It
  // shares the old native east edge exactly and reuses all retained coarse
@@ -359,7 +403,7 @@ function buildTerrainLOD(D){
   }
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
- const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):sample(x,z);
+ const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):sample(x,z);
  return {...base,vb,idx,western,mountain:mt,nuptse,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};
