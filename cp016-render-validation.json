@@ -1,0 +1,65 @@
+{
+  "frames": [
+    {
+      "mode": "current",
+      "frame": 1,
+      "sha256": "5511de34c7d03446d202fe65f637e1ddbba59d59bc0170dd9cd5a4cea021d748"
+    },
+    {
+      "mode": "current",
+      "frame": 2,
+      "sha256": "74263396daf595e04a2190f6d93031fab44ff20e344b3fad7b23cf1e64c3c63c"
+    },
+    {
+      "mode": "current",
+      "frame": 3,
+      "sha256": "0a5ddc517df3526326ef4c88af8b8153acfbac7cae1f87cbb8ead53a0a4f129f"
+    },
+    {
+      "mode": "current",
+      "frame": 4,
+      "sha256": "809f0e15fbfef0a3f0cd975b76514c930ca50250a6de6ecbbff4db1f993a1c87"
+    },
+    {
+      "mode": "decimated",
+      "frame": 1,
+      "sha256": "c9588d649ae862086b31a8a5e6bf0b0391aea1f580680f17d047a3c112a4c460"
+    },
+    {
+      "mode": "decimated",
+      "frame": 2,
+      "sha256": "c9d08b236e48e1ac2625e7d2901c414f038ccf67fdbc8243b96fa1e35cf843b9"
+    },
+    {
+      "mode": "decimated",
+      "frame": 3,
+      "sha256": "a4328337a335b54f06e3ff0c980a18b64413daab0fa594f0ddde0d39dad5291e"
+    },
+    {
+      "mode": "decimated",
+      "frame": 4,
+      "sha256": "4eee2e31ced94e94cfade2f909549ccd1d9111b737b3805437f2f0507be103dd"
+    },
+    {
+      "mode": "fine",
+      "frame": 1,
+      "sha256": "3c3933969ce9246883790b9d4e23452cd9b23a0e1f19f01cb69e49801a1ee5ae"
+    },
+    {
+      "mode": "fine",
+      "frame": 2,
+      "sha256": "23cb62efe5e63988fcd8c79b18fcb77ca6775e48bf84f48160346508211e468f"
+    },
+    {
+      "mode": "fine",
+      "frame": 3,
+      "sha256": "6b00b97b96cf2486fb95c01ebf148a9076e00ed3004379fc60c9589ac013faf7"
+    },
+    {
+      "mode": "fine",
+      "frame": 4,
+      "sha256": "82bba4b3aeb168012ad92c28cf1dcc99f08ba7950d174bb3e8f3fccacc566ae3"
+    }
+  ],
+  "limits": "Current proxy and historic decimated/fine use same geographic position and direction, each surface-relative 1.65m camera. Historic decimated and fine share exact fixed anchor. Generic inferred material; not independent real world camera matching or source date lighting. Native EGL only."
+}

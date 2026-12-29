@@ -1,0 +1,12 @@
+{
+  "mode": "current",
+  "vertex_count": 80201,
+  "triangles": 159380,
+  "shared_boundary_edges": 496,
+  "shared_boundary_edges_correct": 496,
+  "outer_fan_cells": 124,
+  "mesh_spacing_m": 33.74669813433422,
+  "geometry_sha256": "57da6712eb205bffce894688065ef3a14f2eb58729838d2b7bd9bf37218a02ec",
+  "camera_height_m": 1.65,
+  "scope": "Separate historical visual proof only. Mixed dated source, no actual accessible site or route."
+}
