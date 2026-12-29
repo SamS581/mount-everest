@@ -1,0 +1,217 @@
+{
+  "license": "CC BY 4.0",
+  "credit": "This dataset is produced by Google",
+  "doi": "https://doi.org/10.31223/X55N75",
+  "version": "GEM-15 v1.1.0",
+  "official_catalog": "https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1",
+  "native_horizontal_m": 15,
+  "vertical_datum": "EGM2008 EPSG:3855 orthometric",
+  "requested_native_crop_utm45n": [
+    489600,
+    3091900,
+    494200,
+    3096000
+  ],
+  "items": [
+    {
+      "item": "gem-15_w86s27",
+      "source_href": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/p20_p80/w86s27/dsm/zall/mosaic.tif",
+      "source_metadata": {
+        "href": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/p20_p80/w86s27/dsm/zall/mosaic.tif",
+        "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+        "title": "Digital Surface Model (DSM)",
+        "description": "GEM-15 surface elevation at 15 m, aggregated from native 0.5 m surface elevation: primary DSM, 5th/50th/95th percentiles and standard deviation of native cells within each 15 m pixel.",
+        "roles": [
+          "data"
+        ],
+        "proj:epsg": 32645,
+        "proj:shape": [
+          8192,
+          8192
+        ],
+        "proj:transform": [
+          15.0,
+          0.0,
+          399360.0,
+          0.0,
+          -15.0,
+          3102720.0
+        ],
+        "proj:bbox": [
+          399360.0,
+          2979840.0,
+          522240.0,
+          3102720.0
+        ],
+        "raster:bands": [
+          {
+            "name": "dsm",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "Surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_percentile_5",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "5th percentile of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_percentile_50",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "50th percentile of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_percentile_95",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "95th percentile of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_std",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "Standard deviation of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          }
+        ],
+        "alternate": {
+          "gs": {
+            "title": "Google Cloud Storage URI",
+            "href": "gs://climate-and-sustainability/gem-15_v1.1.0/p20_p80/w86s27/dsm/zall/mosaic.tif"
+          }
+        },
+        "file:size": 1003846021,
+        "created": "2025-01-01T00:00:00Z"
+      },
+      "native_src_window": [
+        6016,
+        448,
+        307,
+        274
+      ],
+      "local_path": "data/gem-cache/gem-15_w86s27-cp023-dsm.tif",
+      "sha256": "e7e96d8ff30c988cc60afde947749b074fd4ce3e090109a4f25b5bdcc4fa510a",
+      "bytes": 691604,
+      "valid_DSM_pixels": 44247,
+      "native_geotransform": [
+        489600.0,
+        15.0,
+        0.0,
+        3096000.0,
+        0.0,
+        -15.0
+      ]
+    },
+    {
+      "item": "gem-15_w86s28",
+      "source_href": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/p20_p80/w86s28/dsm/zall/mosaic.tif",
+      "source_metadata": {
+        "href": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/p20_p80/w86s28/dsm/zall/mosaic.tif",
+        "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+        "title": "Digital Surface Model (DSM)",
+        "description": "GEM-15 surface elevation at 15 m, aggregated from native 0.5 m surface elevation: primary DSM, 5th/50th/95th percentiles and standard deviation of native cells within each 15 m pixel.",
+        "roles": [
+          "data"
+        ],
+        "proj:epsg": 32645,
+        "proj:shape": [
+          8192,
+          8192
+        ],
+        "proj:transform": [
+          15.0,
+          0.0,
+          399360.0,
+          0.0,
+          -15.0,
+          3210240.0
+        ],
+        "proj:bbox": [
+          399360.0,
+          3087360.0,
+          522240.0,
+          3210240.0
+        ],
+        "raster:bands": [
+          {
+            "name": "dsm",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "Surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_percentile_5",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "5th percentile of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_percentile_50",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "50th percentile of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_percentile_95",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "95th percentile of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          },
+          {
+            "name": "dsm_std",
+            "data_type": "float32",
+            "spatial_resolution": 15.0,
+            "description": "Standard deviation of native surface elevation.",
+            "nodata": "nan",
+            "unit": "m"
+          }
+        ],
+        "alternate": {
+          "gs": {
+            "title": "Google Cloud Storage URI",
+            "href": "gs://climate-and-sustainability/gem-15_v1.1.0/p20_p80/w86s28/dsm/zall/mosaic.tif"
+          }
+        },
+        "file:size": 932836143,
+        "created": "2025-01-01T00:00:00Z"
+      },
+      "native_src_window": [
+        6016,
+        7616,
+        307,
+        274
+      ],
+      "local_path": "data/gem-cache/gem-15_w86s28-cp023-dsm.tif",
+      "sha256": "c6c0a6ea85410bb5135cb09af85fffd0faabf12fc91b2f8a7eebb9091826293e",
+      "bytes": 7197,
+      "valid_DSM_pixels": 0,
+      "native_geotransform": [
+        489600.0,
+        15.0,
+        0.0,
+        3096000.0,
+        0.0,
+        -15.0
+      ]
+    }
+  ]
+}
