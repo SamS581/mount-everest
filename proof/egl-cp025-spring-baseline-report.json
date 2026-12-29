@@ -1,0 +1,34 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "frames": [
+    {
+      "view": 1,
+      "translation_m": 0.0,
+      "candidate_eye_height_m": 1.65,
+      "baseline_eye_height_m": 1.6499999999998862,
+      "glError": 0
+    },
+    {
+      "view": 2,
+      "translation_m": 2.0,
+      "candidate_eye_height_m": 1.65,
+      "baseline_eye_height_m": 1.628319350541767,
+      "glError": 0
+    },
+    {
+      "view": 3,
+      "translation_m": 2.0,
+      "candidate_eye_height_m": 1.65,
+      "baseline_eye_height_m": 1.6666598760608848,
+      "glError": 0
+    },
+    {
+      "view": 4,
+      "translation_m": 0.0,
+      "candidate_eye_height_m": 1.65,
+      "baseline_eye_height_m": 1.6499999999998862,
+      "glError": 0
+    }
+  ],
+  "scope": "Actual native EGL; same spring source context, no browser or actual camp claims."
+}
