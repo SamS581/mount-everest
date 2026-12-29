@@ -1,0 +1,194 @@
+{
+  "views": [
+    {
+      "x": -8792.325,
+      "z": -329.0303,
+      "eye": 317.6379836549156,
+      "yaw": 1.6411515474319458,
+      "pitch": 0.01,
+      "vfov": 63,
+      "translated_m": 0.0,
+      "baseline_eye_clearance_m": 1.65,
+      "candidate_eye_clearance_m": 1.6340083666924556,
+      "nearest_rendered_scan_vertex_horizontal_m": 2.17309308052063,
+      "virtual_scenic_only": true
+    },
+    {
+      "x": -8792.325,
+      "z": -327.0303,
+      "eye": 317.5210822267906,
+      "yaw": 1.628668189048767,
+      "pitch": 0.01,
+      "vfov": 63,
+      "translated_m": 2.0,
+      "baseline_eye_clearance_m": 1.65,
+      "candidate_eye_clearance_m": 1.6610368983811554,
+      "nearest_rendered_scan_vertex_horizontal_m": 1.9761602878570557,
+      "virtual_scenic_only": true
+    },
+    {
+      "x": -8792.325,
+      "z": -331.0303,
+      "eye": 317.76065192080364,
+      "yaw": 1.6536129713058472,
+      "pitch": 0.01,
+      "vfov": 63,
+      "translated_m": 2.0,
+      "baseline_eye_clearance_m": 1.65,
+      "candidate_eye_clearance_m": 1.6865503878115078,
+      "nearest_rendered_scan_vertex_horizontal_m": 0.714468240737915,
+      "virtual_scenic_only": true
+    }
+  ],
+  "screen_geometry": "96\u00d754 central projected rays; source CP021 water mesh rasterized at 1m; actual piecewise ground interpolation, 60 ray path tests to water, 70 near depth samples. Approximate composition, not safety or real route.",
+  "criterion": "Farthest west fixed x sample with >10% visible water and >15% close foreground. Exact same pitch/FOV, no screenshots used.",
+  "candidates": [
+    {
+      "x": -8816.325,
+      "z": -329.0303,
+      "eye": 315.71589945604404,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.40489969135802467
+    },
+    {
+      "x": -8814.325,
+      "z": -329.0303,
+      "eye": 315.55326476589676,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.43885030864197533
+    },
+    {
+      "x": -8812.325,
+      "z": -329.0303,
+      "eye": 315.3906331144044,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.4695216049382716
+    },
+    {
+      "x": -8810.325,
+      "z": -329.0303,
+      "eye": 315.3130147027775,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.49363425925925924
+    },
+    {
+      "x": -8808.325,
+      "z": -329.0303,
+      "eye": 315.2458206289758,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.5140817901234568
+    },
+    {
+      "x": -8806.325,
+      "z": -329.0303,
+      "eye": 315.5050174816454,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.5138888888888888
+    },
+    {
+      "x": -8804.325,
+      "z": -329.0303,
+      "eye": 315.855413451769,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.5027006172839507
+    },
+    {
+      "x": -8802.325,
+      "z": -329.0303,
+      "eye": 316.18367477532735,
+      "visible_water_fraction": 0.0,
+      "foreground_within_15m_fraction": 0.4888117283950617
+    },
+    {
+      "x": -8800.325,
+      "z": -329.0303,
+      "eye": 316.50115375193275,
+      "visible_water_fraction": 0.0021219135802469135,
+      "foreground_within_15m_fraction": 0.47646604938271603
+    },
+    {
+      "x": -8798.325,
+      "z": -329.0303,
+      "eye": 316.80275667896495,
+      "visible_water_fraction": 0.013695987654320988,
+      "foreground_within_15m_fraction": 0.453125
+    },
+    {
+      "x": -8796.325,
+      "z": -329.0303,
+      "eye": 317.09205002771387,
+      "visible_water_fraction": 0.03877314814814815,
+      "foreground_within_15m_fraction": 0.4251543209876543
+    },
+    {
+      "x": -8794.325,
+      "z": -329.0303,
+      "eye": 317.3711462067998,
+      "visible_water_fraction": 0.0763888888888889,
+      "foreground_within_15m_fraction": 0.38155864197530864
+    },
+    {
+      "x": -8792.325,
+      "z": -329.0303,
+      "eye": 317.6379836549156,
+      "visible_water_fraction": 0.11786265432098765,
+      "foreground_within_15m_fraction": 0.33719135802469136
+    },
+    {
+      "x": -8790.325,
+      "z": -329.0303,
+      "eye": 317.8647049607999,
+      "visible_water_fraction": 0.1743827160493827,
+      "foreground_within_15m_fraction": 0.2779706790123457
+    },
+    {
+      "x": -8788.325,
+      "z": -329.0303,
+      "eye": 318.01524052148727,
+      "visible_water_fraction": 0.24093364197530864,
+      "foreground_within_15m_fraction": 0.21238425925925927
+    },
+    {
+      "x": -8786.325,
+      "z": -329.0303,
+      "eye": 318.0666384218175,
+      "visible_water_fraction": 0.2966820987654321,
+      "foreground_within_15m_fraction": 0.1564429012345679
+    },
+    {
+      "x": -8784.325,
+      "z": -329.0303,
+      "eye": 317.79667566794353,
+      "visible_water_fraction": 0.33757716049382713,
+      "foreground_within_15m_fraction": 0.11689814814814815
+    },
+    {
+      "x": -8782.325,
+      "z": -329.0303,
+      "eye": 317.48857161552473,
+      "visible_water_fraction": 0.3722993827160494,
+      "foreground_within_15m_fraction": 0.07118055555555555
+    },
+    {
+      "x": -8780.325,
+      "z": -329.0303,
+      "eye": 316.9173207051538,
+      "visible_water_fraction": 0.39795524691358025,
+      "foreground_within_15m_fraction": 0.05285493827160494
+    },
+    {
+      "x": -8778.325,
+      "z": -329.0303,
+      "eye": 316.34382548040753,
+      "visible_water_fraction": 0.4315200617283951,
+      "foreground_within_15m_fraction": 0.03780864197530864
+    }
+  ],
+  "selected": {
+    "x": -8792.325,
+    "z": -329.0303,
+    "eye": 317.6379836549156,
+    "visible_water_fraction": 0.11786265432098765,
+    "foreground_within_15m_fraction": 0.33719135802469136
+  }
+}

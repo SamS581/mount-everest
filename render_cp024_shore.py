@@ -64,7 +64,7 @@ if lake:
     reflectionTex=U();genTex(1,C.byref(reflectionTex));activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value)
     for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
 level=lakeInfo['estimated_water_surface_m']-5000.
-for j,view in enumerate(lakeInfo['views']):
+for j,view in enumerate(json.loads((root/'data/cp024-camera-screen.json').read_text())['views'] if '--screened-view' in __import__('sys').argv else lakeInfo['views']):
     px,pz,eye=view['x'],view['z'],view['eye'];yaw=view['yaw'];pitch=view['pitch']
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
     def pass_scene(reflection):
@@ -93,8 +93,8 @@ for j,view in enumerate(lakeInfo['views']):
         return pix
     if lake:
         reflection=pass_scene(True);activeTex(0x84C2);bindTex(0x0DE1,reflectionTex.value);texImage(0x0DE1,0,0x8058,W,H,0,0x1908,0x1401,P(reflection.ctypes.data))
-        Image.fromarray(np.flipud(reflection[:,:,:3])).save(root/f"egl-cp024-{'detail' if detail else 'baseline'}-reflection-{j+1}.png")
-    pix=pass_scene(False);rgb=np.flipud(pix[:,:,:3]);prefix='egl-cp024-detail' if detail else 'egl-cp024-baseline';Image.fromarray(rgb).save(root/f'{prefix}-{j+1}.png');reports.append({'frame':j+1,'translation_m':view['translated_m'],'eye_height_on_candidate_m':1.65,'reflection_pass':lake,'gl_error':0});print(reports[-1],flush=True)
+        Image.fromarray(np.flipud(reflection[:,:,:3])).save(root/f"egl-cp024-{'screened-' if '--screened-view' in __import__('sys').argv else ''}{'detail' if detail else 'baseline'}-reflection-{j+1}.png")
+    pix=pass_scene(False);rgb=np.flipud(pix[:,:,:3]);prefix='egl-cp024-'+('screened-' if '--screened-view' in __import__('sys').argv else '')+('detail' if detail else 'baseline');Image.fromarray(rgb).save(root/f'{prefix}-{j+1}.png');reports.append({'frame':j+1,'translation_m':view['translated_m'],'eye_height_on_candidate_m':view.get('candidate_eye_clearance_m',1.65),'reflection_pass':lake,'gl_error':0});print(reports[-1],flush=True)
 (root/f'{prefix}-report.json').write_text(json.dumps({'renderer':getstr(0x1F01).decode(),'frames':reports,'scope':'Actual native EGL; no browser runtime verified. Dated visual interpretation only.'},indent=2)+'\\n')
 '''
 exec(compile(src,'<CP024 native EGL>', 'exec'),{'__file__':str(p/'render_egl.py')})
