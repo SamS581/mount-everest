@@ -1,0 +1,18 @@
+{
+  "1": {
+    "mean_abs_RGB_0to255": 0.0,
+    "byte_identical_pixels": true
+  },
+  "2": {
+    "mean_abs_RGB_0to255": 0.0,
+    "byte_identical_pixels": true
+  },
+  "3": {
+    "mean_abs_RGB_0to255": 0.0,
+    "byte_identical_pixels": true
+  },
+  "4": {
+    "mean_abs_RGB_0to255": 0.0,
+    "byte_identical_pixels": true
+  }
+}

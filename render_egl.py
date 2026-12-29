@@ -23,8 +23,9 @@ satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablati
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
 prefix="egl-cp006-close" if "--close" in __import__("sys").argv else ("egl-cp006-geometry-only" if mountain_ablation else ("egl-cp006-ablation" if ablation else "egl-cp006"))
 close="--close" in __import__("sys").argv
-vista="--vista" in __import__("sys").argv
-if vista:prefix="egl-cp006-vista"
+wide="--vista-wide" in __import__("sys").argv
+vista="--vista" in __import__("sys").argv or wide
+if vista:prefix="egl-cp006-vista-wide" if wide else "egl-cp006-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
 if vista and west_ablation:prefix="egl-cp006-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
@@ -36,7 +37,7 @@ eglChooseConfig=bind(egl,'eglChooseConfig',U,[P,C.POINTER(I),C.POINTER(P),I,C.PO
 eglBindAPI=bind(egl,'eglBindAPI',U,[U]);eglCreatePbufferSurface=bind(egl,'eglCreatePbufferSurface',P,[P,P,C.POINTER(I)])
 eglCreateContext=bind(egl,'eglCreateContext',P,[P,P,P,C.POINTER(I)])
 eglMakeCurrent=bind(egl,'eglMakeCurrent',U,[P,P,P,P])
-W,H=(800,565) if vista else (800,450)
+W,H=(800,565) if vista and not wide else (800,450)
 display=eglGetDisplay(None);major=I();minor=I();assert eglInitialize(display,C.byref(major),C.byref(minor))
 assert eglBindAPI(0x30A0)
 attrs=(I*17)(0x3033,1,0x3040,0x40,0x3024,8,0x3023,8,0x3022,8,0x3025,24,0x3021,8,0x3026,0,0x3038)
@@ -111,7 +112,7 @@ for j,view in enumerate(camera['vista'] if vista else camera['views'] if not clo
     if close:pitch=-.38
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
     if vista:
-        roll=view["roll"];right,up=right*math.cos(roll)+up*math.sin(roll),up*math.cos(roll)-right*math.sin(roll)
+        roll=0 if wide else view["roll"];right,up=right*math.cos(roll)+up*math.sin(roll),up*math.cos(roll)-right*math.sin(roll)
     viewport(0,0,W,H);clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
     for program_,env in [(sky,False),(terrain,True)]:
         use(program_)
@@ -133,5 +134,5 @@ for j,view in enumerate(camera['vista'] if vista else camera['views'] if not clo
     rgb=np.flipud(pix[:,:,:3]);assert np.std(rgb)>10
     Image.fromarray(rgb).save(root/f'{prefix}-view-{j+1}.png')
     reports.append({'view':j+1,'cameraHeight_m':1.65,'width':W,'height':H,'stdRGB':float(np.std(rgb)),'glError':0,'horizontalTranslation_m':view.get('translated_m',0)})
-report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 camera positions. Not browser interaction or hardware performance verification.'}
+report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 and source-guided virtual CP006 scenic camera positions. Not browser interaction or hardware performance verification.'}
 (root/f'{prefix}-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

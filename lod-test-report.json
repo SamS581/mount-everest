@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "vertices": 474018,
-  "triangles": 871624,
+  "vertices": 478286,
+  "triangles": 880160,
   "centralNativeVertices": 263169,
   "outerExclusiveVertices": 48895,
   "seamFanCenters": 512,
   "outerBoundaryEdges": 1020,
-  "interiorPairedEdges": 1284309,
+  "interiorPairedEdges": 1297113,
   "unexpectedBoundaryEdges": 0,
   "nonmanifoldEdges": 0,
   "contactSamples": 10000,
@@ -28,8 +28,10 @@
   "maxMountainContactDelta_m": 0,
   "maxMountainBorderDelta_m": 0,
   "maxMountainSourceChange_m": 70.625,
-  "terrainVertices": 428784,
-  "terrainTriangles": 856546,
+  "westContactSamples": 4000,
+  "maxWestContactDelta_m": 5.684341886080801e-13,
+  "terrainVertices": 433052,
+  "terrainTriangles": 865082,
   "rockCount": 463,
   "minRockDistanceFromViewCenter_m": 3.9424839267861214,
   "views": [
@@ -44,9 +46,14 @@
     {
       "view": 3,
       "eyeHeight_m": 1.6499999999999773
+    },
+    {
+      "view": 4,
+      "eyeHeight_m": 1.6499999999999773
     }
   ],
   "simulatedKeyboardTravel_m": 1.3300000000001,
+  "simulatedVistaTravel_m": 1.3300000000053818,
   "simulatedDragYawDelta": -0.16000000000000003,
   "modeledShadowTiles": 3,
   "modeledShadowResolution": 512,

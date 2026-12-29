@@ -1,8 +1,28 @@
 # Everest — source terrain and physical visual pilot
 
-**Checkpoint 005: source-constrained distant mountain geometry, finer spectral atlas and real cliff-scan material detail. Not a finished lifelike experience.**
+**Checkpoint 006: recognizable source-guided Everest/Nuptse vista, native western terrain and independently tested source appearance. Not a finished lifelike experience.**
 
-The goal is a near-lifelike, immersive virtual Everest journey with minimal UI and free visual exploration. The current preview is a source-elevation landscape with three fictional scenic viewpoints. It is not a real climbing route, navigation service or safety guide, and it does not reproduce current snow/ice conditions.
+The goal is a near-lifelike, immersive virtual Everest journey with minimal UI and free visual exploration. The current preview is a source-elevation landscape with four fictional scenic viewpoints. It is not a real climbing route, navigation service or safety guide, and it does not reproduce current snow/ice conditions.
+
+## CP006: new default western Everest/Nuptse vista
+
+![Actual reference versus selected physical 3D view](proof/CP006-reference-vs-physical.jpg)
+
+The left is an actual **CC BY 4.0 photograph** by © Vyacheslav Argenberg via Wikimedia Commons, October 19, 2009. The right is the actual native EGL render from an approximate visual composition on the real source terrain, not the photo, sky plate or a projected image. This is the new default scenic viewpoint, with the three previous views retained. [Full source attribution and terms](VISTA_REFERENCE.md).
+
+[Actual selected and translated view](proof/CP006-translated-view.jpg) · [Wide 16:9 level eye-height view](proof/CP006-wide-view.jpg) · [Actual prior-versus-afternoon appearance ablation](proof/CP006-physical-lighting-ablation.jpg) · [Reference silhouette fit overlay](proof/CP006-silhouette-fitting-overlay.jpg) (the latter is an annotated source photo, not a render).
+
+The photo identifies Everest, West Shoulder, Nuptse and Khumbu Glacier from the west; the photographer's exact position is not verified. A virtual source-grounded camera composition uses two source peak anchors and selected ridge points from the actual photo. At 800 × 565, peak RMS mismatch is 8.66 px and 12.09 px across the 11 ridge marks reserved from selection. These are imperfect relative marks in one reference image, not an independent photogrammetric calibration. The initially fitted viewpoint blocked the glacier with close terrain, so the visually obstructed candidate was rejected; the selected nearby **fictional** camera sees the actual source mountain/valley forms. No real-world access or ascent guidance is provided.
+
+The western native patch exposes 4,617 actual 33.75m Mapzen terrain samples around the scene, reusing 315 retained coarse and 81 shared native edge heights exactly. Separate new 4,000 terrain contact tests pass. Four older sibling render images are pixel-identical to CP005. The new viewpoint retains 1.65 m normal eye height and actual 2 m translated tests, and the mock-DOM movement test moves 1.33m there.
+
+### New source-informed western scenery and illustrative afternoon light
+
+The 512² western crop of Sentinel-2 RGB and class evidence improves same-class, valid illuminated independent-date relative-reflectance-ratio error from 0.364 to 0.282 across 137,307 pixels. Unknown/shadowed source areas remain unknown; terrain morphology/actual ice cracks are not measured. Source dates November 7/17, 2024 are documented; October 8/28, 2024 were audited but not selected. Seasonal/source classifier differences are evident, so no debris positions are fabricated as source guarantees. [Autumn source audit](proof/CP006-autumn-source-comparison.jpg) · [West source material report](data/west-vista-material-report.json).
+
+The author describes the source photo as late afternoon. Assuming Nepal local time for its unverified EXIF clock gives an illustrative approximate Sun azimuth 243.59° and elevation 23.87°, used with a 262,144-sample terrain shadow estimate and distinct high-altitude sky. This is a plausible physical lighting hypothesis, not a measured photograph exposure or real-time condition.
+
+**Visual quality is still well short of lifelike.** The major shapes of two recognizable peaks now appear in a compelling composition, but the mountain walls, glaciers and moraine are smooth and synthetic relative to the real photograph. A constrained source-photo-on-geometry appearance experiment is planned separately, not part of this selected build.
 
 ## CP005 mountain view improvement (actual native proof)
 
@@ -46,7 +66,7 @@ Two 256 × 256 regional 20 m-equivalent Sentinel-2 observations around this patc
 
 ## Open the preview
 
-Download `everest.html` (about 7.93 MB) and open in a WebGL 2-capable desktop browser. It embeds all elevation/texture/shader data with no external runtime request. Drag to look, WASD to move locally, and use 1–3 to switch between independent fictional scenic views. Arrow-key look/forward movement is also supported. The background terrain is explicitly not a real-world navigational model.
+Download `everest.html` (about 11.11 MB) and open in a WebGL 2-capable desktop browser. It embeds all elevation/texture/shader data with no external runtime request. Drag to look, WASD to move locally, and use 1–4 to switch between independent fictional scenic views. Arrow-key look/forward movement is also supported. The background terrain is explicitly not a real-world navigational model.
 
 **Browser runtime is still unverified:** the current cloud workstation has Chromium and Playwright wrappers but no actual executable. The official Playwright headless download returned HTTP 403. The exact JavaScript geometry and input handlers pass in Node with mocked DOM/GL; the exact exported JS mesh, packed texture data and browser shaders render successfully in actual native EGL. A true Chromium entry-point test remains outstanding.
 
@@ -76,13 +96,13 @@ Generic CC0 photoscanned Snow 02 and Rocks Ground 01 by Rob Tuytel at [Poly Have
 
 ## Verified engineering checks
 
-- Full scene: **474,018 vertices / 871,624 triangles**, including 463 modeled rocks.
-- Terrain only: **428,784 vertices / 856,546 triangles**. Every internal terrain edge is paired (1,284,309); only the 1,020 exterior edge segments are open. Zero unexpected boundary or nonmanifold edges. Every terrain vertex has a unique horizontal source-grid or subdivision position.
-- 10,000 native triangle contact samples and 10,500 mid-resolution, 3,000 nested geometry and 5,000 mountain source triangle contact samples compare independent barycentric interpolation with the camera terrain-height function. Maximum test discrepancy 4.55×10⁻¹³ m numerically; this is internal geometry consistency, not real-world accuracy. Mid-resolution edge height matches the base triangle exactly; nested edge max mismatch is 0.061 mm due to float storage.
-- All three base scenic stations and 2 m translation preserve 1.65 m eye height. Actual source shaders compile and link in GLES3 with ten selected and ablation rendered frames, zero GL errors. Simulated movement and look execute the real portable JS in a mock harness.
+- Full scene: **478,286 vertices / 880,160 triangles**, including 463 modeled rocks.
+- Terrain only: **433,052 vertices / 865,082 triangles**. Every internal terrain edge is paired (1,297,113); only the 1,020 exterior edge segments are open. Zero unexpected boundary or nonmanifold edges. Every terrain vertex has a unique horizontal source-grid or subdivision position.
+- 10,000 native triangle contact samples and 10,500 mid-resolution, 3,000 nested geometry and 5,000 mountain source and 4,000 west native geometry triangle contact samples compare independent barycentric interpolation with the camera terrain-height function. Maximum test discrepancy 4.55×10⁻¹³ m numerically; this is internal geometry consistency, not real-world accuracy. Mid-resolution edge height matches the base triangle exactly; nested edge max mismatch is 0.061 mm due to float storage.
+- All three base scenic stations and 2 m translation preserve 1.65 m eye height. Actual source shaders compile and link in GLES3 with ten selected, wide, sibling and ablation rendered frames, zero GL errors. Simulated movement and look execute the real portable JS in a mock harness.
 - Native software performance, actual Chromium runtime and physical mobile GPU performance remain unverified.
 
-Reports: [source terrain](data/lod-report.json), [material provenance](data/materials-report.json), [geometry checks](lod-test-report.json), [actual render results](egl-cp005-report.json), [material ablation](egl-cp005-geometry-only-report.json), [close render](egl-cp005-close-report.json), [matched-lighting ablation](egl-cp003-ablation-report.json), [independent satellite classifier report](data/satellite-appearance-report.json).
+Reports: [source terrain](data/lod-report.json), [material provenance](data/materials-report.json), [geometry checks](lod-test-report.json), [actual sibling render results](egl-cp006-report.json), [vista render](egl-cp006-vista-report.json), [vista ablation](egl-cp006-vista-ablation-report.json), [wide render](egl-cp006-vista-wide-report.json), [matched-lighting ablation](egl-cp003-ablation-report.json), [independent satellite classifier report](data/satellite-appearance-report.json).
 
 ## Rebuild and test
 
@@ -92,14 +112,15 @@ Reports: [source terrain](data/lod-report.json), [material provenance](data/mate
 3a. `/usr/bin/python3 acquire_local_snow.py` and `/usr/bin/python3 prepare_local_snow.py` — optional fine source atlas regeneration.
 3b. `/usr/bin/python3 prepare_mountain_dem.py`, `/usr/bin/python3 acquire_mountain_spectral.py`, and `/usr/bin/python3 prepare_mountain_material.py` — optional public-source mountain mesh and visual atlas regeneration.
 3c. `python prepare_cliff_material.py` — optional actual CC0 cliff texture regeneration.
-3d. `python prepare_materials.py` — exact CC0 asset retrieval with source hashes and compact texture derivatives.
+3d. `python fit_scenic_vista.py`, `python prepare_west_vista.py`, `/usr/bin/python3 acquire_west_material.py`, `/usr/bin/python3 prepare_west_material.py` — optional CP006 source fit and west material regeneration.
+3e. `python prepare_materials.py` — exact CC0 asset retrieval with source hashes and compact texture derivatives.
 4. `python build_portable.py` — portable HTML.
 5. `node test-lod.cjs` — source integrity, geometry, edge and contact checks; temporary exact JS mesh exported for native EGL.
-6. `python render_egl.py`, `python render_egl.py --mountain-ablation` and `python render_egl.py --close` — ten actual raw framebuffer views; needs NumPy, Pillow, EGL/GLES3 and Mesa/compatible libraries.
+6. `python render_egl.py`, `python render_egl.py --vista`, `python render_egl.py --vista --west-ablation`, `python render_egl.py --vista-wide` — ten actual raw framebuffer views; needs NumPy, Pillow, EGL/GLES3 and Mesa/compatible libraries.
 7. `CHROMIUM_PATH=/path/to/chromium node test-preview.cjs` — true browser test when an executable is available. Not yet passed.
 
 Terrain and material provenance/limits: [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md).
 
 ## Next quality gate
 
-Establish more compelling real mountain landmark vistas from appropriately licensed source references and improve actual glacier/debris geometry and broad distant horizon layers. Refrain from inventing specific unseen glacial morphology. Scale the selected close geometry only after substantially improving its small-shape variety, material/sky realism and distant mountain silhouette fidelity. Retain raw matched plus translated render evidence and prioritize scene-wide visual realism ahead of gameplay or interface. Actual browser/device performance and the complete guided virtual experience remain future work.
+Improve actual glacier/debris geometry and geographically justified distant material detail; test a fixed, depth-gated single-source photo color layer only experimentally, with translated views and honest pose uncertainty. Refrain from inventing specific unseen glacial morphology. Scale the selected close geometry only after substantially improving its small-shape variety, material/sky realism and distant mountain silhouette fidelity. Retain raw matched plus translated render evidence and prioritize scene-wide visual realism ahead of gameplay or interface. Actual browser/device performance and the complete guided virtual experience remain future work.
