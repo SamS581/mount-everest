@@ -1,0 +1,86 @@
+{
+  "selection": "rejected; main CP011 retained",
+  "same_pose_actual_native_EGL": [
+    {
+      "name": "moraine-1",
+      "mean_abs_rgb": 0.11910833333333333,
+      "changed_pixels": 4348,
+      "sha256": "fa4fcdffac6b08b11c7950ef9e4e9ee0b1115682850d5ee39eaa6f5735c0bcfc"
+    },
+    {
+      "name": "moraine-2",
+      "mean_abs_rgb": 0.1385685185185185,
+      "changed_pixels": 5150,
+      "sha256": "004222385578fb9278e35d444f770152d76213e226ed7afe8a7a99a0a5df592a"
+    },
+    {
+      "name": "moraine-3",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833"
+    },
+    {
+      "name": "moraine-4",
+      "mean_abs_rgb": 0.07925925925925927,
+      "changed_pixels": 3274,
+      "sha256": "a49759116aec38877ad84f01654dd9800ff369d7386398cfb5ee654a02799b4e"
+    },
+    {
+      "name": "moraine-5",
+      "mean_abs_rgb": 0.08566481481481482,
+      "changed_pixels": 3803,
+      "sha256": "67983685c6ff4404f6de79608b81a9153fd497d8fc114aca387fe8eff764f10c"
+    },
+    {
+      "name": "vista-1",
+      "mean_abs_rgb": 0.13008849557522123,
+      "changed_pixels": 13063,
+      "sha256": "2d38394e52fcb03017cfee68bfaeb709307ab8faa0e4923e63fb7cf6b5d556a3"
+    },
+    {
+      "name": "vista-2",
+      "mean_abs_rgb": 0.13421755162241888,
+      "changed_pixels": 13099,
+      "sha256": "5b035bb238468d6a2da40fedb090cd3b5170812412103e7abba4031e3926ef73"
+    },
+    {
+      "name": "1",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4"
+    },
+    {
+      "name": "2",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527"
+    },
+    {
+      "name": "3",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42"
+    },
+    {
+      "name": "4",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4"
+    }
+  ],
+  "additional_ice_views": [
+    {
+      "file": "egl-cp012-ice-view-1.png",
+      "sha256": "698263aeaae3b8cf91143096fc8e95dde97d92f5dea03911ad1e24f6d844d488"
+    },
+    {
+      "file": "egl-cp012-ice-view-2.png",
+      "sha256": "30adc465a1486e6708c93658200a22d10bf99b5363722a1bd5e71382b55a5121"
+    },
+    {
+      "file": "egl-cp012-ice-view-3.png",
+      "sha256": "001dba41634ddcf777655862c9fb17399ff0328488b7ba688117fcc8ec00bdf6"
+    }
+  ],
+  "scope": "Native GPU API via EGL software GLES3, not browser interaction. Additional eye-height scene is visibly flat/synthetic. No independent geometric accuracy gain claimed."
+}

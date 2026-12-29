@@ -1,0 +1,48 @@
+{
+  "doi": "10.5281/zenodo.10463250",
+  "license": "CC BY 4.0 per Zenodo metadata",
+  "archive": "Drone surveys.zip",
+  "archive_bytes": 4883253856,
+  "range_bytes": 131072,
+  "range_start": 4883122784,
+  "range_end": 4883253855,
+  "range_sha256": "7871c523ad147b46a9be3e7ec851c5197b88e67c53f49ce757bbb9e65b38c0e6",
+  "entries": [
+    {
+      "member": "Drone surveys/Ambulapcha_Glacier_DEM_8cm.tif",
+      "compressed_bytes": 236456616,
+      "uncompressed_bytes": 241188483,
+      "method": 8,
+      "crc32": 1876290310
+    },
+    {
+      "member": "Drone surveys/Ambulapcha_Glacier_Ortho_4cm.tif",
+      "compressed_bytes": 919337250,
+      "uncompressed_bytes": 941423888,
+      "method": 8,
+      "crc32": 3769531047
+    },
+    {
+      "member": "Drone surveys/Khumbu_Ortho_5cm.tif",
+      "compressed_bytes": 2036982618,
+      "uncompressed_bytes": 2081634180,
+      "method": 8,
+      "crc32": 4141928896
+    },
+    {
+      "member": "Drone surveys/LhotseNup_DEM_8cm.tif",
+      "compressed_bytes": 334694993,
+      "uncompressed_bytes": 341274285,
+      "method": 8,
+      "crc32": 3753890489
+    },
+    {
+      "member": "Drone surveys/LhotseNup_Ortho_4cm.tif",
+      "compressed_bytes": 1355781509,
+      "uncompressed_bytes": 1388296200,
+      "method": 8,
+      "crc32": 201907960
+    }
+  ],
+  "notes": "No archive member fetched; only directory range; Khumbu has orthomosaic, no DEM."
+}
