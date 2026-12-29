@@ -128,3 +128,7 @@ Terrain and material provenance/limits: [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE
 ## Next quality gate
 
 Improve actual glacier/debris geometry and geographically justified distant material detail; test a fixed, depth-gated single-source photo color layer only experimentally, with translated views and honest pose uncertainty. Refrain from inventing specific unseen glacial morphology. Scale the selected close geometry only after substantially improving its small-shape variety, material/sky realism and distant mountain silhouette fidelity. Retain raw matched plus translated render evidence and prioritize scene-wide visual realism ahead of gameplay or interface. Actual browser/device performance and the complete guided virtual experience remain future work.
+
+## CP008 — selected source terrain update
+
+The current physical scene includes an additional 4.79 × 5.74 km public Copernicus GLO30 source patch in the Nuptse/Khumbu region, plus equal-weight two-date western snow distribution and updated physical shadows. See [CP008 source terrain evidence](CP008_SOURCE_TERRAIN.md) and [raw actual fixed/translated comparison](proof/CP008-fixed-and-translated.jpg). The source-geometry improvement is substantial quantitatively but the visible realism improvement is modest. The selected runtime does not enable the CP007 photograph projection. `everest.html` remains a self-contained physical-scene file; `python3 build_portable.py` regenerates it. No real climbing or navigation guidance.

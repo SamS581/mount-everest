@@ -21,13 +21,13 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp006-close" if "--close" in __import__("sys").argv else ("egl-cp006-geometry-only" if mountain_ablation else ("egl-cp006-ablation" if ablation else "egl-cp006"))
+prefix="egl-cp008-close" if "--close" in __import__("sys").argv else ("egl-cp008-geometry-only" if mountain_ablation else ("egl-cp008-ablation" if ablation else "egl-cp008"))
 close="--close" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
-if vista:prefix="egl-cp006-vista-wide" if wide else "egl-cp006-vista"
+if vista:prefix="egl-cp008-vista-wide" if wide else "egl-cp008-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
-if vista and west_ablation:prefix="egl-cp006-vista-ablation"
+if vista and west_ablation:prefix="egl-cp008-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
