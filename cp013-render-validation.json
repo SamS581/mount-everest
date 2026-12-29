@@ -1,0 +1,91 @@
+{
+  "status": "rejected; CP011 selected remains unchanged",
+  "sibling_actual_native_EGL": [
+    {
+      "name": "moraine-1",
+      "mean_abs_rgb": 1.759259259259259e-05,
+      "changed_pixels": 16,
+      "sha256": "f9c6bc03aeb71f4e5cb282cc8a12d7c975e9be65eab7ca8cb21cc4f9faa3b675"
+    },
+    {
+      "name": "moraine-2",
+      "mean_abs_rgb": 2.8703703703703703e-05,
+      "changed_pixels": 21,
+      "sha256": "eb349a03f0b930d23d51aaee057a0df10dcf2f02fe659eddb24f2b136001a314"
+    },
+    {
+      "name": "moraine-3",
+      "mean_abs_rgb": 7.4074074074074075e-06,
+      "changed_pixels": 6,
+      "sha256": "c7a04bf64ab2bb7b0bbdb4ac2ab2774aac7aaa0f80ff3d5efdc03646eb04b200"
+    },
+    {
+      "name": "moraine-4",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "2b1d05b302df527cbeb333326181d161bd2419b0539e6fb8bba48e3f69ed7ac7"
+    },
+    {
+      "name": "moraine-5",
+      "mean_abs_rgb": 1.8518518518518519e-06,
+      "changed_pixels": 1,
+      "sha256": "4bdd52b66e6e8f858fb96dcc411780af6b79974fcecebbf81de6fd2c8d5af0c3"
+    },
+    {
+      "name": "vista-1",
+      "mean_abs_rgb": 0.0031297935103244837,
+      "changed_pixels": 98,
+      "sha256": "7e275baa06077061ad24e70170cc633c7acd1af79777af25afe15ccc7cb4bf24"
+    },
+    {
+      "name": "vista-2",
+      "mean_abs_rgb": 0.0027676991150442478,
+      "changed_pixels": 89,
+      "sha256": "764d3b67536dc8cd16f2d244b44ad74f1bbffa64d4a1d2d0fb918b5c4eea4324"
+    },
+    {
+      "name": "1",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4"
+    },
+    {
+      "name": "2",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527"
+    },
+    {
+      "name": "3",
+      "mean_abs_rgb": 0.0,
+      "changed_pixels": 0,
+      "sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42"
+    },
+    {
+      "name": "4",
+      "mean_abs_rgb": 9.259259259259259e-07,
+      "changed_pixels": 1,
+      "sha256": "b80e57f2d728797ea194f23f9c4a04e1ecf97bcadfc7ecfca3335202f1ba0146"
+    }
+  ],
+  "matched_new_eye_views_actual_native_EGL": [
+    {
+      "view": 1,
+      "baseline_sha256": "e44dba96d7a97893e42cced360fa2391c6a67c62609e6b3f447811f3b556f751",
+      "candidate_sha256": "e1d828a2f4f09396c34f5135c70c77c20eeb5a7afbcb46a1cbb98f304e40a183"
+    },
+    {
+      "view": 2,
+      "baseline_sha256": "53d38b667b6f60c0cc118bec09ba644d479e38d11113e04613e7b11628c1f0cd",
+      "candidate_sha256": "32fcf374a09ef57cf2ab77e8e19fe15e1ad2a6bd468a7fa9f126acdf8c1f095c"
+    },
+    {
+      "view": 3,
+      "baseline_sha256": "31cd87d4e3686d4db224a658544928d48e8521b53f795a9d96b8b793ca6aa284",
+      "candidate_sha256": "31b024bbebf1ced513db904ad077957b5e342de695c29a79a638784b399ef053"
+    }
+  ],
+  "geometry_report": "cp013-lod-test-report.json",
+  "candidate_html_sha256": "9b5151c14e97ced2d9a607c09f2599e09b6e38477bc2f9948075e2e73551d08d",
+  "scope": "Native software GLES3 EGL exact JS mesh and shaders, not browser. Physical parallax verified; visual quality remains insufficient."
+}
