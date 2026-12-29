@@ -1,5 +1,10 @@
 {
   "schema": 2,
+  "sun_east_up_south": [
+    0.22638590955013188,
+    0.6904899025715255,
+    0.687002994465035
+  ],
   "step_m": 33.74669813433422,
   "origin_px": 511,
   "outer_end_px": 1020,
@@ -114,8 +119,8 @@
   "source_bound": "4x4 tiles, center geographic approximation unchanged, source raster original native pixels",
   "limits": "Source is a regional DEM, not a survey or current snow/glacier condition. Outer stride4 and seam fans vary geometry sampling resolution. Normals from native height gradients; directional shadows are inferred from 6.5km raster horizon.",
   "channels_sha256": {
-    "inner": "cc2b98083a30279f32029281568c0082deaac6dc6ad812d9a5c30a3ffba1dc01",
-    "coarse": "88a69d305de5b5063a215b2354622205d8ec5cc460c217108ae27da70cf39073",
-    "seam": "972c2fce8a815d27949f6a37441f973564e96e4d44973d925867677b50550ce9"
+    "inner": "430fb93de34de99e48c856867055a0b9e879920ecaf6b336da917518f9d67a14",
+    "coarse": "c162e86bbe3a87035e066e5eccbd16d4bd0974c5ed06964118de59524cc27449",
+    "seam": "fa8ab6749f84993f027e3f2a73d0000492a0383df8438f3eb810483b6f50d8c1"
   }
 }

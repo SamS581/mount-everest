@@ -18,7 +18,9 @@ idx=np.fromfile(root/'mesh-idx.bin',dtype='<u4')
 camera=json.loads((root/'egl-camera.json').read_text())
 def norm(x):
     a=np.array(x,dtype=np.float64);return a/np.maximum(np.linalg.norm(a,axis=-1,keepdims=True),1e-9)
-sun=norm([.76,.69,-.42])
+sun=norm(d["sun_east_up_south"])
+satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
+prefix="egl-cp003-ablation" if ablation else "egl-cp003"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -80,6 +82,12 @@ for unit,asset in enumerate(('snow_02','rocks_ground_01')):
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m['width'],m['height'],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901),(0x2803,0x2901)]:texParam(0x0DE1,name,value)
     mipmap(0x0DE1)
+for unit,key in [(3,"mask"),(4,"tint")]:
+    m=satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
+    tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
+    pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m["width"],m["height"],0,0x1907,0x1401,P(a.ctypes.data))
+    for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
+    mipmap(0x0DE1)
 shadow=np.fromfile(root/'shadow-raster.bin',dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*3*2
 tex=U();genTex(1,C.byref(tex));activeTex(0x84C2);bindTex(0x0DE1,tex.value);pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x822B,n,n*3,0,0x8227,0x1401,P(shadow.ctypes.data))
 for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
@@ -100,7 +108,7 @@ for j,view in enumerate(camera['views']):
             if loc>=0:u3(loc,*vec)
         u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*50/360))
         if env:
-            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2)
+            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
             for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
             u1(getuni(program_,b'PatchRadius'),camera['patchRadius'])
             u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])
@@ -108,7 +116,7 @@ for j,view in enumerate(camera['views']):
         else:drawArr(4,0,3)
     finish();pix=np.empty((H,W,4),dtype=np.uint8);readPix(0,0,W,H,0x1908,0x1401,P(pix.ctypes.data));assert getError()==0
     rgb=np.flipud(pix[:,:,:3]);assert np.std(rgb)>10
-    Image.fromarray(rgb).save(root/f'egl-cp002-view-{j+1}.png')
+    Image.fromarray(rgb).save(root/f'{prefix}-view-{j+1}.png')
     reports.append({'view':j+1,'cameraHeight_m':1.65,'width':W,'height':H,'stdRGB':float(np.std(rgb)),'glError':0,'horizontalTranslation_m':view.get('translated_m',0)})
 report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 camera positions. Not browser interaction or hardware performance verification.'}
-(root/'egl-cp002-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+(root/f'{prefix}-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
