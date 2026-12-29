@@ -42,7 +42,9 @@ eglChooseConfig=bind(egl,'eglChooseConfig',U,[P,C.POINTER(I),C.POINTER(P),I,C.PO
 eglBindAPI=bind(egl,'eglBindAPI',U,[U]);eglCreatePbufferSurface=bind(egl,'eglCreatePbufferSurface',P,[P,P,C.POINTER(I)])
 eglCreateContext=bind(egl,'eglCreateContext',P,[P,P,P,C.POINTER(I)])
 eglMakeCurrent=bind(egl,'eglMakeCurrent',U,[P,P,P,P])
-prefix='egl-cp016-'+historic_mode
+compact='--compact' in __import__('sys').argv
+prefix='egl-cp016-'+('compact-' if compact else '')+historic_mode
+dummy={'width':1,'height':1,'b64':'AAAA'}
 W,H=800,450
 display=eglGetDisplay(None);major=I();minor=I();assert eglInitialize(display,C.byref(major),C.byref(minor))
 assert eglBindAPI(0x30A0)
@@ -103,19 +105,19 @@ cliff=json.loads((root/"data/cliff-material.json").read_text())
 from spectral_atlas import make_atlas
 west=make_atlas(root)
 for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mountain-tint"),(8,"cliff"),(9,"west-mask"),(10,"west-tint"),(11,"west-shadow")]:
-    m=west[key.split("-")[1]] if key.startswith("west-") else cliff if key=="cliff" else local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
+    m=west[key.split("-")[1]] if key.startswith("west-") else cliff if key=="cliff" else local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];m=dummy if compact else m;a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
     tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m["width"],m["height"],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901 if key=="cliff" else 0x812F),(0x2803,0x2901 if key=="cliff" else 0x812F)]:texParam(0x0DE1,name,value)
     mipmap(0x0DE1)
 grit=json.loads((root/'data/grit-material.json').read_text())
 for unit,key in [(12,'color'),(13,'normal'),(14,'aux')]:
-    m=grit[key];a=np.frombuffer(base64.b64decode(m['b64']),np.uint8)
+    m=dummy if compact else grit[key];a=np.frombuffer(base64.b64decode(m['b64']),np.uint8)
     tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m['width'],m['height'],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901),(0x2803,0x2901)]:texParam(0x0DE1,name,value)
     mipmap(0x0DE1)
-context=json.loads((root/'data/glacier-context-material.json').read_text());a=np.frombuffer(base64.b64decode(context['b64']),np.uint8)
+context=dummy if compact else json.loads((root/'data/glacier-context-material.json').read_text());a=np.frombuffer(base64.b64decode(context['b64']),np.uint8)
 tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+15);bindTex(0x0DE1,tex.value)
 pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,context['width'],context['height'],0,0x1907,0x1401,P(a.ctypes.data))
 for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)

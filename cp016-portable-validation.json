@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "geometrySourceSHA": "d1d740d41077a37bbf4f5f6097f3faf36b42c5cdac67b3df443b8788432bff6a",
+  "uploadedVB": {
+    "length": 8372744,
+    "sha": "e4fcbca0f8aed076f86d16f647a3b21d5d8a370d033452a856216c90c30c6e10"
+  },
+  "uploadedIndex": {
+    "length": 6276492,
+    "sha": "97c623c16a20a809e9e1db872598cd920270a3f40dfbee69ac97dcda93f226c6"
+  },
+  "viewChecks": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.650000000000091
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.650000000000091
+    }
+  ],
+  "simulatedTravel_m": 1.4000000000026775,
+  "simulatedDragYawDelta": -0.16000000000000003,
+  "drawCalls": 25,
+  "scope": "Node mocked DOM/WebGL with actual gzip decompression and exact uploaded bytes, no actual browser runtime or hardware performance claim; renderer source already exercised in native GLES3.",
+  "compact_native_frame_pixel_identical": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "portable_sha256": "7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e",
+  "extraction_byte_identical": true,
+  "modern_default_sha256_unchanged": "ed68f920200320ce64ebb79fb504d5146a8d09437ffc98a99724b8a74bed36a6",
+  "archive_parts": [
+    {
+      "file": "everest-historic-1984.html.gz.part-00",
+      "bytes": 6500000,
+      "sha256": "9b1382b8217977ba727a28ca965a99c7b3e593dc4855a771f8ebb5bac7d2852a"
+    },
+    {
+      "file": "everest-historic-1984.html.gz.part-01",
+      "bytes": 6500000,
+      "sha256": "30af4daefd58a415c9a411f41530b48dbb2bc78585f4a7bb48c698671a7e15b3"
+    },
+    {
+      "file": "everest-historic-1984.html.gz.part-02",
+      "bytes": 6500000,
+      "sha256": "6cfe954adc11031c0f513bfe1ff59c55150fc986d555a92f4c857d7505086769"
+    },
+    {
+      "file": "everest-historic-1984.html.gz.part-03",
+      "bytes": 3878656,
+      "sha256": "83860663f630f281417ed5b4467f6a268f3533d81edafbef1d94c15c73ed7770"
+    }
+  ]
+}

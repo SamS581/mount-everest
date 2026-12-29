@@ -4,7 +4,7 @@ Uses checksum-verified Owen King CC BY 4.0 1984 photographic DEM (Zenodo v2).
 The current selected viewer is untouched. All geometry, including outer
 transition, is world-fixed, measured historic interior and modern context.
 """
-import base64,hashlib,json,math,sys
+import base64,hashlib,json,math,sys,gzip
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import map_coordinates, distance_transform_edt,gaussian_filter
@@ -75,6 +75,13 @@ k=np.argmin(score);r=float(RR[iy[k],ix[k]]);c=float(CC[iy[k],ix[k]])
 raw=np.round((Y-5000)*8).astype('<i2').tobytes()
 asset={'R0':R0,'R1':R1,'C0':C0,'C1':C1,'sub':sub,'width':len(axisC),'height':len(axisR),'height_offset_m':5000,'height_scale_m':.125,'sha256':hashlib.sha256(raw).hexdigest(),'b64':base64.b64encode(raw).decode(),'camera_grid':[r,c]}
 (d/'historic-terrain-study.json').write_text(json.dumps(asset,separators=(',',':'))+'\n')
+# Preserve the exact native valid/invalid classification plus the common
+# regional support and quantized blend weights for later visual audit.
+def support_pack(x):
+ b=np.ascontiguousarray(x).tobytes();return {'sha256':hashlib.sha256(b).hexdigest(),'b64_gzip':base64.b64encode(gzip.compress(b,mtime=0)).decode()}
+sup={'source_shape':list(valid.shape),'mesh_shape':list(known.shape),'source_valid_bits':support_pack(np.packbits(valid.reshape(-1))),'mesh_valid_bits':support_pack(np.packbits(known.reshape(-1))),'mesh_fade_byte':support_pack(np.round(fade*255).astype(np.uint8)),'source_valid_count':int(valid.sum()),'mesh_valid_count':int(known.sum()),'encoding':'row-major np.packbits high bit first, gzip; blend quantized to 8bit for diagnostic only'}
+(d/'historic-terrain-support.json').write_text(json.dumps(sup,separators=(',',':'))+'\n')
+
 rep={'doi':'https://doi.org/10.5281/zenodo.7529395','author':'Owen King','license':'CC BY 4.0','scan_year':1984,'source_md5':hashlib.md5(p.read_bytes()).hexdigest(),'source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'source_shape':[src.RasterXSize,src.RasterYSize],'source_spacing_m':[gt[1],abs(gt[5])],'source_valid_count':int(valid.sum()),'source_invalid_count':int((~valid).sum()),'mesh_interval_m':s/sub,'mesh_grid_shape':[len(axisC),len(axisR)],'historical_full_support_pixels':int((fade>.999).sum()),'alignment_offset_m':offset,'empirical_steep_alignment_proxy':{'train_count':int(ref.sum()),'test_count':int(test.sum()),'before':stats(resid[test]),'after':stats(resid[test]-offset)},'interpolation_holdout':{'count':int(use.sum()),'historic_33m':stats(val33[use]-truth[use]),'historic_4m':stats(val4[use]-truth[use])},'exact_prequantization_perimeter_max_error_m':float(np.max(np.abs(np.r_[Y[0]-base[0],Y[-1]-base[-1],Y[:,0]-base[:,0],Y[:,-1]-base[:,-1]]))),'limits':'Historic 1984 surface with current broader terrain context and 200m fade. Empirical datum alignment is not vertical datum conversion; steep agreement is only a proxy, not confirmed stable bedrock. Source fine details include stereo errors. No present-day surface, surveyed accessibility, route, or actual navigation information.'}
 (d/'historic-terrain-study-report.json').write_text(json.dumps(rep,indent=2)+'\n')
 print(json.dumps(rep,indent=2))

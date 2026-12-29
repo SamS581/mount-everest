@@ -62,3 +62,7 @@ The three small scenic patches are generated geometry: locally modeled drift rel
 - Bounded western visual terrain patch is 4,617 actual previously available Mapzen raster samples, not extra finer DEM measurements. All source tile hashes confirmed; shared native and previously retained coarse samples agree exactly.
 - Same November 2024 separate-date source Sentinel-2 visual material, regional western crop. Reference photograph date differs. Two actual October observations were audited for seasonal changes; no fabricated debris, no layer claimed as exact photo conditions. Contains modified Copernicus Sentinel data 2024, Element 84 Earth Search.
 - Example afternoon illumination assumes the unverified 2009 EXIF clock is Nepal local time, supported only qualitatively by the reference description "late afternoon sun"; approximate astronomical Sun and DEM shadow estimate, not measured current local solar or weather conditions.
+
+## CP016 optional historical 1984 study
+
+Owen King (2023), *Digital Elevation Model (DEM) generated from 1984 aerial photographs over the Western Cwm of Mt Everest*, v2, DOI https://doi.org/10.5281/zenodo.7529395, CC BY 4.0. Exact publisher file 1984_AP_DEM.tif, MD5 a374ce38bc967b2b22d7533ce3515937. Modified by invalid-value masking, projected world registration, empirical offset (not datum conversion), resampling and blending to broad current source context. Separate historical optional scenic study, not real modern conditions or operational climb route. Source and measurements documented in CP016_HISTORICAL_TERRAIN_STUDY.md.

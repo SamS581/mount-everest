@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+(async()=>{
+const html=fs.readFileSync('everest-historic-1984.html','utf8'),data=JSON.parse(html.match(/<script id="terrain-data" type="application\/json">(.*?)<\/script>/s)[1]),mat=html.match(/<script id="material-data" type="application\/json">(.*?)<\/script>/s)[1];
+let drawCalls=0,uploads=[],events={},raf;
+const G=new Proxy({}, {get:(o,k)=>k==='getShaderParameter'||k==='getProgramParameter'?()=>true:k==='getError'?()=>0:k==='drawElements'?(_,count)=>{drawCalls++;assert.equal(count,data.geometry.triangleCount*3)}:k==='bufferData'?(_,a)=>{uploads.push({length:a.length,sha:crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex')});}:k==='getUniformLocation'?(_,a)=>a:k.startsWith('create')?()=>({}):k===k.toUpperCase()?1:()=>{}});
+const el=()=>({style:{},hidden:false,textContent:'',events:{},addEventListener(k,f){this.events[k]=f},setPointerCapture(){}});
+const canvas=Object.assign(el(),{clientWidth:800,clientHeight:450,width:800,height:450,getContext:()=>G});
+const nodes={view:canvas,'terrain-data':Object.assign(el(),{textContent:JSON.stringify(data)}),'material-data':Object.assign(el(),{textContent:mat}),error:el(),hint:el(),subtitle:el()},buttons=[0,1].map(i=>Object.assign(el(),{dataset:{v:String(i)}}));
+const context={document:{getElementById:id=>nodes[id],querySelectorAll:()=>buttons},window:{},atob:s=>Buffer.from(s,'base64').toString('latin1'),devicePixelRatio:1,performance:{now:()=>0},addEventListener:(n,f)=>events[n]=f,setTimeout:()=>{},requestAnimationFrame:f=>raf=f,console,Blob,Response,DecompressionStream};
+vm.createContext(context);await vm.runInContext(html.match(/<script>\n([\s\S]*?)<\/script>/)[1],context);assert.ok(context.window.everestQA,nodes.error.textContent);
+assert.equal(uploads.length,2);assert.deepEqual(uploads.map(x=>x.length),[data.geometry.vertexCount*8,data.geometry.triangleCount*3]);
+const vb=fs.readFileSync('cp016-fine-vb.bin'),idx=fs.readFileSync('cp016-fine-idx.bin');assert.equal(uploads[0].sha,crypto.createHash('sha256').update(vb).digest('hex'));assert.equal(uploads[1].sha,crypto.createHash('sha256').update(idx).digest('hex'));
+const get=()=>JSON.parse(JSON.stringify(context.window.everestQA.state())),ev={preventDefault(){}},viewChecks=[];
+for(let i=1;i<=2;i++){events.keydown({...ev,key:String(i)});let q=get();assert.equal(q.viewIndex,i-1);assert.ok(Math.abs(q.cameraHeight_m-1.65)<1e-8);viewChecks.push({view:i,cameraHeight_m:q.cameraHeight_m});}
+events.keydown({...ev,key:'1'});const b=get();events.keydown({...ev,key:'w'});for(let i=1;i<=20;i++)raf(i*50);events.keyup({...ev,key:'w'});const a=get();const travel=Math.hypot(a.position[0]-b.position[0],a.position[1]-b.position[1]);assert.ok(travel>.1&&travel<2);
+canvas.events.pointerdown({clientX:200,clientY:150,pointerId:1});canvas.events.pointermove({clientX:240,clientY:125});canvas.events.pointerup({});const drag=get();assert.ok(Math.abs(drag.yaw-a.yaw)>.1);
+const report={status:'passed',geometrySourceSHA:data.geometry.sha256,uploadedVB:uploads[0],uploadedIndex:uploads[1],viewChecks,simulatedTravel_m:travel,simulatedDragYawDelta:drag.yaw-a.yaw,drawCalls,scope:'Node mocked DOM/WebGL with actual gzip decompression and exact uploaded bytes, no actual browser runtime or hardware performance claim; renderer source already exercised in native GLES3.'};fs.writeFileSync('cp016-portable-validation.json',JSON.stringify(report,null,2)+'\n');console.log(report);
+})().catch(e=>{console.error(e);process.exit(1)});
