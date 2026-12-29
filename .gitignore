@@ -2,3 +2,8 @@ data/source-cache/
 __pycache__/
 view-*.jpg
 phone-view.jpg
+data/material-cache/
+mesh-vb.bin
+mesh-idx.bin
+shadow-raster.bin
+egl-camera.json

@@ -3,7 +3,11 @@ import json
 from pathlib import Path
 root=Path(__file__).parent
 t=(root/'index-template.html').read_text()
-data=json.loads((root/'data/terrain.json').read_text())
-assert t.count('TERRAIN_JSON_PLACEHOLDER') == 1
-(root/'everest.html').write_text(t.replace('TERRAIN_JSON_PLACEHOLDER',json.dumps(data,separators=(',',':')).replace('</','<\\/')))
+data=json.loads((root/'data/lod-report.json').read_text())
+for name in ['inner','coarse','seam']:
+ data[name]=json.loads((root/'data'/f'lod-{name}.json').read_text())
+materials=json.loads((root/'data/materials.json').read_text())
+payloads={'TERRAIN_JSON_PLACEHOLDER':json.dumps(data,separators=(',',':')).replace('</','<\\/'),'MATERIAL_JSON_PLACEHOLDER':json.dumps(materials,separators=(',',':')).replace('</','<\\/'),'MESH_LOD_PLACEHOLDER':(root/'mesh-lod.js').read_text()}
+for k,v in payloads.items():assert t.count(k)==1,k;t=t.replace(k,v)
+(root/'everest.html').write_text(t)
 print('Portable bytes:',(root/'everest.html').stat().st_size)

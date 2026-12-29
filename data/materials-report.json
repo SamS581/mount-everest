@@ -1,0 +1,46 @@
+{
+  "texture_size": 256,
+  "license": "CC0 https://polyhaven.com/license",
+  "credits": "3D assets from Poly Haven (https://polyhaven.com), free and CC0 thanks to donations: https://polyhaven.com/support-us",
+  "material_sources": {
+    "snow_02": {
+      "asset_page": "https://polyhaven.com/a/snow_02",
+      "author": "Rob Tuytel",
+      "physical_width_m": 2.0,
+      "diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+        "bytes": 325497,
+        "md5": "fc54766c6b36ff298699115a619d440b",
+        "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg",
+        "bytes": 1081858,
+        "md5": "f16b5701f9ad521cdd6af10c1d6d2b48",
+        "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+      },
+      "stored_sha256": "59cee35aab049c5343b4fafadd9a8a5a7534dcf4feaaad1fc9c87d8a5245ddc9",
+      "median_luminance": 0.6549019607843137
+    },
+    "rocks_ground_01": {
+      "asset_page": "https://polyhaven.com/a/rocks_ground_01",
+      "author": "Rob Tuytel",
+      "physical_width_m": 2.0,
+      "diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_01/rocks_ground_01_diff_1k.jpg",
+        "bytes": 748640,
+        "md5": "fa718717506e347adab8ec489be201ae",
+        "sha256": "294214908cbb1785125954ac5e631cb12ad05f2c2960458cf5fc485799841294"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_01/rocks_ground_01_nor_gl_1k.jpg",
+        "bytes": 1394176,
+        "md5": "50376427055fceb94f7567d76b4214fb",
+        "sha256": "3e4b405b57d3515169e585e005a0b8d6155a169350e6190124669ca6ed334c51"
+      },
+      "stored_sha256": "fee19bbd3aaf135eb6370e1324f3a6f3e524a92cdb39b0b878b22e0ce71d2fbb",
+      "median_luminance": 0.49019607843137253
+    }
+  },
+  "limits": "Representative 2m-square CC0 snow and angular ground rock scans by Rob Tuytel; not Everest-specific observations. Diffuse converted to luminance; normal xy retained and resampled. No false geographic texture registration."
+}

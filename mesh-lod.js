@@ -1,0 +1,165 @@
+/* Real sampled terrain mesh with a seam-stitched native central patch.
+ * All vertices except normals/shading preserve sampled source elevations.
+ * No route, real-world accessible viewpoint or hazard claim. */
+function buildBaseTerrainLOD(D){
+ const A=D.inner_start_px,B=D.inner_end_px,N=D.inner_N,M=D.outer_N,S=D.outer_stride,E=D.outer_end_px,step=D.step_m,origin=D.origin_px;
+ if(B-A+1!==N||E/S+1!==M||S!==4)throw Error('Invalid LOD schema');
+ const decode=(p,count)=>{const bytes=Uint8Array.from(atob(p.b64),c=>c.charCodeAt(0));if(bytes.length!==count*5)throw Error('Invalid packed sample count');return new DataView(bytes.buffer)};
+ const cen=decode(D.inner,N*N),coarse=decode(D.coarse,M*M),seams=decode(D.seam,D.seam_count);
+ const innerCount=N*N,outerCount=M*M-((B-A)/S+1)**2,seamCount=D.seam_count,vertexCount=innerCount+outerCount+seamCount;
+ const innerFaces=2*(N-1)**2,outerCells=(M-1)**2-((B-A)/S)**2,triangleCount=innerFaces+2*(outerCells-seamCount)+(4+S-1)*seamCount;
+ const vb=new Float32Array(vertexCount*7),idx=new Uint32Array(triangleCount*3),outerIdx=new Int32Array(M*M).fill(-1);
+ const inside=(r,c)=>r>=A&&r<=B&&c>=A&&c<=B,innerId=(r,c)=>(r-A)*N+c-A;
+ const readY=(d,i)=>d.getInt16(i*5,true)-5000;
+ let k=0,v=0,peak=0,lo=Infinity,hi=-Infinity;
+ const set=(r,c,d,i)=>{let y=readY(d,i),nx=d.getInt8(i*5+2)/127,nz=d.getInt8(i*5+3)/127,ny=Math.sqrt(Math.max(0,1-nx*nx-nz*nz)),ll=Math.hypot(nx,ny,nz)||1,sh=d.getUint8(i*5+4)/255;
+   const i0=v++;vb.set([(c-origin)*step,y,(r-origin)*step,nx/ll,ny/ll,nz/ll,sh],i0*7);if(y>hi){hi=y;peak=i0}lo=Math.min(lo,y);return i0};
+ for(let r=A;r<=B;r++)for(let c=A;c<=B;c++)set(r,c,cen,innerId(r,c));
+ const tri=(a,b,c)=>{idx[k++]=a;idx[k++]=b;idx[k++]=c};
+ for(let r=A;r<B;r++)for(let c=A;c<B;c++){let i=innerId(r,c);tri(i,i+N,i+1);tri(i+1,i+N,i+N+1)}
+ for(let r=0;r<=E;r+=S)for(let c=0;c<=E;c+=S){
+   const id=(r/S)*M+c/S;
+   outerIdx[id]=inside(r,c)?innerId(r,c):set(r,c,coarse,id);
+ }
+ const outerId=(r,c)=>outerIdx[(r/S)*M+c/S];
+ let sc=0;
+ for(let r=0;r<E;r+=S)for(let c=0;c<E;c+=S){
+   if(r>=A&&r<B&&c>=A&&c<B)continue;
+   let po=[[r,c],[r+S,c],[r+S,c+S],[r,c+S]],poly=[],split=false;
+   for(let j=0;j<4;j++){
+     let a=po[j],b=po[(j+1)%4];poly.push(outerId(...a));
+     // Exactly the native shared edge: insert every fine boundary sample;
+     // the adjacent central patch already uses these IDs.
+     if(inside(...a)&&inside(...b)){
+       split=true;
+       for(let q=1;q<S;q++)poly.push(innerId(a[0]+(b[0]-a[0])*q/S,a[1]+(b[1]-a[1])*q/S));
+     }
+   }
+   if(split){const center=set(r+S/2,c+S/2,seams,sc++);for(let j=0;j<poly.length;j++)tri(center,poly[j],poly[(j+1)%poly.length]);}
+   else{tri(poly[0],poly[1],poly[3]);tri(poly[3],poly[1],poly[2]);}
+ }
+ if(sc!==seamCount||k!==idx.length||v!==vertexCount)throw Error('LOD topology count mismatch');
+ // Exact terrain triangle interpolation: no bilinear height above/below the
+ // drawn surface. Virtual walking viewpoints remain inside the central patch.
+ const sample=(x,z)=>{
+  let u=Math.max(0,Math.min(N-1,x/step+origin-A)),w=Math.max(0,Math.min(N-1,z/step+origin-A));
+  let c=Math.min(Math.floor(u),N-2),r=Math.min(Math.floor(w),N-2),f=u-c,g=w-r,i=r*N+c;
+  const a=readY(cen,i),b=readY(cen,i+1),c0=readY(cen,i+N),d=readY(cen,i+N+1);
+  return f+g<=1?a+(b-a)*f+(c0-a)*g:d+(c0-d)*(1-f)+(b-d)*(1-g)
+ };
+ const oldWorld=([r,c])=>[(A+2*c-origin)*step,(A+2*r-origin)*step];
+ return {vb,idx,sample,lo,hi,peak,vertexCount,triangleCount,innerCount,outerCount,seamCount,step,extent:E*step,oldWorld}
+}
+
+
+/* Three deliberately bounded, fictional scenic patches. Geometry is modeled,
+ * not surveyed snow/rock at these coordinates. Replace the source-plane cells
+ * instead of drawing over them; stitch the adjacent untouched DEM triangles. */
+function buildTerrainLOD(D){
+ const base=buildBaseTerrainLOD(D),A=D.inner_start_px,N=D.inner_N,origin=D.origin_px,s=D.step_m,sub=64,L=sub*2+1,ds=s/sub;
+ const oldWorld=base.oldWorld,oldId=(r,c)=>(r-A)*N+c-A,terrainPoints=[[178,174],[44,134],[100,56]],patches=[];
+ const vertices=[],triangles=[];
+ for(let i=0;i<base.vertexCount;i++){const j=i*7;vertices.push(...base.vb.subarray(j,j+7),0);}
+ const vadd=(x,y,z,n,shade,material=0)=>{const i=vertices.length/8;vertices.push(x,y,z,...n,shade,material);return i};
+ const tr=(a,b,c)=>triangles.push(a,b,c),nrm=(x,y,z)=>{let l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const sm=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+ const mix=(a,b,t)=>a*(1-t)+b*t;
+ function hash(i,j){let x=Math.imul(i|0,0x1f123bb5)^Math.imul(j|0,0x5f356495);x=Math.imul(x^(x>>>15),0x2c1b3c6d);return ((x^(x>>>12))>>>0)/4294967295}
+ function noise(x,z){let X=Math.floor(x),Z=Math.floor(z),u=x-X,v=z-Z;u=u*u*(3-2*u);v=v*v*(3-2*v);return mix(mix(hash(X,Z),hash(X+1,Z),u),mix(hash(X,Z+1),hash(X+1,Z+1),u),v)}
+ const shAt=(x,z)=>{let c=clamp(Math.round(x/s+origin),A,A+N-1),r=clamp(Math.round(z/s+origin),A,A+N-1);return base.vb[oldId(r,c)*7+6]};
+ const patchByCell=(r,c)=>patches.find(p=>r>=p.r0&&r<p.r1&&c>=p.c0&&c<p.c1);
+ const boundaryPatch=(a,b)=>patches.find(p=>a[0]>=p.r0&&a[0]<=p.r1&&a[1]>=p.c0&&a[1]<=p.c1&&b[0]>=p.r0&&b[0]<=p.r1&&b[1]>=p.c0&&b[1]<=p.c1);
+ for(const [rr,cc] of terrainPoints){
+  const R=A+2*rr,C=A+2*cc,r0=R-1,r1=R+1,c0=C-1,c1=C+1,cx=(C-origin)*s,cz=(R-origin)*s;
+  const p={r0,r1,c0,c1,cx,cz,ids:new Int32Array(L*L),height:new Float32Array(L*L),rocks:[]};
+  // Smooth coherent drift shapes, wind-oriented small corrugations and
+  // shallow snow depressions; no exact local snow thickness inferred.
+  function relief(x,z){
+   let u=x-cx,v=z-cz,edge=sm(0,4,Math.min(s-Math.abs(u),s-Math.abs(v)));
+   let nearNative=Math.hypot(x-(Math.round(x/s+origin)-origin)*s,z-(Math.round(z/s+origin)-origin)*s);
+   let taper=sm(0,1.2,nearNative);
+   let broad=noise(u*.15,v*.21),ridge=noise(u*.7+v*.16,v*.25-u*.09),micro=noise(u*1.9+v*.27,v*.65);
+   return Math.max(0,edge*taper*(.08+.22*broad+.105*ridge+.032*micro));
+  }
+  function H(x,z){return base.sample(x,z)+relief(x,z)}
+  for(let row=0;row<L;row++)for(let col=0;col<L;col++){
+   const id=row*L+col,x=(c0-origin)*s+col*ds,z=(r0-origin)*s+row*ds;
+   const y=H(x,z);
+   p.height[id]=y;
+   if(row%sub===0&&col%sub===0){p.ids[id]=oldId(r0+row/sub,c0+col/sub);p.height[id]=base.vb[p.ids[id]*7+1]}
+   else{
+    let gx=(H(x+ds/2,z)-H(x-ds/2,z))/ds,gz=(H(x,z+ds/2)-H(x,z-ds/2))/ds;
+    p.ids[id]=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z));
+   }
+  }
+  p.id=(r,c)=>p.ids[Math.round((r-r0)*sub)*L+Math.round((c-c0)*sub)];
+  p.sample=(x,z)=>{let u=clamp((x-(c0-origin)*s)/ds,0,L-1),v=clamp((z-(r0-origin)*s)/ds,0,L-1),i=Math.min(Math.floor(u),L-2),j=Math.min(Math.floor(v),L-2),f=u-i,g=v-j;let a=p.height[j*L+i],b=p.height[j*L+i+1],c=p.height[(j+1)*L+i],d=p.height[(j+1)*L+i+1];return f+g<=1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g)};
+  patches.push(p);
+ }
+ // Central source plane: only replace patch cells and stitch-edge fan cells.
+ // Adjacent fan center is on the original triangle diagonal; the pieces
+ // preserve that source interpolation. Every micro perimeter edge shares IDs.
+ let adapters=0;
+ for(let r=A;r<A+N-1;r++)for(let c=A;c<A+N-1;c++){
+  if(patchByCell(r,c))continue;
+  let po=[[r,c],[r+1,c],[r+1,c+1],[r,c+1]],poly=[],split=false;
+  for(let j=0;j<4;j++){
+    let a=po[j],b=po[(j+1)%4];poly.push(oldId(...a));let p=boundaryPatch(a,b);
+    if(p){split=true;for(let q=1;q<sub;q++)poly.push(p.id(a[0]+(b[0]-a[0])*q/sub,a[1]+(b[1]-a[1])*q/sub))}
+  }
+  if(split){const x=(c+.5-origin)*s,z=(r+.5-origin)*s,y=base.sample(x,z);const dx=(base.sample(x+ds,z)-base.sample(x-ds,z))/(2*ds),dz=(base.sample(x,z+ds)-base.sample(x,z-ds))/(2*ds);let o=vadd(x,y,z,nrm(-dx,1,-dz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length]);adapters++}
+  else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
+ }
+ for(let p of patches)for(let r=0;r<L-1;r++)for(let c=0;c<L-1;c++){let i=r*L+c;tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1])}
+ // Append the already verified terrain LOD ring exactly, no alteration.
+ let start=(N-1)**2*6;for(let k=start;k<base.idx.length;k++)triangles.push(base.idx[k]);
+ const terrainVertexCount=vertices.length/8,terrainTriangleCount=triangles.length/3;
+ function sample(x,z){const p=patches.find(p=>Math.abs(x-p.cx)<=s&&Math.abs(z-p.cz)<=s);return p?p.sample(x,z):base.sample(x,z)}
+ // Sparse terrain-conforming angular proxy rocks. The assets' scanned
+ // maps inform texture/normal detail; actual rock locations and shapes
+ // are illustrative. The 4m near camera zone is clear.
+ let rockCount=0;
+ function rockFace(a,b,c,shade){
+   let A=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],B=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+   let nn=nrm(A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]);
+   let z=vadd(...a,nn,shade,1),q=vadd(...b,nn,shade,1),r=vadd(...c,nn,shade,1);tr(z,q,r)
+ }
+ for(let k=0;k<patches.length;k++){
+  const p=patches[k];
+  for(let i=0;i<210;i++){
+   let angle=hash(i+91,k+9)*Math.PI*2,rad=4+Math.pow(hash(i+17,k+21),.73)*(s-9),x=p.cx+rad*Math.cos(angle),z=p.cz+rad*Math.sin(angle);
+   // Broad irregular clustering; exposed rock patches not a measured inventory.
+   if(noise((x-p.cx)*.19,(z-p.cz)*.23)<.43&&i>24)continue;
+   let radius=.12+Math.pow(hash(i+37,k+1),3.7)*.58,height=radius*(.38+.62*hash(i+21,k+3)),phase=hash(i+99,k)*Math.PI*2;
+   let ground=sample(x,z),shade=shAt(x,z),lower=[],upper=[],sides=6;
+   for(let j=0;j<sides;j++){
+    let theta=phase+j*2*Math.PI/sides,rr=radius*(.78+.44*hash(i*7+j,k+121)),ux=x+Math.cos(theta)*rr*.72,uz=z+Math.sin(theta)*rr*.72,lx=x+Math.cos(theta)*rr,lz=z+Math.sin(theta)*rr;
+    lower.push([lx,sample(lx,lz)-.035,lz]);upper.push([ux,Math.max(sample(ux,uz)+.05,ground+height*(.37+.68*hash(i*8+j,k+51))),uz])
+   }
+   let top=[x+radius*(hash(i,k+15)-.5)*.35,ground+height*1.05,z+radius*(hash(i+11,k+16)-.5)*.35];
+   // Orientation is outward and upward; side facets are flat shaded.
+   for(let j=0;j<sides;j++){let q=(j+1)%sides;rockFace(lower[j],upper[j],lower[q],shade);rockFace(lower[q],upper[j],upper[q],shade);rockFace(upper[j],top,upper[q],shade)}
+   p.rocks.push({x,z,radius,height});rockCount++;
+  }
+ }
+ // Inferred projected nearfield rock shadows and contact shading. The
+ // footprint is a tapered projected capsule of the modeled rock, not a
+ // measured shadow or operational illumination model. 512-square per patch.
+ const shadowN=512,shadowPixels=new Uint8Array(shadowN*shadowN*patches.length*2).fill(255),shadowStep=2*s/shadowN;
+ for(let k=0;k<patches.length;k++){
+  const p=patches[k],x0=p.cx-s,z0=p.cz-s;
+  for(const rock of p.rocks){
+   let dx=-.76/.69*rock.height,dz=.42/.69*rock.height,dd=dx*dx+dz*dz,rad=rock.radius;
+   let minx=Math.max(0,Math.floor((Math.min(rock.x,rock.x+dx)-rad-.25-x0)/shadowStep)),maxx=Math.min(shadowN-1,Math.ceil((Math.max(rock.x,rock.x+dx)+rad+.25-x0)/shadowStep));
+   let minz=Math.max(0,Math.floor((Math.min(rock.z,rock.z+dz)-rad-.25-z0)/shadowStep)),maxz=Math.min(shadowN-1,Math.ceil((Math.max(rock.z,rock.z+dz)+rad+.25-z0)/shadowStep));
+   for(let j=minz;j<=maxz;j++)for(let i=minx;i<=maxx;i++){
+    let xx=x0+(i+.5)*shadowStep-rock.x,zz=z0+(j+.5)*shadowStep-rock.z,t=clamp((xx*dx+zz*dz)/Math.max(dd,1e-6),0,1),d=Math.hypot(xx-t*dx,zz-t*dz),rr=rad*(.87-.30*t);
+    let cast=1-.87*(1-sm(rr*.60,rr+.16,d)),contact=1-.49*(1-sm(rad*.55,rad+.19,Math.hypot(xx,zz))),id=((k*shadowN+j)*shadowN+i)*2;
+    shadowPixels[id]=Math.min(shadowPixels[id],Math.round(cast*255));shadowPixels[id+1]=Math.min(shadowPixels[id+1],Math.round(contact*255));
+   }
+  }
+ }
+ const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
+ return {...base,vb,idx,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+}
+if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

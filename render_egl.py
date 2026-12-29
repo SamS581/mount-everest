@@ -11,27 +11,14 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 root=Path(__file__).parent
-d=json.loads((root/'data/terrain.json').read_text())
-n=d['width'];step=d['step_m'];half=(n-1)/2*step;h=np.frombuffer(base64.b64decode(d['heights_b64']),'<i2').reshape(n,n).astype(np.float32)-5000
+d=json.loads((root/'data/lod-report.json').read_text())
+materials=json.loads((root/'data/materials.json').read_text())
+vb=np.fromfile(root/'mesh-vb.bin',dtype='<f4').reshape(-1,8)
+idx=np.fromfile(root/'mesh-idx.bin',dtype='<u4')
+camera=json.loads((root/'egl-camera.json').read_text())
 def norm(x):
     a=np.array(x,dtype=np.float64);return a/np.maximum(np.linalg.norm(a,axis=-1,keepdims=True),1e-9)
-def samp(x,z):
-    u=np.clip((np.asarray(x)+half)/step,0,n-1);v=np.clip((np.asarray(z)+half)/step,0,n-1)
-    i=np.minimum(np.floor(u).astype(int),n-2);j=np.minimum(np.floor(v).astype(int),n-2)
-    f=u-i;g=v-j
-    return (h[j,i]*(1-f)+h[j,i+1]*f)*(1-g)+(h[j+1,i]*(1-f)+h[j+1,i+1]*f)*g
-z,x=np.meshgrid(np.arange(n)*step-half,np.arange(n)*step-half,indexing='ij')
-dz,dx=np.gradient(h,step);normal=norm(np.stack([-dx,np.ones_like(dx),-dz],axis=-1))
-sun=norm([.76,.69,-.42]);horizontal=norm([sun[0],0,sun[2]]);tans=sun[1]/np.hypot(sun[0],sun[2])
-hor=np.full_like(h,-10.)
-for t in np.arange(step,6500,step):
-    px=x+horizontal[0]*t;pz=z+horizontal[2]*t
-    valid=(np.abs(px)<=half)&(np.abs(pz)<=half)
-    hor=np.maximum(hor,np.where(valid,(samp(px,pz)-h-5)/t,-10))
-shade=np.clip((tans-hor+.02)/.045,0,1)
-vb=np.ascontiguousarray(np.concatenate([x[...,None],h[...,None],z[...,None],normal,shade[...,None]],axis=-1),dtype=np.float32)
-i=np.arange(n*n,dtype=np.uint32).reshape(n,n)[:-1,:-1]
-idx=np.ascontiguousarray(np.stack([i,i+n,i+1,i+1,i+n,i+n+1],axis=-1).reshape(-1),dtype=np.uint32)
+sun=norm([.76,.69,-.42])
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -76,15 +63,32 @@ va=g('VertexAttribPointer',None,[U,I,U,B,I,P]);enableVA=g('EnableVertexAttribArr
 for target,a in [(0x8892,vb),(0x8893,idx)]:
     b=U();genBuf(1,C.byref(b));bindBuf(target,b.value);bufferData(target,a.nbytes,P(a.ctypes.data),0x88E4)
     if target==0x8892:
-        for i,size,offset in [(0,3,0),(1,3,12),(2,1,24)]:
-            enableVA(i);va(i,size,0x1406,0,28,P(offset))
+        for i,size,offset in [(0,3,0),(1,3,12),(2,1,24),(3,1,28)]:
+            enableVA(i);va(i,size,0x1406,0,32,P(offset))
 use=g('UseProgram',None,[U]);getuni=g('GetUniformLocation',I,[U,C.c_char_p]);u3=g('Uniform3f',None,[I,F,F,F]);u1=g('Uniform1f',None,[I,F])
+genTex=g('GenTextures',None,[I,C.POINTER(U)])
+activeTex=g('ActiveTexture',None,[U])
+bindTex=g('BindTexture',None,[U,U])
+pixelStore=g('PixelStorei',None,[U,I])
+texImage=g('TexImage2D',None,[U,I,I,I,I,I,U,U,P])
+texParam=g('TexParameteri',None,[U,U,I])
+mipmap=g('GenerateMipmap',None,[U])
+uInt=g('Uniform1i',None,[I,I]); u2=g('Uniform2f',None,[I,F,F])
+for unit,asset in enumerate(('snow_02','rocks_ground_01')):
+    m=materials[asset];a=np.frombuffer(base64.b64decode(m['b64']),np.uint8)
+    tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
+    pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m['width'],m['height'],0,0x1907,0x1401,P(a.ctypes.data))
+    for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901),(0x2803,0x2901)]:texParam(0x0DE1,name,value)
+    mipmap(0x0DE1)
+shadow=np.fromfile(root/'shadow-raster.bin',dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*3*2
+tex=U();genTex(1,C.byref(tex));activeTex(0x84C2);bindTex(0x0DE1,tex.value);pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x822B,n,n*3,0,0x8227,0x1401,P(shadow.ctypes.data))
+for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])
-peakr,peakc=np.unravel_index(h.argmax(),h.shape);tx=peakc*step-half;tz=peakr*step-half
+tx,tz=camera['target']
 reports=[]
-for j,(r,c) in enumerate([(178,174),(44,134),(100,56)]):
-    px=c*step-half;pz=r*step-half;eye=samp(px,pz)+1.65
-    yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(samp(tx,tz)-samp(px,pz),math.hypot(tx-px,tz-pz))*.76
+for j,view in enumerate(camera['views']):
+    px,pz,eye=view['x'],view['z'],view['eye']
+    yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
     viewport(0,0,W,H);clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
     for program_,env in [(sky,False),(terrain,True)]:
@@ -95,11 +99,16 @@ for j,(r,c) in enumerate([(178,174),(44,134),(100,56)]):
             loc=getuni(program_,name.encode())
             if loc>=0:u3(loc,*vec)
         u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*50/360))
-        if env:drawEl(4,idx.size,0x1405,None)
+        if env:
+            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2)
+            for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
+            u1(getuni(program_,b'PatchRadius'),camera['patchRadius'])
+            u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])
+            drawEl(4,idx.size,0x1405,None)
         else:drawArr(4,0,3)
     finish();pix=np.empty((H,W,4),dtype=np.uint8);readPix(0,0,W,H,0x1908,0x1401,P(pix.ctypes.data));assert getError()==0
     rgb=np.flipud(pix[:,:,:3]);assert np.std(rgb)>10
-    Image.fromarray(rgb).save(root/f'egl-view-{j+1}.jpg',quality=92)
-    reports.append({'view':j+1,'cameraHeight_m':float(eye-samp(px,pz)),'width':W,'height':H,'stdRGB':float(np.std(rgb)),'glError':0})
-report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 validation using exact browser GLSL and reconstructed same data/cameras; not browser interaction or hardware performance verification'}
-(root/'egl-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+    Image.fromarray(rgb).save(root/f'egl-cp002-view-{j+1}.png')
+    reports.append({'view':j+1,'cameraHeight_m':1.65,'width':W,'height':H,'stdRGB':float(np.std(rgb)),'glError':0,'horizontalTranslation_m':view.get('translated_m',0)})
+report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 camera positions. Not browser interaction or hardware performance verification.'}
+(root/'egl-cp002-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

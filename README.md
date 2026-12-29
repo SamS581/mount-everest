@@ -1,44 +1,68 @@
-# Everest — regional terrain experience
+# Everest — source terrain and physical visual pilot
 
-**Checkpoint 001: source-derived visual pilot, not the finished experience.**
+**Checkpoint 002: native central terrain, seam-stitched regional LOD, bounded modeled close-up scenery and actual render comparison. Not a finished lifelike experience.**
 
-The goal is an immersive, near-lifelike virtual Everest journey with minimal UI, free visual exploration, and carefully reconstructed physical scenery. This first checkpoint is a compact, real-elevation regional landscape with three fictional scenic views. It is **not** a real climbing route, real-world navigation service, safety guide, or recreation of current snow or ice conditions.
+The goal is a near-lifelike, immersive virtual Everest journey with minimal UI and free visual exploration. The current preview is a source-elevation landscape with three fictional scenic viewpoints. It is not a real climbing route, navigation service or safety guide, and it does not reproduce current snow/ice conditions.
+
+## Actual comparison
+
+![CP001 vs CP002 actual offscreen matched terrain views](proof/CP002-matched-views.jpg)
+
+The comparison uses actual 800 × 450 offscreen OpenGL ES 3.2 framebuffers from Mesa llvmpipe. CP001 and CP002 camera centers and the measured source terrain coordinate system are pinned. CP002 has more central topographic detail and actual three-dimensional nearfield geometry, not just a foreground texture or image overlay.
+
+**Direct, lossless actual CP002 framebuffer proof:**
+
+- [View 1](proof/egl-cp002-view-1.png)
+- [View 2](proof/egl-cp002-view-2.png)
+- [View 3](proof/egl-cp002-view-3.png)
+- [View 1 translated horizontally by 2 m](proof/egl-cp002-view-4.png)
+
+View 4 is another actual render, not a JPEG pan or image warp. Normal camera height remains 1.65 m above the exact drawn terrain triangles. These are not browser screenshots, reference photos, or generated concept art. The visual quality is still clearly computer-generated; distant textures and glacier shapes are schematic, proximate rocks too uniformly angular, and snow surface/atmosphere not yet lifelike.
 
 ## Open the preview
 
-Download `everest.html` (about 190 kB) and open it in a WebGL 2-capable browser. It embeds the terrain data and shaders, with no runtime network dependency. Drag to look around, use WASD to move locally, and select three separate scenic views with 1–3. Arrow keys also support look/forward movement. The displayed views are illustrative, not field-surveyed accessible locations. Real browser delivery is **not yet independently verified**: on the current cloud workstation Chromium's wrapper was present but its actual binary was absent, and the official browser download endpoint returned HTTP 403.
+Download `everest.html` (about 2.75 MB) and open in a WebGL 2-capable desktop browser. It embeds all elevation/texture/shader data with no external runtime request. Drag to look, WASD to move locally, and use 1–3 to switch between independent fictional scenic views. Arrow-key look/forward movement is also supported. The background terrain is explicitly not a real-world navigational model.
 
-![Actual regional terrain render at scenic view 1](proof/egl-view-1.jpg)
+**Browser runtime is still unverified:** the current cloud workstation has Chromium and Playwright wrappers but no actual executable. The official Playwright headless download returned HTTP 403. The exact JavaScript geometry and input handlers pass in Node with mocked DOM/GL; the exact exported JS mesh, packed texture data and browser shaders render successfully in actual native EGL. A true Chromium entry-point test remains outstanding.
 
-Actual 800×450 OpenGL ES 3.2 offscreen framebuffer from Mesa llvmpipe; exact browser shaders and reconstructed camera/mesh, **not** a browser screenshot or a photograph.
+## What changed
 
-![Actual terrain render at scenic view 2](proof/egl-view-2.jpg)
+### Terrain geometry (measured input)
 
-![Actual terrain render at scenic view 3](proof/egl-view-3.jpg)
+16 public Mapzen Terrarium tiles contain 1,048,576 source elevation samples. The scene extends **34.42 × 34.42 km**, with a **17.28 × 17.28 km** native center at approximately **33.75 m** horizontal spacing and a coarser outer ring at ~135 m. The scene uses local meter approximation, no vertical exaggeration.
 
-## Source and physical interpretation
+- All 65,536 retained CP001 source sample values are exactly preserved. The previous compact grid's bilinear reconstruction differs from its original source by 2.13 m mean absolute error; the new central integer source samples have 0 m rounding error against that same source. This is **not** absolute elevation accuracy.
+- Native central grid: 263,169 source vertices; 48,895 exclusive outer vertices and 512 measured seam fan centers. The LOD mesh joins the fine and coarse patches with shared boundary vertex IDs, not overlapping meshes.
+- Underlying elevation range 3,428–8,753 m in source; not a survey-grade or authoritative summit elevation. Source grids cannot resolve exact peaks; no height is artificially forced to an advertised summit value.
 
-- 4 public Mapzen/Terrain Tiles (Terrarium PNG), about 247 kB. Their source hashes, bounds and decode details are in `data/terrain-report.json`.
-- The source mosaic contains 262,144 terrain elevation samples. The compact mesh retains 65,536 observed samples rounded to the nearest metre, spanning **17.21 km × 17.21 km** at approximately **67.49 m** horizontal sampling. Physical scale is 1:1 in meters using a local approximation of Web Mercator at the scene center, without vertical exaggeration. It is not survey-grade geodesy.
-- 130,050 triangles; heights 4,993–8,748 m in the compact mesh (source raster 4,987–8,753 m). These are dataset values, not an authoritative Everest summit elevation. Grids cannot resolve the exact summit point; do not change the height to force a match.
-- Bilinearly reconstructing the input raster from the compact grid gives mean absolute difference 2.13 m and 95th-percentile 8.0 m relative to the *same source raster*. This checks downsampling fidelity, not ground-truth elevation accuracy.
-- Sky, rock/snow material, ice appearance, procedural grain, sunlight and shadows are inferred for visualization. NASA imagery was consulted for broad contrast/appearance only; no NASA or other photographs are reproduced here. Three 1.65 m eye-height camera positions are virtual QA positions. Broad terrain geometry is measured-input-derived; close details are absent, not measured.
-- Source code and authored material are separate from the elevation data. See [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md).
+### Bounded scene interpretation (not measured)
 
-## Verification
+Three 67.5 m wide local scenic snow-relief patches tessellate to 0.527 m spacing. Modeled relief ranges 0–0.409 m over the original terrain, zero along patch edges; native anchor nodes retain their source elevations. Each patch uses actual 3D replacement geometry with seam fan adapters, no floating snow shell. There are 417 terrain-grounded but **fictional** angular proxy rocks placed beyond the narrow camera verification area. These are not real rock positions, actual local snow thickness, surveyed terrain safety or ice hazards.
 
-1. `python prepare_terrain.py` retrieves the exact public input tiles and reports hashes, range and sampling metrics.
-2. `python build_portable.py` rebuilds the single-file preview.
-3. `node test-geometry.cjs` executes actual preview entry JavaScript with a mock DOM/GL API, verifies data integrity and topology, checks all three heights, simulated movement and drag. The [test report](geometry-test-report.json) records scope accurately. It is not a browser test.
-4. `python render_egl.py` compiles and links the actual browser GLSL using native GLES3, renders all three views and verifies no GL errors. See [render report](egl-report.json) and images. On the cloud server, software renderer llvmpipe was used; native hardware, browser and mobile performance remain unverified.
-5. `node test-preview.cjs` is the planned real Chromium test of the portable entry point with offline, movement, view switching, graphics and phone-width checks. It requires Playwright and a suitable Chromium executable. It has **not passed yet**, because the browser binary was unavailable. It must be run before treating the viewer as a verified browser deliverable.
+Generic CC0 photoscanned Snow 02 and Rocks Ground 01 by Rob Tuytel at [Poly Haven](https://polyhaven.com) provide diffuse luminance and normal-map detail at a 2 m material scale. Their placement, shadow, snow/drift shape and overall color remain inferred. The source materials are not Everest-specific and no location photograph has been reprojected. Small rock contact and projected shadow tiles are illustrative models rather than measured shadows.
 
-## Next quality milestones
+## Verified engineering checks
 
-1. Add native-resolution central terrain plus multiresolution distant terrain/horizon. Preserve all source heights and test seam/scale accuracy. Current region boundaries and broad sampled peaks are visible limitations.
-2. Recover image-supported regional snow/debris appearance from rights-verified, properly registered satellite imagery; hold out independent photos for scene-wide silhouette, color and lighting comparisons.
-3. Build high-resolution rocky/glacial surface proxies with physically plausible close-range geometry, snow grains, irregular exposed rock and crevasse appearance. Use specific visual evidence, no real-world traversal guidance; label inferred geometry.
-4. Implement source-checked atmosphere, distant terrain/sky transitions, plausible shadow softness, and consistent normal-eye views. Realistic foreground is higher priority than additional controls.
-5. Establish a minimal virtual guided narrative and immersive continuity between independently validated scenic segments; preserve free look/local exploration. Optimize streaming and verify actual browser/device performance. Do not claim lifelike quality until independent images and actual translated views support it.
+- Full scene: **385,014 vertices / 731,476 triangles**, including 417 separate faceted rocks.
+- Terrain only: **362,496 vertices / 723,970 triangles**. Every internal terrain edge is paired (1,085,445); only the 1,020 exterior edge segments are open. Zero unexpected boundary or nonmanifold edges. Every terrain vertex has a unique horizontal source-grid or subdivision position.
+- 10,000 native triangle contact samples and 10,500 microgeometry triangle contact samples compare independent barycentric interpolation with the camera terrain-height function. Maximum test discrepancy 4.55×10⁻¹³ m numerically; this is internal geometry consistency, not real-world accuracy. Microgeometry edge height matches the base triangle to machine precision.
+- All three base scenic stations and 2 m translation preserve 1.65 m eye height. Actual source shaders compile and link in GLES3 with four rendered frames, zero GL errors. Simulated movement and look execute the real portable JS in a mock harness.
+- Native software performance, actual Chromium runtime and physical mobile GPU performance remain unverified.
 
-**Known limitations in the current images:** visible coarse DEM contours and low-resolution foreground, smooth snow surfaces, schematic rock/snow boundaries, approximate lighting and atmosphere, missing real glacier microgeometry and material texture. No humans, tent scenery, route, weather variation or audio in this checkpoint. This is a geographically grounded rendering foundation, not a finished photoreal scene.
+Reports: [source terrain](data/lod-report.json), [material provenance](data/materials-report.json), [geometry checks](lod-test-report.json), [actual render results](egl-cp002-report.json).
+
+## Rebuild and test
+
+1. `python prepare_terrain.py` — initial source terrain cache/report; existing `data/terrain.json` is the preserved CP001 dataset.
+2. `python prepare_lod.py` — sixteen tile mosaic, source-native central/coarse ring channels, source normals and broad shadow estimate.
+3. `python prepare_materials.py` — exact CC0 asset retrieval with source hashes and compact texture derivatives.
+4. `python build_portable.py` — portable HTML.
+5. `node test-lod.cjs` — source integrity, geometry, edge and contact checks; temporary exact JS mesh exported for native EGL.
+6. `python render_egl.py` — four actual raw framebuffer views; needs NumPy, Pillow, EGL/GLES3 and Mesa/compatible libraries.
+7. `CHROMIUM_PATH=/path/to/chromium node test-preview.cjs` — true browser test when an executable is available. Not yet passed.
+
+Terrain and material provenance/limits: [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md).
+
+## Next quality gate
+
+Acquire and register openly reusable satellite/ground-image color evidence to the actual DEM; replace generic basin snow/rock transitions with observed snow/debris/ice strata, validate silhouettes and independent camera regions, improve low-angle high-altitude lighting and distant horizon layers. Upgrade nearfield rocks and snow with realistic irregular shapes, surface-scale variation, and physically plausible visibility. Retain raw matched plus translated render evidence and prioritize scene-wide visual realism ahead of gameplay or interface. Actual browser/device performance and the complete guided virtual experience remain future work.

@@ -1,0 +1,121 @@
+{
+  "schema": 2,
+  "step_m": 33.74669813433422,
+  "origin_px": 511,
+  "outer_end_px": 1020,
+  "outer_stride": 4,
+  "inner_start_px": 256,
+  "inner_end_px": 768,
+  "inner_N": 513,
+  "outer_N": 256,
+  "channels": "5 bytes each: little-endian int16 height meters, int8 nx*127, int8 nz*127, uint8 shadow*255",
+  "seam_count": 512,
+  "source_access_date": "2026-12-29",
+  "tiles": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3035/1714.png",
+      "bytes": 59293,
+      "sha256": "192b9dd5876ec047ac4ab2ea957291a6ab00bb8a7142607462d6352a886e3bbd"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3036/1714.png",
+      "bytes": 58582,
+      "sha256": "46c08ef3d2eb4a8d663996aff06d72bbc131f7bfc9ef877ee8dd1c08d109021d"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3037/1714.png",
+      "bytes": 54318,
+      "sha256": "4db448441f760dc4840e79944f55d6b98fa101ec82d0ccd9851fe441bea331e6"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3038/1714.png",
+      "bytes": 50510,
+      "sha256": "fdef6156762bd0f1c81aaba4978793180a79f963fe461f809d2a005ca9788d97"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3035/1715.png",
+      "bytes": 59478,
+      "sha256": "2c9557f26e601f82df9a235e646f9740601428cddb42269aa9a26e75c5fcc99f"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3036/1715.png",
+      "bytes": 60446,
+      "sha256": "626f73e172bfac4b457c9d30717e8bd1e541099263da8497de925dcda60387b4"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3037/1715.png",
+      "bytes": 58998,
+      "sha256": "42dbc13e73b448272b075701ad4007e783c647596ac0491365bd8318b7e392b1"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3038/1715.png",
+      "bytes": 53527,
+      "sha256": "917bd9421df5d6fb5c49170aa9282bb494e5f8da92a15daac1211ac509e80d15"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3035/1716.png",
+      "bytes": 59981,
+      "sha256": "3674cb47a0f7399f6ae67a731271a66066ff86bceeb5cb4c56221b9823296503"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3036/1716.png",
+      "bytes": 63867,
+      "sha256": "1d7606b9d55dd5ad94f0e0a6dbe51e3e349a662e3d034ad49e9f711dd6fa8c5d"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3037/1716.png",
+      "bytes": 64028,
+      "sha256": "fc91d79e680cebd18d896ef488facb03845039cf870bca44c915a55153627ff6"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3038/1716.png",
+      "bytes": 56523,
+      "sha256": "08ba48e56f858b8b7cde010d9146ae1fcda7ddaf5942e617a5e7e7507d9e9a9f"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3035/1717.png",
+      "bytes": 62379,
+      "sha256": "647943df350f16a50b7614c514dd285e79fac82a5e06403a15e57da454105712"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3036/1717.png",
+      "bytes": 58881,
+      "sha256": "b59156116a1c5e6e6aba5ae9704eedac2eddb0cb357f1a893ffee18fc5eda4c7"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3037/1717.png",
+      "bytes": 60422,
+      "sha256": "cd491e92290c8963e1f9696bf032ae6ce41f9a89db19bc4a05605ac8819a3b21"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3038/1717.png",
+      "bytes": 62860,
+      "sha256": "5a3cfa21f29e47548c01b16c459396941dfd159cf24baac38964a2867cb71173"
+    }
+  ],
+  "attribution": "Terrain Tiles, Mapzen / Tilezen. Global SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey. NOAA ETOPO1 terrain data. Source: https://registry.opendata.aws/terrain-tiles/; https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "full_source_samples": 1048576,
+  "central_native_samples": 263169,
+  "coarse_outer_grid_samples": 65536,
+  "source_range_m": [
+    3428.0,
+    8753.0
+  ],
+  "central_range_m": [
+    4986,
+    8753
+  ],
+  "extent_m": 34421.6320970209,
+  "central_extent_m": 17278.30944477912,
+  "retained_cp001_samples": 65536,
+  "retained_cp001_max_delta_m": 0,
+  "cp001_sampled_grid_reconstruction_mae_m": 2.132963180541992,
+  "cp002_native_sample_rounding_mae_m": 0.0,
+  "source_bound": "4x4 tiles, center geographic approximation unchanged, source raster original native pixels",
+  "limits": "Source is a regional DEM, not a survey or current snow/glacier condition. Outer stride4 and seam fans vary geometry sampling resolution. Normals from native height gradients; directional shadows are inferred from 6.5km raster horizon.",
+  "channels_sha256": {
+    "inner": "cc2b98083a30279f32029281568c0082deaac6dc6ad812d9a5c30a3ffba1dc01",
+    "coarse": "88a69d305de5b5063a215b2354622205d8ec5cc460c217108ae27da70cf39073",
+    "seam": "972c2fce8a815d27949f6a37441f973564e96e4d44973d925867677b50550ce9"
+  }
+}

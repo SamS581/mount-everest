@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "vertices": 385014,
+  "triangles": 731476,
+  "centralNativeVertices": 263169,
+  "outerExclusiveVertices": 48895,
+  "seamFanCenters": 512,
+  "outerBoundaryEdges": 1020,
+  "interiorPairedEdges": 1085445,
+  "unexpectedBoundaryEdges": 0,
+  "nonmanifoldEdges": 0,
+  "contactSamples": 10000,
+  "maxContactDelta_m": 0,
+  "microContactSamples": 10500,
+  "maxMicroContactDelta_m": 4.547473508864641e-13,
+  "microStep_m": 0.5272921583489721,
+  "modeledMicroReliefRange_m": [
+    0,
+    0.408935546875
+  ],
+  "maxMicroBorderDelta_m": 0,
+  "terrainVertices": 362496,
+  "terrainTriangles": 723970,
+  "rockCount": 417,
+  "minRockDistanceFromViewCenter_m": 3.9424839267861214,
+  "views": [
+    {
+      "view": 1,
+      "eyeHeight_m": 1.650000000000091
+    },
+    {
+      "view": 2,
+      "eyeHeight_m": 1.650000000000091
+    },
+    {
+      "view": 3,
+      "eyeHeight_m": 1.6499999999999773
+    }
+  ],
+  "simulatedKeyboardTravel_m": 1.3300000000001,
+  "simulatedDragYawDelta": -0.16000000000000003,
+  "modeledShadowTiles": 3,
+  "modeledShadowResolution": 512,
+  "shadowRasterBytes": 1572864,
+  "scope": "Node code/data and mocked browser entry/input validation, no real browser test. Exact same mesh and GLSL used by native EGL rendering."
+}
