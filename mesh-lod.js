@@ -83,7 +83,7 @@ function buildTerrainLOD(D){
  for(let r=0;r<mh;r++)for(let c=0;c<mw;c++){
    let idx=r*mw+c,R=M.R0+r/msub,C=M.C0+c/msub,x=(C-origin)*s,z=(R-origin)*s;
    let h=dat.getUint16(idx*5,true)*M.height_scale+M.height_offset-5000,nx=dat.getInt8(idx*5+2)/127,nz=dat.getInt8(idx*5+3)/127,ny=Math.sqrt(Math.max(0,1-nx*nx-nz*nz)),shade=dat.getUint8(idx*5+4)/255;
-   let fade=sm(0,8,Math.min(R-M.R0,M.R1-R,C-M.C0,M.C1-C)),old=oldChannels(R,C);
+   let fade=sm(0,M.fade_cells??8,Math.min(R-M.R0,M.R1-R,C-M.C0,M.C1-C)),old=oldChannels(R,C);
    let nn=nrm(mix(old[0],nx,fade),mix(old[1],ny,fade),mix(old[2],nz,fade));shade=mix(old[3],shade,fade);
    let isBorder=r===0||c===0||r===mh-1||c===mw-1;
    if(isBorder)h=base.sample(x,z); // exact shared source boundary
@@ -97,7 +97,7 @@ function buildTerrainLOD(D){
  mt.sample=(x,z)=>{let u=clamp((x/s+origin-M.C0)*msub,0,mw-1),v=clamp((z/s+origin-M.R0)*msub,0,mh-1),i=Math.min(Math.floor(u),mw-2),j=Math.min(Math.floor(v),mh-2),f=u-i,g=v-j,k=j*mw+i,a=mt.height[k],b=mt.height[k+1],c=mt.height[k+mw],q=mt.height[k+mw+1];return f+g<=1?a+(b-a)*f+(c-a)*g:q+(c-q)*(1-f)+(b-q)*(1-g)};
  mt.width=mw;mt.heightCount=mh;return mt;
  }
- const mt=addSourcePatch(D.mountain),nuptse=addSourcePatch(D.nuptse),sourcePatches=[mt,nuptse];
+ const mt=addSourcePatch(D.mountain),nuptse=addSourcePatch(D.nuptse),glacier=addSourcePatch(D.glacier),sourcePatches=[mt,nuptse,glacier];
  const patchByCell=(r,c)=>[...patches,...sourcePatches].find(p=>r>=p.r0&&r<p.r1&&c>=p.c0&&c<p.c1);
  const boundaryPatch=(a,b)=>[...patches,...sourcePatches].find(p=>a[0]>=p.r0&&a[0]<=p.r1&&a[1]>=p.c0&&a[1]<=p.c1&&b[0]>=p.r0&&b[0]<=p.r1&&b[1]>=p.c0&&b[1]<=p.c1);
  for(const [rr,cc] of terrainPoints){
@@ -404,6 +404,6 @@ function buildTerrainLOD(D){
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
  const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):sample(x,z);
- return {...base,vb,idx,western,mountain:mt,nuptse,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

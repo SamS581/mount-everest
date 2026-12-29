@@ -1,4 +1,4 @@
-> **Current selected CP010:** download [everest-cp010.html.gz](everest-cp010.html.gz), extract, and open the resulting self-contained HTML. Choose view 5 for the high-resolution physical moraine update. The direct tracked everest.html remains the previous verified CP009 fallback; run `python3 build_portable.py` to rebuild the exact CP010 HTML locally. [Actual fixed/translated render comparison](proof/CP010-grit-fixed-translated.jpg) · [CP010 source, tests and exact checksums](CP010_GRIT_PHYSICAL_MATERIAL.md). Realism is not yet achieved.
+> **Current selected CP011:** download [everest-cp011.html.gz](everest-cp011.html.gz), extract locally, and open the self-contained HTML. View 5 shows the historically mapped glacier/debris setting, view 4 the updated western vista. Prior [CP010 archive](everest-cp010.html.gz) and direct tracked CP009 everest.html are retained as fallback. Run `python3 build_portable.py` to rebuild the exact current HTML. [Actual scenic comparison](proof/CP011-moraine-context-comparison.jpg) · [Source and validation](CP011_HISTORICAL_GLACIER_CONTEXT.md). Realism is not yet achieved.
 
 # Everest — source terrain and physical visual pilot
 

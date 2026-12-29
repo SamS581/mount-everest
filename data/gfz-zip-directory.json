@@ -1,0 +1,470 @@
+{
+  "url": "https://datapub.gfz-potsdam.de/download/10.5880.GFZ.3.3.2018.005/LS8_2013-2017_NDSI.zip",
+  "size": 249598536,
+  "entries": [
+    {
+      "name": "LS8_2013-2017_NDSI/",
+      "compressed": 0,
+      "size": 0,
+      "offset": 0,
+      "crc": 0,
+      "method": 0
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/01_rgi60_Alaska_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 885998,
+      "size": 4205792,
+      "offset": 49,
+      "crc": 799022066,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/01_rgi60_Alaska_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 35206183,
+      "size": 54436688,
+      "offset": 886136,
+      "crc": 951100442,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/01_rgi60_Alaska_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 107073,
+      "size": 169996,
+      "offset": 36092408,
+      "crc": 1654220035,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/02_rgi60_WesternCanadaUS_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 701190,
+      "size": 3388726,
+      "offset": 36199570,
+      "crc": 1070018975,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/02_rgi60_WesternCanadaUS_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 13896444,
+      "size": 22564752,
+      "offset": 36900858,
+      "crc": 2741626577,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/02_rgi60_WesternCanadaUS_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 83405,
+      "size": 138380,
+      "offset": 50797400,
+      "crc": 916142193,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/03_rgi60_ArcticCanadaNorth_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 160788,
+      "size": 715779,
+      "offset": 50880903,
+      "crc": 3496159239,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/03_rgi60_ArcticCanadaNorth_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 11820429,
+      "size": 17469776,
+      "offset": 51041791,
+      "crc": 4104837166,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/03_rgi60_ArcticCanadaNorth_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 19912,
+      "size": 29132,
+      "offset": 62862320,
+      "crc": 616081533,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/04_rgi60_ArcticCanadaSouth_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 275922,
+      "size": 1248467,
+      "offset": 62882332,
+      "crc": 4042787623,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/04_rgi60_ArcticCanadaSouth_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 12613771,
+      "size": 19367096,
+      "offset": 63158354,
+      "crc": 1758553000,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/04_rgi60_ArcticCanadaSouth_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 33842,
+      "size": 50764,
+      "offset": 75772225,
+      "crc": 27094188,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/05_rgi60_GreenlandPeriphery_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 761394,
+      "size": 3617990,
+      "offset": 75806167,
+      "crc": 1809668627,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/05_rgi60_GreenlandPeriphery_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 38065188,
+      "size": 57541048,
+      "offset": 76567662,
+      "crc": 1407563026,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/05_rgi60_GreenlandPeriphery_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 92226,
+      "size": 141948,
+      "offset": 114632951,
+      "crc": 2977530499,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/06_rgi60_Iceland_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 22035,
+      "size": 93936,
+      "offset": 114725278,
+      "crc": 3015444106,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/06_rgi60_Iceland_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 1561894,
+      "size": 2263560,
+      "offset": 114747403,
+      "crc": 130616016,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/06_rgi60_Iceland_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 2455,
+      "size": 3732,
+      "offset": 116309387,
+      "crc": 3703371945,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/07_rgi60_Svalbard_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 75975,
+      "size": 300044,
+      "offset": 116311932,
+      "crc": 4074240364,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/07_rgi60_Svalbard_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 6297611,
+      "size": 9096080,
+      "offset": 116387998,
+      "crc": 252904730,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/07_rgi60_Svalbard_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 8604,
+      "size": 12188,
+      "offset": 122685700,
+      "crc": 3037482124,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/08_rgi60_Scandinavia_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 129181,
+      "size": 541806,
+      "offset": 122694395,
+      "crc": 3714098352,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/08_rgi60_Scandinavia_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 2010518,
+      "size": 3093156,
+      "offset": 122823670,
+      "crc": 251657514,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/08_rgi60_Scandinavia_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 14183,
+      "size": 23492,
+      "offset": 124834282,
+      "crc": 625745736,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/09_rgi60_RussianArctic_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 47013,
+      "size": 200786,
+      "offset": 124848559,
+      "crc": 1311306020,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/09_rgi60_RussianArctic_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 2090736,
+      "size": 3116728,
+      "offset": 124895668,
+      "crc": 2967195440,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/09_rgi60_RussianArctic_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 5226,
+      "size": 7716,
+      "offset": 126986500,
+      "crc": 969896155,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/10_rgi60_NorthAsia_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 147544,
+      "size": 690924,
+      "offset": 126991822,
+      "crc": 3756937196,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/10_rgi60_NorthAsia_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 1928709,
+      "size": 3185644,
+      "offset": 127139458,
+      "crc": 2288321696,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/10_rgi60_NorthAsia_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 15885,
+      "size": 28556,
+      "offset": 129068259,
+      "crc": 2266081047,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/11_rgi60_CentralEurope_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 140117,
+      "size": 660642,
+      "offset": 129084236,
+      "crc": 1922579364,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/11_rgi60_CentralEurope_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 2536979,
+      "size": 3833244,
+      "offset": 129224449,
+      "crc": 3399192337,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/11_rgi60_CentralEurope_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 15292,
+      "size": 25476,
+      "offset": 131761524,
+      "crc": 1726681633,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/12_rgi60_CaucasusMiddleEast_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 79842,
+      "size": 336026,
+      "offset": 131776912,
+      "crc": 2198207253,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/12_rgi60_CaucasusMiddleEast_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 2020777,
+      "size": 3053704,
+      "offset": 131856855,
+      "crc": 1995698516,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/12_rgi60_CaucasusMiddleEast_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 9080,
+      "size": 14212,
+      "offset": 133877733,
+      "crc": 70690792,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/13_rgi60_CentralAsia_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 1858665,
+      "size": 9193104,
+      "offset": 133886914,
+      "crc": 2639600592,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/13_rgi60_CentralAsia_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 32906327,
+      "size": 52873852,
+      "offset": 135745673,
+      "crc": 3543720909,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/13_rgi60_CentralAsia_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 207186,
+      "size": 351956,
+      "offset": 168652094,
+      "crc": 1646382517,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/14_rgi60_SouthAsiaWest_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 919741,
+      "size": 4665502,
+      "offset": 168859374,
+      "crc": 3432332932,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/14_rgi60_SouthAsiaWest_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 22819661,
+      "size": 36037056,
+      "offset": 169779211,
+      "crc": 1521570204,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/14_rgi60_SouthAsiaWest_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 106717,
+      "size": 176124,
+      "offset": 192598968,
+      "crc": 311516519,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 513244,
+      "size": 2447030,
+      "offset": 192705781,
+      "crc": 1883841433,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 14095789,
+      "size": 21619708,
+      "offset": 193219121,
+      "crc": 1994535222,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 60989,
+      "size": 96028,
+      "offset": 207315006,
+      "crc": 3144112764,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/16_rgi60_LowLatitudes_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 110689,
+      "size": 492464,
+      "offset": 207376091,
+      "crc": 2845733327,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/16_rgi60_LowLatitudes_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 3634317,
+      "size": 5546148,
+      "offset": 207486875,
+      "crc": 3388872951,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/16_rgi60_LowLatitudes_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 13662,
+      "size": 21244,
+      "offset": 211121287,
+      "crc": 3154784645,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/17_rgi60_SouthernAndes_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 602013,
+      "size": 2844962,
+      "offset": 211135044,
+      "crc": 2791011685,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/17_rgi60_SouthernAndes_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 22534415,
+      "size": 35079192,
+      "offset": 211737153,
+      "crc": 3985824303,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/17_rgi60_SouthernAndes_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 76990,
+      "size": 118604,
+      "offset": 234271664,
+      "crc": 2093275074,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/18_rgi60_NewZealand_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 133187,
+      "size": 602664,
+      "offset": 234348750,
+      "crc": 2408978062,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/18_rgi60_NewZealand_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 2219426,
+      "size": 3568180,
+      "offset": 234482030,
+      "crc": 3017958866,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/18_rgi60_NewZealand_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 16205,
+      "size": 26996,
+      "offset": 236701549,
+      "crc": 1998285910,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/19_rgi60_AntarcticSubantarctic_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 65777,
+      "size": 336634,
+      "offset": 236717847,
+      "crc": 1450891279,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/19_rgi60_AntarcticSubantarctic_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 12796280,
+      "size": 18610360,
+      "offset": 236783728,
+      "crc": 2459912133,
+      "method": 8
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/19_rgi60_AntarcticSubantarctic_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 9767,
+      "size": 14388,
+      "offset": 249580112,
+      "crc": 3078732377,
+      "method": 8
+    }
+  ]
+}
