@@ -5,7 +5,7 @@ No network, current selected everest.html is not modified."""
 import base64,gzip,json,re,hashlib
 from pathlib import Path
 root=Path(__file__).parent
-t=(root/'index-template.html').read_text();src=(root/'everest.html').read_text();mat=re.search(r'<script id="material-data" type="application/json">(.*?)</script>',src,re.S).group(1)
+t=(root/'historic-1984-template.html').read_text();src=(root/'everest.html').read_text();mat=re.search(r'<script id="material-data" type="application/json">(.*?)</script>',src,re.S).group(1)
 materials=json.loads(mat);dummy={'width':1,'height':1,'b64':'AAAA'}
 for k in ('satellite','mountainMaterial'):
  materials[k]={'mask':dummy,'tint':dummy}

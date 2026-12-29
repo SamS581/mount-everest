@@ -1,0 +1,41 @@
+{
+  "training_dates": [
+    "2024-10-28",
+    "2024-11-07"
+  ],
+  "heldout_date": "2024-11-17",
+  "grid_size": [
+    800,
+    800
+  ],
+  "native_source_bands_m": {
+    "green": 10,
+    "nir": 10,
+    "scl": 20
+  },
+  "scene_resample_spacing_m": 10.124009440300265,
+  "eligible_pixels_all": {
+    "count": 585140,
+    "zero_contrast_MAE": 0.22269307076931,
+    "resampled_512_training_contrast_MAE": 0.15856541693210602,
+    "native_training_contrast_MAE": 0.14314567638023362,
+    "native_corr": 0.7504048276636391
+  },
+  "strong_train_support": {
+    "count": 438395,
+    "zero_contrast_MAE": 0.2273796647787094,
+    "resampled_512_training_contrast_MAE": 0.1461881846189499,
+    "native_training_contrast_MAE": 0.12619915628410244,
+    "native_corr": 0.8207543756771243
+  },
+  "strong_detail_support": {
+    "count": 291840,
+    "zero_contrast_MAE": 0.2988235652446747,
+    "resampled_512_training_contrast_MAE": 0.18487268686294556,
+    "native_training_contrast_MAE": 0.15756933289580063,
+    "native_corr": 0.8360686077860597
+  },
+  "train_conf_gt_035": 444512,
+  "encoding": "green reflectance log highpass (45m sigma), corroboration by NIR and two source dates; R=(logcontrast+.9)/1.55, G=confidence, B=0",
+  "limit": "Same-source temporally heldout contrast, not actual photographic render error, modern elevation, measured albedo or precise glacier material. Source incidence and subscene shadows may remain. Native 10m optical bands resampled to 10.124m scene grid, no finer source claimed."
+}
