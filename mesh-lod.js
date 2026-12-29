@@ -71,7 +71,7 @@ function buildTerrainLOD(D){
  const boundaryPatch=(a,b)=>patches.find(p=>a[0]>=p.r0&&a[0]<=p.r1&&a[1]>=p.c0&&a[1]<=p.c1&&b[0]>=p.r0&&b[0]<=p.r1&&b[1]>=p.c0&&b[1]<=p.c1);
  for(const [rr,cc] of terrainPoints){
   const R=A+2*rr,C=A+2*cc,r0=R-1,r1=R+1,c0=C-1,c1=C+1,cx=(C-origin)*s,cz=(R-origin)*s;
-  const p={r0,r1,c0,c1,cx,cz,ids:new Int32Array(L*L),height:new Float32Array(L*L),rocks:[]};
+  const p={r0,r1,c0,c1,cx,cz,enhanced:patches.length===0,ids:new Int32Array(L*L),height:new Float32Array(L*L),rocks:[]};
   // Smooth coherent drift shapes, wind-oriented small corrugations and
   // shallow snow depressions; no exact local snow thickness inferred.
   function relief(x,z){
@@ -79,6 +79,18 @@ function buildTerrainLOD(D){
    let nearNative=Math.hypot(x-(Math.round(x/s+origin)-origin)*s,z-(Math.round(z/s+origin)-origin)*s);
    let taper=sm(0,1.2,nearNative);
    let broad=noise(u*.15,v*.21),ridge=noise(u*.7+v*.16,v*.25-u*.09),micro=noise(u*1.9+v*.27,v*.65);
+   if(p.enhanced){
+    // Coherent wind-shaped, asymmetric shallow drifts: long undulations,
+    // broken crest lines, rough fronts, troughs and higher-freq variations.
+    // All inferred, and fade to exact source anchors and patch boundary.
+    let warp=(noise(u*.09,v*.11)-.5)*2.4;
+    let ridgeLine=u*.55+v*.27+(noise(u*.15,v*.18)-.5)*1.5;
+    let folded=Math.pow(1-Math.abs(2*noise(ridgeLine+warp,v*.11-u*.05)-1),2.4);
+    let broadBed=noise(u*.13+4,v*.13+19);
+    let broken=noise(u*1.08-v*.33,v*.83+u*.23);
+    let hardPack=sm(.32,.68,noise(u*.35+3,v*.42-7));
+    return edge*taper*(.035+.38*broadBed+.23*folded*(.35+.65*hardPack)+.085*broken);
+   }
    return Math.max(0,edge*taper*(.08+.22*broad+.105*ridge+.032*micro));
   }
   function H(x,z){return base.sample(x,z)+relief(x,z)}
@@ -89,7 +101,14 @@ function buildTerrainLOD(D){
    if(row%sub===0&&col%sub===0){p.ids[id]=oldId(r0+row/sub,c0+col/sub);p.height[id]=base.vb[p.ids[id]*7+1]}
    else{
     let gx=(H(x+ds/2,z)-H(x-ds/2,z))/ds,gz=(H(x,z+ds/2)-H(x,z-ds/2))/ds;
-    p.ids[id]=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z));
+    let material=0;
+    if(p.enhanced){
+     let u=x-p.cx,v=z-p.cz,edge=sm(0,5,Math.min(s-Math.abs(u),s-Math.abs(v)));
+     // Very sparse embedded generic debris stains, not a location inventory.
+     let field=noise(u*.46+15,v*.53-12)*.55+noise(u*1.53-9,v*1.42+6)*.45;
+     material=edge*.18*sm(.66,.91,field);
+    }
+    p.ids[id]=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z),material);
    }
   }
   p.id=(r,c)=>p.ids[Math.round((r-r0)*sub)*L+Math.round((c-c0)*sub)];
@@ -110,7 +129,60 @@ function buildTerrainLOD(D){
   if(split){const x=(c+.5-origin)*s,z=(r+.5-origin)*s,y=base.sample(x,z);const dx=(base.sample(x+ds,z)-base.sample(x-ds,z))/(2*ds),dz=(base.sample(x,z+ds)-base.sample(x,z-ds))/(2*ds);let o=vadd(x,y,z,nrm(-dx,1,-dz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length]);adapters++}
   else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
  }
- for(let p of patches)for(let r=0;r<L-1;r++)for(let c=0;c<L-1;c++){let i=r*L+c;tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1])}
+ // One nested high-resolution nearfield tile. Existing terrain cell boundaries,
+ // anchors and camera heights are preserved; only centimeter-scale authored
+ // relief is added inside the bounded tile. No site-specific snow measurement.
+ const micro=patches[0],loFine=56,hiFine=72,refine=8,fineN=(hiFine-loFine)*refine+1,fineStep=ds/refine;
+ const fine={r0:loFine,r1:hiFine,c0:loFine,c1:hiFine,N:fineN,step:fineStep,ids:new Int32Array(fineN*fineN),height:new Float32Array(fineN*fineN),
+ x0:micro.cx+(loFine-sub)*ds,z0:micro.cz+(loFine-sub)*ds};
+ const coarseSample=micro.sample;
+ const fadeEdge=(x,z)=>sm(0,.55,Math.min(x-fine.x0,z-fine.z0,fine.x0+(fineN-1)*fineStep-x,fine.z0+(fineN-1)*fineStep-z));
+ function fineRelief(x,z){
+   let u=x-fine.x0,v=z-fine.z0;
+   let anchor=sm(0,.3,Math.hypot(x-micro.cx,z-micro.cz)),edge=fadeEdge(x,z);
+   let warp=(noise(u*1.2,v*.8)-.5)*.58,coat=noise((u+v*.24)*4.3+warp,(v-u*.15)*6.4);
+   let ridge=Math.pow(1-Math.abs(2*noise(u*6.1+warp,v*2.8-u*.85)-1),2.1);
+   return edge*anchor*(.008+.037*coat+.025*ridge+.008*noise(u*13.9+5,v*12.9-7))
+ }
+ const fineH=(x,z)=>coarseSample(x,z)+fineRelief(x,z);
+ for(let r=0;r<fineN;r++)for(let c=0;c<fineN;c++){
+   let j=r*fineN+c,x=fine.x0+c*fineStep,z=fine.z0+r*fineStep;
+   if(r%refine===0&&c%refine===0){
+     let id=micro.ids[(loFine+r/refine)*L+loFine+c/refine];fine.ids[j]=id;
+     // Existing interior modeled (non-DEM) vertices may be refined, unlike
+     // the measured center and shared boundary. This avoids periodic pits.
+     let border=r===0||c===0||r===fineN-1||c===fineN-1,sourceCenter=r===64&&c===64;
+     if(!border&&!sourceCenter){let h=fineH(x,z),gx=(fineH(x+fineStep*.5,z)-fineH(x-fineStep*.5,z))/fineStep,gz=(fineH(x,z+fineStep*.5)-fineH(x,z-fineStep*.5))/fineStep;
+       vertices[id*8+1]=h;let nn=nrm(-gx,1,-gz);vertices[id*8+3]=nn[0];vertices[id*8+4]=nn[1];vertices[id*8+5]=nn[2]}
+     fine.height[j]=vertices[id*8+1];
+   }
+   else {let h=fineH(x,z),gx=(fineH(x+fineStep*.5,z)-fineH(x-fineStep*.5,z))/fineStep,gz=(fineH(x,z+fineStep*.5)-fineH(x,z-fineStep*.5))/fineStep;
+     fine.height[j]=h;let m=fadeEdge(x,z)*.12*sm(.65,.88,noise((x-fine.x0)*4.6,(z-fine.z0)*6.2));fine.ids[j]=vadd(x,h,z,nrm(-gx,1,-gz),shAt(x,z),m)}
+ }
+ fine.at=(r,c)=>fine.ids[Math.round((r-loFine)*refine)*fineN+Math.round((c-loFine)*refine)];
+ fine.sample=(x,z)=>{
+   let u=clamp((x-fine.x0)/fineStep,0,fineN-1),v=clamp((z-fine.z0)/fineStep,0,fineN-1),i=Math.min(Math.floor(u),fineN-2),j=Math.min(Math.floor(v),fineN-2),f=u-i,g=v-j,k=j*fineN+i;
+   let a=fine.height[k],b=fine.height[k+1],c=fine.height[k+fineN],d=fine.height[k+fineN+1];
+   return f+g<=1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
+ };
+ fine.contains=(x,z)=>x>=fine.x0&&z>=fine.z0&&x<=fine.x0+(fineN-1)*fineStep&&z<=fine.z0+(fineN-1)*fineStep;
+ micro.coarseSample=coarseSample;micro.sample=(x,z)=>fine.contains(x,z)?fine.sample(x,z):coarseSample(x,z);
+ micro.fine=fine;
+ for(let p of patches)for(let r=0;r<L-1;r++)for(let c=0;c<L-1;c++){
+   let i=r*L+c;
+   if(p!==micro){tr(p.ids[i],p.ids[i+L],p.ids[i+1]);tr(p.ids[i+1],p.ids[i+L],p.ids[i+L+1]);continue}
+   if(r>=loFine&&r<hiFine&&c>=loFine&&c<hiFine)continue;
+   let pts=[[r,c],[r+1,c],[r+1,c+1],[r,c+1]],poly=[],split=false;
+   for(let j=0;j<4;j++){
+     let a=pts[j],b=pts[(j+1)%4];poly.push(p.ids[a[0]*L+a[1]]);
+     if(a.every(q=>q>=loFine&&q<=hiFine)&&b.every(q=>q>=loFine&&q<=hiFine)){
+       split=true;for(let k=1;k<refine;k++)poly.push(fine.at(a[0]+(b[0]-a[0])*k/refine,a[1]+(b[1]-a[1])*k/refine));
+     }
+   }
+   if(split){let x=p.cx+(c+.5-sub)*ds,z=p.cz+(r+.5-sub)*ds,y=coarseSample(x,z),gx=(coarseSample(x+fineStep,z)-coarseSample(x-fineStep,z))/(2*fineStep),gz=(coarseSample(x,z+fineStep)-coarseSample(x,z-fineStep))/(2*fineStep);let o=vadd(x,y,z,nrm(-gx,1,-gz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length])}
+   else {tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2])}
+ }
+ for(let r=0;r<fineN-1;r++)for(let c=0;c<fineN-1;c++){let i=r*fineN+c;tr(fine.ids[i],fine.ids[i+fineN],fine.ids[i+1]);tr(fine.ids[i+1],fine.ids[i+fineN],fine.ids[i+fineN+1])}
  // Append the already verified terrain LOD ring exactly, no alteration.
  let start=(N-1)**2*6;for(let k=start;k<base.idx.length;k++)triangles.push(base.idx[k]);
  const terrainVertexCount=vertices.length/8,terrainTriangleCount=triangles.length/3;
@@ -119,19 +191,49 @@ function buildTerrainLOD(D){
  // maps inform texture/normal detail; actual rock locations and shapes
  // are illustrative. The 4m near camera zone is clear.
  let rockCount=0;
- function rockFace(a,b,c,shade){
+ function rockFace(a,b,c,shade,center=null,blend=0){
    let A=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],B=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
    let nn=nrm(A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]);
-   let z=vadd(...a,nn,shade,1),q=vadd(...b,nn,shade,1),r=vadd(...c,nn,shade,1);tr(z,q,r)
+   function normalAt(q){
+    if(!center)return nn;
+    const ss=nrm((q[0]-center[0])*1.25,(q[1]-center[1])*1.5,(q[2]-center[2])*1.25);
+    return nrm(nn[0]*(1-blend)+ss[0]*blend,nn[1]*(1-blend)+ss[1]*blend,nn[2]*(1-blend)+ss[2]*blend)
+   }
+   let z=vadd(...a,normalAt(a),shade,1),q=vadd(...b,normalAt(b),shade,1),r=vadd(...c,normalAt(c),shade,1);tr(z,q,r)
  }
  for(let k=0;k<patches.length;k++){
   const p=patches[k];
-  for(let i=0;i<210;i++){
+  for(let i=0;i<(p.enhanced?480:210);i++){
    let angle=hash(i+91,k+9)*Math.PI*2,rad=4+Math.pow(hash(i+17,k+21),.73)*(s-9),x=p.cx+rad*Math.cos(angle),z=p.cz+rad*Math.sin(angle);
    // Broad irregular clustering; exposed rock patches not a measured inventory.
-   if(noise((x-p.cx)*.19,(z-p.cz)*.23)<.43&&i>24)continue;
-   let radius=.12+Math.pow(hash(i+37,k+1),3.7)*.58,height=radius*(.38+.62*hash(i+21,k+3)),phase=hash(i+99,k)*Math.PI*2;
+   if(noise((x-p.cx)*.19,(z-p.cz)*.23)<(p.enhanced?.51:.43)&&i>24)continue;
+   if(p.enhanced&&noise((x-p.cx)*.7+8,(z-p.cz)*.7-4)<.34&&i>50)continue;
+   let radius=p.enhanced?.045+Math.pow(hash(i+37,k+1),3.25)*.83:.12+Math.pow(hash(i+37,k+1),3.7)*.58;
+   let height=radius*(p.enhanced?.23+.67*hash(i+21,k+3):.38+.62*hash(i+21,k+3)),phase=hash(i+99,k)*Math.PI*2;
+   // Natural scatter should not visibly intersect other stones.
+   if(p.enhanced&&p.rocks.some(q=>Math.hypot(q.x-x,q.z-z)<.85*(q.radius+radius)))continue;
    let ground=sample(x,z),shade=shAt(x,z),lower=[],upper=[],sides=6;
+   if(p.enhanced){
+    // Elliptical, off-axis, partly buried rocks with three irregular rings,
+    // chipped top ridges and variable blend between smooth/flat shading.
+    sides=9+Math.floor(hash(i+23,k+29)*5);
+    let rings=[[],[],[]],stretch=.51+.49*hash(i+41,k+71),tilt=(hash(i+88,k+31)-.5)*.42,blend=.23+.45*hash(i+130,k);
+    let ax=hash(i+67,k+32)*Math.PI*2,ca=Math.cos(ax),sa=Math.sin(ax);
+    for(let ring=0;ring<3;ring++)for(let j=0;j<sides;j++){
+     let th=phase+(j+.2*(hash(i*19+j,k+31)-.5))*Math.PI*2/sides;
+     let rr=radius*(.73+.47*hash(i*17+j,k+121))*[1,.86,.48][ring]*(.96+.08*hash(i*19+j,ring+71));
+     let X=Math.cos(th)*rr,Z=Math.sin(th)*rr*stretch;
+     let xx=x+X*ca-Z*sa+ring*radius*tilt*.25,zz=z+X*sa+Z*ca;
+     let yy=ring===0?sample(xx,zz)-.023:Math.max(sample(xx,zz)+.012,ground+height*([0,.52,.83][ring]+.20*(hash(i*31+j,ring+43)-.5)));
+     rings[ring].push([xx,yy,zz]);
+    }
+    let top=[x+radius*tilt,ground+height*.96,z+radius*(hash(i+12,k+59)-.5)*.25],center=[x,ground+height*.38,z];
+    for(let j=0;j<sides;j++){let q=(j+1)%sides;for(let ring=0;ring<2;ring++){
+      rockFace(rings[ring][j],rings[ring+1][j],rings[ring][q],shade,center,blend);
+      rockFace(rings[ring][q],rings[ring+1][j],rings[ring+1][q],shade,center,blend)
+     }rockFace(rings[2][j],top,rings[2][q],shade,center,blend)}
+    p.rocks.push({x,z,radius,height});rockCount++;continue;
+   }
    for(let j=0;j<sides;j++){
     let theta=phase+j*2*Math.PI/sides,rr=radius*(.78+.44*hash(i*7+j,k+121)),ux=x+Math.cos(theta)*rr*.72,uz=z+Math.sin(theta)*rr*.72,lx=x+Math.cos(theta)*rr,lz=z+Math.sin(theta)*rr;
     lower.push([lx,sample(lx,lz)-.035,lz]);upper.push([ux,Math.max(sample(ux,uz)+.05,ground+height*(.37+.68*hash(i*8+j,k+51))),uz])
@@ -160,6 +262,7 @@ function buildTerrainLOD(D){
   }
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
- return {...base,vb,idx,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):sample(x,z);
+ return {...base,vb,idx,movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

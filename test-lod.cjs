@@ -2,11 +2,11 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require(
 const {buildTerrainLOD,buildBaseTerrainLOD}=require('./mesh-lod.js'),html=fs.readFileSync('everest.html','utf8'),tag=id=>JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)<\\/script>'))[1]);
 const d=tag('terrain-data'),m=tag('material-data'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 for(let p of [d.inner,d.coarse,d.seam])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
-for(let p of [m.snow_02,m.rocks_ground_01,m.satellite.mask,m.satellite.tint])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
+for(let p of [m.snow_02,m.rocks_ground_01,m.satellite.mask,m.satellite.tint,m.localSnow])assert.equal(hash(Buffer.from(p.b64,'base64')),p.sha256);
 assert.ok(d.sun_east_up_south.every((v,i)=>Math.abs(v-m.satellite.sun_east_up_south[i])<1e-12));
-const mesh=buildTerrainLOD(d),{vb,idx,vertexCount,triangleCount}=mesh;assert.equal(mesh.terrainVertexCount,362496);assert.equal(mesh.terrainTriangleCount,723970);assert.ok(mesh.rockCount>100);const terrainV=mesh.terrainVertexCount,terrainT=mesh.terrainTriangleCount,stride=8;
+const mesh=buildTerrainLOD(d),{vb,idx,vertexCount,triangleCount}=mesh;assert.ok(mesh.terrainVertexCount>362496&&mesh.terrainVertexCount<390000);assert.ok(mesh.terrainTriangleCount>723970&&mesh.terrainTriangleCount<780000);assert.ok(mesh.rockCount>100);const terrainV=mesh.terrainVertexCount,terrainT=mesh.terrainTriangleCount,stride=8;
 const origin=d.origin_px,s=d.step_m;
-const positions=new Set();for(let i=0;i<terrainV;i++){let r=Math.round((vb[i*stride+2]/s+origin)*64),c=Math.round((vb[i*stride]/s+origin)*64),key=r*65536+c;assert.ok(!positions.has(key),'duplicate vertex');positions.add(key)}
+const positions=new Set();for(let i=0;i<terrainV;i++){let r=Math.round((vb[i*stride+2]/s+origin)*512),c=Math.round((vb[i*stride]/s+origin)*512),key=r*1048576+c;assert.ok(!positions.has(key),'duplicate vertex');positions.add(key)}
 const keys=new Float64Array(terrainT*3),V=terrainV;
 for(let i=0;i<terrainT*3;i+=3){
  let a=idx[i],b=idx[i+1],c=idx[i+2];assert.ok(a<V&&b<V&&c<V&&a!==b&&b!==c&&a!==c);
@@ -35,9 +35,22 @@ let maxMicroDelta=0,maxRelief=0,minRelief=0,maxBoundaryDelta=0;const base=buildB
 for(let p of mesh.patches){
  const L=129,ds=mesh.microStep,x0=(p.c0-origin)*s,z0=(p.r0-origin)*s;
  for(let r=0;r<L;r++)for(let c=0;c<L;c++){let delta=p.height[r*L+c]-base.sample(x0+c*ds,z0+r*ds);maxRelief=Math.max(maxRelief,delta);minRelief=Math.min(minRelief,delta);if(r===0||c===0||r===L-1||c===L-1)maxBoundaryDelta=Math.max(maxBoundaryDelta,Math.abs(delta))}
- for(let i=0;i<3500;i++){let r=Math.floor(rnd()*(L-1)),c=Math.floor(rnd()*(L-1)),u=rnd(),v=rnd(),j=r*L+c,a=vb[p.ids[j]*stride+1],b=vb[p.ids[j+1]*stride+1],q=vb[p.ids[j+L]*stride+1],z=vb[p.ids[j+L+1]*stride+1];let exact=u+v<=1?(1-u-v)*a+u*b+v*q:(u+v-1)*z+(1-u)*q+(1-v)*b;let x=x0+(c+u)*ds,Z=z0+(r+v)*ds;maxMicroDelta=Math.max(maxMicroDelta,Math.abs(mesh.sample(x,Z)-exact))}
+ for(let i=0;i<3500;i++){let r=Math.floor(rnd()*(L-1)),c=Math.floor(rnd()*(L-1)),u=rnd(),v=rnd(),j=r*L+c,a=vb[p.ids[j]*stride+1],b=vb[p.ids[j+1]*stride+1],q=vb[p.ids[j+L]*stride+1],z=vb[p.ids[j+L+1]*stride+1];let exact=u+v<=1?(1-u-v)*a+u*b+v*q:(u+v-1)*z+(1-u)*q+(1-v)*b;let x=x0+(c+u)*ds,Z=z0+(r+v)*ds;if(p.fine?.contains(x,Z)){i--;continue}maxMicroDelta=Math.max(maxMicroDelta,Math.abs(mesh.sample(x,Z)-exact))}
 }
 assert.ok(maxMicroDelta<1e-5&&maxBoundaryDelta<.0002&&minRelief>-.0002&&maxRelief>.1);
+// Independently verify 3000 exact nested-cell contacts, and all fine
+// border points against the original coarse triangle interpolation.
+const fine=mesh.patches[0].fine,ff=mesh.patches[0];let maxFineDelta=0,maxFineBorder=0,maxFineRelief=0;
+for(let r=0;r<fine.N;r++)for(let c=0;c<fine.N;c++){
+ let x=fine.x0+c*fine.step,z=fine.z0+r*fine.step,dif=fine.height[r*fine.N+c]-ff.coarseSample(x,z);
+ maxFineRelief=Math.max(maxFineRelief,dif);if(r===0||c===0||r===fine.N-1||c===fine.N-1)maxFineBorder=Math.max(maxFineBorder,Math.abs(dif))
+}
+for(let i=0;i<3000;i++){
+ let r=Math.floor(rnd()*(fine.N-1)),c=Math.floor(rnd()*(fine.N-1)),u=rnd(),v=rnd(),j=r*fine.N+c;
+ let a=vb[fine.ids[j]*stride+1],b=vb[fine.ids[j+1]*stride+1],q=vb[fine.ids[j+fine.N]*stride+1],z=vb[fine.ids[j+fine.N+1]*stride+1],exact=u+v<=1?(1-u-v)*a+u*b+v*q:(u+v-1)*z+(1-u)*q+(1-v)*b;
+ maxFineDelta=Math.max(maxFineDelta,Math.abs(mesh.sample(fine.x0+(c+u)*fine.step,fine.z0+(r+v)*fine.step)-exact));
+}
+assert.ok(maxFineDelta<1e-5&&maxFineBorder<.0002&&maxFineRelief>.02&&maxFineRelief<.1);
 // All proxy rock geometry is finite and outside the tiny 3m camera test zone.
 let minRockRadius=Infinity;for(let i=terrainV;i<vertexCount;i++){let x=vb[i*stride],z=vb[i*stride+2];assert.ok(Number.isFinite(vb[i*stride+1]));minRockRadius=Math.min(minRockRadius,...mesh.patches.map(p=>Math.hypot(x-p.cx,z-p.cz)))}
 assert.ok(minRockRadius>3);
@@ -54,7 +67,7 @@ const get=()=>JSON.parse(JSON.stringify(context.window.everestQA.state()));asser
 const views=[];const ev={preventDefault(){}};for(let i=1;i<=3;i++){globalEvents.keydown({...ev,key:String(i)});let q=get();assert.equal(q.viewIndex,i-1);assert.ok(Math.abs(q.cameraHeight_m-1.65)<1e-8);views.push({view:i,eyeHeight_m:q.cameraHeight_m})}
 globalEvents.keydown({...ev,key:'1'});let before=get();globalEvents.keydown({...ev,key:'w'});for(let i=1;i<20;i++)raf(i*50);globalEvents.keyup({...ev,key:'w'});let after=get();let travel=Math.hypot(after.position[0]-before.position[0],after.position[1]-before.position[1]);assert.ok(travel>0&&travel<2);
 canvas.events.pointerdown({clientX:200,clientY:150,pointerId:1});canvas.events.pointermove({clientX:240,clientY:125});canvas.events.pointerup({});let dragged=get();assert.ok(Math.abs(dragged.yaw-after.yaw)>.1);
-let report={status:'passed',vertices:vertexCount,triangles:triangleCount,centralNativeVertices:mesh.innerCount,outerExclusiveVertices:mesh.outerCount,seamFanCenters:mesh.seamCount,outerBoundaryEdges:outerBoundary,interiorPairedEdges:interior,unexpectedBoundaryEdges:unexpectedEdge,nonmanifoldEdges:nonmanifold,contactSamples:10000,maxContactDelta_m:maxContactDelta,microContactSamples:10500,maxMicroContactDelta_m:maxMicroDelta,microStep_m:mesh.microStep,modeledMicroReliefRange_m:[minRelief,maxRelief],maxMicroBorderDelta_m:maxBoundaryDelta,terrainVertices:terrainV,terrainTriangles:terrainT,rockCount:mesh.rockCount,minRockDistanceFromViewCenter_m:minRockRadius,views,simulatedKeyboardTravel_m:travel,simulatedDragYawDelta:dragged.yaw-after.yaw,modeledShadowTiles:mesh.patches.length,modeledShadowResolution:mesh.shadowN,shadowRasterBytes:mesh.shadowPixels.length,scope:'Node code/data and mocked browser entry/input validation, no real browser test. Exact same mesh and GLSL used by native EGL rendering.'};
+let report={status:'passed',vertices:vertexCount,triangles:triangleCount,centralNativeVertices:mesh.innerCount,outerExclusiveVertices:mesh.outerCount,seamFanCenters:mesh.seamCount,outerBoundaryEdges:outerBoundary,interiorPairedEdges:interior,unexpectedBoundaryEdges:unexpectedEdge,nonmanifoldEdges:nonmanifold,contactSamples:10000,maxContactDelta_m:maxContactDelta,microContactSamples:10500,maxMicroContactDelta_m:maxMicroDelta,microStep_m:mesh.microStep,nestedContactSamples:3000,maxNestedContactDelta_m:maxFineDelta,maxNestedBorderDelta_m:maxFineBorder,maxNestedRelief_m:maxFineRelief,nestedStep_m:fine.step,modeledMicroReliefRange_m:[minRelief,maxRelief],maxMicroBorderDelta_m:maxBoundaryDelta,terrainVertices:terrainV,terrainTriangles:terrainT,rockCount:mesh.rockCount,minRockDistanceFromViewCenter_m:minRockRadius,views,simulatedKeyboardTravel_m:travel,simulatedDragYawDelta:dragged.yaw-after.yaw,modeledShadowTiles:mesh.patches.length,modeledShadowResolution:mesh.shadowN,shadowRasterBytes:mesh.shadowPixels.length,scope:'Node code/data and mocked browser entry/input validation, no real browser test. Exact same mesh and GLSL used by native EGL rendering.'};
 fs.writeFileSync('lod-test-report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 // Temporary exact JS geometry for native GLES proof; not committed.
 fs.writeFileSync('mesh-vb.bin',Buffer.from(vb.buffer));fs.writeFileSync('mesh-idx.bin',Buffer.from(idx.buffer));fs.writeFileSync('shadow-raster.bin',Buffer.from(mesh.shadowPixels.buffer));

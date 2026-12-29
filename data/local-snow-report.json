@@ -1,0 +1,17 @@
+{
+  "training_class_valid": 48233,
+  "holdout_class_valid": 45492,
+  "spectral_train_valid": 21886,
+  "spectral_holdout_valid": 8223,
+  "center_4x4_known_train": 0,
+  "center_4x4_known_holdout": 0,
+  "prior_on_known_holdout": {
+    "count": 45470,
+    "agreement": 0.9435451946338245
+  },
+  "fine_local_on_known_holdout": {
+    "count": 45470,
+    "agreement": 0.9482955795029689
+  },
+  "nearfield_evidence_limit": "The central 4x4 footprint is shadowed, class unknown. No precise snow, debris or ice positions can be inferred at that scenic patch. Fine regional mask is only used when source class is valid; close-up shapes/material details are modeled, not measured."
+}
