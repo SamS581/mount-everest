@@ -1,0 +1,2 @@
+const fs=require('fs'),{buildTerrainLOD}=require('./mesh-lod.js');let D=JSON.parse(fs.readFileSync('everest.html','utf8').match(/<script id="terrain-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);let m=buildTerrainLOD(D),s=D.step_m,o=D.origin_px,q=JSON.parse(fs.readFileSync('egl-camera.json','utf8'));
+let x=(299-o)*s,z=(498-o)*s; q.moraine=[0,2].map(a=>({x:x+a,z,eye:m.sample(x+a,z)+1.65,yaw:.75,pitch:.10,vfov:50,roll:0,translated_m:a}));q.moraine.push({...q.moraine[0],yaw:-1.3,pitch:.05});fs.writeFileSync('egl-camera.json',JSON.stringify(q));
