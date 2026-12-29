@@ -20,7 +20,8 @@ def norm(x):
     a=np.array(x,dtype=np.float64);return a/np.maximum(np.linalg.norm(a,axis=-1,keepdims=True),1e-9)
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
-prefix="egl-cp003-ablation" if ablation else "egl-cp003"
+prefix="egl-cp004-close" if "--close" in __import__("sys").argv else ("egl-cp004-ablation" if ablation else "egl-cp004")
+close="--close" in __import__("sys").argv
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -82,8 +83,9 @@ for unit,asset in enumerate(('snow_02','rocks_ground_01')):
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m['width'],m['height'],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901),(0x2803,0x2901)]:texParam(0x0DE1,name,value)
     mipmap(0x0DE1)
-for unit,key in [(3,"mask"),(4,"tint")]:
-    m=satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
+local=json.loads((root/"data/local-snow.json").read_text())
+for unit,key in [(3,"mask"),(4,"tint"),(5,"local")]:
+    m=local if key=="local" else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
     tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m["width"],m["height"],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
@@ -94,9 +96,10 @@ for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])
 tx,tz=camera['target']
 reports=[]
-for j,view in enumerate(camera['views']):
+for j,view in enumerate(camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
     px,pz,eye=view['x'],view['z'],view['eye']
     yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
+    if close:pitch=-.38
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
     viewport(0,0,W,H);clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
     for program_,env in [(sky,False),(terrain,True)]:
@@ -108,7 +111,7 @@ for j,view in enumerate(camera['views']):
             if loc>=0:u3(loc,*vec)
         u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*50/360))
         if env:
-            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
+            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
             for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
             u1(getuni(program_,b'PatchRadius'),camera['patchRadius'])
             u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])

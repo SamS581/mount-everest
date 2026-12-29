@@ -50,7 +50,7 @@ uniform vec3 E,F,R,U;uniform float A,T;
 void main(){p=P;nrm=N;shade=shaded;kind=surfaceKind;vec3 k=P-E;float z=dot(k,F);d=length(k);
 float near=.25,far=42000.;gl_Position=vec4(dot(k,R)/(A*T),dot(k,U)/T,((far+near)/(far-near))*z-2.*far*near/(far-near),z);}
 `,header+`
-in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint;uniform float SourceStrength;uniform vec2 MatMedian,Patch0,Patch1,Patch2;uniform float PatchRadius;
+in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint,LocalSnow;uniform float SourceStrength;uniform vec2 MatMedian,Patch0,Patch1,Patch2;uniform float PatchRadius;
 float hash(vec3 x){x=fract(x*.1031);x+=dot(x,x.yxz+33.33);return fract((x.x+x.y)*x.z);}
 float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){return noise3(p)*.58+noise3(p*2.07)*.26+noise3(p*4.13)*.11+noise3(p*8.24)*.05;}
@@ -61,12 +61,27 @@ void main(){
   // Inferred snow retention: elevation, slope and coarse patches only.
   float retained=smoothstep(.58,.92,N.y+(snowPatch-.5)*.44);
   float snow=smoothstep(.23,.83,retained)*smoothstep(5150.,5800.,alt+(snowPatch-.5)*420.);vec2 uv=(p.xz/33.74669813433422+511.5)/1024.;vec2 observed=texture(SatelliteMask,uv).rg;
-  snow=mix(snow,observed.r,observed.g*.94*SourceStrength);snow=mix(snow,0.,clamp(kind,0.,1.));
+  snow=mix(snow,observed.r,observed.g*.94*SourceStrength);
+  vec2 fineUV=(p.xz/33.74669813433422+511.-vec2(604.,612.))/128.+.5;
+  if(all(greaterThanEqual(fineUV,vec2(0.)))&&all(lessThanEqual(fineUV,vec2(1.)))){
+    vec2 local=texture(LocalSnow,fineUV).rg;
+    float margin=smoothstep(0.,.08,min(min(fineUV.x,1.-fineUV.x),min(fineUV.y,1.-fineUV.y)));
+    snow=mix(snow,local.r,local.g*.90*SourceStrength*margin);
+  }
+  float nearPatch=1.-smoothstep(PatchRadius*.75,PatchRadius,length(p.xz-Patch0));
+  snow=mix(snow,0.,clamp(kind,0.,1.));
   float fine=fbm(p*.7);float vf=clamp(1.-d/2700.,0.,1.);
   float grain=clamp(.5+(rough-.5)*2.1+(fine-.5)*vf*.42,0.,1.);
   vec3 stone=mix(vec3(.067,.062,.058),vec3(.33,.28,.23),clamp(grain*.80+stratum*.20,0.,1.));
   vec3 ice=mix(vec3(.50,.58,.65),vec3(.96,.97,.98),clamp(grain*.72+.20,0.,1.));
+  // Close-up material interpretation only: exposed stone is less
+  // yellow; compacted snow has subtle cold blue and mineral flecks.
+  stone=mix(stone,stone*vec3(.83,.91,1.02),nearPatch);
   vec3 albedo=mix(stone,ice,snow);
+  float granular=fbm(p*19.+vec3(3.5,7.3,2.3));
+  float driftZones=fbm(p*vec3(.52,.36,.31));
+  float exposedGrain=nearPatch*snow*(1.-smoothstep(18.,70.,d))*smoothstep(.54,.82,driftZones);
+  albedo=mix(albedo,albedo*mix(vec3(.73,.78,.84),vec3(.96,.99,1.),granular),exposedGrain*.75);
   albedo*=mix(vec3(1.),.55+.90*texture(SatelliteTint,uv).rgb,SourceStrength*(1.-kind)*.75);
   float detailWeight=1.-smoothstep(75.,650.,d);
   if(detailWeight>.001){
@@ -74,13 +89,13 @@ void main(){
     vec3 sa=texture(SnowTex,p.yz/2.).rgb*weights.x+texture(SnowTex,p.xz/2.).rgb*weights.y+texture(SnowTex,p.xy/2.).rgb*weights.z;
     vec3 ra=texture(RockTex,p.yz/2.).rgb*weights.x+texture(RockTex,p.xz/2.).rgb*weights.y+texture(RockTex,p.xy/2.).rgb*weights.z;
     float texL=mix(ra.r/max(.01,MatMedian.y),sa.r/max(.01,MatMedian.x),snow);
-    albedo*=mix(1.,clamp(texL,.39,1.55),detailWeight*.88);
+    albedo*=mix(1.,clamp(texL,.39,1.55),detailWeight*mix(.88,.99,nearPatch));
     // Tangent normals are source photoscans, projected relative to the local
     // terrain plane; fade steep and projected distant surface details.
     vec2 detailN=mix(ra.gb,sa.gb,snow)*2.-1.;
     vec3 tangent=normalize(vec3(1.,-N.x/(max(.16,N.y)),0.));
     vec3 bitangent=normalize(cross(N,tangent));
-    N=normalize(N+(tangent*detailN.x+bitangent*detailN.y)*detailWeight*.78*clamp(N.y+.2,0.,1.));
+    N=normalize(N+(tangent*detailN.x+bitangent*detailN.y)*detailWeight*mix(.78,1.15,nearPatch)*clamp(N.y+.2,0.,1.));
   }
   vec3 relief=vec3(noise3((p+vec3(2.,0.,0.))*.09)-noise3((p-vec3(2.,0.,0.))*.09),0.,noise3((p+vec3(0.,0.,2.))*.09)-noise3((p-vec3(0.,0.,2.))*.09));
   N=normalize(N-relief*(.28+.20*vf));
@@ -99,7 +114,9 @@ void main(){
   vec3 energy=albedo*(vec3(.52,.73,1.)*sky+vec3(1.2,1.10,.96)*direct);
   // Subtle ice roughness/sheen. Not measured material reflectance.
   vec3 V=normalize(E-p);vec3 H=normalize(S+V);
-  energy+=snow*shade*.045*pow(max(dot(N,H),0.),16.)*vec3(1.,.94,.83);
+  float snowSpec=snow*shade*mix(.045,.030+.027*granular,nearPatch)*pow(max(dot(N,H),0.),mix(16.,24.+36.*granular,nearPatch));
+  float iceFresnel=.02+.022*pow(1.-max(dot(V,N),0.),5.);
+  energy+=snowSpec*vec3(1.,.94,.83)+nearPatch*snow*iceFresnel*vec3(.25,.38,.55);
   vec3 rgb=pow(energy/(energy+.26),vec3(.87));
   float h=max(0.,(E.y+p.y)*.5+5000.);float air=1.-exp(-d*exp(-(h-3500.)/8000.)/21000.);
   vec3 ray=normalize(p-E);float mie=pow(max(dot(ray,S),0.),8.);
@@ -111,9 +128,9 @@ const b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,b);G.bufferData(G.ARRAY_BUF
 const ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,idx,G.STATIC_DRAW);
 function uploadTexture(mat,unit,wrap=G.REPEAT){let tex=G.createTexture(),pixels=Uint8Array.from(atob(mat.b64),c=>c.charCodeAt(0));if(pixels.length!==mat.width*mat.height*3)throw Error('Invalid packed material');
  G.activeTexture(G.TEXTURE0+unit);G.bindTexture(G.TEXTURE_2D,tex);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RGB8,mat.width,mat.height,0,G.RGB,G.UNSIGNED_BYTE,pixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,wrap);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,wrap);G.generateMipmap(G.TEXTURE_2D);return tex}
-uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);
+uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);
 const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*3,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
-const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','SourceStrength','MatMedian','Patch0','Patch1','Patch2','PatchRadius']);
+const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','SourceStrength','MatMedian','Patch0','Patch1','Patch2','PatchRadius']);
 // Pin CP001 camera positions and target exactly for matched images. These are
 // fictional scenic render checks and are not surveyed climbable locations.
 const points=[[178,174],[44,134],[100,56]].map(oldWorld),target=oldWorld([137,130]);
@@ -125,7 +142,7 @@ function draw(){const w=Math.min(1440,Math.round(canvas.clientWidth*Math.min(dev
  G.disable(G.DEPTH_TEST);G.useProgram(sky);
  for(let [a,v]of Object.entries({F,R,U,S:sun}))G.uniform3fv(su[a],v);G.uniform1f(su.A,A);G.uniform1f(su.T,T);G.drawArrays(G.TRIANGLES,0,3);
  G.enable(G.DEPTH_TEST);G.useProgram(terrain);G.bindVertexArray(vao);
- for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:sun}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<3;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
+ for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:sun}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<3;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
 }
 const hint=byId('hint'),title=byId('subtitle'),fade=()=>{hint.style.opacity='0';title.style.opacity='0'};
 canvas.addEventListener('pointerdown',e=>{drag=true;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);fade()});
