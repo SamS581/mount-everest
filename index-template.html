@@ -126,12 +126,14 @@ void main(){
    snow=mix(snow,detail.r,detail.g*mfade*.86);
   }
   vec2 westUV=(p.xz/33.74669813433422+511.-vec2(340.,530.))/240.+.5;
-  float westConf=0.;vec3 westTint=vec3(1.);
+  float westConf=0.,newConf=0.,spectralRange=smoothstep(130.,380.,d);vec3 westTint=vec3(1.),westRGB=vec3(1.);
   if((VistaMode>.5||GlacierMode>.5)&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
-   vec3 wm=texture(WestMask,westUV).rgb;
+   vec2 oldUV=vec2(westUV.x,westUV.y*.5),newUV=oldUV+vec2(0.,.5);vec3 wm=texture(WestMask,oldUV).rgb,ns=texture(WestMask,newUV).rgb;
    float fade=smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
-   westConf=wm.b*fade;westTint=.42+1.16*texture(WestTint,westUV).rgb;
+   westConf=wm.b*fade;westTint=.42+1.16*texture(WestTint,oldUV).rgb;
+   newConf=ns.b*fade*spectralRange;westRGB=texture(WestTint,newUV).rgb;
    snow=mix(snow,wm.r,wm.g*fade*.95);
+   snow=mix(snow,ns.r,ns.g*fade*.985*spectralRange);
   }
   float nearPatch=1.-smoothstep(PatchRadius*.75,PatchRadius,length(p.xz-Patch0));
   // Independent historical geographic data, not a photograph projection.
@@ -199,7 +201,11 @@ void main(){
   vec3 relativeTint=mix(broadTint,mtint,mconf*.94);
   relativeTint=mix(relativeTint,westTint,westConf*.95);
   relativeTint=mix(relativeTint,vec3(1.),historicDebris*(1.-gc.b)*.72);
-  albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-clamp(kind,0.,1.))*mix(.75,.92,VistaMode));
+  albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-clamp(kind,0.,1.))*mix(.75,.92,VistaMode)*(1.-newConf));
+  // Source-constrained autumn surface reflectance retains cross-class contrast.
+  // Preserve physical near materials and historic debris extent; no projected photograph.
+  float spectralBlend=newConf*(1.-clamp(kind,0.,1.))*(1.-historicDebris*.75)*.86;
+  albedo=mix(albedo,westRGB,spectralBlend);
   // Real source tint is independent of the authored smaller-than-source
   // relief; keep the latter strictly a material lighting approximation.
   float detailWeight=max(1.-smoothstep(75.,650.,d),rockySlope*.44*(1.-smoothstep(600.,1600.,d)));

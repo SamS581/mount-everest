@@ -1,0 +1,96 @@
+{
+  "status": "selected source-backed distant spectral material scope only",
+  "scope": "Actual EGL GLES3 software framebuffer on exact JS mesh/materials. No browser runtime or photorealism claim. Geometry and sky unchanged. Independent ground photographs are qualitative only. Source spectral holdout data, not photo accuracy.",
+  "four_unchanged_siblings": [
+    {
+      "view": 1,
+      "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "byte_identical": true
+    },
+    {
+      "view": 2,
+      "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "byte_identical": true
+    },
+    {
+      "view": 3,
+      "sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+      "byte_identical": true
+    },
+    {
+      "view": 4,
+      "sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+      "byte_identical": true
+    }
+  ],
+  "seven_same_pose_comparisons": [
+    {
+      "name": "moraine-1",
+      "mean_abs_RGB_255": 5.282436111111111,
+      "changed_pixels": 99408,
+      "prior_sha256": "8c64e60649fafd4ae6e64fdd49dbbd2e6df188c7d9ce5370062b982b6c97ef4d",
+      "candidate_sha256": "010f82b17f5e9da171d1d96abc225d3af7940ce0df1a83f7b4ea8fb039c5be33"
+    },
+    {
+      "name": "moraine-2",
+      "mean_abs_RGB_255": 5.361045370370371,
+      "changed_pixels": 101825,
+      "prior_sha256": "1c6dd3dc3b462f1a06208ef9712df9016419ea556839041a8da3492d680b96f6",
+      "candidate_sha256": "73fd09429bb5a6ce003904f03dff55b0936cfe2d99a41b909ca8436a399c46fa"
+    },
+    {
+      "name": "moraine-3",
+      "mean_abs_RGB_255": 0.0,
+      "changed_pixels": 0,
+      "prior_sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833",
+      "candidate_sha256": "905c19fa9b8721636142fc4ef6ea18a14d1ee82b481e4cbcaf819380854fa833"
+    },
+    {
+      "name": "moraine-4",
+      "mean_abs_RGB_255": 3.782426851851852,
+      "changed_pixels": 84157,
+      "prior_sha256": "2b1d05b302df527cbeb333326181d161bd2419b0539e6fb8bba48e3f69ed7ac7",
+      "candidate_sha256": "c3ab7e68b454ab482cc04dcc409ba9b6d3ad6fa11de97d40efda151bbae2d67b"
+    },
+    {
+      "name": "moraine-5",
+      "mean_abs_RGB_255": 3.8752,
+      "changed_pixels": 87087,
+      "prior_sha256": "110d04f7617a4dcb4103ee03314ac572a03d2a1f10e948ae6032c009a55ab75c",
+      "candidate_sha256": "d056400778a000d41291d7ed6bc22eb2ec4b741bc6abcd908917e3cee94e9cf8"
+    },
+    {
+      "name": "vista-1",
+      "mean_abs_RGB_255": 13.764461651917404,
+      "changed_pixels": 294521,
+      "prior_sha256": "c30e601372fd5e01d6f603efc6312ee5e94172a6ddf0d18198605e209b3d6841",
+      "candidate_sha256": "5791d35d48c5ad4354c8b73ce80f10acc2f937439f82e8941172dde9b0186a66"
+    },
+    {
+      "name": "vista-2",
+      "mean_abs_RGB_255": 13.784291297935104,
+      "changed_pixels": 295057,
+      "prior_sha256": "862dcbc435113e7d396c34b60991946ef53339b9d28ba0988ab1f9fe4e59d8c4",
+      "candidate_sha256": "7c0b420d435d3e872b6084f50cce2148cfaacc328da74b95e0feab79cf35edf4"
+    }
+  ],
+  "exact_runtime": {
+    "html_bytes": 24114796,
+    "html_sha256": "ed68f920200320ce64ebb79fb504d5146a8d09437ffc98a99724b8a74bed36a6",
+    "gzip_sha256": "ca9d4a3fd6c33953f81f3d5a48cf913ffa8da1e808b02faf25a1d8be3a134ca9",
+    "parts": [
+      {
+        "file": "everest-cp014.html.gz.part-00",
+        "bytes": 6500000,
+        "sha256": "908aacd8182585e2b034317e38007360459dd24c17ae2d81354daa91ac7bcc5d"
+      },
+      {
+        "file": "everest-cp014.html.gz.part-01",
+        "bytes": 5545418,
+        "sha256": "e2bc132c096a26546ca27d4548668e67a8749bb2ef981b11a3ba09d2c2806f5b"
+      }
+    ],
+    "extracted_sha256": "ed68f920200320ce64ebb79fb504d5146a8d09437ffc98a99724b8a74bed36a6",
+    "equal": true
+  }
+}

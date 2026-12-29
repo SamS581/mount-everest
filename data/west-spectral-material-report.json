@@ -1,0 +1,42 @@
+{
+  "training_dates": [
+    "2024-10-28",
+    "2024-11-07"
+  ],
+  "heldout_date": "2024-11-17",
+  "incidence_C_coefficients_train_only": [
+    [
+      1.2,
+      1.2,
+      1.2
+    ],
+    [
+      1.2,
+      1.2,
+      1.2
+    ]
+  ],
+  "training_spectral_known_pixels": [
+    248439,
+    254142
+  ],
+  "training_color_candidate_pixels": 169755,
+  "heldout_spectral": {
+    "count": 217400,
+    "prior_MAE": 0.2355110714283997,
+    "candidate_MAE": 0.10237673344739212,
+    "prior_binary_agreement": 0.7409751609935603,
+    "candidate_binary_agreement": 0.9152115915363386
+  },
+  "heldout_relative_color": {
+    "count": 112419,
+    "prior_model_RGB_MAE": 0.21964810132476936,
+    "candidate_RGB_MAE": 0.07469928354146455
+  },
+  "native_source_resolution_m": {
+    "RGB_NIR": 10,
+    "SWIR_SCL": 20
+  },
+  "resampled_scene_spacing_m": 15.818764750469164,
+  "limitations": "Historical autumn spectral appearance, approximate fractional index and bounded incidence-corrected reflectance. The same data type at a different date is held out; it is not calibrated ground albedo, current weather, survey, or measured camera-image accuracy."
+}

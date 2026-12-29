@@ -1,0 +1,21 @@
+# CP014 — source spectral autumn landscape material, verified selected scope
+
+The selected CP011 geographic terrain and authored near detail geometry are unchanged. No photograph projection, real route, present conditions or survey claim. The update is strictly a distant terrain material. The previously rejected CP012–013 trials remain excluded. Additional scratch lighting and shadow trials were not selected or reproduced after a cloud reset; CP011 sky and lighting retained.
+
+## Two-date training and later-date holdout
+
+Bounded registered Sentinel-2 L2A windows (RGB/NIR native 10m; SWIR/SCL native 20m), October 28 and November 7 2024 training, entire November 17 withheld. Common scene grid ~15.82m, not native SWIR resolution. Source provenance and exact metadata/checksums in `data/cp014-*.json`. NDSI-derived snow proxy with valid positive spectra and class masking; bounded nominal incidence normalization and two-date temporal blend. The train-only incidence coefficients reached the preset cap, so the output is not measured BRDF or calibrated true ground albedo. RGB is approximate corrected reflectance factor, not a baked photograph. Training supported 248,439 and 254,142 known spectral samples; 169,755 candidate color pixels with confidence >.55. Holdout (a different actual date, not ground-truth fractional snow): across 217,400 common valid pixels, previous spectral proxy MAE .2355, candidate .1024; binary agreement 74.10%→91.52%. At 112,419 predefined common eligible color locations, earlier class-median times relative tint model RGB MAE .2196→.0747; metric compares corrected source reflectance proxies, **not framebuffer image error or calibrated albedo accuracy**. Source data and heldout report `data/west-spectral-material-report.json`.
+
+Only distant source material is replaced; original near maps are retained byte-exact in a lossless atlas, new spectral source fades from 130 to 380m. The older relative-tint and new approximate direct reflectance factor remain separate. No extra sampler unit. Source licenses: Contains modified Copernicus Sentinel data 2024, Element84 EarthSearch. See COPERNICUS_DEM_NOTICE.md, RGI7 and GFZ credits in CP011.
+
+## Independent scenic evidence
+
+These whole photographs were held out from spectral preparation, not used to optimize scene or projected: Matheus Hobold Sovernigo (2019), [Mount Everest from Kala Patthar](https://commons.wikimedia.org/wiki/File:Mount_Everest_from_Kala_Patthar.jpg), CC BY-SA 4.0, unmodified separate publisher thumbnail at `proof/holdout-sovernigo-everest-2019.jpg`; McKay Savage (2007), [Nuptse and Everest from Kala Pattar](https://commons.wikimedia.org/wiki/File:Nepal_-_Sagamartha_Trek_-_206_-_Nupste_and_Everest_from_Kala_Pattar_(499381168).jpg), CC BY 2.0, separate unmodified publisher thumbnail `proof/holdout-savage-everest-2007.jpg`. Their lighting and rock/snow patterns illustrate the remaining realism gap. No calibrated pose or matched photo error is claimed. The new geographical material is more finely varied, particularly on distant moraine slopes, but the western mountains still look relatively smooth/washed, and glacier/near ground realism remains incomplete.
+
+## Actual QA
+
+All 11 same-pose actual native EGL software renders passed, including fixed and 2m translated western and moraine viewpoints. The four old siblings have identical PNG byte hashes and downward moraine view is pixel-identical. The 53,000 prior exact terrain/contact tests passed and no geometry changed. Actual browser runtime remains unverified. See `cp014-render-validation.json` and actual matched comparison images in `proof/CP014-*-fixed-translated-comparison.jpg`. Before/after images are actual renderer output, not generated concept imagery.
+
+## Exact portable
+
+Two exact gzip fragments are checked individually and together. Original `everest.html` in Git remains a historical fallback; CP011 gzip remains available. To rebuild current selected HTML without network, clone/download this repo and run `python3 build_portable.py`. Or download both `everest-cp014.html.gz.part-00` and `everest-cp014.html.gz.part-01` then concatenate in that order and extract gzip. The actual extraction and byte comparison succeeded. Exact SHA256 and sizes are recorded in `cp014-render-validation.json`.
