@@ -1,0 +1,33 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 130050,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.650000000000091,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 48.92521347491248,
+      "glError": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.650000000000091,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 45.4034337911253,
+      "glError": 0
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 1.6499999999999773,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 49.922174877688555,
+      "glError": 0
+    }
+  ],
+  "scope": "Native EGL GLES3 validation using exact browser GLSL and reconstructed same data/cameras; not browser interaction or hardware performance verification"
+}

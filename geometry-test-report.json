@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "sourceHash": "022defa730b3ddd2b4fafc0769dfac945ec61a5ad41c8c777671211334007a20",
+  "vertices": 65536,
+  "triangles": 130050,
+  "range_m": [
+    4993,
+    8748
+  ],
+  "views": [
+    {
+      "view": 1,
+      "eyeHeight_m": 1.650000000000091
+    },
+    {
+      "view": 2,
+      "eyeHeight_m": 1.650000000000091
+    },
+    {
+      "view": 3,
+      "eyeHeight_m": 1.6499999999999773
+    }
+  ],
+  "simulatedKeyboardTravel_m": 1.3300000000001,
+  "simulatedDragYawDelta": -0.16000000000000003,
+  "scope": "Actual JavaScript entry and input handlers executed in Node with mock DOM/GL; not a browser rendering test. Separate EGL renders use the exact browser GLSL."
+}
