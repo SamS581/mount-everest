@@ -1,0 +1,88 @@
+{
+  "tests": "actual GLES3 world-fixed source projection trial; no photo sky/backdrop; not a browser or independent photoreal benchmark",
+  "source_pose_actual_sky_changed_pixels": 0,
+  "translations": [
+    {
+      "view": 1,
+      "horizontal_displacement_m": 0,
+      "head_turn_rad": 0,
+      "nonzero_projection_pixels": 300654,
+      "mean_projection_weight_all_pixels": 0.500784521950373,
+      "mean_abs_RGB_difference_vs_physical_0to255": 27.499977138643068,
+      "identical_to_physical": false
+    },
+    {
+      "view": 2,
+      "horizontal_displacement_m": 1,
+      "head_turn_rad": 0,
+      "nonzero_projection_pixels": 300140,
+      "mean_projection_weight_all_pixels": 0.4998795592573313,
+      "mean_abs_RGB_difference_vs_physical_0to255": 27.01222640117994,
+      "identical_to_physical": false
+    },
+    {
+      "view": 3,
+      "horizontal_displacement_m": 2,
+      "head_turn_rad": 0,
+      "nonzero_projection_pixels": 299192,
+      "mean_projection_weight_all_pixels": 0.49893754121117473,
+      "mean_abs_RGB_difference_vs_physical_0to255": 26.79882522123894,
+      "identical_to_physical": false
+    },
+    {
+      "view": 4,
+      "horizontal_displacement_m": 3,
+      "head_turn_rad": 0,
+      "nonzero_projection_pixels": 298751,
+      "mean_projection_weight_all_pixels": 0.49832031060211696,
+      "mean_abs_RGB_difference_vs_physical_0to255": 26.750141592920354,
+      "identical_to_physical": false
+    },
+    {
+      "view": 5,
+      "horizontal_displacement_m": 25,
+      "head_turn_rad": 0,
+      "nonzero_projection_pixels": 291502,
+      "mean_projection_weight_all_pixels": 0.2738504945340968,
+      "mean_abs_RGB_difference_vs_physical_0to255": 14.738266961651917,
+      "identical_to_physical": false
+    },
+    {
+      "view": 6,
+      "horizontal_displacement_m": 60,
+      "head_turn_rad": 0,
+      "nonzero_projection_pixels": 0,
+      "mean_projection_weight_all_pixels": 0.0,
+      "mean_abs_RGB_difference_vs_physical_0to255": 0.0,
+      "identical_to_physical": true
+    },
+    {
+      "view": 7,
+      "horizontal_displacement_m": 2,
+      "head_turn_rad": 0.16,
+      "nonzero_projection_pixels": 260367,
+      "mean_projection_weight_all_pixels": 0.44331197293076524,
+      "mean_abs_RGB_difference_vs_physical_0to255": 23.39004203539823,
+      "identical_to_physical": false
+    }
+  ],
+  "prior_sibling_comparisons": [
+    {
+      "view": 1,
+      "identical_to_selected_CP006": true
+    },
+    {
+      "view": 2,
+      "identical_to_selected_CP006": true
+    },
+    {
+      "view": 3,
+      "identical_to_selected_CP006": true
+    },
+    {
+      "view": 4,
+      "identical_to_selected_CP006": true
+    }
+  ],
+  "decision": "Rejected for selected/default experience. Source paint remains mismatched around high ridges and lower glacier and valley, and +25m partial transition remains painterly. Keep prior CP006 physical experience unchanged. Preserve experiment separately with source data and exact renders."
+}

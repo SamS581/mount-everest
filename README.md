@@ -4,6 +4,10 @@
 
 The goal is a near-lifelike, immersive virtual Everest journey with minimal UI and free visual exploration. The current preview is a source-elevation landscape with four fictional scenic viewpoints. It is not a real climbing route, navigation service or safety guide, and it does not reproduce current snow/ice conditions.
 
+
+
+**Checkpoint 007 diagnostic only:** the world-fixed single-photo appearance trial improved some distant color detail but introduced visibly inconsistent ridge/valley transitions. It was **not selected**. The playable CP006 physical experience and its runtime assets are unchanged. [Diagnostic report](CP007_DIAGNOSTIC.md) · [Full experimental code and raw render evidence](https://github.com/SamS581/mount-everest/tree/ec7fe0b0336973f7bbbd2e44c5d41a29dc5ff946) · [Matched and translated proof](proof/CP007-matched-translation-comparison.jpg).
+
 ## CP006: new default western Everest/Nuptse vista
 
 ![Actual reference versus selected physical 3D view](proof/CP006-reference-vs-physical.jpg)
