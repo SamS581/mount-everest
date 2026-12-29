@@ -81,6 +81,27 @@ float rockRelief(vec3 q){
  float c=noise3(q*.21);
  return 1.45*pow(1.-abs(2.*a-1.),2.)+1.7*pow(1.-abs(2.*b-1.),2.0)+.70*c;
 }
+float unpackSourceDepth(vec3 a){return floor(a.r*255.+.5)*256.+floor(a.g*255.+.5);}
+vec2 sourceDepthAt(vec2 uv){
+ // Source depth is packed uint16, so do NOT filter raw bytes. Recover
+ // inverse-depth interpolation only on a locally continuous surface.
+ // At a geometric discontinuity, retain strict frontmost nearest gating.
+ ivec2 size=textureSize(PhotoDepth,0);
+ vec2 p=uv*vec2(size)-.5,fr=fract(p);ivec2 a=ivec2(floor(p));
+ vec3 q00=texelFetch(PhotoDepth,clamp(a,ivec2(0),size-1),0).rgb;
+ vec3 q10=texelFetch(PhotoDepth,clamp(a+ivec2(1,0),ivec2(0),size-1),0).rgb;
+ vec3 q01=texelFetch(PhotoDepth,clamp(a+ivec2(0,1),ivec2(0),size-1),0).rgb;
+ vec3 q11=texelFetch(PhotoDepth,clamp(a+ivec2(1,1),ivec2(0),size-1),0).rgb;
+ vec4 depths=vec4(unpackSourceDepth(q00),unpackSourceDepth(q10),unpackSourceDepth(q01),unpackSourceDepth(q11));
+ float nearZ=min(min(depths.x,depths.y),min(depths.z,depths.w)),farZ=max(max(depths.x,depths.y),max(depths.z,depths.w));
+ if(nearZ>0.&&farZ-nearZ<max(110.,nearZ*.036)){
+  vec4 weights=vec4((1.-fr.x)*(1.-fr.y),fr.x*(1.-fr.y),(1.-fr.x)*fr.y,fr.x*fr.y);
+  float z=1./dot(weights,1./depths);
+  return vec2(z,dot(weights,vec4(q00.b,q10.b,q01.b,q11.b)));
+ }
+ vec3 encoded=texture(PhotoDepth,uv).rgb;
+ return vec2(unpackSourceDepth(encoded),encoded.b);
+}
 void main(){
   vec3 N=normalize(nrm);float alt=p.y+5000.;
   float rough=fbm(p*.022),snowPatch=fbm(p*.0036);
@@ -211,13 +232,17 @@ void main(){
    if(z>450.){
     vec2 sourceUV=vec2(.5+.5*dot(q,PhotoR)/(z*PhotoAspect*PhotoTan),.5-.5*dot(q,PhotoU)/(z*PhotoTan));
     if(all(greaterThanEqual(sourceUV,vec2(0.)))&&all(lessThanEqual(sourceUV,vec2(1.)))){
-     vec3 encoded=texture(PhotoDepth,sourceUV).rgb;
-     float sourceZ=floor(encoded.r*255.+.5)*256.+floor(encoded.g*255.+.5);
+     vec2 encoded=sourceDepthAt(sourceUV);
+     float sourceZ=encoded.x;
      float tolerance=max(7.,z*.0028);
      float depthGate=(sourceZ>0.?1.:0.)*(1.-smoothstep(tolerance*.55,tolerance*1.4,abs(z-sourceZ)));
-     float cameraFade=1.-smoothstep(15.,60.,length(E-PhotoE));
+     float cameraFade=1.-smoothstep(12.,45.,length(E-PhotoE));
+     // Do not expose a hard rectangular source image border when turning
+     // or translating outside the source field. Transition to physical
+     // terrain instead; this is source coverage, not a texture billboard.
+     float edgeFade=smoothstep(0.,.055,min(min(sourceUV.x,1.-sourceUV.x),min(sourceUV.y,1.-sourceUV.y)));
      if(ProjectionMode>2.5)cameraFade=1.; // diagnostic only, never exposed to user
-     photoWeight=.90*encoded.b*depthGate*cameraFade*mix(.72,1.,visibleShade);
+     photoWeight=.90*encoded.y*depthGate*cameraFade*edgeFade*mix(.72,1.,visibleShade);
      vec3 sourceColor=texture(PhotoTex,sourceUV).rgb*mix(.90,1.,visibleShade);
      // The source image has baked lighting; retain physical illumination
      // in geometric shadow and on all unsupported/unseen surfaces.

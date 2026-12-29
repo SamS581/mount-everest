@@ -1,0 +1,19 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 880160,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 565,
+      "stdRGB": 62.81292214323968,
+      "glError": 0,
+      "horizontalTranslation_m": 25,
+      "headTurn_rad": 0
+    }
+  ],
+  "scope": "Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 and source-guided virtual CP006 scenic camera positions. CP007 projection modes are actual world-fixed source photo color on source DEM, not ground-photo replication or browser validation. Not browser interaction or hardware performance verification."
+}

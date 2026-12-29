@@ -1,3 +1,7 @@
+# CP007 experimental source-photo projection (NOT SELECTED)
+
+This branch is a diagnostic experiment, not the selected experience. The physical CP006 preview remains default; in the fourth vista only, P toggles the approximate world-fixed projected color layer. See [CP007 experiment report](CP007_EXPERIMENT.md). The experiment improves central color detail but has unmatched ridge/valley and translated fade artifacts. It is not photoreal or a true multi-view reconstruction. Browser runtime remains unverified.
+
 # Everest — source terrain and physical visual pilot
 
 **Checkpoint 006: recognizable source-guided Everest/Nuptse vista, native western terrain and independently tested source appearance. Not a finished lifelike experience.**
@@ -8,7 +12,7 @@ The goal is a near-lifelike, immersive virtual Everest journey with minimal UI a
 
 ![Actual reference versus selected physical 3D view](proof/CP006-reference-vs-physical.jpg)
 
-The left is an actual **CC BY 4.0 photograph** by © Vyacheslav Argenberg via Wikimedia Commons, October 19, 2009. The right is the actual native EGL render from an approximate visual composition on the real source terrain, not the photo, sky plate or a projected image. This is the new default scenic viewpoint, with the three previous views retained. [Full source attribution and terms](VISTA_REFERENCE.md).
+The left is an actual **CC BY 4.0 photograph** by © Vyacheslav Argenberg via Wikimedia Commons, October 19, 2009. The right is the historical CP006 physical native EGL render from an approximate visual composition on the real source terrain, not the photo, sky plate or a projected image. This is the new default scenic viewpoint, with the three previous views retained. [Full source attribution and terms](VISTA_REFERENCE.md).
 
 [Actual selected and translated view](proof/CP006-translated-view.jpg) · [Wide 16:9 level eye-height view](proof/CP006-wide-view.jpg) · [Actual prior-versus-afternoon appearance ablation](proof/CP006-physical-lighting-ablation.jpg) · [Reference silhouette fit overlay](proof/CP006-silhouette-fitting-overlay.jpg) (the latter is an annotated source photo, not a render).
 
