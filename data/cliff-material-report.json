@@ -1,0 +1,20 @@
+{
+  "asset": "https://polyhaven.com/a/marble_cliff_06",
+  "author": "Amal Kumar",
+  "license": "CC0 https://polyhaven.com/license",
+  "physical_width_m": 8.1,
+  "sources": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_06/marble_cliff_06_diff_1k.jpg",
+      "bytes": 979683,
+      "sha256": "ebe1360cdcb0e15a93e2c42d10c21b48db7fb8c48ed9ff632a1461f65bdda489"
+    },
+    "nor_gl": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_06/marble_cliff_06_nor_gl_1k.jpg",
+      "bytes": 980373,
+      "sha256": "6efb6f16d3cdf71a69fb7af4e30b867e74abf7def0c8ef9d29c7d6ee772261d5"
+    }
+  },
+  "packed_sha256": "243d85d7c1a993fc95d164d40ca379afb399eedc507ea929e3f3166b917a064c",
+  "limits": "Representative CC0 weathered marble cliff scan, not measured Everest geology, relative luminance and normals only."
+}

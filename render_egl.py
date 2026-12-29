@@ -86,11 +86,12 @@ for unit,asset in enumerate(('snow_02','rocks_ground_01')):
     mipmap(0x0DE1)
 local=json.loads((root/"data/local-snow.json").read_text())
 mountain=json.loads((root/"data/mountain-material.json").read_text())
-for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mountain-tint")]:
-    m=local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
+cliff=json.loads((root/"data/cliff-material.json").read_text())
+for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mountain-tint"),(8,"cliff")]:
+    m=cliff if key=="cliff" else local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
     tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m["width"],m["height"],0,0x1907,0x1401,P(a.ctypes.data))
-    for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
+    for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901 if key=="cliff" else 0x812F),(0x2803,0x2901 if key=="cliff" else 0x812F)]:texParam(0x0DE1,name,value)
     mipmap(0x0DE1)
 shadow=np.fromfile(root/'shadow-raster.bin',dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*3*2
 tex=U();genTex(1,C.byref(tex));activeTex(0x84C2);bindTex(0x0DE1,tex.value);pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x822B,n,n*3,0,0x8227,0x1401,P(shadow.ctypes.data))
@@ -113,7 +114,7 @@ for j,view in enumerate(camera['views'] if not close else [camera['views'][0],ca
             if loc>=0:u3(loc,*vec)
         u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*50/360))
         if env:
-            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);uInt(getuni(program_,b'MountainMask'),6);uInt(getuni(program_,b'MountainTint'),7);u1(getuni(program_,b'MountainStrength'),0 if mountain_ablation else 1);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
+            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);uInt(getuni(program_,b'MountainMask'),6);uInt(getuni(program_,b'MountainTint'),7);uInt(getuni(program_,b'CliffTex'),8);u1(getuni(program_,b'CliffMedian'),cliff['median_luminance']);u1(getuni(program_,b'MountainStrength'),0 if mountain_ablation else 1);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
             for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
             u1(getuni(program_,b'PatchRadius'),camera['patchRadius'])
             u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])
