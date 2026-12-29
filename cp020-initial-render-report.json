@@ -1,0 +1,90 @@
+[
+  {
+    "frame": "egl-cp020-moraine-view-1.png",
+    "sha256": "ee6fd48975275e0081db46001c197465cb539042bc1b124f5311ac723709cbf0",
+    "prior_sha256": "49681182a2be36704a24150be31f1a75857fa48bdcb73047dc41a3b96ad349ad",
+    "MAE_RGB_255": 0.8480518518518518,
+    "exact": false,
+    "changed_pixels": 40000
+  },
+  {
+    "frame": "egl-cp020-moraine-view-2.png",
+    "sha256": "4352fc527a4b8aca99ebad62e45d6795bbb5afb463e07d0967a14cf4dff7a31c",
+    "prior_sha256": "0b5636d2a897198831e65a61d776e349c83e571df4d2bab7264799621a584b3d",
+    "MAE_RGB_255": 0.905187962962963,
+    "exact": false,
+    "changed_pixels": 47427
+  },
+  {
+    "frame": "egl-cp020-moraine-view-3.png",
+    "sha256": "fca24ee50a4e5b8add0e098a8082634b626fff59c05c523d3f196dc953c4095d",
+    "prior_sha256": "47885d89b03f5aa6066c4eae27c128627a7b80fd9c9c31cca99744ade6b6b102",
+    "MAE_RGB_255": 0.5728101851851852,
+    "exact": false,
+    "changed_pixels": 27455
+  },
+  {
+    "frame": "egl-cp020-moraine-view-4.png",
+    "sha256": "f5c31170a2ad363805859ecaa9377b2e107dee758c184393b145e828e269c568",
+    "prior_sha256": "1c779e483478e828e4b26b182d210df08a3b362ab57ed7f28474b32e7f72981f",
+    "MAE_RGB_255": 0.1083787037037037,
+    "exact": false,
+    "changed_pixels": 12331
+  },
+  {
+    "frame": "egl-cp020-moraine-view-5.png",
+    "sha256": "e13e456e967d0096395090e6ad697568630727cd1775d6e791f610ef985f76e0",
+    "prior_sha256": "3825ad220a3756dca5aa6749cbe4759411ad73da4fda6295101f37ee90b2401b",
+    "MAE_RGB_255": 0.2501925925925926,
+    "exact": false,
+    "changed_pixels": 18988
+  },
+  {
+    "frame": "egl-cp020-view-1.png",
+    "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+    "prior_sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+    "MAE_RGB_255": 0.0,
+    "exact": true,
+    "changed_pixels": 0
+  },
+  {
+    "frame": "egl-cp020-view-2.png",
+    "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+    "prior_sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+    "MAE_RGB_255": 0.0,
+    "exact": true,
+    "changed_pixels": 0
+  },
+  {
+    "frame": "egl-cp020-view-3.png",
+    "sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+    "prior_sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+    "MAE_RGB_255": 0.0,
+    "exact": true,
+    "changed_pixels": 0
+  },
+  {
+    "frame": "egl-cp020-view-4.png",
+    "sha256": "b80e57f2d728797ea194f23f9c4a04e1ecf97bcadfc7ecfca3335202f1ba0146",
+    "prior_sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+    "MAE_RGB_255": 9.259259259259259e-07,
+    "exact": false,
+    "changed_pixels": 1
+  },
+  {
+    "frame": "egl-cp020-vista-view-1.png",
+    "sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+    "prior_sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+    "MAE_RGB_255": 0.0,
+    "exact": true,
+    "changed_pixels": 0
+  },
+  {
+    "frame": "egl-cp020-vista-view-2.png",
+    "sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+    "prior_sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+    "MAE_RGB_255": 0.0,
+    "exact": true,
+    "changed_pixels": 0
+  }
+]
