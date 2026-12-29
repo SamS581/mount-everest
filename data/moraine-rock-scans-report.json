@@ -1,0 +1,155 @@
+{
+  "rock_07": {
+    "source_vertices": 7914,
+    "source_triangles": 14844,
+    "source_extent_gltf_units": [
+      0.16888190805912018,
+      0.14372014999389648,
+      0.3202769607305527
+    ],
+    "source_normalized_radius": 1.0,
+    "source_minmax_linear_RGB": [
+      [
+        0.004510939586907625,
+        0.0015677560586482286,
+        0.0008998739067465067
+      ],
+      [
+        0.4057084321975708,
+        0.29678231477737427,
+        0.24952711164951324
+      ]
+    ],
+    "lods": {
+      "fine": {
+        "vertices": 1568,
+        "triangles": 3161,
+        "cell_normalized_radius": 0.065,
+        "mean_relocation_radius": 0.023024996045438645,
+        "p95_relocation_radius": 0.038256076100812775,
+        "max_relocation_radius": 0.05615804550088181,
+        "height_normalized_radius": 0.8665616034505012
+      },
+      "medium": {
+        "vertices": 530,
+        "triangles": 1081,
+        "cell_normalized_radius": 0.115,
+        "mean_relocation_radius": 0.04223788107904887,
+        "p95_relocation_radius": 0.06992709126269067,
+        "max_relocation_radius": 0.11134333324126747,
+        "height_normalized_radius": 0.8556406408267336
+      },
+      "coarse": {
+        "vertices": 177,
+        "triangles": 356,
+        "cell_normalized_radius": 0.2,
+        "mean_relocation_radius": 0.0760042245095391,
+        "p95_relocation_radius": 0.12652054987671205,
+        "max_relocation_radius": 0.20251380017923531,
+        "height_normalized_radius": 0.8373254148238539
+      }
+    }
+  },
+  "rock_09": {
+    "source_vertices": 6628,
+    "source_triangles": 12416,
+    "source_extent_gltf_units": [
+      0.07400986179709435,
+      0.03286941419355571,
+      0.144624512642622
+    ],
+    "source_normalized_radius": 1.0,
+    "source_minmax_linear_RGB": [
+      [
+        0.013565169647336006,
+        0.00938553735613823,
+        0.004059068858623505
+      ],
+      [
+        0.2913208305835724,
+        0.17520207166671753,
+        0.10046981275081635
+      ]
+    ],
+    "lods": {
+      "fine": {
+        "vertices": 1055,
+        "triangles": 2174,
+        "cell_normalized_radius": 0.065,
+        "mean_relocation_radius": 0.02348297345084475,
+        "p95_relocation_radius": 0.03976349333446941,
+        "max_relocation_radius": 0.06400737481258405,
+        "height_normalized_radius": 0.4276383259915987
+      },
+      "medium": {
+        "vertices": 337,
+        "triangles": 725,
+        "cell_normalized_radius": 0.115,
+        "mean_relocation_radius": 0.04413022001841366,
+        "p95_relocation_radius": 0.0739388669116987,
+        "max_relocation_radius": 0.12848799715575315,
+        "height_normalized_radius": 0.414459480186562
+      },
+      "coarse": {
+        "vertices": 99,
+        "triangles": 208,
+        "cell_normalized_radius": 0.2,
+        "mean_relocation_radius": 0.08014477069200567,
+        "p95_relocation_radius": 0.13181389920993386,
+        "max_relocation_radius": 0.1878232739284291,
+        "height_normalized_radius": 0.40154547113845696
+      }
+    }
+  },
+  "stone_01": {
+    "source_vertices": 27888,
+    "source_triangles": 53520,
+    "source_extent_gltf_units": [
+      0.14686474204063416,
+      0.07179516553878784,
+      0.08905630558729172
+    ],
+    "source_normalized_radius": 1.0,
+    "source_minmax_linear_RGB": [
+      [
+        0.03493770956993103,
+        0.01122039370238781,
+        0.00499735539779067
+      ],
+      [
+        0.6730026602745056,
+        0.5305846929550171,
+        0.4153894782066345
+      ]
+    ],
+    "lods": {
+      "fine": {
+        "vertices": 1590,
+        "triangles": 3281,
+        "cell_normalized_radius": 0.065,
+        "mean_relocation_radius": 0.025023338323139944,
+        "p95_relocation_radius": 0.042333263404022346,
+        "max_relocation_radius": 0.06875131725357803,
+        "height_normalized_radius": 0.8901046758096008
+      },
+      "medium": {
+        "vertices": 515,
+        "triangles": 1072,
+        "cell_normalized_radius": 0.115,
+        "mean_relocation_radius": 0.04535112455548756,
+        "p95_relocation_radius": 0.0759983523308569,
+        "max_relocation_radius": 0.12141910549350343,
+        "height_normalized_radius": 0.873217347083813
+      },
+      "coarse": {
+        "vertices": 170,
+        "triangles": 368,
+        "cell_normalized_radius": 0.2,
+        "mean_relocation_radius": 0.08346480465474222,
+        "p95_relocation_radius": 0.13946981347545284,
+        "max_relocation_radius": 0.23112272418037005,
+        "height_normalized_radius": 0.8451891344123104
+      }
+    }
+  }
+}

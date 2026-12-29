@@ -329,7 +329,50 @@ function buildTerrainLOD(D){
  // Sparse terrain-conforming angular proxy rocks. The assets' scanned
  // maps inform texture/normal detail; actual rock locations and shapes
  // are illustrative. The 4m near camera zone is clear.
- let rockCount=0;
+ let rockCount=0,scanCount=0,scanTriangles=0;const scanWrites=[],scanStats=[];
+ const scanModels=D.rockScans?['rock_07','rock_09','stone_01'].map(name=>{
+   const a=D.rockScans[name],lods={};
+   for(const k of ['fine','medium','coarse']){
+     const v=a.lods[k],decode=(p,C)=>new C(Uint8Array.from(atob(p.b64),c=>c.charCodeAt(0)).buffer);
+     lods[k]={position:decode(v.position,Float32Array),normal:decode(v.normal,Float32Array),color:decode(v.color_ao,Uint8Array),indices:decode(v.indices,Uint16Array),height:v.height,vertices:v.vertices,triangles:v.triangles};
+     if(lods[k].position.length!==v.vertices*3||lods[k].normal.length!==v.vertices*3||lods[k].color.length!==v.vertices*4||lods[k].indices.length!==v.triangles*3)throw Error('Rock scan payload mismatch');
+   }return {name,lods}
+ }):[];
+ // Preserve the actual generic scanned shape with a local rigid slope-aligned
+ // basis, modest nonuniform scaling and inferred buried placement.
+ function addScanRock(p,i,k,x,z,radius,phase,shade,ground){
+   const m=scanModels[Math.floor(hash(i+419,k+51)*scanModels.length)],distance=Math.hypot(x-p.cx,z-p.cz);
+   // Fixed angular budget at the fictional scene anchor; no camera-dependent
+   // tessellation switching/popping while exploring. Near large screen-size
+   // objects retain scan detail; distant small objects use a lower LOD.
+   const angular=radius/Math.hypot(distance,1.65),lod=angular>.055?'fine':angular>.020?'medium':'coarse',a=m.lods[lod];
+   const sx=radius,sz=radius*(.88+.16*hash(i+171,k+43)),targetH=radius*Math.max(.33,Math.min(1.13,a.height*(.90+.18*hash(i+217,k+9)))),sy=targetH/a.height;
+   const eps=Math.max(.10,.70*radius),gx=(sample(x+eps,z)-sample(x-eps,z))/(2*eps),gz=(sample(x,z+eps)-sample(x,z-eps))/(2*eps);
+   const ca=Math.cos(phase),sa=Math.sin(phase),Y=nrm(-gx,1,-gz),X=nrm(ca,gx*ca+gz*sa,sa),Z=nrm(X[1]*Y[2]-X[2]*Y[1],X[2]*Y[0]-X[0]*Y[2],X[0]*Y[1]-X[1]*Y[0]);
+   const xyz=[],bottom=[];let base=-Infinity;
+   for(let j=0;j<a.vertices;j++){
+     const u=a.position[j*3]*sx,v=a.position[j*3+1]*sy,w=a.position[j*3+2]*sz;
+     let q=[x+X[0]*u+Y[0]*v+Z[0]*w,X[1]*u+Y[1]*v+Z[1]*w,z+X[2]*u+Y[2]*v+Z[2]*w];xyz.push(q);
+     if(a.position[j*3+1]<=a.height*.22){let h=sample(q[0],q[2])-q[1];bottom.push({j,h});base=Math.max(base,h)}
+   }
+   if(!bottom.length||!Number.isFinite(base))throw Error('No rock contact points');
+   // A small inferred embed prevents floating. Model slope and actual rock
+   // shape are not instructions about safe real-world footholds.
+   base-=radius*.18;let minGap=Infinity,maxGap=-Infinity,maxHeight=0,embedded=0;
+   for(const b of bottom){let gap=base-b.h;minGap=Math.min(minGap,gap);maxGap=Math.max(maxGap,gap);if(gap<=0)embedded++}
+   if(!embedded||minGap>0)throw Error('Unembedded generic scan');
+   const start=vertices.length/8;
+   for(let j=0;j<a.vertices;j++){
+     let q=xyz[j],V=a.normal[j*3]/sx,W=a.normal[j*3+1]/sy,U=a.normal[j*3+2]/sz;
+     let nn=nrm(X[0]*V+Y[0]*W+Z[0]*U,X[1]*V+Y[1]*W+Z[1]*U,X[2]*V+Y[2]*W+Z[2]*U),yy=q[1]+base;
+     let id=vadd(q[0],yy,q[2],nn,shade,1);scanWrites.push([id,a.color[j*4],a.color[j*4+1],a.color[j*4+2],a.color[j*4+3]]);
+     maxHeight=Math.max(maxHeight,yy-ground);
+   }
+   for(let j=0;j<a.indices.length;j+=3)tr(start+a.indices[j],start+a.indices[j+1],start+a.indices[j+2]);
+   scanStats.push({name:m.name,lod,radius,triangles:a.triangles,minGap,maxGap,embedded,bottom:bottom.length,height:maxHeight});scanCount++;scanTriangles+=a.triangles;
+   return {x,z,radius,height:Math.max(.04,maxHeight),isIce:false,scan:m.name,lod};
+ }
+
  function rockFace(a,b,c,shade,center=null,blend=0,material=1){
    let A=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],B=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
    let nn=nrm(A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]);
@@ -354,6 +397,8 @@ function buildTerrainLOD(D){
    if((p.enhanced||p.moraine)&&p.rocks.some(q=>Math.hypot(q.x-x,q.z-z)<.85*(q.radius+radius)))continue;
    if(p.moraine&&Math.hypot(x-p.cx,z-p.cz)<3.1+radius)continue;
    let ground=sample(x,z),shade=shAt(x,z),lower=[],upper=[],sides=6;
+   if(p.moraine&&!isIce&&radius>.16&&scanModels.length){const scan=addScanRock(p,i,k,x,z,radius,phase,shade,ground);p.rocks.push(scan);rockCount++;continue}
+
    if(p.enhanced||p.moraine){
     // Elliptical, off-axis, partly buried rocks with three irregular rings,
     // chipped top ridges and variable blend between smooth/flat shading.
@@ -385,6 +430,19 @@ function buildTerrainLOD(D){
    p.rocks.push({x,z,radius,height});rockCount++;
   }
  }
+ // A bounded fictional rubble apron around the visual camera, informed
+ // by the documented moraine close-rock visual reference. All objects are
+ // scaled generic scan shapes, not surveyed positions or safe footholds.
+ if(scanModels.length){
+  const p=patches.find(q=>q.moraine),k=3;
+  for(let j=0;j<540;j++){
+   const i=19000+j,phase=hash(i+37,k+101)*Math.PI*2,angle=hash(i+5,k+19)*Math.PI*2;
+   const rad=.85+4.25*Math.sqrt(hash(i+53,k+61)),x=p.cx+rad*Math.cos(angle),z=p.cz+rad*Math.sin(angle);
+   const radius=.033+.145*Math.pow(hash(i+111,k+23),2.15);
+   if(noise((x-p.cx)*1.05+7,(z-p.cz)*1.05-3)<.34||p.rocks.some(q=>Math.hypot(q.x-x,q.z-z)<.84*(q.radius+radius)))continue;
+   const ground=sample(x,z),scan=addScanRock(p,i,k,x,z,radius,phase,shAt(x,z),ground);scan.rubble=true;p.rocks.push(scan);rockCount++;
+  }
+ }
  // Inferred projected nearfield rock shadows and contact shading. The
  // footprint is a tapered projected capsule of the modeled rock, not a
  // measured shadow or operational illumination model. 512-square per patch.
@@ -402,8 +460,8 @@ function buildTerrainLOD(D){
    }
   }
  }
- const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
+ const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles),scanColors=new Uint8Array(vb.length/8*4);for(const [id,r,g,b,a] of scanWrites)scanColors.set([r,g,b,a],id*4);
  const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):sample(x,z);
- return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,scanColors,scanCount,scanTriangles,scanStats,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

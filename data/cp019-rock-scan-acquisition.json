@@ -1,0 +1,120 @@
+{
+  "license": "CC0 1.0 Universal",
+  "license_reference": "https://polyhaven.com/license",
+  "scope": "Generic real scanned models; source assets not from Everest; positions, scale and lithic composition inferred.",
+  "rock_07": {
+    "source": "https://polyhaven.com/a/rock_07",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "source_published_polycount": 27830,
+    "files": {
+      "rock_07_1k.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_07/rock_07_1k.gltf",
+        "bytes": 2979,
+        "publisher_md5": "2bdb563c126a9d284e60e94951759e2f",
+        "sha256": "efcc2dcaa133ff8ad5c865dc2135772e8f5dbc83fa38db2ee2cf25382436b6e6"
+      },
+      "rock_07.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_07/rock_07.bin",
+        "bytes": 468936,
+        "publisher_md5": "817b2cfd1626cb06f18a825f87f58ec3",
+        "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e"
+      },
+      "textures/rock_07_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_arm_1k.jpg",
+        "bytes": 309735,
+        "publisher_md5": "530bfd2a510fe6f778bb1198a2395574",
+        "sha256": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da"
+      },
+      "textures/rock_07_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_diff_1k.jpg",
+        "bytes": 635452,
+        "publisher_md5": "b68ac1824bb3bd3867641b830ad02099",
+        "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8"
+      }
+    },
+    "source_dimensions_metadata": [
+      169.10234838724136,
+      320.554181933403,
+      143.77418451476842
+    ]
+  },
+  "rock_09": {
+    "source": "https://polyhaven.com/a/rock_09",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "source_published_polycount": 23280,
+    "files": {
+      "rock_09_1k.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_09/rock_09_1k.gltf",
+        "bytes": 2745,
+        "publisher_md5": "d12ac6e8433fe1346fe6945154269f66",
+        "sha256": "636e57eb0090889627da18edaec202ff9f65f83101b94f91b7da4d21dc080ab9"
+      },
+      "textures/rock_09_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_arm_1k.jpg",
+        "bytes": 322950,
+        "publisher_md5": "323d7cca17cd87656e7f80230a372368",
+        "sha256": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea"
+      },
+      "textures/rock_09_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_diff_1k.jpg",
+        "bytes": 595103,
+        "publisher_md5": "07f92b23d6e05fbd28cbabecdd98b321",
+        "sha256": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd"
+      },
+      "rock_09.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_09/rock_09.bin",
+        "bytes": 286592,
+        "publisher_md5": "6f2f71c9ca594566c1a3b29da27293a1",
+        "sha256": "780c37d6fc11ca3a01c3763535ef883908b6007271a46bd446d2289ded820751"
+      }
+    },
+    "source_dimensions_metadata": [
+      74.13503155112267,
+      144.81624960899353,
+      32.94885210925713
+    ]
+  },
+  "stone_01": {
+    "source": "https://polyhaven.com/a/stone_01",
+    "authors": {
+      "Dario Barresi": "Photography",
+      "Rico Cilliers": "photography, processing"
+    },
+    "source_published_polycount": 71916,
+    "files": {
+      "stone_01_1k.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/stone_01/stone_01_1k.gltf",
+        "bytes": 2750,
+        "publisher_md5": "3dd857c5c56ce0194869ba53ad003c88",
+        "sha256": "e06d59972ef910acde1cc64f9450ddb9c12dcd052031bc9982a7c46e108f6111"
+      },
+      "textures/stone_01_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stone_01/stone_01_arm_1k.jpg",
+        "bytes": 846334,
+        "publisher_md5": "ab50dacfa41ade6aa3a672935476b320",
+        "sha256": "1cb342823b2883e9885bf7bfe0ed12cd897d2f99a49d3c25b5e2c8f30f38263e"
+      },
+      "stone_01.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/stone_01/stone_01.bin",
+        "bytes": 1213536,
+        "publisher_md5": "f64c71f0097f1536c030d397b9783078",
+        "sha256": "ad037d15be3619be6aa3ddb144d450aea43b5efb66b670ba756272bf839418e3"
+      },
+      "textures/stone_01_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stone_01/stone_01_diff_1k.jpg",
+        "bytes": 649135,
+        "publisher_md5": "9a552588c7f547ae47724fa457d94839",
+        "sha256": "c3171a6108bf1b3656b4a3576b329065d7acf6e337506a9e1a15511300c8fc88"
+      }
+    },
+    "source_dimensions_metadata": [
+      147.15217798948288,
+      89.41811323165894,
+      71.89157977700233
+    ]
+  }
+}

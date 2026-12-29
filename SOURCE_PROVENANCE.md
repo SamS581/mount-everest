@@ -70,3 +70,7 @@ Owen King (2023), *Digital Elevation Model (DEM) generated from 1984 aerial phot
 ## CP017 near-native modern optical contrast
 
 Contains modified Copernicus Sentinel data 2024. Sentinel-2 L2A Earth Search green/NIR 10m, SCL 20m, regional output 10.124m world scene spacing. Training October 28 and November 7 2024; November 17 wholly held out. Contrast/validity transformations in prepare_cp017_native_contrast.py and exact public-source asset metadata/hashes in data/cp017-native-acquisition.json. Approximate surface appearance, not measured intrinsic illumination-free albedo, photographs of current conditions, or geometry/navigation data.
+
+## CP019 generic rock scan scenery
+
+Poly Haven CC0 1.0: Rock 07 and Rock 09 (Jenelle van Heerden), Stone 01 (Dario Barresi, Rico Cilliers). Official exact small glTF mesh and 1k diffuse/ARM asset hashes in data/cp019-rock-scan-acquisition.json. Source shape LOD clustering, source vertex texture/AO sampling, muted grey-brown inferred visual adaptation and fictional scaled placement. Not site-specific measured Everest geometry, geology or reflectance; not a real navigable route. Source visual reference attribution CP009_REFERENCE.md, no photographic projection.

@@ -21,16 +21,16 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp017-close" if "--close" in __import__("sys").argv else ("egl-cp017-geometry-only" if mountain_ablation else ("egl-cp017-ablation" if ablation else "egl-cp017"))
+prefix="egl-cp019-angular-close" if "--close" in __import__("sys").argv else ("egl-cp019-angular-geometry-only" if mountain_ablation else ("egl-cp019-angular-ablation" if ablation else "egl-cp019-angular"))
 close="--close" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
-if vista:prefix="egl-cp017-vista-wide" if wide else "egl-cp017-vista"
+if vista:prefix="egl-cp019-angular-vista-wide" if wide else "egl-cp019-angular-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
 context_mask="--context-mask" in __import__("sys").argv
 moraine="--moraine" in __import__("sys").argv or context_mask
-if moraine:prefix="egl-cp017-context-mask" if context_mask else "egl-cp017-moraine"
-if vista and west_ablation:prefix="egl-cp017-vista-ablation"
+if moraine:prefix="egl-cp019-angular-context-mask" if context_mask else "egl-cp019-angular-moraine"
+if vista and west_ablation:prefix="egl-cp019-angular-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -79,6 +79,8 @@ for target,a in [(0x8892,vb),(0x8893,idx)]:
     if target==0x8892:
         for i,size,offset in [(0,3,0),(1,3,12),(2,1,24),(3,1,28)]:
             enableVA(i);va(i,size,0x1406,0,32,P(offset))
+scanColor=np.fromfile(root/'scan-color.bin',dtype=np.uint8);assert scanColor.size==len(vb)*4
+b=U();genBuf(1,C.byref(b));bindBuf(0x8892,b.value);bufferData(0x8892,scanColor.nbytes,P(scanColor.ctypes.data),0x88E4);enableVA(4);va(4,4,0x1401,1,4,P(0))
 use=g('UseProgram',None,[U]);getuni=g('GetUniformLocation',I,[U,C.c_char_p]);u3=g('Uniform3f',None,[I,F,F,F]);u1=g('Uniform1f',None,[I,F])
 genTex=g('GenTextures',None,[I,C.POINTER(U)])
 activeTex=g('ActiveTexture',None,[U])
