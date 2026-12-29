@@ -1,0 +1,22 @@
+{
+  "training_valid": 194038,
+  "heldout_valid": 176577,
+  "heldout_prior_ratio": {
+    "n": 137307,
+    "mean_abs_ratio_error": 0.36374681314445473
+  },
+  "heldout_west_ratio": {
+    "n": 137307,
+    "mean_abs_ratio_error": 0.28223094486188816
+  },
+  "scene_sun_east_up_south": [
+    -0.8190231745270822,
+    0.404669086121363,
+    0.4067480428044881
+  ],
+  "assumed_afternoon_azimuth_deg": 243.5898192089236,
+  "assumed_afternoon_elevation_deg": 23.870392039055528,
+  "shadow_resolution": 512,
+  "estimated_source_shadow_samples": 262144,
+  "limits": "Fine source training and independently dated holdout on same-class known positive reflectance. Relative source tint with bounded incidence correction, not calibrated albedo or exact image render comparison. Late-afternoon illustration assumes Nepal clock time in unverified reference EXIF; source-time shadows computed from DEM, not measured shadow or present conditions."
+}

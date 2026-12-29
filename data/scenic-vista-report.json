@@ -152,20 +152,21 @@
       176
     ]
   ],
-  "peak_RMS_px": 8.167167138643817,
-  "selection_ridge_RMS_px": 11.56141250073289,
-  "reserved_ridge_RMS_px": 11.542165648496903,
+  "peak_RMS_px": 8.663306377393841,
+  "selection_ridge_RMS_px": 11.746572771444438,
+  "reserved_ridge_RMS_px": 12.08533577345971,
+  "near_occlusion_screen_penalty_px": 0.0,
   "virtual_composition": {
-    "x_m": -9516.56887388225,
+    "x_m": -9449.07547761358,
     "z_m": 573.6938682836817,
-    "source_grid_col": 229,
+    "source_grid_col": 231,
     "source_grid_row": 528,
     "eye_above_surface_m": 1.65,
-    "source_elevation_m": 5468.0,
-    "yaw_rad": 1.6292083170840879,
-    "pitch_rad": 0.11107190020886745,
-    "photo_vfov_deg": 41.65063314939528,
-    "photo_roll_rad": -0.019577192651570857,
+    "source_elevation_m": 5467.0,
+    "yaw_rad": 1.6289601427947145,
+    "pitch_rad": 0.11011325291381566,
+    "photo_vfov_deg": 42.41074981787246,
+    "photo_roll_rad": -0.018595149102465954,
     "source_aspect": 1.415929203539823
   },
   "limits": "Source photo exact position unknown; pose is a visual fit, not a reconstructed photograph camera or real-world access location. Source geometry has limited resolution and dates differ. Reserved ridge points are within the same reference image, not an independent image. Not a real-life climbing route or location recommendation."

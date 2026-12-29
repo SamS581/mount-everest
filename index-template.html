@@ -6,8 +6,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111d30;col
 </style></head><body>
 <canvas id="view" aria-label="Interactive source-elevation Everest landscape"></canvas>
 <div id="subtitle">EVEREST · REGIONAL TERRAIN PREVIEW</div>
-<div id="hint">Drag to look · WASD to move · 1–3 viewpoints</div>
-<div id="views" aria-label="Scenic viewpoints"><button data-v="0" aria-label="View one">1</button><button data-v="1" aria-label="View two">2</button><button data-v="2" aria-label="View three">3</button></div>
+<div id="hint">Drag to look · WASD to move · 1–4 viewpoints</div>
+<div id="views" aria-label="Scenic viewpoints"><button data-v="0" aria-label="View one">1</button><button data-v="1" aria-label="View two">2</button><button data-v="2" aria-label="View three">3</button><button data-v="3" aria-label="Everest and Nuptse scenic vista">4</button></div>
 <details id="credits"><summary>About this scene</summary><p>Experimental visual reconstruction. Broad terrain uses public <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>; SRTM and GMTED2010 terrain data courtesy of USGS, NOAA ETOPO1. Near surfaces use <a href="https://polyhaven.com">Poly Haven</a> CC0 photoscanned snow and rock materials placed by inference; not Everest-specific material measurements. Terrain has a native central patch, source-sampled outer ring and stitched borders. The three bounded nearfield snow relief patches and rock shapes are modeled, not surveyed. Contains modified Copernicus Sentinel data 2024. Source: Sentinel-2 L2A COGs, Element 84 Earth Search. The November 7 satellite classifier guides snow distribution and bounded broad reflectance tint. A fine local source observation has unknown/shadowed immediate scenery; fine snow relief and stone shapes are modeled, not measured. Nearfield details and sky are not current conditions. Scenic camera placements are virtual and not a climbing itinerary. No navigation or expedition guidance. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Licence</a>. This is a non-endorsed visual reconstruction. Generic CC0 Marble Cliff 06 by Amal Kumar (Poly Haven), 8.1m physical scale, is not Everest-specific rock.</p><p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Elevation attribution</a> · <a href="https://science.nasa.gov/earth/earth-observatory/close-up-of-mount-everest-149632/">NASA visual reference</a> (not reproduced).</p></details>
 <div id="error" hidden></div>
 <script id="terrain-data" type="application/json">TERRAIN_JSON_PLACEHOLDER</script>
@@ -34,10 +34,10 @@ out vec2 q;
 void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));q=p*2.0-1.0;gl_Position=vec4(q,1.0,1.0);}
 `,header+`
 in vec2 q;out vec4 color;
-uniform vec3 F,R,U,S;uniform float A,T;
+uniform vec3 F,R,U,S;uniform float A,T,VistaMode;
 void main(){vec3 ray=normalize(F+R*q.x*A*T+U*q.y*T);
 float k=pow(max(0.,ray.y),.53);
-vec3 horizon=vec3(.65,.78,.90),zenith=vec3(.075,.235,.48);
+vec3 horizon=mix(vec3(.65,.78,.90),vec3(.30,.49,.70),VistaMode),zenith=mix(vec3(.075,.235,.48),vec3(.018,.07,.17),VistaMode);
 vec3 tint=mix(horizon,zenith,k);
 float mu=max(dot(ray,S),0.);
 tint+=vec3(.26,.17,.08)*pow(mu,55.);
@@ -50,7 +50,7 @@ uniform vec3 E,F,R,U;uniform float A,T;
 void main(){p=P;nrm=N;shade=shaded;kind=surfaceKind;vec3 k=P-E;float z=dot(k,F);d=length(k);
 float near=.25,far=42000.;gl_Position=vec4(dot(k,R)/(A*T),dot(k,U)/T,((far+near)/(far-near))*z-2.*far*near/(far-near),z);}
 `,header+`
-in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint,LocalSnow,MountainMask,MountainTint,CliffTex;uniform float SourceStrength,MountainStrength,CliffMedian;uniform vec2 MatMedian,Patch0,Patch1,Patch2;uniform float PatchRadius;
+in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint,LocalSnow,MountainMask,MountainTint,CliffTex,WestMask,WestTint,WestShadow;uniform float SourceStrength,MountainStrength,CliffMedian,VistaMode;uniform vec2 MatMedian,Patch0,Patch1,Patch2;uniform float PatchRadius;
 float hash(vec3 x){x=fract(x*.1031);x+=dot(x,x.yxz+33.33);return fract((x.x+x.y)*x.z);}
 float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){return noise3(p)*.58+noise3(p*2.07)*.26+noise3(p*4.13)*.11+noise3(p*8.24)*.05;}
@@ -105,6 +105,14 @@ void main(){
    mtint=.42+1.16*texture(MountainTint,mountainUV).rgb;
    snow=mix(snow,detail.r,detail.g*mfade*.86);
   }
+  vec2 westUV=(p.xz/33.74669813433422+511.-vec2(340.,530.))/240.+.5;
+  float westConf=0.;vec3 westTint=vec3(1.);
+  if(VistaMode>.5&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
+   vec3 wm=texture(WestMask,westUV).rgb;
+   float fade=smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
+   westConf=wm.b*fade;westTint=.42+1.16*texture(WestTint,westUV).rgb;
+   snow=mix(snow,wm.r,wm.g*fade*.95);
+  }
   float nearPatch=1.-smoothstep(PatchRadius*.75,PatchRadius,length(p.xz-Patch0));
   snow=mix(snow,0.,clamp(kind,0.,1.));
   float fine=fbm(p*.7);float vf=clamp(1.-d/2700.,0.,1.);
@@ -128,7 +136,9 @@ void main(){
   float exposedGrain=nearPatch*snow*(1.-smoothstep(18.,70.,d))*smoothstep(.54,.82,driftZones);
   albedo=mix(albedo,albedo*mix(vec3(.73,.78,.84),vec3(.96,.99,1.),granular),exposedGrain*.75);
   vec3 broadTint=.55+.90*texture(SatelliteTint,uv).rgb;
-  albedo*=mix(vec3(1.),mix(broadTint,mtint,mconf*.94),SourceStrength*(1.-kind)*.75);
+  vec3 relativeTint=mix(broadTint,mtint,mconf*.94);
+  relativeTint=mix(relativeTint,westTint,westConf*.95);
+  albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-kind)*mix(.75,.92,VistaMode));
   // Real source tint is independent of the authored smaller-than-source
   // relief; keep the latter strictly a material lighting approximation.
   float detailWeight=max(1.-smoothstep(75.,650.,d),rockySlope*.44*(1.-smoothstep(600.,1600.,d)));
@@ -168,8 +178,10 @@ void main(){
    vec3 perturb=vec3(0.,dx.y,dx.x)*weights.x+vec3(dy.x,0.,dy.y)*weights.y+vec3(dz.x,dz.y,0.)*weights.z;
    N=normalize(N+(perturb-N*dot(perturb,N))*cliffWeight*.83);
   }
-  float direct=max(dot(N,S),0.)*shade;
-  float sky=.16+.19*clamp(N.y,0.,1.);
+  float visibleShade=shade;
+  if(VistaMode>.5)visibleShade=texture(WestShadow,uv).r;
+  float direct=max(dot(N,S),0.)*visibleShade;
+  float sky=mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.);
   if(kind<.5){
     vec2 coords[3]=vec2[3](Patch0,Patch1,Patch2);
     for(int panel=0;panel<3;panel++){
@@ -180,16 +192,16 @@ void main(){
       }
     }
   }
-  vec3 energy=albedo*(vec3(.52,.73,1.)*sky+vec3(1.2,1.10,.96)*direct);
+  vec3 energy=albedo*(mix(vec3(.52,.73,1.),vec3(.44,.65,.93),VistaMode)*sky+mix(vec3(1.2,1.10,.96),vec3(1.40,1.26,1.09),VistaMode)*direct);
   // Subtle ice roughness/sheen. Not measured material reflectance.
   vec3 V=normalize(E-p);vec3 H=normalize(S+V);
-  float snowSpec=snow*shade*mix(.045,.030+.027*granular,nearPatch)*pow(max(dot(N,H),0.),mix(16.,24.+36.*granular,nearPatch));
+  float snowSpec=snow*visibleShade*mix(.045,.030+.027*granular,nearPatch)*pow(max(dot(N,H),0.),mix(16.,24.+36.*granular,nearPatch));
   float iceFresnel=.02+.022*pow(1.-max(dot(V,N),0.),5.);
   energy+=snowSpec*vec3(1.,.94,.83)+nearPatch*snow*iceFresnel*vec3(.25,.38,.55);
-  vec3 rgb=pow(energy/(energy+.26),vec3(.87));
+  vec3 rgb=pow(energy/(energy+mix(.26,.19,VistaMode)),vec3(.87));
   float h=max(0.,(E.y+p.y)*.5+5000.);float air=1.-exp(-d*exp(-(h-3500.)/8000.)/21000.);
   vec3 ray=normalize(p-E);float mie=pow(max(dot(ray,S),0.),8.);
-  rgb=mix(rgb,vec3(.53,.68,.86)+vec3(.13,.08,.025)*mie,air*.76);
+  rgb=mix(rgb,mix(vec3(.53,.68,.86),vec3(.39,.53,.73),VistaMode)+vec3(.13,.08,.025)*mie,air*mix(.76,.63,VistaMode));
   color=vec4(clamp(rgb,0.,1.),1.);
 }`);
 const vao=G.createVertexArray();G.bindVertexArray(vao);
@@ -197,27 +209,27 @@ const b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,b);G.bufferData(G.ARRAY_BUF
 const ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,idx,G.STATIC_DRAW);
 function uploadTexture(mat,unit,wrap=G.REPEAT){let tex=G.createTexture(),pixels=Uint8Array.from(atob(mat.b64),c=>c.charCodeAt(0));if(pixels.length!==mat.width*mat.height*3)throw Error('Invalid packed material');
  G.activeTexture(G.TEXTURE0+unit);G.bindTexture(G.TEXTURE_2D,tex);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RGB8,mat.width,mat.height,0,G.RGB,G.UNSIGNED_BYTE,pixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,wrap);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,wrap);G.generateMipmap(G.TEXTURE_2D);return tex}
-uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);
+uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);uploadTexture(materials.westVista.mask,9,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.tint,10,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.shadow,11,G.CLAMP_TO_EDGE);
 const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*3,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
-const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','PatchRadius']);
+const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T','VistaMode']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','WestMask','WestTint','WestShadow','VistaMode','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','PatchRadius']);
 // Pin CP001 camera positions and target exactly for matched images. These are
 // fictional scenic render checks and are not surveyed climbable locations.
-const points=[[178,174],[44,134],[100,56]].map(oldWorld),target=oldWorld([137,130]);
+const points=[[178,174],[44,134],[100,56]].map(oldWorld),target=oldWorld([137,130]),vista=dem.scenicVista;points.push([vista.x_m,vista.z_m]);
 let viewIndex=0,x,z,yaw,pitch,center,frames=0,eye=0,drag=false,last=[0,0],keys=new Set();
-function select(i){viewIndex=i;center=points[i];[x,z]=center;let v=[target[0]-x,target[1]-z];yaw=Math.atan2(v[0],-v[1]);pitch=Math.atan2(mesh.referenceTargetY-sample(x,z),Math.hypot(...v))*.76;eye=sample(x,z)+eyeHeight;draw();}
+function select(i){viewIndex=i;center=points[i];[x,z]=center;let v=[target[0]-x,target[1]-z];if(i===3){yaw=vista.yaw_rad;pitch=vista.pitch_rad;}else{yaw=Math.atan2(v[0],-v[1]);pitch=Math.atan2(mesh.referenceTargetY-sample(x,z),Math.hypot(...v))*.76;}eye=sample(x,z)+eyeHeight;draw();}
 function draw(){const w=Math.min(1440,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.5))),hpx=Math.min(1000,Math.round(canvas.clientHeight*Math.min(devicePixelRatio,1.5)));if(canvas.width!==w||canvas.height!==hpx){canvas.width=w;canvas.height=hpx}
- let F=norm([Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)]),R=norm(cross(F,[0,1,0])),U=cross(R,F),T=Math.tan(Math.PI*50/360),A=w/hpx;eye=sample(x,z)+eyeHeight;
+ let F=norm([Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)]),R=norm(cross(F,[0,1,0])),U=cross(R,F),T=Math.tan(Math.PI*(viewIndex===3?vista.photo_vfov_deg:50)/360),A=w/hpx;eye=sample(x,z)+eyeHeight;
  G.viewport(0,0,w,hpx);G.clearColor(.1,.2,.3,1);G.clear(G.COLOR_BUFFER_BIT|G.DEPTH_BUFFER_BIT);
  G.disable(G.DEPTH_TEST);G.useProgram(sky);
- for(let [a,v]of Object.entries({F,R,U,S:sun}))G.uniform3fv(su[a],v);G.uniform1f(su.A,A);G.uniform1f(su.T,T);G.drawArrays(G.TRIANGLES,0,3);
+ const light=viewIndex===3?materials.westVista.sun_east_up_south:sun;G.uniform1f(su.VistaMode,viewIndex===3?1:0);for(let [a,v]of Object.entries({F,R,U,S:light}))G.uniform3fv(su[a],v);G.uniform1f(su.A,A);G.uniform1f(su.T,T);G.drawArrays(G.TRIANGLES,0,3);
  G.enable(G.DEPTH_TEST);G.useProgram(terrain);G.bindVertexArray(vao);
- for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:sun}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1i(tu.MountainMask,6);G.uniform1i(tu.MountainTint,7);G.uniform1i(tu.CliffTex,8);G.uniform1f(tu.CliffMedian,materials.cliff.median_luminance);G.uniform1f(tu.MountainStrength,1);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<3;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
+ for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:light}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1i(tu.MountainMask,6);G.uniform1i(tu.MountainTint,7);G.uniform1i(tu.CliffTex,8);G.uniform1i(tu.WestMask,9);G.uniform1i(tu.WestTint,10);G.uniform1i(tu.WestShadow,11);G.uniform1f(tu.VistaMode,viewIndex===3?1:0);G.uniform1f(tu.CliffMedian,materials.cliff.median_luminance);G.uniform1f(tu.MountainStrength,1);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<3;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
 }
 const hint=byId('hint'),title=byId('subtitle'),fade=()=>{hint.style.opacity='0';title.style.opacity='0'};
 canvas.addEventListener('pointerdown',e=>{drag=true;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);fade()});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-last[0])*.004;pitch=clamp(pitch+(e.clientY-last[1])*.0035,-1.1,1.1);last=[e.clientX,e.clientY];draw()});
 for(let type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=false});
-addEventListener('keydown',e=>{if(/^[123]$/.test(e.key)){select(Number(e.key)-1);fade();return}if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();keys.add(e.key.toLowerCase());fade()}if(e.key==='Escape')keys.clear();});
+addEventListener('keydown',e=>{if(/^[1234]$/.test(e.key)){select(Number(e.key)-1);fade();return}if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();keys.add(e.key.toLowerCase());fade()}if(e.key==='Escape')keys.clear();});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 for(const q of document.querySelectorAll('[data-v]'))q.onclick=()=>{select(+q.dataset.v);fade()};
 let t0=performance.now();function update(t){let dt=Math.min(.07,(t-t0)/1000);t0=t;let changed=false;
@@ -226,7 +238,7 @@ let t0=performance.now();function update(t){let dt=Math.min(.07,(t-t0)/1000);t0=
  if(f||r){let speed=1.4*dt/(Math.hypot(f,r)||1),nx=x+(Math.sin(yaw)*f+Math.cos(yaw)*r)*speed,nz=z+(-Math.cos(yaw)*f+Math.sin(yaw)*r)*speed;
   if(Math.hypot(nx-center[0],nz-center[1])<90&&Math.abs(mesh.movementSample(nx,nz)-mesh.movementSample(x,z))<speed*.7){x=nx;z=nz;changed=true;}}
  if(changed)draw();requestAnimationFrame(update);}
-addEventListener('resize',draw);select(0);setTimeout(fade,6500);requestAnimationFrame(update);
+addEventListener('resize',draw);select(3);setTimeout(fade,6500);requestAnimationFrame(update);
 // Read-only diagnostics exposed for automated geometry/interaction QA.
 window.everestQA={state:()=>({vertices:mesh.vertexCount,triangles:mesh.triangleCount,elevationRange:[lo+5000,hi+5000],central_step_m:step,extent_m:mesh.extent,cameraHeight_m:eye-sample(x,z),position:[x,z],yaw,pitch,viewIndex,frames,glError:G.getError()})};
 } catch(e){onError(e);}

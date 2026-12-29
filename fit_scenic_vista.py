@@ -48,15 +48,23 @@ def orient(c,r,h):
  yaw=np.arctan2(v[:,0],-v[:,2]).mean();pitch=np.arctan2(v[:,1],np.hypot(v[:,0],v[:,2])).mean()-math.radians(10)
  q=least_squares(lambda par:(project(v,par)-anchors).ravel(),[yaw,pitch,math.radians(49)],bounds=([.4,-.3,.60],[2.5,.8,1.15]),max_nfev=30)
  return q.x,float(np.sqrt(np.mean(q.fun**2)))
-def trace(c,r,h,par):
- yaw,pitch,vf=par;fov=2*np.arctan(aspect*np.tan(vf/2))
+def trace(c,r,h,par,near=False):
+ yaw,pitch,vf=par[:3];fov=2*np.arctan(aspect*np.tan(vf/2))
  az=yaw+np.linspace(-fov/2-.2,fov/2+.2,700)
- dist=np.arange(1.5,460,1.5)
+ dist=np.arange(.15,8,.15) if near else np.arange(1.5,460,1.5)
  x=c+np.sin(az[:,None])*dist[None,:];z=r-np.cos(az[:,None])*dist[None,:]
  valid=(x>=0)&(x<=1023)&(z>=0)&(z<=1023)
  height=map_coordinates(A,[z,x],order=1,mode='nearest');el=np.arctan2(height-h,dist[None,:]*s);el=np.where(valid,el,-10).max(axis=1)
  rays=np.stack([np.sin(az)*np.cos(el),np.sin(el),-np.cos(az)*np.cos(el)],axis=-1)
  xy=project(rays,par);order=np.argsort(xy[:,0]);return xy[order]
+def near_occlusion(c,r,h,par):
+ # A fictional scenic composition should show the valley, not merely the
+ # peaks over a close uphill obstruction. Evaluate the projected horizon of
+ # the nearby source surface only; the source photo shows foreground low
+ # in the frame. This is visual camera placement, not location accessibility.
+ xy=trace(c,r,h,par,near=True)
+ xx=np.linspace(20,780,32);yy=np.interp(xx,xy[:,0],xy[:,1])
+ return float(np.mean(np.clip(440-yy,0,None))),float(np.min(yy))
 def err(xy,points):return float(np.sqrt(np.mean((np.interp(points[:,0],xy[:,0],xy[:,1])-points[:,1])**2)))
 cand=[]
 # Broad west-side visual hypothesis, not route or measured camera. Ground
@@ -72,7 +80,7 @@ cand.sort(key=lambda q:q[0]);evaluated=[]
 # Evaluate skyline on best landmark fits; physically visible horizon.
 for anchor,c,r,h,par in cand[:120]:
  xy=trace(c,r,h,par);score=err(xy,select)
- evaluated.append((score+anchor*.4,anchor,c,r,h,par,xy))
+ occlusion,_=near_occlusion(c,r,h,par);evaluated.append((score+anchor*.4+occlusion*.65,anchor,c,r,h,par,xy))
 evaluated.sort(key=lambda q:q[0])
 # Local refinement centered on 5 top candidate scenery positions.
 for _,_,c0,r0,_,_,_ in evaluated[:5]:
@@ -84,7 +92,7 @@ for _,_,c0,r0,_,_,_ in evaluated[:5]:
    except Exception:continue
    if anchor>18:continue
    xy=trace(c,r,h,par);score=err(xy,select)
-   evaluated.append((score+anchor*.4,anchor,c,r,h,par,xy))
+   occlusion,_=near_occlusion(c,r,h,par);evaluated.append((score+anchor*.4+occlusion*.65,anchor,c,r,h,par,xy))
 evaluated.sort(key=lambda q:q[0])
 # Joint projection refinement on the selected contour (never reserved marks).
 # Fixed horizon geometry over a broad angular interval, allowing a small
@@ -103,10 +111,10 @@ for _,_,c,r,h,par,_ in evaluated[:32]:
   xy=projected(par);return np.concatenate([(project(v,par)-anchors).ravel()*2.5,np.interp(select[:,0],xy[:,0],xy[:,1])-select[:,1]])
  q=least_squares(residual,[*par,0],bounds=([.4,-.3,.60,-.065],[2.5,.8,1.15,.065]),max_nfev=60)
  xy=projected(q.x);anchor=float(np.sqrt(np.mean((project(v,q.x)-anchors)**2)))
- refined.append((float(np.sqrt(np.mean(q.fun**2))),anchor,c,r,h,q.x,xy))
+ occlusion,_=near_occlusion(c,r,h,q.x);refined.append((float(np.sqrt(np.mean(q.fun**2)))+occlusion*.65,anchor,c,r,h,q.x,xy))
 refined.sort(key=lambda q:q[0]);_,anchor,c,r,h,par,xy=refined[0]
 chosen={'x_m':(c-origin)*s,'z_m':(r-origin)*s,'source_grid_col':c,'source_grid_row':r,'eye_above_surface_m':1.65,'source_elevation_m':h-1.65,'yaw_rad':float(par[0]),'pitch_rad':float(par[1]),'photo_vfov_deg':float(np.degrees(par[2])),'photo_roll_rad':float(par[3]),'source_aspect':aspect}
-report={'reference':'© Vyacheslav Argenberg, CC BY 4.0 (Wikimedia Commons; VISTA_REFERENCE.md)','candidates_peak_qualified':len(cand),'candidates_contour_evaluated':len(evaluated),'source_peaks_pixels':peaks,'reference_peak_marks_in_800x565':anchors.tolist(),'selection_ridge_marks_in_800x565':select.tolist(),'reserved_ridge_marks_in_800x565':hold.tolist(),'peak_RMS_px':anchor,'selection_ridge_RMS_px':err(xy,select),'reserved_ridge_RMS_px':err(xy,hold),'virtual_composition':chosen,'limits':'Source photo exact position unknown; pose is a visual fit, not a reconstructed photograph camera or real-world access location. Source geometry has limited resolution and dates differ. Reserved ridge points are within the same reference image, not an independent image. Not a real-life climbing route or location recommendation.'}
+report={'reference':'© Vyacheslav Argenberg, CC BY 4.0 (Wikimedia Commons; VISTA_REFERENCE.md)','candidates_peak_qualified':len(cand),'candidates_contour_evaluated':len(evaluated),'source_peaks_pixels':peaks,'reference_peak_marks_in_800x565':anchors.tolist(),'selection_ridge_marks_in_800x565':select.tolist(),'reserved_ridge_marks_in_800x565':hold.tolist(),'peak_RMS_px':anchor,'selection_ridge_RMS_px':err(xy,select),'reserved_ridge_RMS_px':err(xy,hold),'near_occlusion_screen_penalty_px':near_occlusion(c,r,h,par)[0],'virtual_composition':chosen,'limits':'Source photo exact position unknown; pose is a visual fit, not a reconstructed photograph camera or real-world access location. Source geometry has limited resolution and dates differ. Reserved ridge points are within the same reference image, not an independent image. Not a real-life climbing route or location recommendation.'}
 (d/'scenic-vista.json').write_text(json.dumps(chosen,indent=2)+'\n');(d/'scenic-vista-report.json').write_text(json.dumps(report,indent=2)+'\n')
 # Real source photo overlay and derived source skyline: not an actual render.
 im=Image.open(root/'proof'/'reference-argen-everest-nuptse.jpg').convert('RGB').resize((W,HH));draw=ImageDraw.Draw(im)
