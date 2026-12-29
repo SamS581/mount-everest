@@ -1,0 +1,107 @@
+{
+  "frames": [
+    {
+      "frame": "egl-cp020-horizon-moraine-view-1.png",
+      "sha256": "532cd620a291a5c159481bbe9038009045496e2af144af1571e3292ba15295fe",
+      "prior_sha256": "49681182a2be36704a24150be31f1a75857fa48bdcb73047dc41a3b96ad349ad",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.8700462962962963,
+      "changed_gt_10_channel_fraction": 0.028658333333333334,
+      "changed_pixels": 42185
+    },
+    {
+      "frame": "egl-cp020-horizon-moraine-view-2.png",
+      "sha256": "bc48eac538e8f134ab4692df1604095090da9838a237b07aaab479cebf426b1e",
+      "prior_sha256": "0b5636d2a897198831e65a61d776e349c83e571df4d2bab7264799621a584b3d",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.9342907407407407,
+      "changed_gt_10_channel_fraction": 0.029130555555555555,
+      "changed_pixels": 52239
+    },
+    {
+      "frame": "egl-cp020-horizon-moraine-view-3.png",
+      "sha256": "c4f621c535c6aee94de60c3adaa9e74a9dffe929c5834afb8053a511d940b2e3",
+      "prior_sha256": "47885d89b03f5aa6066c4eae27c128627a7b80fd9c9c31cca99744ade6b6b102",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.5874314814814815,
+      "changed_gt_10_channel_fraction": 0.019980555555555557,
+      "changed_pixels": 28159
+    },
+    {
+      "frame": "egl-cp020-horizon-moraine-view-4.png",
+      "sha256": "32fd341ba7150d60c19d745ba5b14e6aa1bb0ff4fa5b5c1dcac3a774348b5ae5",
+      "prior_sha256": "1c779e483478e828e4b26b182d210df08a3b362ab57ed7f28474b32e7f72981f",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.10952685185185185,
+      "changed_gt_10_channel_fraction": 0.002947222222222222,
+      "changed_pixels": 12817
+    },
+    {
+      "frame": "egl-cp020-horizon-moraine-view-5.png",
+      "sha256": "5659e6e2302e941d90b702bbfc08a1a4677326bee45c0414e54f44ba19da6328",
+      "prior_sha256": "3825ad220a3756dca5aa6749cbe4759411ad73da4fda6295101f37ee90b2401b",
+      "pixel_identical": false,
+      "RGB_MAE_255": 0.2555046296296296,
+      "changed_gt_10_channel_fraction": 0.007183333333333333,
+      "changed_pixels": 20744
+    },
+    {
+      "frame": "egl-cp020-horizon-view-1.png",
+      "sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "prior_sha256": "b5a651021308916569f8253c075b33e43b724a60f082f13fc067ccbdf6f837a4",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0,
+      "changed_pixels": 0
+    },
+    {
+      "frame": "egl-cp020-horizon-view-2.png",
+      "sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "prior_sha256": "1c11eb59e07c435dc51d23c8063d2b4c5c590466c2f2c257d3bbd1d3abda2527",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0,
+      "changed_pixels": 0
+    },
+    {
+      "frame": "egl-cp020-horizon-view-3.png",
+      "sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+      "prior_sha256": "3c503f61f8efa11e0439e99a508a3fe4dc19c15189c3f9c3e320e5a1f6f00c42",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0,
+      "changed_pixels": 0
+    },
+    {
+      "frame": "egl-cp020-horizon-view-4.png",
+      "sha256": "b80e57f2d728797ea194f23f9c4a04e1ecf97bcadfc7ecfca3335202f1ba0146",
+      "prior_sha256": "3a07c73d43e0a448e20c7f557c309dc4ce14d248b0bcd1fee58845c761a754f4",
+      "pixel_identical": false,
+      "RGB_MAE_255": 9.259259259259259e-07,
+      "changed_gt_10_channel_fraction": 0.0,
+      "changed_pixels": 1
+    },
+    {
+      "frame": "egl-cp020-horizon-vista-view-1.png",
+      "sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+      "prior_sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0,
+      "changed_pixels": 0
+    },
+    {
+      "frame": "egl-cp020-horizon-vista-view-2.png",
+      "sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+      "prior_sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+      "pixel_identical": true,
+      "RGB_MAE_255": 0.0,
+      "changed_gt_10_channel_fraction": 0.0,
+      "changed_pixels": 0
+    }
+  ],
+  "selection": "Diagnostic only. Geometrically accurate local shadow/AO improvement, visually negligible at whole scene scale. CP019 remains current.",
+  "older_three_shadow_tiles_sha256": "14362890b92bffebe884e7cd183e66ee38f46cfa47792415dc8f4f8dcdebb9cf",
+  "older_three_shadow_tiles_byte_identical": true,
+  "limits": "Actual relative renderer differences, not photo accuracy."
+}
