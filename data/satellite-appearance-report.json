@@ -1,0 +1,26 @@
+{
+  "training_known": 233547,
+  "heldout_known": 227442,
+  "joint_known": 223534,
+  "heldout_base_analytic_no_noise": {
+    "n": 227442,
+    "agreement": 0.726620413116311,
+    "snow_iou": 0.6264239365537131
+  },
+  "heldout_source_guided": {
+    "n": 227442,
+    "agreement": 0.8234450980909419,
+    "snow_iou": 0.7686559855280366
+  },
+  "training_holdout_class_agreement": 0.8300661196954379,
+  "solar": {
+    "sun_east_up_south": [
+      0.22638590955013185,
+      0.6904899025715254,
+      0.6870029944650349
+    ],
+    "solar_azimuth_deg": 161.7615624393805,
+    "solar_elevation_deg": 43.6689014208322
+  },
+  "limitations": "SCL labels are satellite classifier outputs and seasonal snow may differ; this is not survey accuracy or independent rendered-image accuracy. Analytic baseline omits spatial procedural noise in browser."
+}
