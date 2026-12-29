@@ -117,7 +117,7 @@ function buildTerrainLOD(D){
     const ridge=Math.pow(1-Math.abs(2*noise(u*.24+v*.07,v*.14-u*.04)-1),3);
     const fine=noise(u*1.4,v*1.2);
     const start=sm(0,3.3,Math.hypot(u,v));
-    return edge*taper*start*(.14+.85*hump+1.15*ridge+.15*fine);
+    return edge*taper*start*(.10+.64*hump+.69*ridge+.10*fine);
    }
    if(p.enhanced){
     // Coherent wind-shaped, asymmetric shallow drifts: long undulations,
@@ -305,7 +305,7 @@ function buildTerrainLOD(D){
    if(p.enhanced&&noise((x-p.cx)*.7+8,(z-p.cz)*.7-4)<.34&&i>50)continue;
    let isIce=p.moraine&&(x-p.cx)>s*.45&&i%17===0;
    let radius=p.moraine?(isIce?.45+hash(i+37,k+1)*1.12:.028+Math.pow(hash(i+37,k+1),4.3)*.78):p.enhanced?.045+Math.pow(hash(i+37,k+1),3.25)*.83:.12+Math.pow(hash(i+37,k+1),3.7)*.58;
-   let height=radius*(p.moraine?(isIce?.46+.65*hash(i+21,k+3):.28+.59*hash(i+21,k+3)):p.enhanced?.23+.67*hash(i+21,k+3):.38+.62*hash(i+21,k+3)),phase=hash(i+99,k)*Math.PI*2;
+   let height=radius*(p.moraine?(isIce?.24+.35*hash(i+21,k+3):.28+.59*hash(i+21,k+3)):p.enhanced?.23+.67*hash(i+21,k+3):.38+.62*hash(i+21,k+3)),phase=hash(i+99,k)*Math.PI*2;
    // Natural scatter should not visibly intersect other stones.
    if((p.enhanced||p.moraine)&&p.rocks.some(q=>Math.hypot(q.x-x,q.z-z)<.85*(q.radius+radius)))continue;
    if(p.moraine&&Math.hypot(x-p.cx,z-p.cz)<3.1+radius)continue;
@@ -314,13 +314,13 @@ function buildTerrainLOD(D){
     // Elliptical, off-axis, partly buried rocks with three irregular rings,
     // chipped top ridges and variable blend between smooth/flat shading.
     sides=p.moraine?6+Math.floor(hash(i+23,k+29)*3):9+Math.floor(hash(i+23,k+29)*5);
-    let rings=[[],[],[]],stretch=(isIce?.39:.51)+.49*hash(i+41,k+71),tilt=(hash(i+88,k+31)-.5)*.42,blend=.23+.45*hash(i+130,k);
+    let rings=[[],[],[]],stretch=(isIce?.24:.51)+(isIce?.30:.49)*hash(i+41,k+71),tilt=(hash(i+88,k+31)-.5)*.42,blend=isIce?.09+.12*hash(i+130,k):.23+.45*hash(i+130,k);
     let ax=hash(i+67,k+32)*Math.PI*2,ca=Math.cos(ax),sa=Math.sin(ax);
     for(let ring=0;ring<3;ring++)for(let j=0;j<sides;j++){
      let th=phase+(j+.2*(hash(i*19+j,k+31)-.5))*Math.PI*2/sides;
      let rr=radius*(.73+.47*hash(i*17+j,k+121))*[1,.86,.48][ring]*(.96+.08*hash(i*19+j,ring+71));
      let X=Math.cos(th)*rr,Z=Math.sin(th)*rr*stretch;
-     let xx=x+X*ca-Z*sa+ring*radius*tilt*.25,zz=z+X*sa+Z*ca;
+     let xx=x+X*ca-Z*sa+ring*radius*tilt*(isIce?.65:.25),zz=z+X*sa+Z*ca;
      let yy=ring===0?sample(xx,zz)-.023:Math.max(sample(xx,zz)+.012,ground+height*([0,.52,.83][ring]+.20*(hash(i*31+j,ring+43)-.5)));
      rings[ring].push([xx,yy,zz]);
     }

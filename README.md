@@ -132,3 +132,7 @@ Improve actual glacier/debris geometry and geographically justified distant mate
 ## CP008 — selected source terrain update
 
 The current physical scene includes an additional 4.79 × 5.74 km public Copernicus GLO30 source patch in the Nuptse/Khumbu region, plus equal-weight two-date western snow distribution and updated physical shadows. See [CP008 source terrain evidence](CP008_SOURCE_TERRAIN.md) and [raw actual fixed/translated comparison](proof/CP008-fixed-and-translated.jpg). The source-geometry improvement is substantial quantitatively but the visible realism improvement is modest. The selected runtime does not enable the CP007 photograph projection. `everest.html` remains a self-contained physical-scene file; `python3 build_portable.py` regenerates it. No real climbing or navigation guidance.
+
+## CP009 — selected fictional moraine scenic view
+
+Choose view **5** to inspect a source-informed physical rocky/glacial area. It preserves nine native terrain anchors, adds an inferred 67m-wide relief patch with 1,535 modeled stones and six low ice slabs, and uses historical satellite class observations to motivate the mostly rocky appearance. The other views remain visually unchanged. [Actual raw-comparison evidence](proof/CP009-moraine-fixed-translated.jpg) · [Source and scope](CP009_MORAINE_SCENE.md). This is a substantial improvement over the previous blank local surface, **not a photoreal claim or a real climb route**.
