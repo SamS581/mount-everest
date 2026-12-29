@@ -1,0 +1,14 @@
+{
+  "source_selected_CP011": "c66513377e64b6640d69c2a9c2940d94c2617a3975c441a8bee105f5207ad241",
+  "candidate_sha256": "face9ea7d3cf77d97e11b49f3e7246d95edbf5376d21d4df273fec3f6fd1a25f",
+  "model_delta_m": [
+    -1.75,
+    8.875
+  ],
+  "grid_step_m": 4.218337266791777,
+  "native_source_anchor_count": 1122,
+  "native_source_guard_max_delta": 0.0,
+  "edge_guard_max_delta": 0.0,
+  "modeled_changed_cells": 50555,
+  "limits": "Inferred source-constrained historic icy landform morphology, not measured glacier form, current conditions, access or routes. Native spatial source resolution is 1 arcsecond, not grid spacing."
+}
