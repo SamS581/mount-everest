@@ -64,9 +64,9 @@
   },
   "holdout_candidate": {
     "count": 3166,
-    "MAE_m": 3.4908527881035285,
-    "median_m": 2.1251190091088574,
-    "p90_m": 7.293438535421501
+    "MAE_m": 3.4726745975017006,
+    "median_m": 2.123445524352519,
+    "p90_m": 7.219703883974489
   },
   "holdout_interior_mapzen": {
     "count": 2411,
@@ -76,9 +76,9 @@
   },
   "holdout_interior_candidate": {
     "count": 2411,
-    "MAE_m": 2.537864496638164,
-    "median_m": 1.8607987717387005,
-    "p90_m": 5.725966433383292
+    "MAE_m": 2.5145554709854867,
+    "median_m": 1.8543913352677919,
+    "p90_m": 5.618625241750124
   },
   "limit": "Comparison to withheld Copernicus DSM pixels, not independent absolute vertical truth. Bias aligns local averages; it is not a vertical datum conversion. Source dates and snow/ice surface changes differ. Mesh oversamples the source, with capped source residual and a smooth edge. Not navigation data."
 }

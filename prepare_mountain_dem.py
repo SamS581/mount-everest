@@ -54,11 +54,17 @@ for n,v,train,hold,gt,c,r in samples:
  use=(~hold)&(c>=C0)&(c<=C1)&(r>=R0)&(r<=R1)
  delta.extend((v[use]-old(c[use],r[use])).tolist())
 bias=float(np.median(delta))
+# Stitch native windows in geographic space before interpolation so the
+# two adjacent source tiles share cross-border interpolation rather than
+# snapping to each tile's nearest edge.
+north=next(q for q in samples if q[0]==28);south=next(q for q in samples if q[0]==27)
+gt=north[4];assert abs(gt[3]+north[1].shape[0]*gt[5]-south[4][3])<1e-9
+assert abs(gt[0]-south[4][0])<1e-9
+stitched=np.vstack([north[2],south[2]])
 def interpolate(c,r):
- lon,lat=ll(c,r);p=np.full(lon.shape,np.nan)
- for n,v,train,hold,gt,_,_ in samples:
-  cols=(lon-gt[0])/gt[1]-.5;rows=(lat-gt[3])/gt[5]-.5;valid=(cols>=-.5)&(cols<=train.shape[1]-.5)&(rows>=-.5)&(rows<=train.shape[0]-.5)
-  p[valid]=map_coordinates(train,[rows[valid],cols[valid]],order=1,mode='nearest')-bias
+ lon,lat=ll(c,r);cols=(lon-gt[0])/gt[1]-.5;rows=(lat-gt[3])/gt[5]-.5
+ valid=(cols>=0)&(cols<=stitched.shape[1]-1)&(rows>=0)&(rows<=stitched.shape[0]-1)
+ p=np.full(lon.shape,np.nan);p[valid]=map_coordinates(stitched,[rows[valid],cols[valid]],order=1,mode='nearest')-bias
  return p
 def sm(a,b,x):
  t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)

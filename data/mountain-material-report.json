@@ -1,0 +1,25 @@
+{
+  "training_valid": 165293,
+  "independent_valid": 150385,
+  "holdout_comparison_prior_tint": {
+    "n": 148245,
+    "mean_abs_ratio_error": 0.33520975069358,
+    "median_abs_ratio_error": 0.27203514839757204
+  },
+  "holdout_comparison_fine_tint": {
+    "n": 148245,
+    "mean_abs_ratio_error": 0.193012741508095,
+    "median_abs_ratio_error": 0.13325232191021574
+  },
+  "training_sun": [
+    0.22638590955013185,
+    0.6904899025715254,
+    0.6870029944650349
+  ],
+  "holdout_sun": [
+    0.2279817591362767,
+    0.6562880862132809,
+    0.7192428417409782
+  ],
+  "limits": "Same-class, positively measured independent-date reflectance ratio compared with training-date class median; normalized by bounded DEM incidence correction, not calibrated BRDF or image-space rendering ground truth. Excluded shadows, invalid and changed classes."
+}
