@@ -6,7 +6,7 @@ import os
 os.environ.setdefault('LIBGL_ALWAYS_SOFTWARE','1')
 os.environ.setdefault('EGL_PLATFORM','surfaceless')
 os.environ.setdefault('LP_NUM_THREADS','2')
-import ctypes as C,math,json,re,base64
+import ctypes as C,math,json,re,base64,gzip
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -122,7 +122,7 @@ tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+15);bindTex(0x0DE1,tex.value)
 pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,context['width'],context['height'],0,0x1907,0x1401,P(a.ctypes.data))
 for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
 mipmap(0x0DE1)
-shadow=np.fromfile(root/'shadow-raster.bin',dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*camera.get('patchCount',3)*2
+shadow=np.frombuffer(gzip.decompress(base64.b64decode(json.loads((root/'data/historic-contact-shadow.json').read_text())['b64_gzip'])),dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*camera.get('patchCount',3)*2
 tex=U();genTex(1,C.byref(tex));activeTex(0x84C2);bindTex(0x0DE1,tex.value);pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x822B,n,n*camera.get('patchCount',3),0,0x8227,0x1401,P(shadow.ctypes.data))
 for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])

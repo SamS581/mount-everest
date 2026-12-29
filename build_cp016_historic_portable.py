@@ -17,7 +17,7 @@ materials['glacierContext']=dummy
 materials={k:materials[k] for k in ('snow_02','rocks_ground_01','satellite','mountainMaterial','localSnow','cliff','westVista','grit','glacierContext')}
 mat=json.dumps(materials,separators=(',',':'))
 lod=json.loads((root/'data/lod-report.json').read_text());a=json.loads((root/'data/historic-terrain-study.json').read_text());cam=json.loads((root/'cp016-fine-camera.json').read_text());rep=json.loads((root/'cp016-fine-mesh-report.json').read_text())
-v=(root/'cp016-fine-vb.bin').read_bytes();i=(root/'cp016-fine-idx.bin').read_bytes();sh=(root/'shadow-raster.bin').read_bytes()
+v=(root/'cp016-fine-vb.bin').read_bytes();i=(root/'cp016-fine-idx.bin').read_bytes();sh=gzip.decompress(base64.b64decode(json.loads((root/'data/historic-contact-shadow.json').read_text())['b64_gzip']))
 assert hashlib.sha256(v+i).hexdigest()==rep['geometry_sha256']
 def pack(b):return base64.b64encode(gzip.compress(b,compresslevel=4,mtime=0)).decode()
 d={k:a[k] for k in ('R0','R1','C0','C1','sub','width','height')}
