@@ -274,7 +274,42 @@ function buildTerrainLOD(D){
  }
  for(let r=0;r<fineN-1;r++)for(let c=0;c<fineN-1;c++){let i=r*fineN+c;tr(fine.ids[i],fine.ids[i+fineN],fine.ids[i+1]);tr(fine.ids[i+1],fine.ids[i+fineN],fine.ids[i+fineN+1])}
  for(let r=0;r<gN-1;r++)for(let c=0;c<gN-1;c++){let i=r*gN+c;tr(gf.ids[i],gf.ids[i+gN],gf.ids[i+1]);tr(gf.ids[i+1],gf.ids[i+gN],gf.ids[i+gN+1])}
- for(const mp of sourcePatches){let mw=mp.width,mh=mp.heightCount;for(let r=0;r<mh-1;r++)for(let c=0;c<mw-1;c++){let i=r*mw+c;tr(mp.ids[i],mp.ids[i+mw],mp.ids[i+1]);tr(mp.ids[i+1],mp.ids[i+mw],mp.ids[i+mw+1])}}
+ // Nested ground in the illustrative ice study replaces the underlying
+ // 4.218m source triangles with a seamless 0.132m visual detail mesh. Source
+ // native geographic anchor heights are preserved; fine relief is authored.
+ const ip=glacier,isl=(498-D.glacier.R0)*ip.sub-4,isc=(299-D.glacier.C0)*ip.sub-4,isz=8,irf=32,iN=isz*irf+1,iStep=s/ip.sub/irf;
+ const ifine={r0:isl,r1:isl+isz,c0:isc,c1:isc+isz,N:iN,step:iStep,ids:new Int32Array(iN*iN),height:new Float32Array(iN*iN),x0:(D.glacier.C0+isc/ip.sub-origin)*s,z0:(D.glacier.R0+isl/ip.sub-origin)*s};
+ const ic=ip.sample,oldW=ip.width;
+ function iRelief(x,z){let edge=sm(0,.8,Math.min(x-ifine.x0,z-ifine.z0,ifine.x0+(iN-1)*iStep-x,ifine.z0+(iN-1)*iStep-z));
+   let anchor=sm(0,.42,Math.hypot(x-(299-origin)*s,z-(498-origin)*s));let u=x/1.5,v=z/1.5;
+   let hg=mix(tiledHeight(u,v),tiledHeight(u*.8+v*.6+.37,-u*.6+v*.8+.23),sm(.25,.75,noise(x*.237+4,z*.211-6)));
+   let crease=Math.pow(1-Math.abs(2*noise(x*.75+z*.19,z*.47)-1),4);
+   return edge*anchor*(.26*crease+.09*noise(x*2.9,z*3.1)+.05*hg);
+ }
+ function iH(x,z){return ic(x,z)+iRelief(x,z)}
+ for(let r=0;r<iN;r++)for(let c=0;c<iN;c++){
+  let j=r*iN+c,x=ifine.x0+c*iStep,z=ifine.z0+r*iStep,h=iH(x,z),gx=(iH(x+iStep*.5,z)-iH(x-iStep*.5,z))/iStep,gz=(iH(x,z+iStep*.5)-iH(x,z-iStep*.5))/iStep,nn=nrm(-gx,1,-gz);
+  if(r%irf===0&&c%irf===0){let k=(isl+r/irf)*oldW+isc+c/irf,id=ip.ids[k];ifine.ids[j]=id;
+    if(r!==0&&r!==iN-1&&c!==0&&c!==iN-1){vertices[id*8+1]=h;vertices[id*8+3]=nn[0];vertices[id*8+4]=nn[1];vertices[id*8+5]=nn[2]}
+    ifine.height[j]=vertices[id*8+1];
+  }else{ifine.ids[j]=vadd(x,h,z,nn,shAt(x,z));ifine.height[j]=h}
+ }
+ ifine.at=(r,c)=>ifine.ids[Math.round((r-isl)*irf)*iN+Math.round((c-isc)*irf)];
+ ifine.contains=(x,z)=>x>=ifine.x0&&z>=ifine.z0&&x<=ifine.x0+(iN-1)*iStep&&z<=ifine.z0+(iN-1)*iStep;
+ ifine.sample=(x,z)=>{let u=clamp((x-ifine.x0)/iStep,0,iN-1),v=clamp((z-ifine.z0)/iStep,0,iN-1),i=Math.min(Math.floor(u),iN-2),j=Math.min(Math.floor(v),iN-2),f=u-i,g=v-j,k=j*iN+i;let a=ifine.height[k],b=ifine.height[k+1],c=ifine.height[k+iN],d=ifine.height[k+iN+1];return f+g<=1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g)};
+ ip.fine=ifine;ip.coarseSample=ic;ip.sample=(x,z)=>ifine.contains(x,z)?ifine.sample(x,z):ic(x,z);
+ for(const mp of sourcePatches){let mw=mp.width,mh=mp.heightCount;for(let r=0;r<mh-1;r++)for(let c=0;c<mw-1;c++){
+   let i=r*mw+c;
+   if(mp!==ip){tr(mp.ids[i],mp.ids[i+mw],mp.ids[i+1]);tr(mp.ids[i+1],mp.ids[i+mw],mp.ids[i+mw+1]);continue}
+   if(r>=isl&&r<isl+isz&&c>=isc&&c<isc+isz)continue;
+   let po=[[r,c],[r+1,c],[r+1,c+1],[r,c+1]],poly=[],split=false;
+   const inside=([a,b])=>a>=isl&&a<=isl+isz&&b>=isc&&b<=isc+isz;
+   for(let j=0;j<4;j++){let a=po[j],b=po[(j+1)%4];poly.push(ip.ids[a[0]*mw+a[1]]);if(inside(a)&&inside(b)){split=true;for(let k=1;k<irf;k++)poly.push(ifine.at(a[0]+(b[0]-a[0])*k/irf,a[1]+(b[1]-a[1])*k/irf))}}
+   if(split){let x=(D.glacier.C0+(c+.5)/ip.sub-origin)*s,z=(D.glacier.R0+(r+.5)/ip.sub-origin)*s,h=ic(x,z),gx=(ic(x+iStep,z)-ic(x-iStep,z))/(2*iStep),gz=(ic(x,z+iStep)-ic(x,z-iStep))/(2*iStep),o=vadd(x,h,z,nrm(-gx,1,-gz),shAt(x,z));for(let j=0;j<poly.length;j++)tr(o,poly[j],poly[(j+1)%poly.length])}
+   else{tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
+ }}
+ for(let r=0;r<iN-1;r++)for(let c=0;c<iN-1;c++){let i=r*iN+c;tr(ifine.ids[i],ifine.ids[i+iN],ifine.ids[i+1]);tr(ifine.ids[i+1],ifine.ids[i+iN],ifine.ids[i+iN+1]);}
+
  // Extend the original native source into a small western sector. It
  // shares the old native east edge exactly and reuses all retained coarse
  // and old adapter vertices. Rebuild only the relevant outer-ring cells.
@@ -394,15 +429,15 @@ function buildTerrainLOD(D){
    const ca=Math.cos(angle),sa=Math.sin(angle),n=Math.max(7,Math.ceil(length/.18)),bands=14,rows=[];
    const seed=i+46211,baseWidth=width,th=(u)=>Math.pow(Math.max(0,Math.sin(Math.PI*u)),.55);
    for(let j=0;j<=n;j++){
-     let u=j/n,along=(u-.5)*length,curve=(noise(seed*.11+u*5,22.8)-.5)*width*.75,peak=height*th(u)*(.55+.38*noise(seed*.14+u*8,7.1)+.39*noise(seed*.2+u*31,12.3));
-     let sideW=baseWidth*(.3+.7*th(u))*(.68+.55*noise(seed+u*7,4.2));let row=[];
+     let u=j/n,along=(u-.5)*length,curve=(noise(seed*.11+u*5,22.8)-.5)*width*.75,peak=height*th(u)*(.28+.50*noise(seed*.14+u*13,7.1)+.36*noise(seed*.2+u*37,12.3));
+     let sideW=baseWidth*(.53+.47*th(u))*(.70+.55*noise(seed+u*13,4.2));let row=[];
      for(let k=0;k<=bands;k++){
-       let v=k/bands*2-1,sg=Math.sign(v),dd=Math.abs(v),profile=(1-Math.pow(dd,2.8))*(.85+.15*noise(seed+u*24,sg+9.1));
+       let v=k/bands*2-1,sg=Math.sign(v),dd=Math.abs(v),profile=(1-Math.pow(dd,4.0))*(.85+.15*noise(seed+u*24,sg+9.1));
        // Narrow, nearly upright fractured shoulders; irregular leaning top.
        let roll=(noise(seed+u*10,15.7)-.5)*.64*sideW*profile;
        let lateral=curve+v*sideW+roll;
        let xx=x+along*ca-lateral*sa,zz=z+along*sa+lateral*ca;
-       let relief=Math.max(0,profile*peak+(noise(seed+u*53,k*.7+4)-.5)*Math.min(.15,height*.10)*profile);
+       let relief=Math.max(0,profile*peak+(noise(seed+u*53,k*.7+4)-.5)*Math.min(.15,height*.16)*profile);
        let yy=sample(xx,zz)+relief-.055;
        if(j===0||j===n||k===0||k===bands)yy=sample(xx,zz)-.07;
        row.push([xx,yy,zz]);
@@ -422,17 +457,17 @@ function buildTerrainLOD(D){
  // Dense heterogeneous bands are informed by the Savage CC BY reference;
  // positions and profiles are authored, not source measurements. The small
  // display area near the camera is reserved only for virtual observation.
- for(let i=0;i<165;i++){
-   let ang=hash(i+320,16)*Math.PI*2,rad=9+Math.pow(hash(i+111,92),.83)*47;
+ for(let i=0;i<520;i++){
+   let ang=hash(i+320,16)*Math.PI*2,rad=7+Math.pow(hash(i+111,92),1.15)*48;
    let x=iceStudy.cx+rad*Math.cos(ang),z=iceStudy.cz+rad*Math.sin(ang);
-   let length=2.7+Math.pow(hash(i+14,8),1.4)*12.5,width=.30+hash(i+85,16)*1.65;
-   let height=.55+Math.pow(hash(i+29,18),1.3)*5.5,axis=-.42+1.20*(hash(i+21,91)-.5);
+   let length=1.1+Math.pow(hash(i+14,8),2.1)*9.2,width=.35+hash(i+85,16)*2.15;
+   let height=Math.min(width*2.2,.30+Math.pow(hash(i+29,18),2.3)*3.8),axis=-.42+1.20*(hash(i+21,91)-.5);
    if(rad-length*.5-width<7)continue;
-   if(iceStudy.volumes.some(q=>Math.hypot(q.x-x,q.z-z)<.48*(q.length+length)))continue;
+   if(iceStudy.volumes.some(q=>Math.hypot(q.x-x,q.z-z)<.25*(q.length+length)))continue;
    iceRidge(i,x,z,length,width,height,axis);
  }
  // A few prominent discontinuous blue ice banks, no mapped crevasses.
- [[14,-16,18,1.8,6.1,-.43],[22,-4,23,2.2,5.4,-.65],[-10,-16,12,1.4,4.5,-.1],[7,19,14,1.6,5.2,.20]].forEach((v,i)=>iceRidge(180+i,iceStudy.cx+v[0],iceStudy.cz+v[1],v[2],v[3],v[4],v[5]));
+ [[14,-16,15,3.6,4.1,-.43],[22,-4,19,3.1,4.7,-.65],[-10,-16,11,2.8,3.8,-.1],[7,19,12,2.6,3.9,.20]].forEach((v,i)=>iceRidge(180+i,iceStudy.cx+v[0],iceStudy.cz+v[1],v[2],v[3],v[4],v[5]));
  iceStudy.triangleCount=triangles.length/3-iceStart;
 
  // Inferred projected nearfield rock shadows and contact shading. The
@@ -453,7 +488,7 @@ function buildTerrainLOD(D){
   }
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
- const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):sample(x,z);
+ const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):gf.contains(x,z)?gc(x,z):ifine.contains(x,z)?ic(x,z):sample(x,z);
  return {...base,vb,idx,western,mountain:mt,nuptse,glacier,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,iceStudy,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

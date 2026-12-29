@@ -342,13 +342,29 @@ void main(){
     float band=noise3(vec3(p.x*.55+p.y*.83,p.y*5.2,p.z*.55-p.y*.24));
     float fracture=pow(1.-abs(2.*noise3(vec3(p.x*4.2,p.y*.62,p.z*3.9))-1.),7.);
     float frost=smoothstep(.35,.86,N.y+.36*(noise3(p*1.25)-.5));
-    vec3 clearIce=mix(vec3(.10,.24,.30),vec3(.48,.67,.72),clamp(.35+.62*band-.32*fracture,0.,1.));
-    vec3 snowIce=vec3(.76,.83,.86)*clamp(tex,.60,1.25);
-    albedo=mix(clearIce,snowIce,.16+.75*frost);
+    vec3 clearIce=mix(vec3(.07,.15,.18),vec3(.39,.51,.53),clamp(.35+.62*band-.32*fracture,0.,1.));
+    vec3 snowIce=vec3(.77,.81,.82)*clamp(tex,.38,1.42);
+    float chipped=pow(1.-abs(2.*noise3(vec3(p.x*9.4,p.y*12.1,p.z*8.8))-1.),3.);
+    vec3 CX=nonPeriodicCliff(p.zy/2.4),CY=nonPeriodicCliff(p.xz/2.4),CZ=nonPeriodicCliff(p.xy/2.4);
+    float rockL=dot(vec3(CX.r,CY.r,CZ.r),weights)/max(.01,CliffMedian);
+    albedo=mix(clearIce,snowIce,.30+.69*frost)*clamp(.55+.37*rockL+.18*chipped,.40,1.3);
     float sediment=pow(clamp(noise3(vec3(p.x*.4,p.y*8.8,p.z*.38))-.55,0.,.45)*2.2,2.);
     albedo=mix(albedo,vec3(.12,.11,.10),sediment*.43);
     vec2 a=sx.gb*2.-1.,b=sy.gb*2.-1.,c=sz.gb*2.-1.;vec3 pert=vec3(0.,a.y,a.x)*weights.x+vec3(b.x,0.,b.y)*weights.y+vec3(c.x,c.y,0.)*weights.z;
-    N=normalize(N+(pert-N*dot(N,pert))*.67);snow=.55+.45*frost;
+    vec2 ca=CX.gb*2.-1.,cb=CY.gb*2.-1.,cc=CZ.gb*2.-1.;vec3 roughPert=vec3(0.,ca.y,ca.x)*weights.x+vec3(cb.x,0.,cb.y)*weights.y+vec3(cc.x,cc.y,0.)*weights.z;
+    N=normalize(N+(pert-N*dot(N,pert))*.57+(roughPert-N*dot(N,roughPert))*.52);snow=.55+.45*frost;
+  }
+  // Sediment and fractured frost within the fictional study only; generic
+  // photographic mineral/snow texture sampling is fixed in world space.
+  float studyGround=GlacierMode*(1.-smoothstep(42.,58.,length(p.xz-IceCenter)))*(1.-step(.5,kind));
+  if(studyGround>.001){
+    float sedimentMask=smoothstep(.49,.68,noise3(vec3(p.x*.44+p.z*.12,p.y*.09,p.z*.42))+(.5-noise3(p*3.8))*.33);
+    vec2 uv=p.xz/1.5;vec3 g=texture(GritColor,uv).rgb;vec2 nr=texture(GritNormal,uv).rg*2.-1.;
+    vec3 dirt=pow(g,vec3(2.2))*.72;
+    albedo=mix(albedo,dirt,sedimentMask*.68*studyGround);
+    vec3 T=normalize(vec3(1.,-N.x/max(.18,N.y),0.)),Z=normalize(cross(T,N));
+    N=normalize(N+(T*nr.x+Z*nr.y)*studyGround*(.42+.38*sedimentMask));
+    albedo*=mix(1.,.78+.38*noise3(p*1.5),studyGround);
   }
   float visibleShade=shade;
   if(VistaMode>.5)visibleShade=texture(WestShadow,uv).r;
@@ -381,7 +397,7 @@ void main(){
   float lobe=pow(max(dot(N,H),0.),mix(7.,36.,1.-gritRough));
   energy+=gritWeight*gritFresnel*lobe*direct*vec3(.38,.37,.35);
   energy+=exposedIce*pow(1.-max(dot(V,N),0.),2.)*vec3(.018,.033,.048);
-  if(kind>2.5){float edge=pow(1.-max(dot(V,N),0.),4.);energy+=vec3(.032,.065,.090)*edge+vec3(.018,.055,.074)*max(dot(-N,S),0.)*(.28+.72*noise3(p*.85));}
+  if(kind>2.5){float edge=pow(1.-max(dot(V,N),0.),4.);energy+=vec3(.018,.036,.043)*edge+vec3(.013,.035,.045)*max(dot(-N,S),0.)*(.28+.72*noise3(p*.85));}
   vec3 rgb=pow(energy/(energy+mix(.26,.19,VistaMode)),vec3(.87));
   float h=max(0.,(E.y+p.y)*.5+5000.);float air=1.-exp(-d*exp(-(h-3500.)/8000.)/21000.);
   vec3 ray=normalize(p-E);float mie=pow(max(dot(ray,S),0.),8.);
