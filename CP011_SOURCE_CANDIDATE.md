@@ -1,0 +1,5 @@
+# Source-only CP011 candidate (unselected until render validation)
+
+RGI Consortium (2023), Randolph Glacier Inventory version 7.0, https://doi.org/10.5067/F6JMOVY5NAVZ, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Bounded official GLIMS WFS response and applied rasterization stored, 23 historical features. Source estimates are historical and not operational navigation.
+
+Scherler, Dirk; Wulf, Hendrik; Gorelick, Noel (2018): Supraglacial Debris Cover. GFZ Data Services. https://doi.org/10.5880/GFZ.3.3.2018.005, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/. Official DataCite rights confirmed. Regional subset retrieved by bounded HTTP ranges and ZIP CRC verified; clipped and reprojected source features retained. 2013–2017 Landsat NDSI debris estimates are historical appearance guides, not current conditions. Contains modified Copernicus Sentinel data 2024. Copernicus WorldDEM-30 licence/credit in COPERNICUS_DEM_NOTICE.md. New morphology is authored constrained by historical source map, not actual measured crevasses. No real climb route or hazard guidance.

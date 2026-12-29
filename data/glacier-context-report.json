@@ -1,0 +1,81 @@
+{
+  "rgi_source": "RGI Consortium (2023), Randolph Glacier Inventory version 7.0. https://doi.org/10.5067/F6JMOVY5NAVZ",
+  "rgi_license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "rgi_request": "https://www.glims.org/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=GLIMS%3ARGI2000-v7.0-G-15_south_asia_east_epsg3857&srsName=EPSG%3A3857&bbox=9665175.587804468%2C3242974.6897981022%2C9674348.03119869%2C3252147.133192323%2CEPSG%3A3857&outputFormat=application%2Fjson&maxFeatures=100",
+  "rgi_wfs_sha256": "5d64cccd05fc816dc6320e089d37be5259422b99e430b26e24687eb36c2ac818",
+  "rgi_features": 23,
+  "gfz_source": "Scherler, Dirk; Wulf, Hendrik; Gorelick, Noel (2018): Supraglacial Debris Cover. GFZ Data Services. https://doi.org/10.5880/GFZ.3.3.2018.005",
+  "gfz_license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+  "gfz_acquisition": {
+    "url": "https://datapub.gfz-potsdam.de/download/10.5880.GFZ.3.3.2018.005/LS8_2013-2017_NDSI.zip",
+    "global_archive_bytes": 249598536,
+    "retrieved_compressed_member_bytes": 14670022,
+    "members": [
+      {
+        "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.dbf",
+        "compressed": 513244,
+        "size": 2447030,
+        "offset": 192705781,
+        "crc": 1883841433,
+        "method": 8,
+        "sha256": "5c679266a5f4090119282a59c998598fbb3aebb909b7190fcfb5670db63b5995"
+      },
+      {
+        "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.shp",
+        "compressed": 14095789,
+        "size": 21619708,
+        "offset": 193219121,
+        "crc": 1994535222,
+        "method": 8,
+        "sha256": "7875d4adf128101d902b2eb567cb9c1e930891c80392181e5dc4352bdd67ab30"
+      },
+      {
+        "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.shx",
+        "compressed": 60989,
+        "size": 96028,
+        "offset": 207315006,
+        "crc": 3144112764,
+        "method": 8,
+        "sha256": "b28141262534a9f3e99a278b83dc6fc83cdf1159005eb2a4ea645836879d6b9d"
+      }
+    ],
+    "source": "Scherler, Dirk; Wulf, Hendrik; Gorelick, Noel (2018): Supraglacial Debris Cover. GFZ Data Services. https://doi.org/10.5880/GFZ.3.3.2018.005",
+    "license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+    "limit": "RGI6 region 15 source polygons from Landsat 8 2013\u20132017 NDSI classification, historic estimated debris extent, not current or fine morphology. Only a bounded regional subset was transferred."
+  },
+  "clipped_debris_features": 12,
+  "raster_grid_crs": "EPSG:3857",
+  "raster_bounds": [
+    9665175.587804468,
+    3242974.6897981022,
+    9674348.03119869,
+    3252147.133192323
+  ],
+  "grid_native_source_note": "RGI7 outlines historical dates; GFZ Landsat NDSI 30m source derived historical debris estimate (2013\u201317); 512\u00d7512 17.9 projected m/texel is rasterization/oversampling, not new source resolution.",
+  "historical_glacier_pixels": 146742,
+  "historical_debris_pixels_raw": 30439,
+  "historical_debris_pixels_intersect_rgi7": 29234,
+  "historical_debris_overlap_fraction": 0.96041262853576,
+  "sentinel_date_audit": {
+    "2024-10-28": {
+      "valid_inside_historical_glacier": 133660,
+      "bare_scl_inside": 11734,
+      "historical_debris_valid": 29219,
+      "bare_inside_historical_debris": 10449
+    },
+    "2024-11-07": {
+      "valid_inside_historical_glacier": 129022,
+      "bare_scl_inside": 7080,
+      "historical_debris_valid": 29214,
+      "bare_inside_historical_debris": 6501
+    },
+    "2024-11-17": {
+      "valid_inside_historical_glacier": 120716,
+      "bare_scl_inside": 19998,
+      "historical_debris_valid": 29082,
+      "bare_inside_historical_debris": 16881
+    }
+  },
+  "packed_sha256": "b6312d4e47ad81f5a83cdccd35ceaff432582a2614dc8786d72e8f27c5cf09f5",
+  "limits": "Historic different-date outlines and debris estimates, not current mapping. Sentinel SCL audit independent date conditions; bare class not geological truth. Scene uses historical debris appearance as prior and recent seasonal observations as visual context. No inferred real hazards, actual travel or climb instructions."
+}

@@ -1,0 +1,37 @@
+{
+  "url": "https://datapub.gfz-potsdam.de/download/10.5880.GFZ.3.3.2018.005/LS8_2013-2017_NDSI.zip",
+  "global_archive_bytes": 249598536,
+  "retrieved_compressed_member_bytes": 14670022,
+  "members": [
+    {
+      "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.dbf",
+      "compressed": 513244,
+      "size": 2447030,
+      "offset": 192705781,
+      "crc": 1883841433,
+      "method": 8,
+      "sha256": "5c679266a5f4090119282a59c998598fbb3aebb909b7190fcfb5670db63b5995"
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.shp",
+      "compressed": 14095789,
+      "size": 21619708,
+      "offset": 193219121,
+      "crc": 1994535222,
+      "method": 8,
+      "sha256": "7875d4adf128101d902b2eb567cb9c1e930891c80392181e5dc4352bdd67ab30"
+    },
+    {
+      "name": "LS8_2013-2017_NDSI/15_rgi60_SouthAsiaEast_LS_DC_2013_2017_NDSI.shx",
+      "compressed": 60989,
+      "size": 96028,
+      "offset": 207315006,
+      "crc": 3144112764,
+      "method": 8,
+      "sha256": "b28141262534a9f3e99a278b83dc6fc83cdf1159005eb2a4ea645836879d6b9d"
+    }
+  ],
+  "source": "Scherler, Dirk; Wulf, Hendrik; Gorelick, Noel (2018): Supraglacial Debris Cover. GFZ Data Services. https://doi.org/10.5880/GFZ.3.3.2018.005",
+  "license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+  "limit": "RGI6 region 15 source polygons from Landsat 8 2013\u20132017 NDSI classification, historic estimated debris extent, not current or fine morphology. Only a bounded regional subset was transferred."
+}

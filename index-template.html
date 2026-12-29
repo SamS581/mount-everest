@@ -8,7 +8,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111d30;col
 <div id="subtitle">EVEREST · REGIONAL TERRAIN PREVIEW</div>
 <div id="hint">Drag to look · WASD to move · 1–5 viewpoints</div>
 <div id="views" aria-label="Scenic viewpoints"><button data-v="0" aria-label="View one">1</button><button data-v="1" aria-label="View two">2</button><button data-v="2" aria-label="View three">3</button><button data-v="3" aria-label="Everest and Nuptse scenic vista">4</button><button data-v="4" aria-label="Glacial moraine scenic view">5</button></div>
-<details id="credits"><summary>About this scene</summary><p>Experimental visual reconstruction. Broad terrain uses public <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>; SRTM and GMTED2010 terrain data courtesy of USGS, NOAA ETOPO1. Near surfaces use <a href="https://polyhaven.com">Poly Haven</a> CC0 photoscanned snow and rock materials placed by inference; not Everest-specific material measurements. Terrain has a native central patch, source-sampled outer ring and stitched borders. The three bounded nearfield snow relief patches and rock shapes are modeled, not surveyed. Contains modified Copernicus Sentinel data 2024. Source: Sentinel-2 L2A COGs, Element 84 Earth Search. The November 7 satellite classifier guides snow distribution and bounded broad reflectance tint. A fine local source observation has unknown/shadowed immediate scenery; fine snow relief and stone shapes are modeled, not measured. Nearfield details and sky are not current conditions. Scenic camera placements are virtual and not a climbing itinerary. The fourth view is a fictional landmark composition informed by a 2009 CC BY 4.0 scenic photograph by Vyacheslav Argenberg, not embedded in the scene; source location is approximate. No navigation or expedition guidance. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Licence</a>. This is a non-endorsed visual reconstruction. Generic CC0 Marble Cliff 06 by Amal Kumar (Poly Haven), 8.1m physical scale, is not Everest-specific rock. The fifth view uses Rock Ground by Rob Tuytel (Poly Haven CC0), 1.5m source scan width; local pebbles and displacement amplitude modeled, not surveyed.</p><p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Elevation attribution</a> · <a href="https://science.nasa.gov/earth/earth-observatory/close-up-of-mount-everest-149632/">NASA visual reference</a> (not reproduced).</p></details>
+<details id="credits"><summary>About this scene</summary><p>Experimental visual reconstruction. Broad terrain uses public <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>; SRTM and GMTED2010 terrain data courtesy of USGS, NOAA ETOPO1. Near surfaces use <a href="https://polyhaven.com">Poly Haven</a> CC0 photoscanned snow and rock materials placed by inference; not Everest-specific material measurements. Terrain has a native central patch, source-sampled outer ring and stitched borders. The three bounded nearfield snow relief patches and rock shapes are modeled, not surveyed. Contains modified Copernicus Sentinel data 2024. Source: Sentinel-2 L2A COGs, Element 84 Earth Search. The November 7 satellite classifier guides snow distribution and bounded broad reflectance tint. A fine local source observation has unknown/shadowed immediate scenery; fine snow relief and stone shapes are modeled, not measured. Nearfield details and sky are not current conditions. Scenic camera placements are virtual and not a climbing itinerary. The fourth view is a fictional landmark composition informed by a 2009 CC BY 4.0 scenic photograph by Vyacheslav Argenberg, not embedded in the scene; source location is approximate. No navigation or expedition guidance. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Licence</a>. This is a non-endorsed visual reconstruction. Generic CC0 Marble Cliff 06 by Amal Kumar (Poly Haven), 8.1m physical scale, is not Everest-specific rock. The fifth view uses Rock Ground by Rob Tuytel (Poly Haven CC0), 1.5m source scan width; local pebbles and displacement amplitude modeled, not surveyed. The historic glacier context uses RGI Consortium (2023), Randolph Glacier Inventory v7.0, CC BY 4.0 <a href="https://doi.org/10.5067/F6JMOVY5NAVZ">source</a>, and Scherler, Wulf and Gorelick (2018), Supraglacial Debris Cover, CC BY 3.0 <a href="https://doi.org/10.5880/GFZ.3.3.2018.005">source</a>. Historical geographic estimates, not present conditions.</p><p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Elevation attribution</a> · <a href="https://science.nasa.gov/earth/earth-observatory/close-up-of-mount-everest-149632/">NASA visual reference</a> (not reproduced).</p></details>
 <div id="error" hidden></div>
 <script id="terrain-data" type="application/json">TERRAIN_JSON_PLACEHOLDER</script>
 <script id="material-data" type="application/json">MATERIAL_JSON_PLACEHOLDER</script>
@@ -50,7 +50,7 @@ uniform vec3 E,F,R,U;uniform float A,T;
 void main(){p=P;nrm=N;shade=shaded;kind=surfaceKind;vec3 k=P-E;float z=dot(k,F);d=length(k);
 float near=.25,far=42000.;gl_Position=vec4(dot(k,R)/(A*T),dot(k,U)/T,((far+near)/(far-near))*z-2.*far*near/(far-near),z);}
 `,header+`
-in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint,LocalSnow,MountainMask,MountainTint,CliffTex,WestMask,WestTint,WestShadow,GritColor,GritNormal,GritAux;uniform float SourceStrength,MountainStrength,CliffMedian,VistaMode,GlacierMode;uniform vec2 MatMedian,Patch0,Patch1,Patch2,Patch3;uniform float PatchRadius;
+in vec3 p,nrm;in float shade,d,kind;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint,LocalSnow,MountainMask,MountainTint,CliffTex,WestMask,WestTint,WestShadow,GritColor,GritNormal,GritAux,GlacierContext;uniform float SourceStrength,MountainStrength,CliffMedian,VistaMode,GlacierMode;uniform vec2 MatMedian,Patch0,Patch1,Patch2,Patch3;uniform float PatchRadius;
 float hash(vec3 x){x=fract(x*.1031);x+=dot(x,x.yxz+33.33);return fract((x.x+x.y)*x.z);}
 float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){return noise3(p)*.58+noise3(p*2.07)*.26+noise3(p*4.13)*.11+noise3(p*8.24)*.05;}
@@ -134,8 +134,19 @@ void main(){
    snow=mix(snow,wm.r,wm.g*fade*.95);
   }
   float nearPatch=1.-smoothstep(PatchRadius*.75,PatchRadius,length(p.xz-Patch0));
+  // Independent historical geographic data, not a photograph projection.
+  // RGI7 glacial extent and GFZ 2013–17 debris estimate, interpreted as a
+  // historic scenic appearance. Preserve detailed close-view materials.
+  vec3 gc=texture(GlacierContext,clamp(westUV,0.,1.)).rgb;
+  float geoFade=GlacierMode*smoothstep(24.,58.,length(p.xz-Patch3))*smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
+  float historicGlacier=gc.r*geoFade;
+  float historicDebris=gc.g*geoFade;
+  float historicIce=historicGlacier*(1.-gc.g);
+  // Snow can temporarily cover debris; choose a historical partly exposed
+  // interpretation rather than claiming current 2024 coverage.
+  snow=mix(snow,.035+.24*(1.-gc.b),historicDebris*.96);
   float moraine=GlacierMode*(1.-smoothstep(PatchRadius*.82,PatchRadius,max(abs(p.x-Patch3.x),abs(p.z-Patch3.y))));
-  float regionalDebris=GlacierMode*(1.-smoothstep(90.,480.,length(p.xz-Patch3)))*(1.-snow);
+  float regionalDebris=max(GlacierMode*(1.-smoothstep(90.,480.,length(p.xz-Patch3)))*(1.-snow),historicDebris);
   float exposedIce=smoothstep(1.2,1.8,kind);
   snow=mix(snow,0.,clamp(kind,0.,1.));
   snow=mix(snow,smoothstep(.2,.9,snow+noise3(p*.18)*.20)*.44,moraine*(1.-exposedIce));
@@ -160,6 +171,12 @@ void main(){
   vec3 moraineRock=mix(vec3(.047,.043,.039),vec3(.28,.245,.212),clamp(grit*1.25,0.,1.));
   moraineRock=mix(moraineRock,vec3(.40,.38,.33),stoneVein*.45);
   stone=mix(stone,moraineRock,max(moraine*.82,regionalDebris*.70));
+  // Historic mapped debris has a physically mottled stone material rather
+  // than a flat white valley. Broad lithic color is inferred from source photo
+  // context; micro scale is representative generic scan, not site imagery.
+  float debrisBands=noise3(vec3((p.x+.21*p.z)/35.,p.y/56.,(p.z-.27*p.x)/95.));
+  vec3 debrisTone=mix(vec3(.055,.049,.045),vec3(.27,.245,.215),clamp(.22+.66*debrisBands+.30*(rough-.5),0.,1.));
+  stone=mix(stone,debrisTone,historicDebris*.92);
   float iceBanded=.35+.65*noise3(vec3(p.x*.9+p.z*.22,p.y*8.,p.z*.94));
   vec3 bareIce=mix(vec3(.39,.47,.49),vec3(.75,.82,.83),clamp(.38+.48*fbm(p*2.4)+.12*N.y,0.,1.));
   bareIce*=mix(.70,1.03,iceBanded);
@@ -167,6 +184,11 @@ void main(){
   float frost=smoothstep(.22,.85,N.y+(.5-noise3(p*.8))*.42);
   vec3 glacialIce=mix(bareIce,vec3(.86,.92,.96),frost*.94);
   ice=mix(ice,glacialIce,exposedIce);
+  // Exposed historical glacier surface is muted blue-gray ice with compact
+  // snow and fractured material; no precise crevasses are reconstructed.
+  float iceFlute=pow(1.-abs(2.*noise3(vec3((p.x+.15*p.z)/13.,p.y/45.,(p.z-.18*p.x)/34.))-1.),2.6);
+  vec3 iceContext=mix(vec3(.34,.47,.52),vec3(.90,.95,.97),clamp(.28+.56*iceFlute+.24*rough,0.,1.));
+  ice=mix(ice,iceContext,historicIce*.74);
   vec3 albedo=mix(stone,ice,snow);
   float granular=fbm(p*19.+vec3(3.5,7.3,2.3));
   float driftZones=fbm(p*vec3(.52,.36,.31));
@@ -175,6 +197,7 @@ void main(){
   vec3 broadTint=.55+.90*texture(SatelliteTint,uv).rgb;
   vec3 relativeTint=mix(broadTint,mtint,mconf*.94);
   relativeTint=mix(relativeTint,westTint,westConf*.95);
+  relativeTint=mix(relativeTint,vec3(1.),historicDebris*(1.-gc.b)*.72);
   albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-clamp(kind,0.,1.))*mix(.75,.92,VistaMode));
   // Real source tint is independent of the authored smaller-than-source
   // relief; keep the latter strictly a material lighting approximation.
@@ -231,6 +254,14 @@ void main(){
   }
   // Mixed glacier/snow surface at intermediate visual scales, constrained
   // by source snow probability but material relief is inferred.
+  if(historicGlacier>.01&&kind<.98){
+    float gate=(1.-smoothstep(8.,26.,footprint))*historicGlacier;
+    float hp=max(1.1,footprint*.55);
+    vec3 tx=normalize(vec3(1.,-N.x/max(.18,N.y),0.)),tz=normalize(cross(tx,N));
+    float g1=noise3((p+tx*hp)*.11)-noise3((p-tx*hp)*.11),g2=noise3((p+tz*hp)*.11)-noise3((p-tz*hp)*.11);
+    N=normalize(N-(tx*g1+tz*g2)*gate*(.24+.42*historicIce));
+    albedo*=mix(1.,.78+.35*noise3(vec3(p.x*.17,p.y*.09,p.z*.09)),gate*.65);
+  }
   if(GlacierMode>.5&&snow>.06&&kind<.95){
     float q=1.-smoothstep(2.5,22.,footprint),distFade=1.-smoothstep(1800.,4200.,d);
     float crested=pow(1.-abs(2.*noise3(vec3((p.x+.4*p.z)/7.,p.y/18.,(p.z-.22*p.x)/23.))-1.),3.);
@@ -324,9 +355,9 @@ const b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,b);G.bufferData(G.ARRAY_BUF
 const ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,idx,G.STATIC_DRAW);
 function uploadTexture(mat,unit,wrap=G.REPEAT){let tex=G.createTexture(),pixels=Uint8Array.from(atob(mat.b64),c=>c.charCodeAt(0));if(pixels.length!==mat.width*mat.height*3)throw Error('Invalid packed material');
  G.activeTexture(G.TEXTURE0+unit);G.bindTexture(G.TEXTURE_2D,tex);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RGB8,mat.width,mat.height,0,G.RGB,G.UNSIGNED_BYTE,pixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,wrap);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,wrap);G.generateMipmap(G.TEXTURE_2D);return tex}
-uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);uploadTexture(materials.westVista.mask,9,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.tint,10,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.shadow,11,G.CLAMP_TO_EDGE);uploadTexture(materials.grit.color,12);uploadTexture(materials.grit.normal,13);uploadTexture(materials.grit.aux,14);
+uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);uploadTexture(materials.westVista.mask,9,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.tint,10,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.shadow,11,G.CLAMP_TO_EDGE);uploadTexture(materials.grit.color,12);uploadTexture(materials.grit.normal,13);uploadTexture(materials.grit.aux,14);uploadTexture(materials.glacierContext,15,G.CLAMP_TO_EDGE);
 const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*4,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
-const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T','VistaMode']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','WestMask','WestTint','WestShadow','GritColor','GritNormal','GritAux','VistaMode','GlacierMode','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','Patch3','PatchRadius']);
+const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T','VistaMode']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','WestMask','WestTint','WestShadow','GritColor','GritNormal','GritAux','GlacierContext','VistaMode','GlacierMode','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','Patch3','PatchRadius']);
 // Pin CP001 camera positions and target exactly for matched images. These are
 // fictional scenic render checks and are not surveyed climbable locations.
 const points=[[178,174],[44,134],[100,56]].map(oldWorld),target=oldWorld([137,130]),vista=dem.scenicVista;points.push([vista.x_m,vista.z_m],[(dem.moraine.virtual_grid_col-dem.origin_px)*step,(dem.moraine.virtual_grid_row-dem.origin_px)*step]);
@@ -338,7 +369,7 @@ function draw(){const w=Math.min(1440,Math.round(canvas.clientWidth*Math.min(dev
  G.disable(G.DEPTH_TEST);G.useProgram(sky);
  const light=viewIndex===3?materials.westVista.sun_east_up_south:sun;G.uniform1f(su.VistaMode,viewIndex===3?1:0);for(let [a,v]of Object.entries({F,R,U,S:light}))G.uniform3fv(su[a],v);G.uniform1f(su.A,A);G.uniform1f(su.T,T);G.drawArrays(G.TRIANGLES,0,3);
  G.enable(G.DEPTH_TEST);G.useProgram(terrain);G.bindVertexArray(vao);
- for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:light}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1i(tu.MountainMask,6);G.uniform1i(tu.MountainTint,7);G.uniform1i(tu.CliffTex,8);G.uniform1i(tu.WestMask,9);G.uniform1i(tu.WestTint,10);G.uniform1i(tu.WestShadow,11);G.uniform1i(tu.GritColor,12);G.uniform1i(tu.GritNormal,13);G.uniform1i(tu.GritAux,14);G.uniform1f(tu.VistaMode,viewIndex===3?1:0);G.uniform1f(tu.GlacierMode,viewIndex===4?1:0);G.uniform1f(tu.CliffMedian,materials.cliff.median_luminance);G.uniform1f(tu.MountainStrength,1);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<4;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
+ for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:light}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1i(tu.MountainMask,6);G.uniform1i(tu.MountainTint,7);G.uniform1i(tu.CliffTex,8);G.uniform1i(tu.WestMask,9);G.uniform1i(tu.WestTint,10);G.uniform1i(tu.WestShadow,11);G.uniform1i(tu.GritColor,12);G.uniform1i(tu.GritNormal,13);G.uniform1i(tu.GritAux,14);G.uniform1i(tu.GlacierContext,15);G.uniform1f(tu.VistaMode,viewIndex===3?1:0);G.uniform1f(tu.GlacierMode,viewIndex===4?1:0);G.uniform1f(tu.CliffMedian,materials.cliff.median_luminance);G.uniform1f(tu.MountainStrength,1);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<4;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
 }
 const hint=byId('hint'),title=byId('subtitle'),fade=()=>{hint.style.opacity='0';title.style.opacity='0'};
 canvas.addEventListener('pointerdown',e=>{drag=true;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);fade()});

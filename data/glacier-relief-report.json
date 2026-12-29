@@ -1,0 +1,21 @@
+{
+  "source_sha256": "42e67d665eedd858439873e17f0f1b57a92e0fafda70f6fd5c3244bfd03df94b",
+  "modeled_sha256": "0fbc6eb522f359c3ca328f29b87f3e1a0cefcafe2f52fa5514c590d426364afa",
+  "authored_relief_min_max_m": [
+    -0.375,
+    2.875
+  ],
+  "source_anchors_preserved_count": 1071,
+  "source_anchor_max_delta_m": 0.0,
+  "exact_boundary_max_delta_m": 0.0,
+  "historical_glacier_axis_for_art": [
+    -0.13937914108769064,
+    0.9902390898311668
+  ],
+  "historical_mask_mean_inside": 0.857483353349532,
+  "historical_debris_mean_inside": 0.6155076637423074,
+  "source_holdout_count": 196,
+  "source_only_MAE_m": 3.745469089031048,
+  "source_plus_inferred_relief_MAE_m": 3.8947340537935062,
+  "limits": "Separate inferred broad subsource glacier surface relief, masked by historic outline/debris polygons. Native source resolution remains 1 arcsecond. Orientation based on polygon occupancy, not actual flow or local measured formations. No real-world ascent/hazard or access claim."
+}

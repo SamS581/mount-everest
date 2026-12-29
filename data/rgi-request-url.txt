@@ -1,0 +1,1 @@
+https://www.glims.org/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=GLIMS%3ARGI2000-v7.0-G-15_south_asia_east_epsg3857&srsName=EPSG%3A3857&bbox=9665175.587804468%2C3242974.6897981022%2C9674348.03119869%2C3252147.133192323%2CEPSG%3A3857&outputFormat=application%2Fjson&maxFeatures=100
