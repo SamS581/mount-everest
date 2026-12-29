@@ -9,6 +9,7 @@ for name in ['inner','coarse','seam']:
 data['mountain']=json.loads((root/'data/mountain-dem.json').read_text())
 data['nuptse']=json.loads((root/'data/nuptse-dem.json').read_text())
 data['west']=json.loads((root/'data/west-vista-terrain.json').read_text())
+data['moraine']=json.loads((root/'data/moraine-scene.json').read_text())
 data['scenicVista']=json.loads((root/'data/scenic-vista.json').read_text())
 materials=json.loads((root/'data/materials.json').read_text())
 materials['satellite']=json.loads((root/'data/satellite-appearance.json').read_text())

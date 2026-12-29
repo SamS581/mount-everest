@@ -21,13 +21,15 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp008-close" if "--close" in __import__("sys").argv else ("egl-cp008-geometry-only" if mountain_ablation else ("egl-cp008-ablation" if ablation else "egl-cp008"))
+prefix="egl-cp009-close" if "--close" in __import__("sys").argv else ("egl-cp009-geometry-only" if mountain_ablation else ("egl-cp009-ablation" if ablation else "egl-cp009"))
 close="--close" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
-if vista:prefix="egl-cp008-vista-wide" if wide else "egl-cp008-vista"
+if vista:prefix="egl-cp009-vista-wide" if wide else "egl-cp009-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
-if vista and west_ablation:prefix="egl-cp008-vista-ablation"
+moraine="--moraine" in __import__("sys").argv
+if moraine:prefix="egl-cp009-moraine"
+if vista and west_ablation:prefix="egl-cp009-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -99,15 +101,15 @@ for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mount
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m["width"],m["height"],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901 if key=="cliff" else 0x812F),(0x2803,0x2901 if key=="cliff" else 0x812F)]:texParam(0x0DE1,name,value)
     mipmap(0x0DE1)
-shadow=np.fromfile(root/'shadow-raster.bin',dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*3*2
-tex=U();genTex(1,C.byref(tex));activeTex(0x84C2);bindTex(0x0DE1,tex.value);pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x822B,n,n*3,0,0x8227,0x1401,P(shadow.ctypes.data))
+shadow=np.fromfile(root/'shadow-raster.bin',dtype=np.uint8);n=camera['shadowN'];assert shadow.size==n*n*camera.get('patchCount',3)*2
+tex=U();genTex(1,C.byref(tex));activeTex(0x84C2);bindTex(0x0DE1,tex.value);pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x822B,n,n*camera.get('patchCount',3),0,0x8227,0x1401,P(shadow.ctypes.data))
 for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:texParam(0x0DE1,name,value)
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])
 tx,tz=camera['target']
 reports=[]
-for j,view in enumerate(camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
+for j,view in enumerate(camera['moraine'] if moraine else camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
     px,pz,eye=view['x'],view['z'],view['eye']
-    if vista:yaw=view["yaw"];pitch=view["pitch"]
+    if vista or moraine:yaw=view["yaw"];pitch=view["pitch"]
     else:yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
     if close:pitch=-.38
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
@@ -122,7 +124,7 @@ for j,view in enumerate(camera['vista'] if vista else camera['views'] if not clo
         for name,vec in {'F':forward,'R':right,'U':up,'S':light,'E':(px,eye,pz)}.items():
             loc=getuni(program_,name.encode())
             if loc>=0:u3(loc,*vec)
-        u1(getuni(program_,b'VistaMode'),1 if vista and not west_ablation else 0);u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*(view["vfov"] if vista else 50)/360))
+        u1(getuni(program_,b'VistaMode'),1 if vista and not west_ablation else 0);u1(getuni(program_,b'GlacierMode'),1 if moraine else 0);u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*(view["vfov"] if vista or moraine else 50)/360))
         if env:
             uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);uInt(getuni(program_,b'MountainMask'),6);uInt(getuni(program_,b'MountainTint'),7);uInt(getuni(program_,b'CliffTex'),8);uInt(getuni(program_,b'WestMask'),9);uInt(getuni(program_,b'WestTint'),10);uInt(getuni(program_,b'WestShadow'),11);u1(getuni(program_,b'CliffMedian'),cliff['median_luminance']);u1(getuni(program_,b'MountainStrength'),0 if mountain_ablation else 1);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
             for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
