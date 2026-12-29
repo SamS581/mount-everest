@@ -342,7 +342,10 @@ function buildTerrainLOD(D){
  // basis, modest nonuniform scaling and inferred buried placement.
  function addScanRock(p,i,k,x,z,radius,phase,shade,ground){
    const m=scanModels[Math.floor(hash(i+419,k+51)*scanModels.length)],distance=Math.hypot(x-p.cx,z-p.cz);
-   const lod=radius>.28&&distance<17?'fine':radius>.18&&distance<26?'medium':'coarse',a=m.lods[lod];
+   // Fixed angular budget at the fictional scene anchor; no camera-dependent
+   // tessellation switching/popping while exploring. Near large screen-size
+   // objects retain scan detail; distant small objects use a lower LOD.
+   const angular=radius/Math.hypot(distance,1.65),lod=angular>.055?'fine':angular>.020?'medium':'coarse',a=m.lods[lod];
    const sx=radius,sz=radius*(.88+.16*hash(i+171,k+43)),targetH=radius*Math.max(.33,Math.min(1.13,a.height*(.90+.18*hash(i+217,k+9)))),sy=targetH/a.height;
    const eps=Math.max(.10,.70*radius),gx=(sample(x+eps,z)-sample(x-eps,z))/(2*eps),gz=(sample(x,z+eps)-sample(x,z-eps))/(2*eps);
    const ca=Math.cos(phase),sa=Math.sin(phase),Y=nrm(-gx,1,-gz),X=nrm(ca,gx*ca+gz*sa,sa),Z=nrm(X[1]*Y[2]-X[2]*Y[1],X[2]*Y[0]-X[0]*Y[2],X[0]*Y[1]-X[1]*Y[0]);
