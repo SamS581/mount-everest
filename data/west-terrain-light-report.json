@@ -1,0 +1,33 @@
+{
+  "count": 1024,
+  "sky_MAE_to_denser_same_DEM": 0.00327003444544971,
+  "sky_prior_open_MAE": 0.18482176959514618,
+  "sky_dense_minmax": [
+    0.5131571888923645,
+    0.9867129325866699
+  ],
+  "sun": [
+    {
+      "MAE": 0.005284144789913585,
+      "binary_agreement": 0.9970703125
+    },
+    {
+      "MAE": 0.003328354638008481,
+      "binary_agreement": 0.998046875
+    }
+  ],
+  "grid_spacing_m": 15.818764750469164,
+  "underlying_DEM_native_m": 33.74669813433422,
+  "max_trace_distance_m": 16000,
+  "azimuth_samples": 12,
+  "independent_azimuth_samples": 48,
+  "direct_full_shadow_counts": [
+    59949,
+    27087
+  ],
+  "sky_range": [
+    0.4073602259159088,
+    0.9993060827255249
+  ],
+  "limits": "Derived geographic lighting approximation; same underlying source terrain, not measured irradiance, actual weather, independent survey or navigation aid. Skips authored nearfield relief; preserves prior nearfield direct/contact."
+}

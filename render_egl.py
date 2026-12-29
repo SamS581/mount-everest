@@ -21,16 +21,16 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp014-final-close" if "--close" in __import__("sys").argv else ("egl-cp014-final-geometry-only" if mountain_ablation else ("egl-cp014-final-ablation" if ablation else "egl-cp014-final"))
+prefix="egl-cp015-close" if "--close" in __import__("sys").argv else ("egl-cp015-geometry-only" if mountain_ablation else ("egl-cp015-ablation" if ablation else "egl-cp015"))
 close="--close" in __import__("sys").argv
 wide="--vista-wide" in __import__("sys").argv
 vista="--vista" in __import__("sys").argv or wide
-if vista:prefix="egl-cp014-final-vista-wide" if wide else "egl-cp014-final-vista"
+if vista:prefix="egl-cp015-vista-wide" if wide else "egl-cp015-vista"
 west_ablation="--west-ablation" in __import__("sys").argv
 context_mask="--context-mask" in __import__("sys").argv
 moraine="--moraine" in __import__("sys").argv or context_mask
-if moraine:prefix="egl-cp014-final-context-mask" if context_mask else "egl-cp014-final-moraine"
-if vista and west_ablation:prefix="egl-cp014-final-vista-ablation"
+if moraine:prefix="egl-cp015-context-mask" if context_mask else "egl-cp015-moraine"
+if vista and west_ablation:prefix="egl-cp015-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):

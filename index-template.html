@@ -340,9 +340,19 @@ void main(){
    N=normalize(N+(perturb-N*dot(perturb,N))*.52);
   }
   float visibleShade=shade;
-  if(VistaMode>.5)visibleShade=texture(WestShadow,uv).r;
+  if(VistaMode>.5)visibleShade=texture(WestShadow,vec2(uv.x,uv.y*.5)).r;
+  // Source-surface horizon occlusion: geographic sun visibility and sky fraction,
+  // not measured lighting. Preserve the surveyed/coherent shape and near material.
+  float horizonWeight=0.;vec3 terrainLight=vec3(1.);
+  if((VistaMode>.5||GlacierMode>.5)&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
+    horizonWeight=smoothstep(130.,380.,d)*smoothstep(0.,.1,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)))*(1.-clamp(kind,0.,1.));
+    terrainLight=texture(WestShadow,vec2(westUV.x,.5+westUV.y*.5)).rgb;
+    visibleShade=mix(visibleShade,mix(terrainLight.g,terrainLight.r,VistaMode),horizonWeight);
+  }
   float direct=max(dot(N,S),0.)*visibleShade;
   float sky=(mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.))*gritAO;
+  // Bounded solar sky-view attenuation, retaining a weak bounce component.
+  sky*=mix(1.,.18+.82*terrainLight.b,horizonWeight);
   if(kind<.5){
     vec2 coords[4]=vec2[4](Patch0,Patch1,Patch2,Patch3);
     for(int panel=0;panel<4;panel++){

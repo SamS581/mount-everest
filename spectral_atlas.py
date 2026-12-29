@@ -10,4 +10,8 @@ def make_atlas(root):
   q,r=old[key],new[key];assert (q['width'],q['height'])==(r['width'],r['height'])==(512,512)
   x,y=base64.b64decode(q['b64']),base64.b64decode(r['b64']);assert hashlib.sha256(x).hexdigest()==q['sha256'] and hashlib.sha256(y).hexdigest()==r['sha256'];z=x+y
   a[key]={'width':512,'height':1024,'sha256':hashlib.sha256(z).hexdigest(),'b64':base64.b64encode(z).decode()}
+ # Pack the original broad shadow plus new geographically registered terrain lighting.
+ q=old['shadow'];r=json.load(open(d/'west-terrain-light.json'));assert (q['width'],q['height'])==(r['width'],r['height'])==(512,512)
+ x,y=base64.b64decode(q['b64']),base64.b64decode(r['b64']);assert hashlib.sha256(x).hexdigest()==q['sha256'] and hashlib.sha256(y).hexdigest()==r['sha256'];z=x+y
+ a['shadow']={'width':512,'height':1024,'sha256':hashlib.sha256(z).hexdigest(),'b64':base64.b64encode(z).decode()}
  a['encoding']='Two lossless stacked halves: original selected west map then new spectral source; actual distant-only blend.';return a
