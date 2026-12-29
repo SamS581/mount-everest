@@ -13,6 +13,7 @@ data['nuptse']=json.loads((root/'data/nuptse-dem.json').read_text())
 data['west']=json.loads((root/'data/west-vista-terrain.json').read_text())
 grit=json.loads((root/'data/grit-material.json').read_text())
 data['gritHeight']={**grit['height'],'amplitude_m':grit['height_amplitude_m']}
+data['rockScans']=json.loads((root/'data/moraine-rock-scans.json').read_text())
 data['moraine']=json.loads((root/'data/moraine-scene.json').read_text())
 data['scenicVista']=json.loads((root/'data/scenic-vista.json').read_text())
 materials=json.loads((root/'data/materials.json').read_text())
