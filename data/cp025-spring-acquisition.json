@@ -1,0 +1,361 @@
+{
+  "source": "Element 84 Earth Search Sentinel-2 L2A",
+  "credit": "Contains modified Copernicus Sentinel data 2024 and 2025",
+  "license": "https://dataspace.copernicus.eu/terms-and-conditions",
+  "grid_bounds": [
+    9668615.2540773,
+    3249548.2742306273,
+    9669073.876247013,
+    3249968.677886196
+  ],
+  "grid_shape": [
+    40,
+    37
+  ],
+  "grid_scene_bounds": [
+    310,
+    467,
+    322,
+    478
+  ],
+  "date_selection": "Apr26 and May1 2024 nearest catalog lower-cloud dates surrounding 29 Apr 2024 source photograph; independent Apr21 2025 low-cloud date near separate 16 Apr 2025 photograph. No imagery inspected before date selection.",
+  "dates": {
+    "2024-04-26": {
+      "catalog": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=86.7,27.85,87.15,28.2&datetime=2024-04-26T00:00:00Z/2024-04-26T23:59:59Z&limit=25",
+      "items": [
+        {
+          "id": "S2B_45RVL_20240426_0_L2A",
+          "catalog_cloud_cover": 0.9001
+        },
+        {
+          "id": "S2B_45RWL_20240426_0_L2A",
+          "catalog_cloud_cover": 3.22919
+        },
+        {
+          "id": "S2B_45RVM_20240426_0_L2A",
+          "catalog_cloud_cover": 0.460778
+        },
+        {
+          "id": "S2B_45RWM_20240426_0_L2A",
+          "catalog_cloud_cover": 0.778846
+        }
+      ],
+      "scl": {
+        "path": "data/satellite-cache/cp025-2024-04-26-scl.tif",
+        "source_assets": [
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/4/S2B_45RVL_20240426_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/4/S2B_45RWL_20240426_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/4/S2B_45RVM_20240426_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/4/S2B_45RWM_20240426_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          }
+        ],
+        "sha256": "f52e83725509cefacda40aba4c2e7e07a095e64c5086ca686c1d8361275329fd",
+        "bytes": 557
+      },
+      "visual": {
+        "path": "data/satellite-cache/cp025-2024-04-26-visual.tif",
+        "source_assets": [
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/4/S2B_45RVL_20240426_0_L2A/TCI.tif",
+            "raster:bands": null
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/4/S2B_45RWL_20240426_0_L2A/TCI.tif",
+            "raster:bands": null
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/4/S2B_45RVM_20240426_0_L2A/TCI.tif",
+            "raster:bands": null
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/4/S2B_45RWM_20240426_0_L2A/TCI.tif",
+            "raster:bands": null
+          }
+        ],
+        "sha256": "6842aa5ebdd1aae0401e49fe462463c418ccd5dd43226556aeadcba7bc156f5d",
+        "bytes": 3416
+      }
+    },
+    "2024-05-01": {
+      "catalog": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=86.7,27.85,87.15,28.2&datetime=2024-05-01T00:00:00Z/2024-05-01T23:59:59Z&limit=25",
+      "items": [
+        {
+          "id": "S2A_45RVL_20240501_0_L2A",
+          "catalog_cloud_cover": 8.710376
+        },
+        {
+          "id": "S2A_45RWL_20240501_0_L2A",
+          "catalog_cloud_cover": 18.47541
+        },
+        {
+          "id": "S2A_45RVM_20240501_0_L2A",
+          "catalog_cloud_cover": 12.085925
+        },
+        {
+          "id": "S2A_45RWM_20240501_0_L2A",
+          "catalog_cloud_cover": 14.761886
+        }
+      ],
+      "scl": {
+        "path": "data/satellite-cache/cp025-2024-05-01-scl.tif",
+        "source_assets": [
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/5/S2A_45RVL_20240501_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/5/S2A_45RWL_20240501_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/5/S2A_45RVM_20240501_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/5/S2A_45RWM_20240501_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          }
+        ],
+        "sha256": "5d2d204106af6675dddd3687d71a27564c5f84b3814a4145314d2ea722eeb6ba",
+        "bytes": 549
+      },
+      "visual": {
+        "path": "data/satellite-cache/cp025-2024-05-01-visual.tif",
+        "source_assets": [
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/5/S2A_45RVL_20240501_0_L2A/TCI.tif",
+            "raster:bands": null
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/5/S2A_45RWL_20240501_0_L2A/TCI.tif",
+            "raster:bands": null
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/5/S2A_45RVM_20240501_0_L2A/TCI.tif",
+            "raster:bands": null
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/5/S2A_45RWM_20240501_0_L2A/TCI.tif",
+            "raster:bands": null
+          }
+        ],
+        "sha256": "2b8993b9edc763e649b108cb9c38c9959f1788356d12298e43ed17574d7546ce",
+        "bytes": 2368
+      }
+    },
+    "2025-04-21": {
+      "catalog": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=86.7,27.85,87.15,28.2&datetime=2025-04-21T00:00:00Z/2025-04-21T23:59:59Z&limit=25",
+      "items": [
+        {
+          "id": "S2B_45RVL_20250421_0_L2A",
+          "catalog_cloud_cover": 15.14768
+        },
+        {
+          "id": "S2B_45RWL_20250421_0_L2A",
+          "catalog_cloud_cover": 28.164569
+        },
+        {
+          "id": "S2B_45RVM_20250421_0_L2A",
+          "catalog_cloud_cover": 0.050823
+        },
+        {
+          "id": "S2B_45RWM_20250421_0_L2A",
+          "catalog_cloud_cover": 0.02566
+        }
+      ],
+      "scl": {
+        "path": "data/satellite-cache/cp025-2025-04-21-scl.tif",
+        "source_assets": [
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2025/4/S2B_45RVL_20250421_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2025/4/S2B_45RWL_20250421_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2025/4/S2B_45RVM_20250421_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2025/4/S2B_45RWM_20250421_0_L2A/SCL.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 20
+              }
+            ]
+          }
+        ],
+        "sha256": "edcc8f8dff9b872bfb721e12b7a2b50562f88de42e6fc70a3954334b8d80af7b",
+        "bytes": 552
+      },
+      "visual": {
+        "path": "data/satellite-cache/cp025-2025-04-21-visual.tif",
+        "source_assets": [
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2025/4/S2B_45RVL_20250421_0_L2A/TCI.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2025/4/S2B_45RWL_20250421_0_L2A/TCI.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2025/4/S2B_45RVM_20250421_0_L2A/TCI.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              }
+            ]
+          },
+          {
+            "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2025/4/S2B_45RWM_20250421_0_L2A/TCI.tif",
+            "raster:bands": [
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              },
+              {
+                "nodata": 0,
+                "data_type": "uint8",
+                "spatial_resolution": 10
+              }
+            ]
+          }
+        ],
+        "sha256": "ff22756bdc97af521b8a9b69aeddedd8e5cffc1f797a1ba00f4a67e7e992d96d",
+        "bytes": 2540
+      }
+    }
+  }
+}

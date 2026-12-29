@@ -1,0 +1,19 @@
+{
+  "actual_scan_and_fabric_triangles": 319317,
+  "rasterized_triangles_hitting_grid_centers": 9789,
+  "atlas_resolution": 512,
+  "atlas_pixel_m": [
+    0.263646079174487,
+    0.19773455938086482
+  ],
+  "height_raster_above_ground_pixels": 8053,
+  "local_shadow_pixels": 9553,
+  "local_ambient_pixels": 11224,
+  "independent_actual_rock_ray_count": 260,
+  "independent_ray_shadow_hits": 73,
+  "proxy_binary_agreement": 0.9692307692307692,
+  "proxy_visibility_MAE": 0.055385963759572256,
+  "prior_four_tiles_sha256": "600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8",
+  "new_shadow_atlas_sha256": "68e90d7173341df85afe66dbaaac89d73ca9182dc6aaddc142ea5583ba8177bf",
+  "scope": "Projected heightfield approximation from actual generic scan meshes and curved fabric structures; direct visibility ray comparison only against scan/fabric triangles. No site-measured irradiance/lighting or surveyed terrain."
+}

@@ -1,0 +1,30 @@
+{
+  "source_dates_training": [
+    "2024-04-26",
+    "2024-05-01"
+  ],
+  "whole_independent_date": "2025-04-21",
+  "source_scene_cells": 143,
+  "source_class_counts": {
+    "2024-04-26": {
+      "5": 96,
+      "11": 47
+    },
+    "2024-05-01": {
+      "5": 129,
+      "11": 14
+    },
+    "2025-04-21": {
+      "5": 9,
+      "11": 134
+    }
+  },
+  "training_snow_fraction": 0.21328671328671328,
+  "held_2025_snow_fraction": 0.9370629370629371,
+  "source_class_native_m": 20,
+  "resampled_grid_local_m_approx": 10.12,
+  "detail_atlas_sha256": "50924401ca83f3038030710f0bc7c024fea3469d66dfbba7d3ac3d7cb4e69642",
+  "baseline_atlas_sha256": "ba0b9ff3a54efbd2b6e3623d38c0ef16eaaddc97ef7e5da87deb7daf2e0566d0",
+  "original_RGBA_first_two_channels_exact": true,
+  "scope": "Two 2024 spring class dates define broad season material context; the entire later independent 2025 date is much snowier. No tent count/locations or actual current conditions inferred; photoreal visual hypothesis only."
+}
