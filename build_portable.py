@@ -9,7 +9,7 @@ for name in ['inner','coarse','seam']:
  data[name]=json.loads((root/'data'/f'lod-{name}.json').read_text())
 data['mountain']=json.loads((root/'data/mountain-dem.json').read_text())
 data['glacier']=json.loads((root/'data/glacier-relief.json').read_text())
-data['nuptse']=json.loads((root/'data/nuptse-dem.json').read_text())
+data['nuptse']=json.loads((root/'data/nuptse-gem-dem.json').read_text())
 data['west']=json.loads((root/'data/west-vista-terrain.json').read_text())
 grit=json.loads((root/'data/grit-material.json').read_text())
 data['gritHeight']={**grit['height'],'amplitude_m':grit['height_amplitude_m']}
