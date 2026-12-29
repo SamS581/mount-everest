@@ -16,3 +16,7 @@ cp003-visual-review.jpg
 egl-cp004-*.png
 
 egl-cp005-*.png
+
+egl-cp006-*.png
+data/reference-cache/
+data/vista-fit.log

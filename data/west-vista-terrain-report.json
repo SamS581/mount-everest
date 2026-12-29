@@ -1,0 +1,16 @@
+{
+  "native_samples": 4617,
+  "step_m": 33.74669813433422,
+  "extent_m": [
+    1889.815095522716,
+    2699.7358507467375
+  ],
+  "height_range_m": [
+    5087.0,
+    5812.0
+  ],
+  "shared_native_border_count": 81,
+  "retained_coarse_count": 315,
+  "max_height_delta_m": 0,
+  "limits": "Existing Mapzen source raster at original native sample spacing. This bounded visual patch exposes more of the same actual source, no precise close foreground reconstruction or real-world navigation."
+}

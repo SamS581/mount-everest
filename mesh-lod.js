@@ -211,10 +211,57 @@ function buildTerrainLOD(D){
  }
  for(let r=0;r<fineN-1;r++)for(let c=0;c<fineN-1;c++){let i=r*fineN+c;tr(fine.ids[i],fine.ids[i+fineN],fine.ids[i+1]);tr(fine.ids[i+1],fine.ids[i+fineN],fine.ids[i+fineN+1])}
  for(let r=0;r<mh-1;r++)for(let c=0;c<mw-1;c++){let i=r*mw+c;tr(mt.ids[i],mt.ids[i+mw],mt.ids[i+1]);tr(mt.ids[i+1],mt.ids[i+mw],mt.ids[i+mw+1])}
- // Append the already verified terrain LOD ring exactly, no alteration.
- let start=(N-1)**2*6;for(let k=start;k<base.idx.length;k++)triangles.push(base.idx[k]);
+ // Extend the original native source into a small western sector. It
+ // shares the old native east edge exactly and reuses all retained coarse
+ // and old adapter vertices. Rebuild only the relevant outer-ring cells.
+ const WS=D.west,ww=WS.width,wh=WS.height,western={r0:WS.R0,r1:WS.R1,c0:WS.C0,c1:WS.C1,ids:new Int32Array(ww*wh),height:new Float32Array(ww*wh)};
+ const packedWest=Uint8Array.from(atob(WS.b64),c=>c.charCodeAt(0));
+ if(packedWest.length!==ww*wh*5)throw Error('West source shape');
+ const wd=new DataView(packedWest.buffer);
+ const coordMap=new Map(),coordKey=(r,c)=>r*1024+c;
+ for(let i=base.innerCount;i<base.vertexCount;i++){
+  let r=Math.round(base.vb[i*7+2]/s+origin),c=Math.round(base.vb[i*7]/s+origin);coordMap.set(coordKey(r,c),i)
+ }
+ const insideCentral=(r,c)=>r>=A&&r<=A+N-1&&c>=A&&c<=A+N-1,insideWest=(r,c)=>r>=WS.R0&&r<=WS.R1&&c>=WS.C0&&c<=WS.C1;
+ const getCoord=(r,c)=>insideCentral(r,c)?oldId(r,c):coordMap.get(coordKey(r,c));
+ for(let r=0;r<wh;r++)for(let c=0;c<ww;c++){
+  let j=r*ww+c,R=WS.R0+r,C=WS.C0+c,y=wd.getInt16(j*5,true)-5000,nx=wd.getInt8(j*5+2)/127,nz=wd.getInt8(j*5+3)/127,ny=Math.sqrt(Math.max(0,1-nx*nx-nz*nz)),sh=wd.getUint8(j*5+4)/255;
+  let id=getCoord(R,C);
+  if(id!==undefined){if(Math.abs(vertices[id*8+1]-y)>.001)throw Error('West shared anchor mismatch');}
+  else {id=vadd((C-origin)*s,y,(R-origin)*s,nrm(nx,ny,nz),sh);coordMap.set(coordKey(R,C),id)}
+  western.ids[j]=id;western.height[j]=vertices[id*8+1];
+ }
+ western.contains=(x,z)=>insideWest(z/s+origin,x/s+origin);
+ western.sample=(x,z)=>{
+  let u=clamp(x/s+origin-WS.C0,0,ww-1),v=clamp(z/s+origin-WS.R0,0,wh-1),i=Math.min(ww-2,Math.floor(u)),j=Math.min(wh-2,Math.floor(v)),f=u-i,g=v-j,k=j*ww+i,a=western.height[k],b=western.height[k+1],c=western.height[k+ww],q=western.height[k+ww+1];
+  return f+g<=1?a+(b-a)*f+(c-a)*g:q+(c-q)*(1-f)+(b-q)*(1-g)
+ };
+ const E=D.outer_end_px,S=D.outer_stride,B=A+N-1;
+ for(let r=0;r<wh-1;r++)for(let c=0;c<ww-1;c++){let j=r*ww+c;tr(western.ids[j],western.ids[j+ww],western.ids[j+1]);tr(western.ids[j+1],western.ids[j+ww],western.ids[j+ww+1]);}
+ for(let r=0;r<E;r+=S)for(let c=0;c<E;c+=S){
+  if(r>=A&&r<B&&c>=A&&c<B)continue;
+  if(r>=WS.R0&&r<WS.R1&&c>=WS.C0&&c<WS.C1)continue;
+  let po=[[r,c],[r+S,c],[r+S,c+S],[r,c+S]],poly=[],split=false;
+  for(let j=0;j<4;j++){
+   let a=po[j],b=po[(j+1)%4],id=getCoord(...a);if(id===undefined)throw Error('Outer retained corner absent');poly.push(id);
+   if((insideCentral(...a)&&insideCentral(...b))||(insideWest(...a)&&insideWest(...b))){
+    split=true;
+    for(let k=1;k<S;k++){let id=getCoord(a[0]+(b[0]-a[0])*k/S,a[1]+(b[1]-a[1])*k/S);if(id===undefined)throw Error('Outer shared source edge absent');poly.push(id)}
+   }
+  }
+  if(split){
+   let id=getCoord(r+S/2,c+S/2);
+   if(id===undefined){
+    // For new boundary fan centers, retain the original coarse diagonal.
+    let a=getCoord(r+S,c),b=getCoord(r,c+S),y=(vertices[a*8+1]+vertices[b*8+1])/2;
+    let n=nrm(vertices[a*8+3]+vertices[b*8+3],vertices[a*8+4]+vertices[b*8+4],vertices[a*8+5]+vertices[b*8+5]),sh=(vertices[a*8+6]+vertices[b*8+6])*.5;
+    id=vadd((c+S/2-origin)*s,y,(r+S/2-origin)*s,n,sh);coordMap.set(coordKey(r+S/2,c+S/2),id)
+   }
+   for(let j=0;j<poly.length;j++)tr(id,poly[j],poly[(j+1)%poly.length]);
+  }else{tr(poly[0],poly[1],poly[3]);tr(poly[3],poly[1],poly[2]);}
+ }
  const terrainVertexCount=vertices.length/8,terrainTriangleCount=triangles.length/3;
- function sample(x,z){if(mt.contains(x,z))return mt.sample(x,z);const p=patches.find(p=>Math.abs(x-p.cx)<=s&&Math.abs(z-p.cz)<=s);return p?p.sample(x,z):base.sample(x,z)}
+ function sample(x,z){if(western.contains(x,z))return western.sample(x,z);if(mt.contains(x,z))return mt.sample(x,z);const p=patches.find(p=>Math.abs(x-p.cx)<=s&&Math.abs(z-p.cz)<=s);return p?p.sample(x,z):base.sample(x,z)}
  // Sparse terrain-conforming angular proxy rocks. The assets' scanned
  // maps inform texture/normal detail; actual rock locations and shapes
  // are illustrative. The 4m near camera zone is clear.
@@ -291,6 +338,6 @@ function buildTerrainLOD(D){
  }
  const vb=Float32Array.from(vertices),idx=Uint32Array.from(triangles);
  const movementSample=(x,z)=>fine.contains(x,z)?coarseSample(x,z):sample(x,z);
- return {...base,vb,idx,mountain:mt,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
+ return {...base,vb,idx,western,mountain:mt,referenceTargetY:base.sample(...base.oldWorld([137,130])),movementSample,shadowN,shadowPixels,vertexCount:vb.length/8,triangleCount:idx.length/3,terrainVertexCount,terrainTriangleCount,patches,adapters,rockCount,sample,microStep:ds}
 }
 if(typeof module!=='undefined')module.exports={buildTerrainLOD,buildBaseTerrainLOD};

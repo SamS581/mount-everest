@@ -21,8 +21,13 @@ def norm(x):
 sun=norm(d["sun_east_up_south"])
 satellite=json.loads((root/"data/satellite-appearance.json").read_text());ablation="--ablation" in __import__("sys").argv
 mountain_ablation="--mountain-ablation" in __import__("sys").argv
-prefix="egl-cp005-close" if "--close" in __import__("sys").argv else ("egl-cp005-geometry-only" if mountain_ablation else ("egl-cp005-ablation" if ablation else "egl-cp005"))
+prefix="egl-cp006-close" if "--close" in __import__("sys").argv else ("egl-cp006-geometry-only" if mountain_ablation else ("egl-cp006-ablation" if ablation else "egl-cp006"))
 close="--close" in __import__("sys").argv
+wide="--vista-wide" in __import__("sys").argv
+vista="--vista" in __import__("sys").argv or wide
+if vista:prefix="egl-cp006-vista-wide" if wide else "egl-cp006-vista"
+west_ablation="--west-ablation" in __import__("sys").argv
+if vista and west_ablation:prefix="egl-cp006-vista-ablation"
 egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
 P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
 def bind(lib,name,restype,args):
@@ -32,7 +37,7 @@ eglChooseConfig=bind(egl,'eglChooseConfig',U,[P,C.POINTER(I),C.POINTER(P),I,C.PO
 eglBindAPI=bind(egl,'eglBindAPI',U,[U]);eglCreatePbufferSurface=bind(egl,'eglCreatePbufferSurface',P,[P,P,C.POINTER(I)])
 eglCreateContext=bind(egl,'eglCreateContext',P,[P,P,P,C.POINTER(I)])
 eglMakeCurrent=bind(egl,'eglMakeCurrent',U,[P,P,P,P])
-W,H=800,450
+W,H=(800,565) if vista and not wide else (800,450)
 display=eglGetDisplay(None);major=I();minor=I();assert eglInitialize(display,C.byref(major),C.byref(minor))
 assert eglBindAPI(0x30A0)
 attrs=(I*17)(0x3033,1,0x3040,0x40,0x3024,8,0x3023,8,0x3022,8,0x3025,24,0x3021,8,0x3026,0,0x3038)
@@ -87,8 +92,9 @@ for unit,asset in enumerate(('snow_02','rocks_ground_01')):
 local=json.loads((root/"data/local-snow.json").read_text())
 mountain=json.loads((root/"data/mountain-material.json").read_text())
 cliff=json.loads((root/"data/cliff-material.json").read_text())
-for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mountain-tint"),(8,"cliff")]:
-    m=cliff if key=="cliff" else local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
+west=json.loads((root/"data/west-vista-material.json").read_text())
+for unit,key in [(3,"mask"),(4,"tint"),(5,"local"),(6,"mountain-mask"),(7,"mountain-tint"),(8,"cliff"),(9,"west-mask"),(10,"west-tint"),(11,"west-shadow")]:
+    m=west[key.split("-")[1]] if key.startswith("west-") else cliff if key=="cliff" else local if key=="local" else mountain[key.split("-")[1]] if key.startswith("mountain-") else satellite[key];a=np.frombuffer(base64.b64decode(m["b64"]),np.uint8)
     tex=U();genTex(1,C.byref(tex));activeTex(0x84C0+unit);bindTex(0x0DE1,tex.value)
     pixelStore(0x0CF5,1);texImage(0x0DE1,0,0x8051,m["width"],m["height"],0,0x1907,0x1401,P(a.ctypes.data))
     for name,value in [(0x2801,0x2703),(0x2800,0x2601),(0x2802,0x2901 if key=="cliff" else 0x812F),(0x2803,0x2901 if key=="cliff" else 0x812F)]:texParam(0x0DE1,name,value)
@@ -99,22 +105,26 @@ for name,value in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812
 getError=g('GetError',U,[]);viewport=g('Viewport',None,[I,I,I,I]);clearColor=g('ClearColor',None,[F,F,F,F]);clear=g('Clear',None,[U]);enable=g('Enable',None,[U]);disable=g('Disable',None,[U]);drawArr=g('DrawArrays',None,[U,I,I]);drawEl=g('DrawElements',None,[U,I,U,P]);readPix=g('ReadPixels',None,[I,I,I,I,U,U,P]);finish=g('Finish',None,[])
 tx,tz=camera['target']
 reports=[]
-for j,view in enumerate(camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
+for j,view in enumerate(camera['vista'] if vista else camera['views'] if not close else [camera['views'][0],camera['views'][3]]):
     px,pz,eye=view['x'],view['z'],view['eye']
-    yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
+    if vista:yaw=view["yaw"];pitch=view["pitch"]
+    else:yaw=math.atan2(tx-px,-(tz-pz));pitch=math.atan2(view['targetY']-(eye-1.65),math.hypot(tx-px,tz-pz))*.76
     if close:pitch=-.38
     forward=norm([math.sin(yaw)*math.cos(pitch),math.sin(pitch),-math.cos(yaw)*math.cos(pitch)]);right=norm(np.cross(forward,[0,1,0]));up=np.cross(right,forward)
+    if vista:
+        roll=0 if wide else view["roll"];right,up=right*math.cos(roll)+up*math.sin(roll),up*math.cos(roll)-right*math.sin(roll)
     viewport(0,0,W,H);clearColor(.1,.2,.3,1.);clear(0x4000|0x100)
     for program_,env in [(sky,False),(terrain,True)]:
         use(program_)
         if env:enable(0x0B71)
         else:disable(0x0B71)
-        for name,vec in {'F':forward,'R':right,'U':up,'S':sun,'E':(px,eye,pz)}.items():
+        light=west['sun_east_up_south'] if vista and not west_ablation else sun
+        for name,vec in {'F':forward,'R':right,'U':up,'S':light,'E':(px,eye,pz)}.items():
             loc=getuni(program_,name.encode())
             if loc>=0:u3(loc,*vec)
-        u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*50/360))
+        u1(getuni(program_,b'VistaMode'),1 if vista and not west_ablation else 0);u1(getuni(program_,b'A'),W/H);u1(getuni(program_,b'T'),math.tan(math.pi*(view["vfov"] if vista else 50)/360))
         if env:
-            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);uInt(getuni(program_,b'MountainMask'),6);uInt(getuni(program_,b'MountainTint'),7);uInt(getuni(program_,b'CliffTex'),8);u1(getuni(program_,b'CliffMedian'),cliff['median_luminance']);u1(getuni(program_,b'MountainStrength'),0 if mountain_ablation else 1);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
+            uInt(getuni(program_,b'SnowTex'),0);uInt(getuni(program_,b'RockTex'),1);uInt(getuni(program_,b'ContactTex'),2);uInt(getuni(program_,b'SatelliteMask'),3);uInt(getuni(program_,b'SatelliteTint'),4);uInt(getuni(program_,b'LocalSnow'),5);uInt(getuni(program_,b'MountainMask'),6);uInt(getuni(program_,b'MountainTint'),7);uInt(getuni(program_,b'CliffTex'),8);uInt(getuni(program_,b'WestMask'),9);uInt(getuni(program_,b'WestTint'),10);uInt(getuni(program_,b'WestShadow'),11);u1(getuni(program_,b'CliffMedian'),cliff['median_luminance']);u1(getuni(program_,b'MountainStrength'),0 if mountain_ablation else 1);u1(getuni(program_,b'SourceStrength'),0 if ablation else 1)
             for i,point in enumerate(camera['points']):u2(getuni(program_,f'Patch{i}'.encode()),*point)
             u1(getuni(program_,b'PatchRadius'),camera['patchRadius'])
             u2(getuni(program_,b'MatMedian'),materials['snow_02']['median_luminance'],materials['rocks_ground_01']['median_luminance'])
@@ -124,5 +134,5 @@ for j,view in enumerate(camera['views'] if not close else [camera['views'][0],ca
     rgb=np.flipud(pix[:,:,:3]);assert np.std(rgb)>10
     Image.fromarray(rgb).save(root/f'{prefix}-view-{j+1}.png')
     reports.append({'view':j+1,'cameraHeight_m':1.65,'width':W,'height':H,'stdRGB':float(np.std(rgb)),'glError':0,'horizontalTranslation_m':view.get('translated_m',0)})
-report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 camera positions. Not browser interaction or hardware performance verification.'}
+report={'renderer':getstr(0x1F01).decode(),'OpenGLES':getstr(0x1F02).decode(),'shaderCompilation':'both programs compile and link','triangles':idx.size//3,'actualRenders':reports,'scope':'Native EGL GLES3 using byte-exact JS mesh, packed material textures, browser GLSL and pinned CP001 and source-guided virtual CP006 scenic camera positions. Not browser interaction or hardware performance verification.'}
 (root/f'{prefix}-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
