@@ -1,0 +1,16 @@
+{
+  "path": "data/cp054-pleiades-2017-control-crop.tif",
+  "sha256": "6e43da908e06fcd158809c9651f81958a6fdbde98d91981d437b635bc3817beb",
+  "parts": [
+    {
+      "path": "data/cp054-dem-parts/part-00",
+      "bytes": 1000000,
+      "sha256": "1cfaaac84cb06e7007ee921e0299f1b0b266dc81c4db14ac00ff49e5a33bad82"
+    },
+    {
+      "path": "data/cp054-dem-parts/part-01",
+      "bytes": 500373,
+      "sha256": "ad95c07e9e23b27c8ae3e50ff1f69f1fa05f1b67a2b2163155d9034165e4399b"
+    }
+  ]
+}
