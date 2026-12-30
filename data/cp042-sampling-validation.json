@@ -1,0 +1,223 @@
+{
+  "scope": "Actual native render sampling QA on actual distant 800-16000m terrain mask eroded 2px. 2x supersampled original and filtered actual tone-mapped framebuffers downsampled in sRGB-linear light. Not photo ground truth, absolute geometry or external accuracy. Translation-pair residuals relative to same-pose supersample remove expected camera change approximately, no direct raw pixel motion claim.",
+  "rows": [
+    {
+      "view": 1,
+      "prior_view": 2,
+      "distant_interior_pixels": 97232,
+      "baseline_vs_original_ref": {
+        "mean_abs_channel": 1.681719422340393,
+        "p95_abs_channel": 5.918937683105469,
+        "rmse": 2.9718270301818848
+      },
+      "albedo_only_vs_original_ref": {
+        "mean_abs_channel": 1.799927830696106,
+        "p95_abs_channel": 5.267974853515625,
+        "rmse": 2.7107503414154053
+      },
+      "normal_only_vs_original_ref": {
+        "mean_abs_channel": 1.677397608757019,
+        "p95_abs_channel": 5.869266510009766,
+        "rmse": 2.9565062522888184
+      },
+      "filtered_vs_original_ref": {
+        "mean_abs_channel": 1.7943001985549927,
+        "p95_abs_channel": 5.2457122802734375,
+        "rmse": 2.693751096725464
+      },
+      "filtered_vs_own_ref": {
+        "mean_abs_channel": 1.143980622291565,
+        "p95_abs_channel": 3.2377357482910156,
+        "rmse": 1.9180694818496704
+      },
+      "ref_signal_change": {
+        "mean_abs_channel": 1.0561549663543701,
+        "p95_abs_channel": 3.5163345336914062,
+        "rmse": 1.7119344472885132
+      },
+      "raw_sha256": {
+        "base": "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+        "hi": "b0d5a1325d1ac6937520a0d3980c7ca30ac93f0754abca3d35fd845c3a5790b7",
+        "albedo": "55ecaa5ef7b21d4b9508aa623d4437aff878cf8bfb93528b7e87f00e6c4a53cd",
+        "normal": "78f2d073d90ee7a616cddab515f1b609facecd8a046341b5568a2ee9fb2e4adf",
+        "filtered": "62c30d2a0c07c80770c5fe8b5d0c6bbf0a28c4333d6fa371655680776525ed86",
+        "filtered_high": "772090cead6ee9778b18640dab6a63f37229b932d367558706169d1f7df27214"
+      }
+    },
+    {
+      "view": 2,
+      "prior_view": 10,
+      "distant_interior_pixels": 95310,
+      "baseline_vs_original_ref": {
+        "mean_abs_channel": 1.7055810689926147,
+        "p95_abs_channel": 6.018738746643066,
+        "rmse": 3.0183300971984863
+      },
+      "albedo_only_vs_original_ref": {
+        "mean_abs_channel": 1.8139902353286743,
+        "p95_abs_channel": 5.267244338989258,
+        "rmse": 2.7503654956817627
+      },
+      "normal_only_vs_original_ref": {
+        "mean_abs_channel": 1.7008525133132935,
+        "p95_abs_channel": 5.990797519683838,
+        "rmse": 3.004802942276001
+      },
+      "filtered_vs_original_ref": {
+        "mean_abs_channel": 1.808729648590088,
+        "p95_abs_channel": 5.250633716583252,
+        "rmse": 2.7359395027160645
+      },
+      "filtered_vs_own_ref": {
+        "mean_abs_channel": 1.1520166397094727,
+        "p95_abs_channel": 3.23870849609375,
+        "rmse": 1.9621992111206055
+      },
+      "ref_signal_change": {
+        "mean_abs_channel": 1.0658845901489258,
+        "p95_abs_channel": 3.5303497314453125,
+        "rmse": 1.722953200340271
+      },
+      "raw_sha256": {
+        "base": "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1",
+        "hi": "75d13acbf9c6ed2f41bbab82bd1d68f20ef6ebba3d65c4d508f0256a1f7daaa0",
+        "albedo": "5e79d05ef05702fa3e499d700634c9ff3cd451b42b2f8882f5e15259ee32fa15",
+        "normal": "e748d3176489ad636b50517b009795bb0644e78cefccb5039beabea7b30ce514",
+        "filtered": "b02be477b605a167a0d4c9a1b20bff4fd8d7d347127a154fe918bf23a0eb5dab",
+        "filtered_high": "f5981bed622c777c7b1c9400747aa1de274e76ee516a703c2a8b56eef96a4223"
+      }
+    },
+    {
+      "view": 3,
+      "prior_view": 6,
+      "distant_interior_pixels": 93369,
+      "baseline_vs_original_ref": {
+        "mean_abs_channel": 2.292529344558716,
+        "p95_abs_channel": 7.858736991882324,
+        "rmse": 4.05602502822876
+      },
+      "albedo_only_vs_original_ref": {
+        "mean_abs_channel": 2.364996910095215,
+        "p95_abs_channel": 7.120430946350098,
+        "rmse": 3.827484130859375
+      },
+      "normal_only_vs_original_ref": {
+        "mean_abs_channel": 2.8353235721588135,
+        "p95_abs_channel": 8.659126281738281,
+        "rmse": 4.461670875549316
+      },
+      "filtered_vs_original_ref": {
+        "mean_abs_channel": 2.850820302963257,
+        "p95_abs_channel": 7.956178188323975,
+        "rmse": 4.250815391540527
+      },
+      "filtered_vs_own_ref": {
+        "mean_abs_channel": 1.8286476135253906,
+        "p95_abs_channel": 5.699618339538574,
+        "rmse": 3.2739861011505127
+      },
+      "ref_signal_change": {
+        "mean_abs_channel": 1.455156683921814,
+        "p95_abs_channel": 5.145997047424316,
+        "rmse": 2.3339309692382812
+      },
+      "raw_sha256": {
+        "base": "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea",
+        "hi": "2e3ea05127c9b2012bd34082da7b5c39261767c700d59ad66e6282138306935c",
+        "albedo": "ddbc366db3b4f3dd414abc5f7f613bd467a0d3e1d24ee33de0e1cc23404823be",
+        "normal": "00c8d2762525f1b9b4954be33310c2d62feea3176802a79aae854fb777dd130d",
+        "filtered": "50da4977960f66fd7ebdcffba6a91fa4d77020138d59ebc5a70645c1c4c399f6",
+        "filtered_high": "6db7fd3e74fb5d5f258158f82997474f2e43bae2669bee41b11fc8d5ae4e1026"
+      }
+    },
+    {
+      "view": 4,
+      "prior_view": 11,
+      "distant_interior_pixels": 79471,
+      "baseline_vs_original_ref": {
+        "mean_abs_channel": 2.4632699489593506,
+        "p95_abs_channel": 8.3348388671875,
+        "rmse": 4.316189289093018
+      },
+      "albedo_only_vs_original_ref": {
+        "mean_abs_channel": 2.3742775917053223,
+        "p95_abs_channel": 7.044466972351074,
+        "rmse": 3.899961471557617
+      },
+      "normal_only_vs_original_ref": {
+        "mean_abs_channel": 3.0567524433135986,
+        "p95_abs_channel": 9.1160888671875,
+        "rmse": 4.748095989227295
+      },
+      "filtered_vs_original_ref": {
+        "mean_abs_channel": 2.925652027130127,
+        "p95_abs_channel": 8.000004768371582,
+        "rmse": 4.367985725402832
+      },
+      "filtered_vs_own_ref": {
+        "mean_abs_channel": 1.8699169158935547,
+        "p95_abs_channel": 5.7888054847717285,
+        "rmse": 3.4172425270080566
+      },
+      "ref_signal_change": {
+        "mean_abs_channel": 1.4900109767913818,
+        "p95_abs_channel": 5.264752388000488,
+        "rmse": 2.382080554962158
+      },
+      "raw_sha256": {
+        "base": "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74",
+        "hi": "b6d6eb9d231b099dd4e8e0b209a5f009ec36189403b47735a1b44f1b165fe393",
+        "albedo": "6760daa532066a8e2db3befffd1999b3cd6b144d6b05b43c80bdf6347a0a245d",
+        "normal": "90dcb54c4275cc465d0317268143ff5358c3ba1886894a552beec9b55a81ec1f",
+        "filtered": "8481b2f16a969bdc4490fceb19a7ed1225c747bba3a38b56d7b291e0b82e3853",
+        "filtered_high": "24279b51db7abe3c2d3e26f7d9a7997b1b9a19cc09a3020ade5edf28afd73854"
+      }
+    }
+  ],
+  "translation_pairs": [
+    {
+      "views": [
+        1,
+        2
+      ],
+      "paired_interior_pixels": 95057,
+      "baseline_sampling_residual_change": {
+        "mean_abs_channel": 1.1815528869628906,
+        "p95_abs_channel": 4.24737548828125,
+        "rmse": 2.373612642288208
+      },
+      "filtered_residual_change_original_ref": {
+        "mean_abs_channel": 0.7323489785194397,
+        "p95_abs_channel": 2.2506484985351562,
+        "rmse": 1.6555020809173584
+      },
+      "filtered_residual_change_own_ref": {
+        "mean_abs_channel": 0.4559972882270813,
+        "p95_abs_channel": 1.2444381713867188,
+        "rmse": 1.4192546606063843
+      }
+    },
+    {
+      "views": [
+        3,
+        4
+      ],
+      "paired_interior_pixels": 71817,
+      "baseline_sampling_residual_change": {
+        "mean_abs_channel": 1.9611097574234009,
+        "p95_abs_channel": 6.385345458984375,
+        "rmse": 3.671626329421997
+      },
+      "filtered_residual_change_original_ref": {
+        "mean_abs_channel": 1.3673750162124634,
+        "p95_abs_channel": 3.8107128143310547,
+        "rmse": 2.892273426055908
+      },
+      "filtered_residual_change_own_ref": {
+        "mean_abs_channel": 0.853379487991333,
+        "p95_abs_channel": 2.6334915161132812,
+        "rmse": 2.564697504043579
+      }
+    }
+  ]
+}
