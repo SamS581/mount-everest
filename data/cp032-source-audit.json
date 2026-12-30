@@ -1,0 +1,59 @@
+{
+  "source_native_m": 8,
+  "source_crop_window": [
+    375,
+    2500,
+    725,
+    500
+  ],
+  "shape": [
+    500,
+    725
+  ],
+  "geotransform": [
+    483000.0,
+    8.0,
+    0.0,
+    3100000.0,
+    0.0,
+    -8.0
+  ],
+  "source_1_count": 348649,
+  "source_2_count": 13851,
+  "qualified_source_1_expected_error_at_most_10m": 337383,
+  "qualified_area_m2": 21592512,
+  "author_expected_error_quantiles_m": [
+    0.2,
+    4.4,
+    8.200000000000001,
+    11.4,
+    15.9
+  ],
+  "stable_source_proxy_training": {
+    "count": 5818,
+    "median_m": -7.658203125,
+    "MAE_m": 10.151968002319336,
+    "NMAD_m": 7.603392124176025,
+    "p95_abs_m": 26.169872283935547
+  },
+  "stable_source_proxy_held": {
+    "count": 1781,
+    "median_m": -7.87353515625,
+    "MAE_m": 9.483596801757812,
+    "NMAD_m": 5.883344650268555,
+    "p95_abs_m": 25.8056640625
+  },
+  "qualified_all_vs_existing_coarse_interpolation": {
+    "count": 337383,
+    "median_m": -7.17236328125,
+    "MAE_m": 19.90123176574707,
+    "NMAD_m": 12.84027099609375,
+    "p95_abs_m": 66.29678344726562
+  },
+  "source_epoch": "2002\u20132016, author adjusted strips to ICESat-2; not current conditions",
+  "datum": "EGM2008 as declared by author. Old mixed-source assets may contain local alignment offsets. Fit residual is only old-scene consistency; no geoid conversion claimed.",
+  "source_crop_checksums": {
+    "aux": "2ba20a60b14fa75fa8f44921501f0a706276cba5417d18f30ab34f5aa1a78169",
+    "dem": "77986a2a0449b800cc5c5cdc4a76d21fe5992a2cc17d95c16cfa49ef451ce3ab"
+  }
+}
