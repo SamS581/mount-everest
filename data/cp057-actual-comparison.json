@@ -1,0 +1,46 @@
+{
+  "scope": "Actual native depth-tested historical class mask and identical model geometry, camera and light; image differences not accuracy measurements.",
+  "mask_gate_min_fraction": 0.01,
+  "actual_visibility_pass": true,
+  "views": [
+    {
+      "view": 1,
+      "visible_class_pixels": 83414,
+      "visible_class_fraction": 0.23170555555555555,
+      "high_confidence_pixels": 50214,
+      "mask_sha256": "5cf33fcb971a8c874043b06123132f8d73524c665f979675abe0770f700bc959",
+      "full_mean_abs_rgb": 3.3134435185185187,
+      "changed_rgb_gt5_fraction": 0.2006388888888889,
+      "class_mean_abs_rgb": 14.300233374093876,
+      "outside_exact_mask_max_abs_rgb": 0,
+      "baseline_sha256": "aeee4874443e7b85bc21c40d1eb5b19ef0c3531a77299527cbca33034d56c5be",
+      "candidate_sha256": "b34e79c58c11622ac8a48d8d40d3e86e184f7a2d3277d72537d1cc5ab9945a54"
+    },
+    {
+      "view": 2,
+      "visible_class_pixels": 84402,
+      "visible_class_fraction": 0.23445,
+      "high_confidence_pixels": 52158,
+      "mask_sha256": "5c45eb8aadb8789a59c6512e346aa53f2847900a54bbb76c650487832e79eb4b",
+      "full_mean_abs_rgb": 3.3355555555555556,
+      "changed_rgb_gt5_fraction": 0.20289722222222223,
+      "class_mean_abs_rgb": 14.227151015378782,
+      "outside_exact_mask_max_abs_rgb": 0,
+      "baseline_sha256": "207f9c4c745085555613eadd036c751b5da8ced9615b78f409112b30e779f904",
+      "candidate_sha256": "9f1146a452853e37bb5f2d5de0ff1505e072ac00bcc813e02c7d9e82bec8bd1a"
+    },
+    {
+      "view": 3,
+      "visible_class_pixels": 80739,
+      "visible_class_fraction": 0.224275,
+      "high_confidence_pixels": 47683,
+      "mask_sha256": "d20a056dd6886182ed978c7f4749b5be026fab455b9f1ec4a36914a06323bb42",
+      "full_mean_abs_rgb": 3.195476851851852,
+      "changed_rgb_gt5_fraction": 0.19440833333333332,
+      "class_mean_abs_rgb": 14.24802965935504,
+      "outside_exact_mask_max_abs_rgb": 0,
+      "baseline_sha256": "edfdc350ca5d0782a84be8cd548c0cbe91b66fea253503ad0b08f18659f95217",
+      "candidate_sha256": "e2c6fd7779fa209e8c938183702bab8c81ce5a965befecb4e923a4dcb4aeb338"
+    }
+  ]
+}

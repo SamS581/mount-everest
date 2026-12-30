@@ -1,0 +1,79 @@
+{
+  "scope": "Fictional scenic model camera selected by largest corroborated historical 2016 source-class cluster and preregistered geometry visibility; never actual access, safe terrain, route, current conditions or survey.",
+  "largest_component_cells": 547,
+  "largest_component_area_m2": 2188,
+  "target_actual_model_cells": 547,
+  "source_component_shape_2m_bounding_cells": [
+    55,
+    29
+  ],
+  "candidate_scored_count": 30,
+  "selected": {
+    "x": -7561.462196947595,
+    "z": 1211.9207115441877,
+    "eye": 172.51689254877454,
+    "yaw": -2.094395102393184,
+    "pitch": 0.0760811062977839,
+    "vfov": 50.0,
+    "roll": 0,
+    "translated_m": 0,
+    "visible_source_cells": 248,
+    "in_frame_source_cells": 531,
+    "projected_source_pixels_proxy": 45293.13857750839,
+    "radial_model_m": 55.0
+  },
+  "alternate_scores": [
+    36594.71377796063,
+    26677.594082393014,
+    24106.765334334792,
+    23988.65724195946,
+    23823.85734150774
+  ],
+  "views": [
+    {
+      "x": -7561.462196947595,
+      "z": 1211.9207115441877,
+      "eye": 172.51689254877454,
+      "yaw": -2.094395102393184,
+      "pitch": 0.0760811062977839,
+      "vfov": 50.0,
+      "roll": 0,
+      "translated_m": 0
+    },
+    {
+      "x": -7560.462196947595,
+      "z": 1213.6527623517566,
+      "eye": 173.10997501035257,
+      "yaw": -2.094395102393184,
+      "pitch": 0.0760811062977839,
+      "vfov": 50.0,
+      "roll": 0,
+      "translated_m": -2
+    },
+    {
+      "x": -7562.462196947595,
+      "z": 1210.1886607366189,
+      "eye": 171.9171498469067,
+      "yaw": -2.094395102393184,
+      "pitch": 0.0760811062977839,
+      "vfov": 50.0,
+      "roll": 0,
+      "translated_m": 2
+    }
+  ],
+  "actual_virtual_eye_clearance_m": 1.65,
+  "contact_checks": 81,
+  "max_adjacent_virtual_eye_delta_m": 0.015974847477309595,
+  "atlas_world_bounds_xz": [
+    -7687.0,
+    1193.0,
+    -7553.0,
+    1275.0
+  ],
+  "atlas_size": [
+    67,
+    41
+  ],
+  "atlas_sha256": "5016857cfacf4af23e77660b7b32b3251706a87f3ae6879fca495550f98d5893",
+  "visibility_scope": "Proxy line clearance using exact model triangle raster at 1m and actual target triangle normals, actual native output not yet verified."
+}

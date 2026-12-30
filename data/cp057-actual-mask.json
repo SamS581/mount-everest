@@ -1,0 +1,28 @@
+{
+  "scope": "Actual native depth-tested historical class mask and identical model geometry, camera and light; image differences not accuracy measurements.",
+  "mask_gate_min_fraction": 0.01,
+  "actual_visibility_pass": true,
+  "views": [
+    {
+      "view": 1,
+      "visible_class_pixels": 83414,
+      "visible_class_fraction": 0.23170555555555555,
+      "high_confidence_pixels": 50214,
+      "mask_sha256": "5cf33fcb971a8c874043b06123132f8d73524c665f979675abe0770f700bc959"
+    },
+    {
+      "view": 2,
+      "visible_class_pixels": 84402,
+      "visible_class_fraction": 0.23445,
+      "high_confidence_pixels": 52158,
+      "mask_sha256": "5c45eb8aadb8789a59c6512e346aa53f2847900a54bbb76c650487832e79eb4b"
+    },
+    {
+      "view": 3,
+      "visible_class_pixels": 80739,
+      "visible_class_fraction": 0.224275,
+      "high_confidence_pixels": 47683,
+      "mask_sha256": "d20a056dd6886182ed978c7f4749b5be026fab455b9f1ec4a36914a06323bb42"
+    }
+  ]
+}

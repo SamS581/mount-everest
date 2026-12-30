@@ -1,0 +1,463 @@
+{
+  "scope": "Source mapped exposed ice/pond/debris classes only; 2016 Pl\u00e9iades 2m and Sentinel2 10m/20m inputs, separate dates March2017 DEM and other context, no actual current condition or precise 3D cliff morphology.",
+  "doi": "https://doi.org/10.5281/zenodo.4897357",
+  "article": "https://doi.org/10.1016/j.rse.2020.112201",
+  "article_open_pdf": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/10c176e5-054f-42fb-bb50-be9f7bb3d8ec/content",
+  "credit": "Kneib, Miles, Jola, Buri, Herreid, Bhattacharya, Watson, Bolch, Quincey, Pellicciotti (2021)",
+  "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "archive_url": "https://zenodo.org/api/records/4897357/files/FINAL_OUTLINES.zip/content",
+  "archive_bytes": 1146036,
+  "archive_md5": "md5:4479644104c520d82dc93a9ad2da8a6a",
+  "archive_sha256": "f757bb966ddb7a21501c70e0b8b68e184a476a6d9e72c01c9a02a2b1d38b6f8a",
+  "publisher_metadata_sha256": "a55b7c786133682fa88918d527de7638ac6664a2621231b664d54041361f626e",
+  "archive_members": [
+    {
+      "name": "FINAL_OUTLINES/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_AOI.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_AOI.dbf",
+      "bytes": 1247,
+      "crc32": "03233a46"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_AOI.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_AOI.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_AOI.shp",
+      "bytes": 11792,
+      "crc32": "e3f2ac17"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_AOI.shx",
+      "bytes": 124,
+      "crc32": "f94593ee"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Cliff_poly.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Cliff_poly.dbf",
+      "bytes": 39658,
+      "crc32": "4a7d22f3"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Cliff_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Cliff_poly.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Cliff_poly.shp",
+      "bytes": 1171716,
+      "crc32": "a97e3f1b"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Cliff_poly.shx",
+      "bytes": 15924,
+      "crc32": "267f9d63"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Pond_poly.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Pond_poly.dbf",
+      "bytes": 9358,
+      "crc32": "5c59e555"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Pond_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Pond_poly.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Pond_poly.shp",
+      "bytes": 234492,
+      "crc32": "4fbecc98"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_pleiades_SC_2016_05_16/Pond_poly.shx",
+      "bytes": 3804,
+      "crc32": "67947e1d"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Cliff_poly.dbf",
+      "bytes": 7078,
+      "crc32": "7e75f76b"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Cliff_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Cliff_poly.shp",
+      "bytes": 69064,
+      "crc32": "d9c4139c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Cliff_poly.shx",
+      "bytes": 2892,
+      "crc32": "8a479736"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Pond_poly.dbf",
+      "bytes": 5658,
+      "crc32": "16b5c691"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Pond_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Pond_poly.shp",
+      "bytes": 53796,
+      "crc32": "53c14adc"
+    },
+    {
+      "name": "FINAL_OUTLINES/Khumbu_2016_05/Khumbu_sentinel2_LSUs_2016_05_23/Pond_poly.shx",
+      "bytes": 2324,
+      "crc32": "1cc631c1"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_AOI.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_AOI.dbf",
+      "bytes": 191,
+      "crc32": "b4a20875"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_AOI.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_AOI.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_AOI.shp",
+      "bytes": 8420,
+      "crc32": "dc638ff8"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_AOI.shx",
+      "bytes": 108,
+      "crc32": "af1008cb"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Cliff_poly.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Cliff_poly.dbf",
+      "bytes": 74018,
+      "crc32": "cf01ee58"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Cliff_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Cliff_poly.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Cliff_poly.shp",
+      "bytes": 1486532,
+      "crc32": "bdd9a319"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Cliff_poly.shx",
+      "bytes": 29668,
+      "crc32": "30099a01"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Pond_poly.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Pond_poly.dbf",
+      "bytes": 12798,
+      "crc32": "83e7e9b1"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Pond_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Pond_poly.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Pond_poly.shp",
+      "bytes": 313164,
+      "crc32": "501b7b32"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_pleiades_SC_2019_06_14/Pond_poly.shx",
+      "bytes": 5180,
+      "crc32": "2a6ce92c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Cliff_poly.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Cliff_poly.dbf",
+      "bytes": 13318,
+      "crc32": "d4e798e6"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Cliff_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Cliff_poly.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Cliff_poly.shp",
+      "bytes": 153136,
+      "crc32": "85f2fef8"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Cliff_poly.shx",
+      "bytes": 5388,
+      "crc32": "882ceae6"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Pond_poly.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Pond_poly.dbf",
+      "bytes": 10578,
+      "crc32": "b3544021"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Pond_poly.prj",
+      "bytes": 389,
+      "crc32": "9d276ef4"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Pond_poly.qpj",
+      "bytes": 598,
+      "crc32": "b4c96c03"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Pond_poly.shp",
+      "bytes": 124612,
+      "crc32": "66a33a51"
+    },
+    {
+      "name": "FINAL_OUTLINES/Langtang_2019_06/Langtang_sentinel2_LSUs_2019_06_17/Pond_poly.shx",
+      "bytes": 4292,
+      "crc32": "2ed3348c"
+    },
+    {
+      "name": "FINAL_OUTLINES/README.txt",
+      "bytes": 430,
+      "crc32": "c6dda5ce"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_AOI.cpg",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_AOI.dbf",
+      "bytes": 140,
+      "crc32": "e154b9c0"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_AOI.prj",
+      "bytes": 389,
+      "crc32": "084f6d5c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_AOI.qpj",
+      "bytes": 598,
+      "crc32": "04ebd224"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_AOI.shp",
+      "bytes": 2580,
+      "crc32": "f913b01a"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_AOI.shx",
+      "bytes": 116,
+      "crc32": "68d6aed1"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Cliff_poly.dbf",
+      "bytes": 77158,
+      "crc32": "6167440e"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Cliff_poly.prj",
+      "bytes": 389,
+      "crc32": "084f6d5c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Cliff_poly.shp",
+      "bytes": 2149688,
+      "crc32": "724ce0b5"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Cliff_poly.shx",
+      "bytes": 30924,
+      "crc32": "009471b9"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Pond_poly.dbf",
+      "bytes": 3538,
+      "crc32": "7854f7f2"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Pond_poly.prj",
+      "bytes": 389,
+      "crc32": "084f6d5c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Pond_poly.shp",
+      "bytes": 92980,
+      "crc32": "9354180b"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_pleiades_SC_2018_09_29/Pond_poly.shx",
+      "bytes": 1476,
+      "crc32": "f0fb3a1d"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Cliff_poly.dbf",
+      "bytes": 10418,
+      "crc32": "7b6d092c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Cliff_poly.prj",
+      "bytes": 389,
+      "crc32": "084f6d5c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Cliff_poly.shp",
+      "bytes": 99560,
+      "crc32": "d5c61e61"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Cliff_poly.shx",
+      "bytes": 4228,
+      "crc32": "f47cc1ea"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Pond_poly.dbf",
+      "bytes": 2278,
+      "crc32": "f400ded7"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Pond_poly.prj",
+      "bytes": 389,
+      "crc32": "084f6d5c"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Pond_poly.shp",
+      "bytes": 23804,
+      "crc32": "238d6198"
+    },
+    {
+      "name": "FINAL_OUTLINES/Satopanth_2018_09/Satopanth_sentinel2_LSUs_2018_09_29/Pond_poly.shx",
+      "bytes": 972,
+      "crc32": "56070a42"
+    }
+  ],
+  "khumbu_pleiades_date": "2016-05-16",
+  "khumbu_sentinel_date": "2016-05-23",
+  "source_limits": "Authors describe automated classification of exposed ice patches, sometimes shallow and debris coated; not all true cliffs. Pl\u00e9iades 2m spectral curvature, Sentinel LSU-s, uncertain temporal changes, no precise surveyed shape."
+}
