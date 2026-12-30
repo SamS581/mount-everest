@@ -1,0 +1,137 @@
+{
+  "scope": "Actual same camera highest-model comparison, prior local vs flat far vs curved far. Changes not photographic error; flat-curved difference isolates approximate geometry curvature with common scoped material/air treatment.",
+  "comparisons": [
+    {
+      "view": 1,
+      "new_far_mean_abs_channel_change": 0.00022777777777777778,
+      "flat_curved_mean_abs_channel_change": 0.0,
+      "new_far_fraction_gt5": 5.555555555555556e-06,
+      "curvature_fraction_gt5": 0.0,
+      "raw_sha256": [
+        "f39aff1cdcf2ff179fbac20427abc7fb1fe457b7786cb5c1e3a85a21b00b706d",
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9"
+      ]
+    },
+    {
+      "view": 2,
+      "new_far_mean_abs_channel_change": 1.5027629629629629,
+      "flat_curved_mean_abs_channel_change": 0.43176574074074076,
+      "new_far_fraction_gt5": 0.06630277777777778,
+      "curvature_fraction_gt5": 0.02495,
+      "raw_sha256": [
+        "2fa7544106321688c0d659cfdcfba558bcc873659ee8dad1d6a487841e087b42",
+        "4da787b4165e6be006c0db525db40281ddf7d67f8ecc6f62584e949c2e5861e2",
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f"
+      ]
+    },
+    {
+      "view": 3,
+      "new_far_mean_abs_channel_change": 1.2772472222222222,
+      "flat_curved_mean_abs_channel_change": 0.5665259259259259,
+      "new_far_fraction_gt5": 0.08429444444444445,
+      "curvature_fraction_gt5": 0.038594444444444445,
+      "raw_sha256": [
+        "a6eab33aa038036a392746a06e1837489cf6b1b425c19ffb2467e9e76a9c5eef",
+        "bac58f995d5cbe6b6d0b4c9fed8f78581de974dc1abe5d9c1e22260ea2dc30b6",
+        "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605"
+      ]
+    },
+    {
+      "view": 4,
+      "new_far_mean_abs_channel_change": 1.4404546296296297,
+      "flat_curved_mean_abs_channel_change": 0.4752574074074074,
+      "new_far_fraction_gt5": 0.09069722222222222,
+      "curvature_fraction_gt5": 0.03310833333333333,
+      "raw_sha256": [
+        "f3c14af35d35192aed510e16bcfe54c2230f895e020a6dc255303a2fcb1c6b4b",
+        "6bb9f551cc8c7dfa87c175b93192fc10e400791b8cc2e97d32bfbe46644766d6",
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e"
+      ]
+    },
+    {
+      "view": 5,
+      "new_far_mean_abs_channel_change": 1.5208472222222222,
+      "flat_curved_mean_abs_channel_change": 0.2634296296296296,
+      "new_far_fraction_gt5": 0.062122222222222225,
+      "curvature_fraction_gt5": 0.015111111111111112,
+      "raw_sha256": [
+        "e41180a91e9e81a0f175efa8dbd690d624f8d7b36a031e6e2d499eefb7783a76",
+        "4e96055f1f87384d00f73848980a3d1c20600eadef254cbc312693f51fb743c7",
+        "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88"
+      ]
+    },
+    {
+      "view": 6,
+      "new_far_mean_abs_channel_change": 2.545199074074074,
+      "flat_curved_mean_abs_channel_change": 0.37664444444444445,
+      "new_far_fraction_gt5": 0.07597222222222222,
+      "curvature_fraction_gt5": 0.021272222222222224,
+      "raw_sha256": [
+        "8d760c4163b217426305567d2af3c6f1fdb704edd22c9a4e2f0587aaab0aa202",
+        "b6b9453d86dcc379d5620182fc16f152afcb51a09aad7b01feb2d58b60f0d117",
+        "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea"
+      ]
+    },
+    {
+      "view": 7,
+      "new_far_mean_abs_channel_change": 2.6308962962962963,
+      "flat_curved_mean_abs_channel_change": 0.6735944444444445,
+      "new_far_fraction_gt5": 0.11480555555555555,
+      "curvature_fraction_gt5": 0.044275,
+      "raw_sha256": [
+        "10989a7d5856f7c9b85a08eeb18c6e2b7ec0cbe70769ca5d6888524f2ef13d7f",
+        "ad68d9d7b7cb1cca6568bdc8c62fd4f8bbea8b080ded8f99462436295d024cd9",
+        "840cdec621b42103ce77ec8feeb66c00f43e1d391368cd95a4fdafcbf81073a3"
+      ]
+    },
+    {
+      "view": 8,
+      "new_far_mean_abs_channel_change": 2.186975,
+      "flat_curved_mean_abs_channel_change": 0.6987861111111111,
+      "new_far_fraction_gt5": 0.10711944444444445,
+      "curvature_fraction_gt5": 0.046719444444444445,
+      "raw_sha256": [
+        "f88d8c6785fe1b353b18eeaaecfd3b0f45c1fcc6cea5d5a0001416a9a7832e2c",
+        "88337006ed90bfae16e4378f3c2b290717342086358c950e395d494826e9e8e6",
+        "d170223fc5b097b2e93d7f6deb029854be98ccf44e54dcb5154a88f5262c0f2f"
+      ]
+    },
+    {
+      "view": 9,
+      "new_far_mean_abs_channel_change": 2.013097222222222,
+      "flat_curved_mean_abs_channel_change": 0.5112101851851852,
+      "new_far_fraction_gt5": 0.08356388888888888,
+      "curvature_fraction_gt5": 0.03136111111111111,
+      "raw_sha256": [
+        "a35bc9ca2a68ec930d96bbb322185287758a5697ff2c023ed1cacabebc2e9701",
+        "10e694d9efb3ce12a6af2f1a977cc676bffd8c10a8548c402aa64e7254d4c3ee",
+        "6c44374860871945519b2a8fb6af5def87a6156d0ff738abaadd5187c935e3c1"
+      ]
+    },
+    {
+      "view": 10,
+      "new_far_mean_abs_channel_change": 1.503624074074074,
+      "flat_curved_mean_abs_channel_change": 0.4322287037037037,
+      "new_far_fraction_gt5": 0.06648055555555556,
+      "curvature_fraction_gt5": 0.025016666666666666,
+      "raw_sha256": [
+        "2c8f144af97437a565eeab0f0656a314f6f0bdb32f6df9ba191a008e94679597",
+        "8c30730fdf5006a05d5a6c0f9b2eaf55fc957661b7d958a6cd43623506b087f0",
+        "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1"
+      ]
+    },
+    {
+      "view": 11,
+      "new_far_mean_abs_channel_change": 2.521375925925926,
+      "flat_curved_mean_abs_channel_change": 0.38613148148148146,
+      "new_far_fraction_gt5": 0.07610833333333333,
+      "curvature_fraction_gt5": 0.022102777777777777,
+      "raw_sha256": [
+        "0dc3e648665b1ca546b9bba2412f3901bd0c0fe4be1896410e0a19f812a05f0f",
+        "82eaf5bc8d229efa6f5e18f82fbf8a60e447564e8c1e5affb1d77ef29732d502",
+        "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74"
+      ]
+    }
+  ]
+}
