@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everest | regional terrain pilot</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111d30;color:white;font-family:system-ui,-apple-system,sans-serif}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#subtitle{position:absolute;left:0;right:0;top:max(16px,env(safe-area-inset-top));text-align:center;pointer-events:none;text-shadow:0 2px 10px black;font-size:clamp(12px,2vw,15px);letter-spacing:.1em;transition:opacity 1.3s}#hint{position:absolute;left:12px;right:12px;bottom:48px;text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 7px #111;font-size:13px;transition:opacity 1.3s}#credits{position:absolute;right:10px;bottom:10px;background:rgba(20,35,52,.43);padding:5px 10px;border:1px solid #c3d7eb66;border-radius:7px;backdrop-filter:blur(6px);font:12px system-ui;color:#fff}#credits summary{cursor:pointer}#credits p{max-width:min(460px,78vw);line-height:1.55}#credits a{color:#d5e9ff}#views{position:absolute;left:10px;bottom:10px;display:flex;gap:5px}button{font:12px system-ui;color:white;border:1px solid #dbe6ed77;border-radius:50%;width:32px;height:32px;background:#12253d7a;cursor:pointer}button:focus-visible{outline:2px solid white}#error{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%;background:#17283a}
+</style></head><body>
+<canvas id="view" aria-label="Interactive source-elevation Everest landscape"></canvas>
+<div id="subtitle">EVEREST · REGIONAL TERRAIN PREVIEW</div>
+<div id="hint">Drag to look · WASD to move · 1–5 viewpoints</div>
+<div id="views" aria-label="Scenic viewpoints"><button data-v="0" aria-label="View one">1</button><button data-v="1" aria-label="View two">2</button><button data-v="2" aria-label="View three">3</button><button data-v="3" aria-label="Everest and Nuptse scenic vista">4</button><button data-v="4" aria-label="Glacial moraine scenic view">5</button></div>
+<details id="credits"><summary>About this scene</summary><p>Experimental visual reconstruction. Broad terrain uses public <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>; SRTM and GMTED2010 terrain data courtesy of USGS, NOAA ETOPO1. Near surfaces use <a href="https://polyhaven.com">Poly Haven</a> CC0 photoscanned snow and rock materials placed by inference; not Everest-specific material measurements. Terrain has a native central patch, source-sampled outer ring and stitched borders. The three bounded nearfield snow relief patches and rock shapes are modeled, not surveyed. Contains modified Copernicus Sentinel data 2024. Source: Sentinel-2 L2A COGs, Element 84 Earth Search. The November 7 satellite classifier guides snow distribution and bounded broad reflectance tint. A fine local source observation has unknown/shadowed immediate scenery; fine snow relief and stone shapes are modeled, not measured. Nearfield details and sky are not current conditions. Scenic camera placements are virtual and not a climbing itinerary. The fourth view is a fictional landmark composition informed by a 2009 CC BY 4.0 scenic photograph by Vyacheslav Argenberg, not embedded in the scene; source location is approximate. No navigation or expedition guidance. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Licence</a>. This is a non-endorsed visual reconstruction. Generic CC0 Marble Cliff 06 by Amal Kumar (Poly Haven), 8.1m physical scale, is not Everest-specific rock. The fifth view uses Rock Ground by Rob Tuytel (Poly Haven CC0), 1.5m source scan width; local pebbles and displacement amplitude modeled, not surveyed. The historic glacier context uses RGI Consortium (2023), Randolph Glacier Inventory v7.0, CC BY 4.0 <a href="https://doi.org/10.5067/F6JMOVY5NAVZ">source</a>, and Scherler, Wulf and Gorelick (2018), Supraglacial Debris Cover, CC BY 3.0 <a href="https://doi.org/10.5880/GFZ.3.3.2018.005">source</a>. Historical geographic estimates, not present conditions.</p><p>Generic reconstructed rock scans: <a href="https://polyhaven.com/a/rock_07">Rock 07</a> and <a href="https://polyhaven.com/a/rock_09">Rock 09</a> by Jenelle van Heerden, <a href="https://polyhaven.com/a/stone_01">Stone 01</a> by Dario Barresi and Rico Cilliers (Poly Haven, CC0). Actual source shapes and texture samples are simplified, scaled and visually placed in the fictional moraine; not specific Everest lithology, surveyed rock positions or safe footholds.</p><p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Elevation attribution</a> · <a href="https://science.nasa.gov/earth/earth-observatory/close-up-of-mount-everest-149632/">NASA visual reference</a> (not reproduced).</p></details>
+<div id="error" hidden></div>
+<script id="terrain-data" type="application/json">TERRAIN_JSON_PLACEHOLDER</script>
+<script id="material-data" type="application/json">MATERIAL_JSON_PLACEHOLDER</script>
+<script>
+MESH_LOD_PLACEHOLDER
+'use strict';
+const byId=id=>document.getElementById(id),canvas=byId('view');
+let onError=e=>{const x=byId('error');x.hidden=false;x.style.display='grid';x.textContent='This regional terrain preview needs WebGL 2. '+String(e);};
+try {
+byId('error').style.display='none';
+const dem=JSON.parse(byId('terrain-data').textContent),materials=JSON.parse(byId('material-data').textContent),mesh=buildTerrainLOD(dem),eyeHeight=1.65;
+const {vb,idx,sample,lo,hi,peak,oldWorld}=mesh,step=mesh.step;
+const norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const sun=norm(dem.sun_east_up_south);
+const G=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+if(!G)throw Error('WebGL 2 unavailable');
+function prog(vs,fs){const sh=(ty,src)=>{let s=G.createShader(ty);G.shaderSource(s,src);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};let p=G.createProgram();G.attachShader(p,sh(G.VERTEX_SHADER,vs));G.attachShader(p,sh(G.FRAGMENT_SHADER,fs));G.linkProgram(p);if(!G.getProgramParameter(p,G.LINK_STATUS))throw Error(G.getProgramInfoLog(p));return p}
+const header='#version 300 es\nprecision highp float;\n';
+const sky=prog(header+`
+out vec2 q;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));q=p*2.0-1.0;gl_Position=vec4(q,1.0,1.0);}
+`,header+`
+in vec2 q;out vec4 color;
+uniform vec3 F,R,U,S;uniform float A,T,VistaMode;uniform sampler2D HdrSky;
+void main(){vec3 ray=normalize(F+R*q.x*A*T+U*q.y*T);
+if(VistaMode>.5){float k=pow(max(0.,ray.y),.53);
+vec3 horizon=mix(vec3(.65,.78,.90),vec3(.30,.49,.70),VistaMode),zenith=mix(vec3(.075,.235,.48),vec3(.018,.07,.17),VistaMode);
+vec3 tint=mix(horizon,zenith,k);
+float mu=max(dot(ray,S),0.);
+tint+=vec3(.26,.17,.08)*pow(mu,55.);
+tint+=vec3(.64,.54,.34)*smoothstep(.99988,.99996,mu);
+color=vec4(clamp(tint,0.,1.),1.);return;}
+float az=atan(ray.x,-ray.z)/(2.*3.14159265)+.5;
+float elevation=asin(clamp(ray.y,0.,1.));
+float v=clamp((1.-elevation/(.5*3.14159265))*.5,.00098,.49902)+VistaMode*.5;
+vec3 tint=texture(HdrSky,vec2(az,v)).rgb;
+color=vec4(clamp(tint,0.,1.),1.);}`);
+const terrain=prog(header+`
+layout(location=0)in vec3 P;layout(location=1)in vec3 N;layout(location=2)in float shaded;layout(location=3)in float surfaceKind;layout(location=4)in vec4 sourceRockColor;
+out vec3 p,nrm;out float shade;out float d;out float kind;out vec4 scannedRock;
+uniform vec3 E,F,R,U;uniform float A,T;
+void main(){p=P;nrm=N;shade=shaded;kind=surfaceKind;scannedRock=sourceRockColor;vec3 k=P-E;float z=dot(k,F);d=length(k);
+float near=.25,far=42000.;gl_Position=vec4(dot(k,R)/(A*T),dot(k,U)/T,((far+near)/(far-near))*z-2.*far*near/(far-near),z);}
+`,header+`
+in vec3 p,nrm;in float shade,d,kind;in vec4 scannedRock;out vec4 color;uniform vec3 S,E;uniform sampler2D SnowTex,RockTex,ContactTex,SatelliteMask,SatelliteTint,LocalSnow,MountainMask,MountainTint,CliffTex,WestMask,WestTint,WestShadow,GritColor,GritNormal,GritAux,GlacierContext;uniform float SourceStrength,MountainStrength,CliffMedian,VistaMode,GlacierMode;uniform vec2 MatMedian,Patch0,Patch1,Patch2,Patch3;uniform float PatchRadius;
+float hash(vec3 x){x=fract(x*.1031);x+=dot(x,x.yxz+33.33);return fract((x.x+x.y)*x.z);}
+float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return noise3(p)*.58+noise3(p*2.07)*.26+noise3(p*4.13)*.11+noise3(p*8.24)*.05;}
+vec3 nonPeriodicSnow(vec2 uv,float weight){
+ vec3 a=texture(SnowTex,uv).rgb;
+ if(weight<.001)return a;
+ mat2 rotate=mat2(.738,.675,-.675,.738);
+ vec3 b=texture(SnowTex,rotate*uv+vec2(.37,.83)).rgb;
+ // Undo the texture's tangent-normal rotation before blending.
+ b.gb=transpose(rotate)*(b.gb*2.-1.)*.5+.5;
+ float t=smoothstep(.25,.75,noise3(vec3(uv*.43,17.)));
+ return mix(a,b,t*weight);
+}
+vec3 nonPeriodicCliff(vec2 uv){
+ vec3 a=texture(CliffTex,uv).rgb;
+ mat2 rot=mat2(.73,.68,-.68,.73);
+ vec3 b=texture(CliffTex,rot*uv+vec2(.74,.53)).rgb;
+ b.gb=transpose(rot)*(b.gb*2.-1.)*.5+.5;
+ return mix(a,b,smoothstep(.23,.77,noise3(vec3(uv*.31,9.2))));
+}
+// Same unsigned integer hash and smooth interpolation as the JS displacement
+// world-field cross fade. Guarantees corresponding texture/displacement UVs.
+highp uint gritHash(ivec2 i){
+ highp uint x=(uint(i.x)*0x1f123bb5u)^(uint(i.y)*0x5f356495u);
+ x=(x^(x>>15u))*0x2c1b3c6du;return x^(x>>12u);
+}
+float gritBlend(vec2 q){
+ ivec2 i=ivec2(floor(q));vec2 u=fract(q);u=u*u*(3.-2.*u);
+ float a=float(gritHash(i))/4294967295.,b=float(gritHash(i+ivec2(1,0)))/4294967295.,c=float(gritHash(i+ivec2(0,1)))/4294967295.,d=float(gritHash(i+ivec2(1,1)))/4294967295.;
+ return smoothstep(.25,.75,mix(mix(a,b,u.x),mix(c,d,u.x),u.y));
+}
+float rockRelief(vec3 q){
+ // Subsource-scale artistic material relief in world-meter coordinates.
+ // Coherent strata, irregular erosion channels, cross fractures; not
+ // displacements of the source DEM or an identified location feature.
+ float warp=(noise3(q*.017)-.5)*2.3;
+ float a=noise3(vec3(q.x*.069+q.y*.033,q.y*.083+q.z*.064+warp,q.z*.05));
+ float b=noise3(vec3(q.x*.105-q.z*.063,q.y*.027+warp,q.z*.09));
+ float c=noise3(q*.21);
+ return 1.45*pow(1.-abs(2.*a-1.),2.)+1.7*pow(1.-abs(2.*b-1.),2.0)+.70*c;
+}
+// Inferred sub-DSM-scale slope-aligned fluting and fractured compressed ice.
+float alpineFluting(vec3 q,vec3 across,vec3 down){
+ float u=dot(q,across),v=dot(q,down);
+ float warp=4.5*(noise3(q*.014)-.5);
+ float broad=1.-abs(2.*noise3(vec3((u+warp)/24.,v/64.,q.y/85.))-1.);
+ float narrow=1.-abs(2.*noise3(vec3((u+warp*.8)/11.,v/31.,q.y/39.))-1.);
+ float breaks=noise3(vec3(u/41.,v/19.,q.y/34.));
+ return 4.4*pow(broad,2.9)+1.3*pow(narrow,2.2)+1.0*breaks;
+}
+vec3 hdrIrradiance(vec3 N){return max(vec3(0.),mix(vec3(0.13705897,0.15892817,0.22909921),vec3(0.12354499,0.14568067,0.17291396),VistaMode)*(1.)+mix(vec3(0.02325695,0.02904665,0.04285618),vec3(-0.09658627,-0.09988100,-0.09332281),VistaMode)*(N.x)+mix(vec3(0.14731932,0.16842122,0.24096583),vec3(0.08737908,0.11175804,0.14666149),VistaMode)*(N.y)+mix(vec3(0.06896360,0.08116668,0.11115518),vec3(0.04409683,0.04519819,0.04256028),VistaMode)*(N.z)+mix(vec3(0.02082800,0.02578555,0.03858486),vec3(-0.05662215,-0.06241929,-0.06387612),VistaMode)*(N.x*N.y)+mix(vec3(0.06616537,0.07489287,0.10103688),vec3(0.02708834,0.02968438,0.03043571),VistaMode)*(N.y*N.z)+mix(vec3(0.01099143,0.01459954,0.02390813),vec3(-0.05144458,-0.04964003,-0.04349042),VistaMode)*(N.z*N.x)+mix(vec3(-0.01571955,-0.01700094,-0.02167547),vec3(0.02026547,0.02076299,0.01943325),VistaMode)*(N.x*N.x-N.z*N.z)+mix(vec3(0.00634762,0.00569117,0.00579709),vec3(-0.01689169,-0.01654594,-0.01395988),VistaMode)*(3.*N.y*N.y-1.));}
+vec3 hdrHorizon0(float az){vec3 v[8]=vec3[8](vec3(0.64705882,0.67058824,0.70392157),vec3(0.52941176,0.54509804,0.58823529),vec3(0.47058824,0.47843137,0.52941176),vec3(0.46666667,0.47843137,0.53725490),vec3(0.48627451,0.49411765,0.54901961),vec3(0.50980392,0.52549020,0.58039216),vec3(0.63137255,0.65098039,0.68627451),vec3(0.70588235,0.72549020,0.76078431));float u=fract(az)*8.-.5;float a=floor(u);return mix(v[int(mod(a,8.))],v[int(mod(a+1.,8.))],fract(u));}
+vec3 hdrHorizon1(float az){vec3 v[8]=vec3[8](vec3(0.76862745,0.76078431,0.72549020),vec3(0.86666667,0.85098039,0.82352941),vec3(0.75686275,0.75294118,0.73333333),vec3(0.60392157,0.61176471,0.61568627),vec3(0.58431373,0.58039216,0.58039216),vec3(0.59215686,0.58431373,0.58431373),vec3(0.56862745,0.58039216,0.59607843),vec3(0.59607843,0.60392157,0.60784314));float u=fract(az)*8.-.5;float a=floor(u);return mix(v[int(mod(a,8.))],v[int(mod(a+1.,8.))],fract(u));}
+vec3 hdrHorizon(vec3 ray){float az=atan(ray.x,-ray.z)/(2.*3.14159265)+.5;return mix(hdrHorizon0(az),hdrHorizon1(az),VistaMode);}
+void main(){
+  vec3 N=normalize(nrm);float alt=p.y+5000.;
+  float rough=fbm(p*.022),snowPatch=fbm(p*.0036);
+  float stratum=sin(p.y*.075+p.x*.011+p.z*.016+5.*noise3(p*.011))*.5+.5;
+  // Inferred snow retention: elevation, slope and coarse patches only.
+  float retained=smoothstep(.58,.92,N.y+(snowPatch-.5)*.44);
+  float snow=smoothstep(.23,.83,retained)*smoothstep(5150.,5800.,alt+(snowPatch-.5)*420.);vec2 uv=(p.xz/33.74669813433422+511.5)/1024.;vec2 observed=texture(SatelliteMask,uv).rg;
+  snow=mix(snow,observed.r,observed.g*.94*SourceStrength);
+  vec2 fineUV=(p.xz/33.74669813433422+511.-vec2(604.,612.))/128.+.5;
+  if(all(greaterThanEqual(fineUV,vec2(0.)))&&all(lessThanEqual(fineUV,vec2(1.)))){
+    vec2 local=texture(LocalSnow,fineUV).rg;
+    float margin=smoothstep(0.,.08,min(min(fineUV.x,1.-fineUV.x),min(fineUV.y,1.-fineUV.y)));
+    snow=mix(snow,local.r,local.g*.90*SourceStrength*margin);
+  }
+  vec2 mountainUV=(p.xz/33.74669813433422+511.-vec2(526.,532.))/152.+.5;
+  float mfade=0.,mconf=0.;
+  vec3 mtint=vec3(1.);
+  if(all(greaterThanEqual(mountainUV,vec2(0.)))&&all(lessThanEqual(mountainUV,vec2(1.)))){
+   vec3 detail=texture(MountainMask,mountainUV).rgb;
+   mfade=smoothstep(0.,.06,min(min(mountainUV.x,1.-mountainUV.x),min(mountainUV.y,1.-mountainUV.y)))*MountainStrength;
+   mconf=detail.b*mfade;
+   mtint=.42+1.16*texture(MountainTint,mountainUV).rgb;
+   snow=mix(snow,detail.r,detail.g*mfade*.86);
+  }
+  vec2 westUV=(p.xz/33.74669813433422+511.-vec2(340.,530.))/240.+.5;
+  float westConf=0.,newConf=0.,spectralRange=smoothstep(130.,380.,d);vec3 westTint=vec3(1.),westRGB=vec3(1.);
+  if((VistaMode>.5||GlacierMode>.5)&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
+   vec2 oldUV=vec2(westUV.x,westUV.y*.5),newUV=oldUV+vec2(0.,.5);vec3 wm=texture(WestMask,oldUV).rgb,ns=texture(WestMask,newUV).rgb;
+   float fade=smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
+   westConf=wm.b*fade;westTint=.42+1.16*texture(WestTint,oldUV).rgb;
+   newConf=ns.b*fade*spectralRange;westRGB=texture(WestTint,newUV).rgb;
+   snow=mix(snow,wm.r,wm.g*fade*.95);
+   snow=mix(snow,ns.r,ns.g*fade*.985*spectralRange);
+  }
+  float nearPatch=1.-smoothstep(PatchRadius*.75,PatchRadius,length(p.xz-Patch0));
+  // Independent historical geographic data, not a photograph projection.
+  // RGI7 glacial extent and GFZ 2013–17 debris estimate, interpreted as a
+  // historic scenic appearance. Preserve detailed close-view materials.
+  vec3 gc=texture(GlacierContext,clamp(westUV,0.,1.)).rgb;
+  float geoFade=max(GlacierMode,.86*VistaMode)*smoothstep(24.,58.,length(p.xz-Patch3))*smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
+  float historicGlacier=gc.r*geoFade;
+  float historicDebris=gc.g*geoFade;
+  float historicIce=historicGlacier*(1.-gc.g);
+  // Snow can temporarily cover debris; choose a historical partly exposed
+  // interpretation rather than claiming current 2024 coverage.
+  snow=mix(snow,.018+.15*(1.-gc.b),historicDebris*.985);
+  float moraine=GlacierMode*(1.-smoothstep(PatchRadius*.82,PatchRadius,max(abs(p.x-Patch3.x),abs(p.z-Patch3.y))));
+  float regionalDebris=max(GlacierMode*(1.-smoothstep(90.,480.,length(p.xz-Patch3)))*(1.-snow),historicDebris);
+  float exposedIce=smoothstep(1.2,1.8,kind);
+  snow=mix(snow,0.,clamp(kind,0.,1.));
+  snow=mix(snow,smoothstep(.2,.9,snow+noise3(p*.18)*.20)*.44,moraine*(1.-exposedIce));
+  snow=mix(snow,1.,exposedIce);
+  float fine=fbm(p*.7);float vf=clamp(1.-d/2700.,0.,1.);
+  float grain=clamp(.5+(rough-.5)*2.1+(fine-.5)*vf*.42,0.,1.);
+  float rockySlope=smoothstep(90.,350.,d)*MountainStrength*(1.-kind);
+  float roughLayer=noise3(vec3(p.x*.035+p.z*.018,p.y*.143+p.x*.026,p.z*.027));
+  float crossRift=pow(1.-abs(2.*noise3(vec3(p.x*.078-p.z*.043,p.y*.05,p.z*.07))-1.),2.2);
+  float strataTone=clamp(.50+.46*(roughLayer-.5)+.35*(noise3(p*.27)-.5)-.26*crossRift,0.,1.);
+  float oldTone=clamp(grain*.80+stratum*.20,0.,1.);
+  vec3 stone=mix(vec3(.067,.062,.058),vec3(.33,.28,.23),oldTone);
+  stone=mix(stone,mix(vec3(.055,.055,.061),vec3(.35,.31,.27),strataTone),rockySlope*.90);
+  vec3 ice=mix(vec3(.50,.58,.65),vec3(.96,.97,.98),clamp(grain*.72+.20,0.,1.));
+  float icyRidge=pow(1.-abs(2.*noise3(vec3(p.x*.057+p.y*.019,p.y*.022,p.z*.065))-1.),2.);
+  ice*=mix(1.,.86+.20*icyRidge,rockySlope*.65);
+  // Close-up material interpretation only: exposed stone is less
+  // yellow; compacted snow has subtle cold blue and mineral flecks.
+  stone=mix(stone,stone*vec3(.83,.91,1.02),nearPatch);
+  // Material detail is physically motivated but not measured at this site.
+  float grit=fbm(p*vec3(3.8,4.2,3.9)),stoneVein=pow(1.-abs(2.*noise3(vec3(p.x*1.4+p.y*.7,p.y*4.3+p.z*.46,p.z*1.5))-1.),5.);
+  vec3 moraineRock=mix(vec3(.047,.043,.039),vec3(.28,.245,.212),clamp(grit*1.25,0.,1.));
+  moraineRock=mix(moraineRock,vec3(.40,.38,.33),stoneVein*.45);
+  stone=mix(stone,moraineRock,max(moraine*.82,regionalDebris*.70));
+  // Historic mapped debris has a physically mottled stone material rather
+  // than a flat white valley. Broad lithic color is inferred from source photo
+  // context; micro scale is representative generic scan, not site imagery.
+  float debrisBands=noise3(vec3((p.x+.14*p.z)/19.,p.y/44.,(p.z-.14*p.x)/55.));
+  float debrisFolds=pow(1.-abs(2.*noise3(vec3((p.x+.14*p.z)/8.,p.y/25.,(p.z-.14*p.x)/32.))-1.),2.4);
+  vec3 debrisTone=mix(vec3(.037,.034,.030),vec3(.25,.219,.19),clamp(.10+.76*debrisBands+.32*debrisFolds+.28*(rough-.5),0.,1.));
+  stone=mix(stone,debrisTone,historicDebris*.92);
+  float iceBanded=.35+.65*noise3(vec3(p.x*.9+p.z*.22,p.y*8.,p.z*.94));
+  vec3 bareIce=mix(vec3(.39,.47,.49),vec3(.75,.82,.83),clamp(.38+.48*fbm(p*2.4)+.12*N.y,0.,1.));
+  bareIce*=mix(.70,1.03,iceBanded);
+  bareIce=mix(bareIce,vec3(.35,.33,.29),smoothstep(.62,.92,noise3(p*3.4))*.36);
+  float frost=smoothstep(.22,.85,N.y+(.5-noise3(p*.8))*.42);
+  vec3 glacialIce=mix(bareIce,vec3(.86,.92,.96),frost*.94);
+  ice=mix(ice,glacialIce,exposedIce);
+  // Exposed historical glacier surface is muted blue-gray ice with compact
+  // snow and fractured material; no precise crevasses are reconstructed.
+  float iceFlute=pow(1.-abs(2.*noise3(vec3((p.x+.15*p.z)/13.,p.y/45.,(p.z-.18*p.x)/34.))-1.),2.6);
+  vec3 iceContext=mix(vec3(.34,.47,.52),vec3(.90,.95,.97),clamp(.28+.56*iceFlute+.24*rough,0.,1.));
+  ice=mix(ice,iceContext,historicIce*.42);
+  vec3 albedo=mix(stone,ice,snow);
+  float granular=fbm(p*19.+vec3(3.5,7.3,2.3));
+  float driftZones=fbm(p*vec3(.52,.36,.31));
+  float exposedGrain=nearPatch*snow*(1.-smoothstep(18.,70.,d))*smoothstep(.54,.82,driftZones);
+  albedo=mix(albedo,albedo*mix(vec3(.73,.78,.84),vec3(.96,.99,1.),granular),exposedGrain*.75);
+  vec3 broadTint=.55+.90*texture(SatelliteTint,uv).rgb;
+  vec3 relativeTint=mix(broadTint,mtint,mconf*.94);
+  relativeTint=mix(relativeTint,westTint,westConf*.95);
+  relativeTint=mix(relativeTint,vec3(1.),historicDebris*(1.-gc.b)*.72);
+  albedo*=mix(vec3(1.),relativeTint,SourceStrength*(1.-clamp(kind,0.,1.))*mix(.75,.92,VistaMode)*(1.-newConf));
+  // Source-constrained autumn surface reflectance retains cross-class contrast.
+  // Preserve physical near materials and historic debris extent; no projected photograph.
+  float spectralBlend=newConf*(1.-clamp(kind,0.,1.))*(1.-historicDebris*.75)*.86;
+  albedo=mix(albedo,westRGB,spectralBlend);
+  // Independent near-native green/NIR corroborated contrast. Source illumination
+  // can remain in radiometric data; this is an approximate world-fixed appearance
+  // prior, not recovered shape or calibrated intrinsic albedo. Near detail untouched.
+  if((VistaMode>.5||GlacierMode>.5)&&all(greaterThanEqual(westUV,vec2(0.)))&&all(lessThanEqual(westUV,vec2(1.)))){
+   vec2 duv=vec2(westUV.x*(800./1024.),(512.+westUV.y*800.)/1536.);
+   vec2 native=texture(WestShadow,duv).rg;
+   float fade=smoothstep(0.,.06,min(min(westUV.x,1.-westUV.x),min(westUV.y,1.-westUV.y)));
+   float w=fade*smoothstep(300.,650.,d)*(1.-clamp(kind,0.,1.))*native.g;
+   float logcontrast=native.r*1.55-.90;
+   albedo*=exp(clamp(logcontrast*w*1.40,-.86,.48));
+  }
+  // Real source tint is independent of the authored smaller-than-source
+  // relief; keep the latter strictly a material lighting approximation.
+  float detailWeight=max(1.-smoothstep(75.,650.,d),rockySlope*.44*(1.-smoothstep(600.,1600.,d)));
+  if(detailWeight>.001){
+    vec3 weights=pow(abs(N),vec3(5.));weights/=max(dot(weights,vec3(1.)),1e-5);
+    vec3 sa=nonPeriodicSnow(p.yz/2.,nearPatch)*weights.x+nonPeriodicSnow(p.xz/2.,nearPatch)*weights.y+nonPeriodicSnow(p.xy/2.,nearPatch)*weights.z;
+    vec3 ra=texture(RockTex,p.yz/2.).rgb*weights.x+texture(RockTex,p.xz/2.).rgb*weights.y+texture(RockTex,p.xy/2.).rgb*weights.z;
+    float texL=mix(ra.r/max(.01,MatMedian.y),sa.r/max(.01,MatMedian.x),snow);
+    albedo*=mix(1.,clamp(texL,.39,1.55),detailWeight*mix(.88,.99,nearPatch));
+    // Tangent normals are source photoscans, projected relative to the local
+    // terrain plane; fade steep and projected distant surface details.
+    vec2 detailN=mix(ra.gb,sa.gb,snow)*2.-1.;
+    vec3 tangent=normalize(vec3(1.,-N.x/(max(.16,N.y)),0.));
+    vec3 bitangent=normalize(cross(N,tangent));
+    N=normalize(N+(tangent*detailN.x+bitangent*detailN.y)*detailWeight*mix(.78,1.15,nearPatch)*clamp(N.y+.2,0.,1.));
+  }
+  vec3 relief=vec3(noise3((p+vec3(2.,0.,0.))*.09)-noise3((p-vec3(2.,0.,0.))*.09),0.,noise3((p+vec3(0.,0.,2.))*.09)-noise3((p-vec3(0.,0.,2.))*.09));
+  N=normalize(N-relief*(.28+.20*vf)*(1.-rockySlope*.6));
+  if(rockySlope>.001){
+   vec3 tangent=normalize(cross(abs(N.y)>.96?vec3(1.,0.,0.):vec3(0.,1.,0.),N));
+   vec3 bitangent=normalize(cross(N,tangent));
+   float fp=max(length(dFdx(p)),length(dFdy(p)));
+   float dh=max(1.25,fp*.55);
+   float gx=(rockRelief(p+tangent*dh)-rockRelief(p-tangent*dh))/(2.*dh);
+   float gy=(rockRelief(p+bitangent*dh)-rockRelief(p-bitangent*dh))/(2.*dh);
+   float strength=rockySlope*(.26+.12*(1.-snow))*(1.-smoothstep(9.,35.,fp));
+   N=normalize(N-(tangent*gx+bitangent*gy)*strength);
+  }
+  float footprint=max(length(dFdx(p)),length(dFdy(p)));
+  // Actual generic CC0 1K rock-ground scan, 1.5m physical width.
+  // The same two world-fixed UV fields drive modeled displacement and shading.
+  float gritAO=1.,gritRough=.95,gritWeight=0.;
+  if(GlacierMode>.5&&kind<.995){
+   float closeBody=(1.-smoothstep(18.,100.,length(p.xz-Patch3)));
+   gritWeight=closeBody*(1.-smoothstep(.15,.95,snow))*(1.-smoothstep(.04,.44,footprint));
+   vec2 uv1=p.xz/1.5;
+   mat2 rot=mat2(.80,-.60,.60,.80);vec2 uv2=rot*uv1+vec2(.37,.23);
+   float blend=gritBlend(vec2(p.x*.237+4.,p.z*.211-6.));
+   vec3 a=texture(GritColor,uv1).rgb,b=texture(GritColor,uv2).rgb;
+   vec3 src=pow(mix(a,b,blend),vec3(2.2));
+   // Modest desaturation and source-informed broad tint, don't replace with
+   // a local photograph or pretend that this generic scan is site material.
+   src=mix(src,vec3(dot(src,vec3(.2126,.7152,.0722))),.14);
+   src*=mix(vec3(1.),relativeTint,.22);
+   albedo=mix(albedo,src,gritWeight*.98);
+   vec3 q1=texture(GritNormal,uv1).rgb,q2=texture(GritNormal,uv2).rgb;
+   vec2 dn=mix(q1.rg*2.-1.,transpose(rot)*(q2.rg*2.-1.),blend);
+   vec3 tx=normalize(vec3(1.,-N.x/max(.18,N.y),0.));vec3 tz=normalize(cross(tx,N));
+   N=normalize(N+(tx*dn.x+tz*dn.y)*gritWeight*.86);
+   vec3 x=texture(GritAux,uv1).rgb,y=texture(GritAux,uv2).rgb;
+   gritAO=mix(1.,mix(x.r,y.r,blend),gritWeight*.78);
+   gritRough=mix(.95,mix(q1.b,q2.b,blend),gritWeight);
+  }
+  // Mixed glacier/snow surface at intermediate visual scales, constrained
+  // by source snow probability but material relief is inferred.
+  if(historicGlacier>.01&&kind<.98){
+    float gate=(1.-smoothstep(8.,26.,footprint))*historicGlacier*mix(1.,.20,VistaMode);
+    float hp=max(1.1,footprint*.55);
+    vec3 tx=normalize(vec3(1.,-N.x/max(.18,N.y),0.)),tz=normalize(cross(tx,N));
+    float g1=noise3((p+tx*hp)*.11)-noise3((p-tx*hp)*.11),g2=noise3((p+tz*hp)*.11)-noise3((p-tz*hp)*.11);
+    N=normalize(N-(tx*g1+tz*g2)*gate*(.17+.18*historicIce));
+    albedo*=mix(1.,.86+.20*noise3(vec3(p.x*.17,p.y*.09,p.z*.09)),gate*.45);
+  }
+  // World-fixed mid-distance debris material tied to the historical
+  // geographic outline, not the source photo perspective. 8.1m generic
+  // CC0 cliff scan and wider inferred irregular glacial sediment folds.
+  if(historicDebris>.015&&kind<.98){
+    vec3 weights=pow(abs(N),vec3(4.));weights/=max(dot(weights,vec3(1.)),1e-5);
+    vec3 X=nonPeriodicCliff(p.zy/8.1),Y=nonPeriodicCliff(p.xz/8.1),Z=nonPeriodicCliff(p.xy/8.1);
+    float sourceL=(X.r*weights.x+Y.r*weights.y+Z.r*weights.z)/max(.01,CliffMedian);
+    float warp=(noise3(p*.013)-.5)*8.;
+    float folded=pow(1.-abs(2.*noise3(vec3((p.x+.14*p.z+warp)/12.,p.y/30.,(p.z-.14*p.x)/44.))-1.),2.4);
+    float broad=noise3(vec3((p.x+.14*p.z)/34.,p.y/64.,(p.z-.14*p.x)/91.));
+    albedo*=mix(1.,clamp((.48+.58*broad+.24*folded)*clamp(sourceL,.43,1.55),.38,1.33),historicDebris*.94);
+    vec2 dx=X.gb*2.-1.,dy=Y.gb*2.-1.,dz=Z.gb*2.-1.;vec3 pt=vec3(0.,dx.y,dx.x)*weights.x+vec3(dy.x,0.,dy.y)*weights.y+vec3(dz.x,dz.y,0.)*weights.z;
+    float normalStrength=historicDebris*(1.-smoothstep(2.8,11.,footprint))*mix(1.,.22,VistaMode);
+    N=normalize(N+(pt-N*dot(pt,N))*normalStrength*.77);
+    vec3 tx=normalize(vec3(1.,-N.x/max(.18,N.y),0.)),tz=normalize(cross(tx,N));float hh=max(1.5,footprint*.6);
+    vec3 gs=vec3(.12,.035,.065);
+    float f1=noise3((p+tx*hh)*gs)-noise3((p-tx*hh)*gs),f2=noise3((p+tz*hh)*gs)-noise3((p-tz*hh)*gs);
+    N=normalize(N-(tx*f1+tz*f2)*historicDebris*(1.-smoothstep(8.,29.,footprint))*.95*mix(1.,.12,VistaMode));
+  }
+  if(GlacierMode>.5&&snow>.06&&kind<.95){
+    float q=1.-smoothstep(2.5,22.,footprint),distFade=1.-smoothstep(1800.,4200.,d);
+    float crested=pow(1.-abs(2.*noise3(vec3((p.x+.4*p.z)/7.,p.y/18.,(p.z-.22*p.x)/23.))-1.),3.);
+    float fineCrease=pow(1.-abs(2.*noise3(vec3(p.x/3.3,p.y/11.,p.z/8.))-1.),4.);
+    float pattern=.55*crested+.45*fineCrease;
+    float dirt=(1.-smoothstep(.33,.76,noise3(vec3(p.x/19.+p.z/42.,p.y/37.,p.z/35.))))*pattern;
+    albedo*=mix(1.,.74+.26*pattern,snow*q*distFade*.58);
+    albedo=mix(albedo,albedo*vec3(.64,.62,.60),snow*q*distFade*dirt*.44);
+    vec3 tangent=normalize(cross(abs(N.y)>.95?vec3(1.,0.,0.):vec3(0.,1.,0.),N));vec3 bitangent=normalize(cross(N,tangent));
+    float h=max(.5,footprint*.6);
+    float X=noise3((p+tangent*h)*.29)-noise3((p-tangent*h)*.29);
+    float Y=noise3((p+bitangent*h)*.29)-noise3((p-bitangent*h)*.29);
+    N=normalize(N-(tangent*X+bitangent*Y)*snow*q*distFade*.42);
+  }
+  // Fractured alpine relief below source resolution is an illustrative material
+  // normal model only; no measured serac/crevasse positions or geometry claim.
+  if(VistaMode>.5&&westConf>.03&&kind<.01){
+   vec3 NN=normalize(nrm);vec3 across=normalize(cross(vec3(0.,1.,0.),NN)+vec3(.00001,0.,0.));
+   vec3 down=normalize(cross(across,NN));
+   float strength=smoothstep(.12,.63,1.-NN.y)*westConf*(1.-smoothstep(10.,32.,footprint));
+   float hh=max(1.7,footprint*.62);
+   float gx=(alpineFluting(p+across*hh,across,down)-alpineFluting(p-across*hh,across,down))/(2.*hh);
+   float gy=(alpineFluting(p+down*hh,across,down)-alpineFluting(p-down*hh,across,down))/(2.*hh);
+   N=normalize(N-(across*gx+down*gy)*strength*1.9);
+   float shadeDetail=alpineFluting(p,across,down);
+   albedo*=mix(1.,clamp(.77+.11*shadeDetail,.75,1.19),strength*.77);
+  }
+  float cliffWeight=rockySlope*(1.-snow)*smoothstep(.15,.70,1.-N.y)*(1.-smoothstep(3.5,13.,footprint));
+  if(cliffWeight>.001){
+   vec3 weights=pow(abs(N),vec3(4.));weights/=max(dot(weights,vec3(1.)),1e-5);
+   vec3 X=nonPeriodicCliff(p.zy/8.1),Y=nonPeriodicCliff(p.xz/8.1),Z=nonPeriodicCliff(p.xy/8.1);
+   float observedL=(X.r*weights.x+Y.r*weights.y+Z.r*weights.z)/max(.01,CliffMedian);
+   albedo*=mix(1.,clamp(observedL,.5,1.50),cliffWeight*.85);
+   vec2 dx=X.gb*2.-1.,dy=Y.gb*2.-1.,dz=Z.gb*2.-1.;
+   vec3 perturb=vec3(0.,dx.y,dx.x)*weights.x+vec3(dy.x,0.,dy.y)*weights.y+vec3(dz.x,dz.y,0.)*weights.z;
+   N=normalize(N+(perturb-N*dot(perturb,N))*cliffWeight*.83);
+  }
+
+  // Continuous moraine material, not surveyed lithology or extra geometry.
+  // Existing native 1.5m gravel and 8.1m marble scans remain physical scale.
+  // Geographic historic debris/bare interpretation and source snow fraction
+  // bound this material; no camera-specific projected imagery.
+  if(GlacierMode>.5&&kind<.5){
+    vec3 geomN=normalize(nrm);
+    float radius=length(p.xz-Patch3);
+    float continuity=smoothstep(18.,68.,radius)*(1.-smoothstep(600.,1300.,radius));
+    float bareWeight=(1.-smoothstep(.12,.72,snow));
+    float mapped=max(regionalDebris,historicDebris);
+    float support=continuity*bareWeight*max(mapped,.85*(1.-smoothstep(300.,650.,radius)));
+    if(support>.001){
+      vec3 tw=pow(abs(geomN),vec3(5.));tw/=max(dot(tw,vec3(1.)),.0001);
+      // Nonperiodic world coordinates. Existing near physical scale is
+      // preserved, never enlarge individual stones with distance.
+      vec2 qx=p.zy/1.5,qy=p.xz/1.5,qz=p.xy/1.5;
+      mat2 rot=mat2(.80,-.60,.60,.80);
+      float mixx=gritBlend(qx*.36),mixy=gritBlend(qy*.36),mixz=gritBlend(qz*.36);
+      vec3 ca=mix(texture(GritColor,qx).rgb,texture(GritColor,rot*qx+vec2(.37,.23)).rgb,mixx);
+      vec3 cb=mix(texture(GritColor,qy).rgb,texture(GritColor,rot*qy+vec2(.37,.23)).rgb,mixy);
+      vec3 cc=mix(texture(GritColor,qz).rgb,texture(GritColor,rot*qz+vec2(.37,.23)).rgb,mixz);
+      vec3 material=pow(ca*tw.x+cb*tw.y+cc*tw.z,vec3(2.2));
+      material=mix(material,vec3(dot(material,vec3(.2126,.7152,.0722))),.14);
+      material*=mix(vec3(1.),relativeTint,.22);
+      vec3 cX=nonPeriodicCliff(p.zy/8.1),cY=nonPeriodicCliff(p.xz/8.1),cZ=nonPeriodicCliff(p.xy/8.1);
+      float coarse=(cX.r*tw.x+cY.r*tw.y+cZ.r*tw.z)/max(.01,CliffMedian);
+      float steep=smoothstep(.14,.60,1.-geomN.y);
+      // Genuine broad-scan relative contrast. Never use larger gravel tiles
+      // to manufacture subsource geometry. Preserve source spatial tint.
+      float coarseWeight=(1.-smoothstep(4.,14.,footprint))*(.35+.35*steep);
+      material*=mix(1.,clamp(coarse,.48,1.55),coarseWeight);
+      float coverage=support*.88;
+      albedo=mix(albedo,material,coverage);
+      // Pull projected gradients onto the local terrain tangent. Fade
+      // unresolved fine/mid detail with world-space pixel footprint.
+      vec2 na=mix(texture(GritNormal,qx).rg*2.-1.,transpose(rot)*(texture(GritNormal,rot*qx+vec2(.37,.23)).rg*2.-1.),mixx);
+      vec2 nb=mix(texture(GritNormal,qy).rg*2.-1.,transpose(rot)*(texture(GritNormal,rot*qy+vec2(.37,.23)).rg*2.-1.),mixy);
+      vec2 nc=mix(texture(GritNormal,qz).rg*2.-1.,transpose(rot)*(texture(GritNormal,rot*qz+vec2(.37,.23)).rg*2.-1.),mixz);
+      vec3 fineGrad=vec3(0.,na.y,na.x)*tw.x+vec3(nb.x,0.,nb.y)*tw.y+vec3(nc.x,nc.y,0.)*tw.z;
+      vec2 cx=cX.gb*2.-1.,cy=cY.gb*2.-1.,cz=cZ.gb*2.-1.;
+      vec3 coarseGrad=vec3(0.,cx.y,cx.x)*tw.x+vec3(cy.x,0.,cy.y)*tw.y+vec3(cz.x,cz.y,0.)*tw.z;
+      vec3 delta=fineGrad*(.68*(1.-smoothstep(.045,.55,footprint)))+coarseGrad*(.66*(1.-smoothstep(1.,8.,footprint)));
+      N=normalize(N+coverage*(delta-geomN*dot(delta,geomN)));
+    }
+  }
+  // Existing modeled boulders keep the same location/shape; show
+  // generic scanned mineral face detail rather than gravel printed on them.
+  if(GlacierMode>.5&&kind>.995&&kind<1.15&&length(p.xz-Patch3)<80.){
+   vec3 weights=pow(abs(N),vec3(4.));weights/=max(dot(weights,vec3(1.)),1e-5);
+   vec3 X=nonPeriodicCliff(p.zy/8.1),Y=nonPeriodicCliff(p.xz/8.1),Z=nonPeriodicCliff(p.xy/8.1);
+   float lm=(X.r*weights.x+Y.r*weights.y+Z.r*weights.z)/max(.01,CliffMedian);
+   float mineral=fbm(p*7.3),band=pow(1.-abs(2.*noise3(vec3(p.x*2.2+p.y*.85,p.y*4.1,p.z*.88))-1.),4.5);
+   vec3 lithic=mix(vec3(.075,.070,.066),vec3(.23,.21,.18),clamp(.4+.55*(mineral-.5)+.34*(lm-.7),0.,1.));
+   lithic=mix(lithic,vec3(.32,.30,.27),band*.30);
+   albedo=mix(albedo,lithic*clamp(lm,.39,1.55),.79);
+   vec2 dx=X.gb*2.-1.,dy=Y.gb*2.-1.,dz=Z.gb*2.-1.;
+   vec3 perturb=vec3(0.,dx.y,dx.x)*weights.x+vec3(dy.x,0.,dy.y)*weights.y+vec3(dz.x,dz.y,0.)*weights.z;
+   N=normalize(N+(perturb-N*dot(perturb,N))*(scannedRock.a>.001?.24:.52));
+  }
+  // Real generic CC0 scanned diffuse samples in linear RGB. Source mesh
+  // normals are retained and shaded physically; not local Everest lithology.
+  if(scannedRock.a>.001){float lum=dot(scannedRock.rgb,vec3(.2126,.7152,.0722));vec3 rockTone=mix(vec3(lum),scannedRock.rgb,.20);rockTone=vec3(.028)+rockTone*1.18;albedo=mix(albedo,rockTone,.69);}
+  float visibleShade=shade;
+  if(VistaMode>.5)visibleShade=texture(WestShadow,vec2(uv.x*.5,uv.y/3.)).r;
+  float direct=max(dot(N,S),0.)*visibleShade;
+  float sky=(mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.))*gritAO;if(scannedRock.a>.001)sky*=mix(.84,1.,scannedRock.a);
+  if(kind<.5){
+    vec2 coords[4]=vec2[4](Patch0,Patch1,Patch2,Patch3);
+    for(int panel=0;panel<4;panel++){
+      vec2 uv=(p.xz-coords[panel])/(2.*PatchRadius)+.5;
+      if(all(greaterThanEqual(uv,vec2(0.)))&&all(lessThanEqual(uv,vec2(1.)))){
+        vec2 localSh=texture(ContactTex,vec2(uv.x,(uv.y+float(panel))/4.)).rg;
+        direct*=localSh.x;sky*=localSh.y;break;
+      }
+    }
+  }
+  float skyVisibility=sky/max(.05,mix(.16,.10,VistaMode)+.19*clamp(N.y,0.,1.));
+  vec3 solar=mix(vec3(0.97803765,0.98647280,0.89958497),vec3(1.42969614,1.15117456,0.81749383),VistaMode);
+  vec3 energy=albedo*(hdrIrradiance(N)*skyVisibility+solar*direct);
+  if(VistaMode>.5)energy=albedo*(mix(vec3(.52,.73,1.),vec3(.44,.65,.93),VistaMode)*sky+mix(vec3(1.2,1.10,.96),vec3(1.40,1.26,1.09),VistaMode)*direct);
+  // Small diffuse surrounding ice/rock bounce, not a measured HDRI.
+  energy+=GlacierMode*albedo*vec3(.034,.043,.052)*(1.-max(N.y,0.))*(.35+.65*snow);
+  // Subtle ice roughness/sheen. Not measured material reflectance.
+  vec3 V=normalize(E-p);vec3 H=normalize(S+V);
+  float snowSpec=snow*visibleShade*mix(.045,.030+.027*granular,nearPatch)*pow(max(dot(N,H),0.),mix(16.,24.+36.*granular,nearPatch));
+  float iceFresnel=.02+.022*pow(1.-max(dot(V,N),0.),5.);
+  // Additional broad-angle snow/ice scatter and weak coherent fracture sheen.
+  energy+=exposedIce*(.024+.035*pow(1.-max(dot(V,N),0.),3.))*vec3(.32,.64,.85);
+  energy+=exposedIce*visibleShade*.06*pow(max(dot(N,H),0.),18.)*vec3(.72,.90,1.);
+  energy+=snowSpec*vec3(1.,.94,.83)+nearPatch*snow*iceFresnel*vec3(.25,.38,.55);
+  // A bounded rough dielectric response based on source roughness, plus
+  // broader underlit environment reflection for muted exposed ice.
+  float gritFresnel=.025+.035*pow(1.-max(dot(V,H),0.),5.);
+  float lobe=pow(max(dot(N,H),0.),mix(7.,36.,1.-gritRough));
+  energy+=gritWeight*gritFresnel*lobe*direct*vec3(.38,.37,.35);
+  energy+=exposedIce*pow(1.-max(dot(V,N),0.),2.)*vec3(.018,.033,.048);
+  vec3 rgb=pow(energy/(energy+mix(.26,.19,VistaMode)),vec3(.87));
+  float h=max(0.,(E.y+p.y)*.5+5000.);float air=1.-exp(-d*exp(-(h-3500.)/8000.)/21000.);
+  vec3 ray=normalize(p-E);float mie=pow(max(dot(ray,S),0.),8.);
+  if(VistaMode>.5)rgb=mix(rgb,mix(vec3(.53,.68,.86),vec3(.39,.53,.73),VistaMode)+vec3(.13,.08,.025)*mie,air*mix(.76,.63,VistaMode));else rgb=mix(rgb,hdrHorizon(ray),air*mix(.76,.63,VistaMode));
+  color=vec4(clamp(rgb,0.,1.),1.);
+}`);
+const vao=G.createVertexArray();G.bindVertexArray(vao);
+const b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,b);G.bufferData(G.ARRAY_BUFFER,vb,G.STATIC_DRAW);for(const [i,size,offset] of [[0,3,0],[1,3,12],[2,1,24],[3,1,28]]){G.enableVertexAttribArray(i);G.vertexAttribPointer(i,size,G.FLOAT,false,32,offset)}
+const sb=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,sb);G.bufferData(G.ARRAY_BUFFER,mesh.scanColors,G.STATIC_DRAW);G.enableVertexAttribArray(4);G.vertexAttribPointer(4,4,G.UNSIGNED_BYTE,true,4,0);
+const ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,idx,G.STATIC_DRAW);
+function uploadTexture(mat,unit,wrap=G.REPEAT){let tex=G.createTexture(),pixels=Uint8Array.from(atob(mat.b64),c=>c.charCodeAt(0));if(pixels.length!==mat.width*mat.height*3)throw Error('Invalid packed material');
+ G.activeTexture(G.TEXTURE0+unit);G.bindTexture(G.TEXTURE_2D,tex);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RGB8,mat.width,mat.height,0,G.RGB,G.UNSIGNED_BYTE,pixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,wrap);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,wrap);G.generateMipmap(G.TEXTURE_2D);return tex}
+uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);uploadTexture(materials.westVista.mask,9,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.tint,10,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.shadow,11,G.CLAMP_TO_EDGE);uploadTexture(materials.grit.color,12);uploadTexture(materials.grit.normal,13);uploadTexture(materials.grit.aux,14);uploadTexture(materials.glacierContext,15,G.CLAMP_TO_EDGE);uploadTexture(materials.hdrSky,16,G.REPEAT);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*4,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T','VistaMode','HdrSky']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','WestMask','WestTint','WestShadow','GritColor','GritNormal','GritAux','GlacierContext','VistaMode','GlacierMode','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','Patch3','PatchRadius']);
+// Pin CP001 camera positions and target exactly for matched images. These are
+// fictional scenic render checks and are not surveyed climbable locations.
+const points=[[178,174],[44,134],[100,56]].map(oldWorld),target=oldWorld([137,130]),vista=dem.scenicVista;points.push([vista.x_m,vista.z_m],[(dem.moraine.virtual_grid_col-dem.origin_px)*step,(dem.moraine.virtual_grid_row-dem.origin_px)*step]);
+let viewIndex=0,x,z,yaw,pitch,center,frames=0,eye=0,drag=false,last=[0,0],keys=new Set();
+function select(i){viewIndex=i;center=points[i];[x,z]=center;let v=[target[0]-x,target[1]-z];if(i===3){yaw=vista.yaw_rad;pitch=vista.pitch_rad;}else if(i===4){yaw=.94;pitch=.12;}else{yaw=Math.atan2(v[0],-v[1]);pitch=Math.atan2(mesh.referenceTargetY-sample(x,z),Math.hypot(...v))*.76;}eye=sample(x,z)+eyeHeight;draw();}
+function draw(){const w=Math.min(1440,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.5))),hpx=Math.min(1000,Math.round(canvas.clientHeight*Math.min(devicePixelRatio,1.5)));if(canvas.width!==w||canvas.height!==hpx){canvas.width=w;canvas.height=hpx}
+ let F=norm([Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)]),R=norm(cross(F,[0,1,0])),U=cross(R,F),T=Math.tan(Math.PI*(viewIndex===3?vista.photo_vfov_deg:50)/360),A=w/hpx;eye=sample(x,z)+eyeHeight;
+ G.viewport(0,0,w,hpx);G.clearColor(.1,.2,.3,1);G.clear(G.COLOR_BUFFER_BIT|G.DEPTH_BUFFER_BIT);
+ G.disable(G.DEPTH_TEST);G.useProgram(sky);
+ const light=viewIndex===3?materials.westVista.sun_east_up_south:sun;G.uniform1i(su.HdrSky,16);G.uniform1f(su.VistaMode,viewIndex===3?1:0);for(let [a,v]of Object.entries({F,R,U,S:light}))G.uniform3fv(su[a],v);G.uniform1f(su.A,A);G.uniform1f(su.T,T);G.drawArrays(G.TRIANGLES,0,3);
+ G.enable(G.DEPTH_TEST);G.useProgram(terrain);G.bindVertexArray(vao);
+ for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:light}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1i(tu.MountainMask,6);G.uniform1i(tu.MountainTint,7);G.uniform1i(tu.CliffTex,8);G.uniform1i(tu.WestMask,9);G.uniform1i(tu.WestTint,10);G.uniform1i(tu.WestShadow,11);G.uniform1i(tu.GritColor,12);G.uniform1i(tu.GritNormal,13);G.uniform1i(tu.GritAux,14);G.uniform1i(tu.GlacierContext,15);G.uniform1f(tu.VistaMode,viewIndex===3?1:0);G.uniform1f(tu.GlacierMode,viewIndex===4?1:0);G.uniform1f(tu.CliffMedian,materials.cliff.median_luminance);G.uniform1f(tu.MountainStrength,1);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<4;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
+}
+const hint=byId('hint'),title=byId('subtitle'),fade=()=>{hint.style.opacity='0';title.style.opacity='0'};
+canvas.addEventListener('pointerdown',e=>{drag=true;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);fade()});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-last[0])*.004;pitch=clamp(pitch+(e.clientY-last[1])*.0035,-1.1,1.1);last=[e.clientX,e.clientY];draw()});
+for(let type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=false});
+addEventListener('keydown',e=>{if(/^[12345]$/.test(e.key)){select(Number(e.key)-1);fade();return}if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();keys.add(e.key.toLowerCase());fade()}if(e.key==='Escape')keys.clear();});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+for(const q of document.querySelectorAll('[data-v]'))q.onclick=()=>{select(+q.dataset.v);fade()};
+let t0=performance.now();function update(t){let dt=Math.min(.07,(t-t0)/1000);t0=t;let changed=false;
+ const f=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),r=(keys.has('d')?1:0)-(keys.has('a')?1:0);
+ if(keys.has('arrowleft')){yaw-=dt;changed=true}if(keys.has('arrowright')){yaw+=dt;changed=true}
+ if(f||r){let speed=1.4*dt/(Math.hypot(f,r)||1),nx=x+(Math.sin(yaw)*f+Math.cos(yaw)*r)*speed,nz=z+(-Math.cos(yaw)*f+Math.sin(yaw)*r)*speed;
+  if(Math.hypot(nx-center[0],nz-center[1])<90&&Math.abs(mesh.movementSample(nx,nz)-mesh.movementSample(x,z))<speed*.7){x=nx;z=nz;changed=true;}}
+ if(changed)draw();requestAnimationFrame(update);}
+addEventListener('resize',draw);select(3);setTimeout(fade,6500);requestAnimationFrame(update);
+// Read-only diagnostics exposed for automated geometry/interaction QA.
+window.everestQA={state:()=>({vertices:mesh.vertexCount,triangles:mesh.triangleCount,elevationRange:[lo+5000,hi+5000],central_step_m:step,extent_m:mesh.extent,cameraHeight_m:eye-sample(x,z),position:[x,z],yaw,pitch,viewIndex,frames,glError:G.getError()})};
+} catch(e){onError(e);}
+</script>
+</body></html>

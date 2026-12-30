@@ -1,0 +1,9 @@
+{
+  "base_sha256": "14e2ac157185e6dee9655bff4e88c05f2e3f2083f31cc3e8027fb7d761b27b56",
+  "candidate_sha256": "cdf23a6549bdfc1f3ac669c768daa9c1e226465826618d12d15ff204b8466bba",
+  "patch_geometry_modified": false,
+  "source_materials": [
+    "Rock Ground, 1.5m, CC0 Rob Tuytel",
+    "Marble Cliff 06, 8.1m, CC0 Amal Kumar"
+  ]
+}
