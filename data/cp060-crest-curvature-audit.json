@@ -1,0 +1,196 @@
+{
+  "scope": "Prior exact CP049 actual ray intersections over previously protected CP040 native footprint (CP051 geometry documented exact). Compare same fitting source, not ground truth or new render. No current conditions/access/route.",
+  "native_source": {
+    "dem": "7b85effb57ce480b7da0c048f8bd56730f2d12dd1605eae1e9396fa2c7907d5b",
+    "aux": "43dcb98c13f2c765706dabe386840d43dd75914acf277c15d7fb37db2e05554b"
+  },
+  "coordinate_archives": [
+    {
+      "path": "cp051-coordinate-raw-01.zip",
+      "sha256": "900b4a71f27192e645df421401e4077f78c02a59c1c078c7dce36a5106d5f670",
+      "files": [
+        "egl-cp051-peak-world-x-view-1.png",
+        "egl-cp051-peak-world-x-view-2.png",
+        "egl-cp051-peak-world-x-view-3.png",
+        "egl-cp051-peak-world-x-view-4.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-02.zip",
+      "sha256": "896a9d44759aff9349d95c90a38385e7ecef9c9e05f9b145dc1088022f273de4",
+      "files": [
+        "egl-cp051-peak-world-x-view-5.png",
+        "egl-cp051-peak-world-x-view-6.png",
+        "egl-cp051-peak-world-y-view-1.png",
+        "egl-cp051-peak-world-y-view-2.png",
+        "egl-cp051-peak-world-y-view-3.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-03.zip",
+      "sha256": "17d20927008aee25fbbef8a6c3ab1a8978b60482285ed1f805a67a81ea2af2ca",
+      "files": [
+        "egl-cp051-peak-world-y-view-4.png",
+        "egl-cp051-peak-world-y-view-5.png",
+        "egl-cp051-peak-world-y-view-6.png",
+        "egl-cp051-peak-world-z-view-1.png",
+        "egl-cp051-peak-world-z-view-2.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-04.zip",
+      "sha256": "5c006a791d830d04734d4de828d1e0a16bfbd4804a9e11dced75eaae3c2d25d2",
+      "files": [
+        "egl-cp051-peak-world-z-view-3.png",
+        "egl-cp051-peak-world-z-view-4.png",
+        "egl-cp051-peak-world-z-view-5.png",
+        "egl-cp051-peak-world-z-view-6.png"
+      ]
+    }
+  ],
+  "coordinate_png_sha256": {
+    "egl-cp051-peak-world-x-view-4.png": "0132f6b430a192b31466b7ade597e025f89e8d99716f5522d8506aea2d5636d4",
+    "egl-cp051-peak-world-z-view-4.png": "cc91b866f32cd5a4d0cedc884652e456f72ccced4e89388c6aa8b3815044fa56",
+    "egl-cp051-peak-world-z-view-3.png": "67322aa5d1198f8fee58022e12a77557a0449c34ace8c9acffa35197797f89d5",
+    "egl-cp051-peak-world-y-view-3.png": "c6ab7a805d840f3e7c7cee3fb47b7c6fc90908cd53cf5e57ba67eb1a7265cf65",
+    "egl-cp051-peak-world-y-view-4.png": "482092fa643d7a4a19783a90653002ecea37458385c2986d5494db280c5d928b",
+    "egl-cp051-peak-world-y-view-6.png": "dbbbff36c3fb30da26c8cde348e98c2816f72108211beeb5001ab78546634f51",
+    "egl-cp051-peak-world-x-view-1.png": "93abfd6b268eaf9a47a6260726029aa16ab53d81b50fae0009b971326b9a1427",
+    "egl-cp051-peak-world-y-view-5.png": "268bdc6f0ad42756056b8fc2d2a1ecc6487dee2c78de8ac926e8005132accdf7",
+    "egl-cp051-peak-world-x-view-3.png": "1ecc77de22718d5e653132680f6e858e078aeecfd3a45915d2b1ffbd34cc4513",
+    "egl-cp051-peak-world-z-view-5.png": "928f51272e7e57dce55f92f3041bd8116c9772ad5e2078b98873ab5314b1b8e4",
+    "egl-cp051-peak-world-y-view-1.png": "e4cfababe9c3a4c5b61e7238033a8492357da37f86ef3939f6f38e7b54f9ed7f",
+    "egl-cp051-peak-world-x-view-5.png": "355854c2d44bbb473b1bafbf976e225417ae0dbcd56c7aca62c6ba0ade76c6dc",
+    "egl-cp051-peak-world-z-view-2.png": "c2469e6c10d5b0ebd7dc9057a93c0dcd2c94b3e5ec52bd191df0a7a56bbe2b9d",
+    "egl-cp051-peak-world-z-view-6.png": "069330e4852ab212f9da88e9e3b7c8d34f2724be1d627f33c2371fdfaa9dbf88",
+    "egl-cp051-peak-world-z-view-1.png": "33dda9fab09fa4a3e2b37cf5ac5942add2907ae388e0169aeb7fe334c4c67002",
+    "egl-cp051-peak-world-x-view-2.png": "4bc71224f0897af475fb454dce196f90dd52a9a27ccb7493a9aec350efd71de6",
+    "egl-cp051-peak-world-y-view-2.png": "f668a49952be07ea49e86a5da22328c7bf9eaa2ee430e7fa77be41b6db0f6bde",
+    "egl-cp051-peak-world-x-view-6.png": "4b193e79766fff94fc941947e923b4c767f29dafdd11c217d23e2d30ef4eee8c"
+  },
+  "full_margin_m": 48,
+  "near_virtual_scene_radius_m": 1200,
+  "native_high_curvature_predeclared_quantile": 0.9,
+  "physical_curvature_threshold_8m_second_difference_m": 2.400390625,
+  "source_high_curvature_cells": 2645,
+  "views": [
+    {
+      "archived_view": 1,
+      "source_view_index": 0,
+      "actual_full_margin_support": {
+        "pixels": 0
+      },
+      "native_high_curvature_support": {
+        "pixels": 0
+      },
+      "high_curvature_error_gt4m_frame_fraction": 0.0
+    },
+    {
+      "archived_view": 2,
+      "source_view_index": 2,
+      "actual_full_margin_support": {
+        "pixels": 0
+      },
+      "native_high_curvature_support": {
+        "pixels": 0
+      },
+      "high_curvature_error_gt4m_frame_fraction": 0.0
+    },
+    {
+      "archived_view": 3,
+      "source_view_index": 4,
+      "actual_full_margin_support": {
+        "pixels": 2026,
+        "frame_fraction": 0.0056277777777777776,
+        "MAE_m": 0.5235603781368495,
+        "p50_p90_p99_abs_m": [
+          0.5175671740726102,
+          0.7544499151090349,
+          0.9981999733859084
+        ],
+        "error_gt4m_pixels": 0,
+        "error_gt_author_expected_uncertainty_pixels": 0,
+        "median_expected_uncertainty_m": 3.6932470530825023
+      },
+      "native_high_curvature_support": {
+        "pixels": 716,
+        "frame_fraction": 0.001988888888888889,
+        "MAE_m": 0.49980948179952406,
+        "p50_p90_p99_abs_m": [
+          0.5162865511629207,
+          0.6876165215135188,
+          1.0023208237332257
+        ],
+        "error_gt4m_pixels": 0,
+        "error_gt_author_expected_uncertainty_pixels": 0,
+        "median_expected_uncertainty_m": 3.68064142441536
+      },
+      "high_curvature_error_gt4m_frame_fraction": 0.0
+    },
+    {
+      "archived_view": 4,
+      "source_view_index": 6,
+      "actual_full_margin_support": {
+        "pixels": 90,
+        "frame_fraction": 0.00025,
+        "MAE_m": 0.21649977217425154,
+        "p50_p90_p99_abs_m": [
+          0.1989780252915807,
+          0.33701639860864824,
+          0.782683299227774
+        ],
+        "error_gt4m_pixels": 0,
+        "error_gt_author_expected_uncertainty_pixels": 0,
+        "median_expected_uncertainty_m": 2.991941073453032
+      },
+      "native_high_curvature_support": {
+        "pixels": 0
+      },
+      "high_curvature_error_gt4m_frame_fraction": 0.0
+    },
+    {
+      "archived_view": 5,
+      "source_view_index": 8,
+      "actual_full_margin_support": {
+        "pixels": 0
+      },
+      "native_high_curvature_support": {
+        "pixels": 0
+      },
+      "high_curvature_error_gt4m_frame_fraction": 0.0
+    },
+    {
+      "archived_view": 6,
+      "source_view_index": 9,
+      "actual_full_margin_support": {
+        "pixels": 7932,
+        "frame_fraction": 0.022033333333333332,
+        "MAE_m": 0.5320237800302776,
+        "p50_p90_p99_abs_m": [
+          0.5316843794807937,
+          0.7821509643528771,
+          0.9149735242376662
+        ],
+        "error_gt4m_pixels": 14,
+        "error_gt_author_expected_uncertainty_pixels": 14,
+        "median_expected_uncertainty_m": 3.6916680538304374
+      },
+      "native_high_curvature_support": {
+        "pixels": 2825,
+        "frame_fraction": 0.007847222222222222,
+        "MAE_m": 0.445369423450434,
+        "p50_p90_p99_abs_m": [
+          0.47797396196619957,
+          0.6677882081385178,
+          0.7423429963619128
+        ],
+        "error_gt4m_pixels": 0,
+        "error_gt_author_expected_uncertainty_pixels": 0,
+        "median_expected_uncertainty_m": 3.6755503595371364
+      },
+      "high_curvature_error_gt4m_frame_fraction": 0.0
+    }
+  ],
+  "candidate_gate": "At least 1% actual frame high-curvature error >4m on two distinct cardinal and one translated view; otherwise keep current mesh. Even passed means inspect support, not automatic geometric correction.",
+  "candidate_gate_pass": false
+}
