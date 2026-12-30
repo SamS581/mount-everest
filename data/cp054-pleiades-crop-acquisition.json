@@ -1,0 +1,60 @@
+{
+  "native_source_window": [
+    2461,
+    1091,
+    751,
+    701
+  ],
+  "native_native_spacing_m": 4,
+  "native_geotransform": [
+    483798.0,
+    4.0,
+    0.0,
+    3096902.0,
+    0.0,
+    -4.0
+  ],
+  "total_source_bytes": 14280772,
+  "source_range_records": [
+    {
+      "start": 22262054,
+      "end": 25521573,
+      "bytes": 3259520,
+      "sha256": "c3cb552ea114617915c5b2b9bdb3e7e0ad74b87fcaa5fec319bbf194a2f554e6"
+    },
+    {
+      "start": 25521574,
+      "end": 28781093,
+      "bytes": 3259520,
+      "sha256": "e82115442f83cf2f33de70b9b9d0257e0cdc2a6a9ec50018f8d622631d1ef7d8"
+    },
+    {
+      "start": 28781094,
+      "end": 32040613,
+      "bytes": 3259520,
+      "sha256": "3f00b2acdaf12dcee7fec996ab3a6239bcff77c55f82078db48a729b4dfc9881"
+    },
+    {
+      "start": 32040614,
+      "end": 35300133,
+      "bytes": 3259520,
+      "sha256": "7e340b2728c51ac312a6ce5e16a67c8de7ba1548e62a4a41f6dd4d458c8bb21b"
+    },
+    {
+      "start": 35300134,
+      "end": 36542825,
+      "bytes": 1242692,
+      "sha256": "ed329c56361bcba56296a2cbf572a3d912c9e0f04d0fd6ef276ddb38e534ac6b"
+    }
+  ],
+  "publisher_file_bytes": 91262018,
+  "publisher_full_md5": "md5:44802a17c0272233d95e08188ca19488",
+  "entire_file_not_downloaded_so_full_MD5_not_verified": true,
+  "crop_sha256": "6e43da908e06fcd158809c9651f81958a6fdbde98d91981d437b635bc3817beb",
+  "crop_bytes": 1500373,
+  "valid_samples": 522255,
+  "total_samples": 526451,
+  "source": "Etienne Berthier, DOI https://doi.org/10.5281/zenodo.6979691, CC BY4.0",
+  "date": "2017-03-23",
+  "vertical_reference": "Horizontal WGS84 UTM45N GeoTIFF; article reports elevations relative to geoid but precise geoid unspecified; no assumed conversion. Empirical local registration only if independent stable proxy permits."
+}
