@@ -1,0 +1,170 @@
+{
+  "scope": "Exact CP054 dated source mesh subset for bounded physical still; no generated geometry, real access, current conditions or true local geology. Material weights from separate dated broad source proxies and inferred physical class.",
+  "mesh_source": {
+    "vb": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8",
+    "idx": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a",
+    "color": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+  },
+  "subset_world_bounds_xz": [
+    -9000.0,
+    -3400.0,
+    200.0,
+    6700.0
+  ],
+  "source_actual_visibility_and_solar_bound": [
+    {
+      "tag": "world",
+      "actual_prior_terrain_pixels": 345537,
+      "within_crop": 345537,
+      "sun_upper_endpoint_inside": 345537,
+      "upper_endpoint_bounds_xz": [
+        [
+          -6449.559259743286,
+          3326.3038867682862
+        ],
+        [
+          -4362.940319977673,
+          5575.8520951432465
+        ]
+      ]
+    },
+    {
+      "tag": "candidate-world",
+      "actual_prior_terrain_pixels": 276687,
+      "within_crop": 276687,
+      "sun_upper_endpoint_inside": 276687,
+      "upper_endpoint_bounds_xz": [
+        [
+          -7218.706149769447,
+          4581.810815929489
+        ],
+        [
+          -4680.830076939632,
+          5900.305602540942
+        ]
+      ]
+    }
+  ],
+  "vertices": 393638,
+  "triangles": 786079,
+  "bounding_local_xyz": [
+    [
+      -1360.3681640625,
+      -5833.08642578125,
+      -143.8651123046875
+    ],
+    [
+      4275.330078125,
+      781.2664794921875,
+      2641.260009765625
+    ]
+  ],
+  "origin_world_east_up_south": [
+    -7650.0,
+    163.86510609849012,
+    950.0
+  ],
+  "blender_generic_sun_direction": [
+    0.22638590955013188,
+    -0.687002994465035,
+    0.6904899025715255
+  ],
+  "source_material_weights_mean": [
+    0.6183030605316162,
+    0.3194321393966675,
+    0.06209345534443855,
+    0.20819328725337982
+  ],
+  "exact_original_triangles": true,
+  "vertex_sample_coordinates_exact_relative_transform": true,
+  "vertex_normal_original_preserved": true,
+  "mesh_npz_sha256": "d879cf76bd19f7f3559a6fbd502893947ef722d73476dce4b78f5425a01ce44d",
+  "camera_views": [
+    {
+      "x": -7650.0,
+      "z": 950.0,
+      "eye": 165.51510609849012,
+      "yaw": 2.055153809787869,
+      "pitch": 0.16,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 0,
+      "prior_eye": 166.4017464014105,
+      "fixed_prior_eye_new_ground_clearance_m": 2.5366403029203752,
+      "vertical_eye_shift_m": -0.8866403029203695,
+      "fixed_absolute_eye_render_valid": true
+    },
+    {
+      "x": -7649.068720310889,
+      "z": 948.2300513734433,
+      "eye": 165.68442179476259,
+      "yaw": 2.055153809787869,
+      "pitch": 0.16,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": -2,
+      "prior_eye": 166.58719010099458,
+      "fixed_prior_eye_new_ground_clearance_m": 2.5527683062319966,
+      "vertical_eye_shift_m": -0.9027683062319909,
+      "fixed_absolute_eye_render_valid": true
+    },
+    {
+      "x": -7650.931279689111,
+      "z": 951.7699486265567,
+      "eye": 165.37590772884377,
+      "yaw": 2.055153809787869,
+      "pitch": 0.16,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 2,
+      "prior_eye": 166.23455347755151,
+      "fixed_prior_eye_new_ground_clearance_m": 2.5086457487077496,
+      "vertical_eye_shift_m": -0.8586457487077439,
+      "fixed_absolute_eye_render_valid": true
+    },
+    {
+      "x": -7650.0,
+      "z": 950.0,
+      "eye": 165.51510609849012,
+      "yaw": 2.8405519731853173,
+      "pitch": 0.16,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 0,
+      "prior_eye": 166.4017464014105,
+      "fixed_prior_eye_new_ground_clearance_m": 2.5366403029203752,
+      "vertical_eye_shift_m": -0.8866403029203695,
+      "fixed_absolute_eye_render_valid": true
+    },
+    {
+      "x": -7649.068720310889,
+      "z": 948.2300513734433,
+      "eye": 165.68442179476259,
+      "yaw": 2.8405519731853173,
+      "pitch": 0.16,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": -2,
+      "prior_eye": 166.58719010099458,
+      "fixed_prior_eye_new_ground_clearance_m": 2.5527683062319966,
+      "vertical_eye_shift_m": -0.9027683062319909,
+      "fixed_absolute_eye_render_valid": true
+    },
+    {
+      "x": -7650.931279689111,
+      "z": 951.7699486265567,
+      "eye": 165.37590772884377,
+      "yaw": 2.8405519731853173,
+      "pitch": 0.16,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 2,
+      "prior_eye": 166.23455347755151,
+      "fixed_prior_eye_new_ground_clearance_m": 2.5086457487077496,
+      "vertical_eye_shift_m": -0.8586457487077439,
+      "fixed_absolute_eye_render_valid": true
+    }
+  ],
+  "lighting_context_limit": "Full exact visible prior scene and conservative direct-sun occluder bound; finite mesh beyond crop not modeled for global indirect bounce.",
+  "cycles_projection_reference": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/camera/projection.h"
+}

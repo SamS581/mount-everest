@@ -1,0 +1,43 @@
+{
+  "path": "data/cp055-original-sources.zip",
+  "sha256": "d21faad4f0a9b9abdaeb03f1f7754663d44b295fb46890c33354b0df7019bc8b",
+  "bytes": 7666784,
+  "parts": [
+    {
+      "path": "data/cp055-source-parts/original-00.part",
+      "sha256": "2c36f8828ebe50767f9389b974a7915210c7f2869574dda4eff96e8866174cae",
+      "bytes": 1250000
+    },
+    {
+      "path": "data/cp055-source-parts/original-01.part",
+      "sha256": "b399509317838dfe7b2740e4081529b82c3d97144ebd0be8387889eff1b64cc4",
+      "bytes": 1250000
+    },
+    {
+      "path": "data/cp055-source-parts/original-02.part",
+      "sha256": "e1fd007f14fe5df8637dc82dd587f6c2d417e7c58f224de7eeaec08f6cde65c1",
+      "bytes": 1250000
+    },
+    {
+      "path": "data/cp055-source-parts/original-03.part",
+      "sha256": "98b99364f07d507435d0b42242a7da0245a65b420c034291355f53c9fbcc5fc5",
+      "bytes": 1250000
+    },
+    {
+      "path": "data/cp055-source-parts/original-04.part",
+      "sha256": "58df459dc81b70f64bd1545db92844e43fc9f7cccf4620c9712f02c3f569f441",
+      "bytes": 1250000
+    },
+    {
+      "path": "data/cp055-source-parts/original-05.part",
+      "sha256": "a471ae770737da5c79ca4cea383f81543ec44c197f76c081016df5942fe8ec20",
+      "bytes": 1250000
+    },
+    {
+      "path": "data/cp055-source-parts/original-06.part",
+      "sha256": "d06ce9e4b1dfd99d5970ac89997236c94993d5742f93382eaeafdc9e7c8ad051",
+      "bytes": 166784
+    }
+  ],
+  "extract_into": "data/cp055-assets"
+}
