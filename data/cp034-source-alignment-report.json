@@ -1,0 +1,48 @@
+{
+  "training_bare_stable_proxy": {
+    "count": 2615,
+    "median_m": 0.0,
+    "MAE_m": 0.6144716143608093,
+    "NMAD_m": 0.5472878813743591,
+    "p95_abs_m": 1.9367684125900269
+  },
+  "held_bare_stable_proxy_aligned": {
+    "count": 733,
+    "median_m": 0.00634765625,
+    "MAE_m": 0.46417027711868286,
+    "NMAD_m": 0.4452143609523773,
+    "p95_abs_m": 1.4797848463058472
+  },
+  "held_bare_stable_proxy_unaligned": {
+    "count": 733,
+    "median_m": -31.01806640625,
+    "MAE_m": 30.70384979248047,
+    "NMAD_m": 1.6889188289642334,
+    "p95_abs_m": 32.91357421875
+  },
+  "held_vertical_only": {
+    "count": 733,
+    "median_m": -0.4267578125,
+    "MAE_m": 1.3115427494049072,
+    "NMAD_m": 1.6889188289642334,
+    "p95_abs_m": 2.6488280296325684
+  },
+  "fitted_horizontal_source_sampling_shift_m": [
+    -4,
+    -4
+  ],
+  "fitted_vertical_P_minus_NepalDTM_m": -31.12890625,
+  "cp032_scene_offset_m": 7.658203125,
+  "source_4m_valid_samples": 594624,
+  "source_4m_valid_area_m2": 9513984,
+  "native_8m_independently_qualified_overlap": {
+    "count": 120222,
+    "median_m": -0.73291015625,
+    "MAE_m": 2.325528860092163,
+    "NMAD_m": 1.705207109451294,
+    "p95_abs_m": 8.92236328125
+  },
+  "source_dates": "2017-03-23 Pl\u00e9iades vs 2002\u20132016 adjusted HMA stereo, 2024 optical bare proxy only",
+  "vertical_reference": "Independent old HMA relative registration; no geoid transformation or confirmed geological stability. Native source raw retained.",
+  "selected_for_source_geometry_test": true
+}

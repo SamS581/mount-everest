@@ -1,0 +1,48 @@
+{
+  "native_source_window": [
+    2386,
+    566,
+    1326,
+    451
+  ],
+  "native_native_spacing_m": 4,
+  "native_geotransform": [
+    483498.0,
+    4.0,
+    0.0,
+    3099002.0,
+    0.0,
+    -4.0
+  ],
+  "total_source_bytes": 9187772,
+  "source_range_records": [
+    {
+      "start": 11566754,
+      "end": 14826273,
+      "bytes": 3259520,
+      "sha256": "f61071d6a958e1a9e711491249e3bee81fcca8727664d239f1e6ced9dced8009"
+    },
+    {
+      "start": 14826274,
+      "end": 18085793,
+      "bytes": 3259520,
+      "sha256": "69f7806c6ef0a107bff1cd48f7d06b71d71e8644fa80002f9bfe3c97d3e43af7"
+    },
+    {
+      "start": 18085794,
+      "end": 20754525,
+      "bytes": 2668732,
+      "sha256": "dfe952865f16db6bbdae83ef3136f822397f7da7c0e1ba55dfa2ffa729be5048"
+    }
+  ],
+  "publisher_file_bytes": 91262018,
+  "publisher_full_md5": "md5:44802a17c0272233d95e08188ca19488",
+  "entire_file_not_downloaded_so_full_MD5_not_verified": true,
+  "crop_sha256": "de9a780b4af32439d6d0fcae04993b558a8968524ed013c8ad9b18dd820c3c39",
+  "crop_bytes": 1723160,
+  "valid_samples": 594624,
+  "total_samples": 598026,
+  "source": "Etienne Berthier, DOI https://doi.org/10.5281/zenodo.6979691, CC BY4.0",
+  "date": "2017-03-23",
+  "vertical_reference": "Horizontal WGS84 UTM45N GeoTIFF; article reports elevations relative to geoid but precise geoid unspecified; no assumed conversion. Empirical local registration only if independent stable proxy permits."
+}
