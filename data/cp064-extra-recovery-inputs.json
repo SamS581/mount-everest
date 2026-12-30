@@ -1,0 +1,52 @@
+[
+  {
+    "path": "data/lod-report.json",
+    "sha": "4d3d0fe81dc34a00cfba46ab35e0d0f1f824c57c",
+    "size": 5162
+  },
+  {
+    "path": "data/lod-inner.json",
+    "sha": "33475087ef291f06a639fae6ddcddf5e3e5634bf",
+    "size": 1754583
+  },
+  {
+    "path": "data/lod-coarse.json",
+    "sha": "c1df6685c7b96ae2e68870bebaf26f2b4265ae29",
+    "size": 437030
+  },
+  {
+    "path": "data/satellite-acquisition.json",
+    "sha": "7c7c6a6129653030c52a1114a04c1d5479f56039",
+    "size": 39782
+  },
+  {
+    "path": "data/cp040-summit-native-dem.tif",
+    "sha": "5df824b9d7d128046833a83269adc14e68f4f999",
+    "size": 175759
+  },
+  {
+    "path": "data/cp040-summit-native-aux.tif",
+    "sha": "3fcae2ef4b447a451d05d9536a3ac131aacc69dc",
+    "size": 118991
+  },
+  {
+    "path": "data/cp040-peak-native-views.json",
+    "sha": "8014fa629d91dc56ace11dafb62b0367baac7344",
+    "size": 39532
+  },
+  {
+    "path": "data/cp063-low-sun-design.json",
+    "sha": "2370551249a5a706fda2abfd1ff9c7ae3649304b",
+    "size": 1797
+  },
+  {
+    "path": "data/cp063-low-sun-preflight.json",
+    "sha": "b92a83f73ac239464325170c3bd31b321f40548d",
+    "size": 9345
+  },
+  {
+    "path": "data/cp040-summit-source-audit.json",
+    "sha": "83f277b83f3bccc2bb886f8ff118a4e01aceaf33",
+    "size": 1564
+  }
+]
