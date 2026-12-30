@@ -1,0 +1,17 @@
+{
+  "kind": "dem",
+  "url": "https://zenodo.org/api/records/24483836/files/NepalDTM_v2.1_dem_cog.zip/content",
+  "size": 4387850510,
+  "received_index_bytes": 22850,
+  "entry": {
+    "filename": "E0480N3096_dem.tif",
+    "compressed": 15037719,
+    "size": 15037719,
+    "offset": 3856217849,
+    "method": 0,
+    "crc": 3345557044
+  },
+  "retrieved_member_sha256": "3831a0caee13c10c0522245b1b9171c3c12f6acd3cf74fe1d7d923943c154a7f",
+  "verified_zip_crc32": 3345557044,
+  "local_member": "data/cp032-full-dem.tif"
+}
