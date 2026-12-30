@@ -1,0 +1,33 @@
+{
+  "scope": "Analytic approximate footprint filtering of inferred material variability only; actual atlas/geometry/light/atmosphere unchanged. Diagnostic highres references are not photos or ground truth.",
+  "mean_estimation_method": "400000 deterministic samples of cubic-Hermite independently uniform hash interpolation (seed4200), no fitted rendered images",
+  "noise_mean": 0.49947825274224805,
+  "ridged_spatial_means": {
+    "2.0": 0.5312428878521042,
+    "2.2": 0.5067338862202474,
+    "2.4": 0.48429781907878144,
+    "2.9": 0.4357483417836383,
+    "3.0": 0.42714050016819705,
+    "4.0": 0.35621417620337087,
+    "5.0": 0.3049781273718897
+  },
+  "world_space_footprint": "max length dFdx(p),dFdy(p), evaluated once before branches",
+  "atten_lattice_units": [
+    0.35,
+    1.1
+  ],
+  "distance_gate_m": [
+    200,
+    800
+  ],
+  "albedo_terms": [
+    "fbm rough/snowPatch/fine",
+    "rockySlope stratum/crossRift",
+    "icyRidge",
+    "procedural grit/veins"
+  ],
+  "normal_terms": [
+    "unfiltered procedural finite difference relief",
+    "rockRelief components with source-independent frequency bounds"
+  ]
+}
