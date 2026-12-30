@@ -1,0 +1,57 @@
+{
+  "scope": "Exact incomplete TIFF metadata; DEM official source failed twice; no paired alignment or pixel validity/actual imagery/render claim.",
+  "size": [
+    1286,
+    3152
+  ],
+  "posting_m": [
+    5.0,
+    5.0
+  ],
+  "epsg": 32645,
+  "origin_edge": [
+    467868.0,
+    3102584.0
+  ],
+  "bounds_edge": [
+    467868.0,
+    3086824.0,
+    474298.0,
+    3102584.0
+  ],
+  "area_rectangle_km2": 101.3368,
+  "tile_shape": [
+    128,
+    128
+  ],
+  "tile_count": 275,
+  "LZW": true,
+  "bits_per_band": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "sample_format": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "photometric": 1,
+  "nodata": "0",
+  "band_semantics": "No explicit RGB roles in metadata; photometric MINISBLACK, four generic bands, no verified colors",
+  "offsets_bounds": [
+    2872,
+    27468025
+  ],
+  "actual_bytes_available": {
+    "header": 8,
+    "tail": 3123
+  },
+  "header_sha256": "8a30d0c3015ab90f279ba424cd178839f38d48afb33afdcc95dc78318e0d6c7c",
+  "tail_sha256": "7fb80026714c9673cbada50251b6f21ab783e573720d6aa778956f3ee0b3cc82",
+  "ifd_offset": 27468026,
+  "dem_attempts": "HTTP 503 twice, zero body retained",
+  "selection": "rejected for incomplete paired access; no full asset download and no changes to prior scenes"
+}

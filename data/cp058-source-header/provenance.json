@@ -1,0 +1,8 @@
+{
+ "primary": "https://doi.org/10.1594/PANGAEA.880056",
+ "citation": "Benn, Douglas I; Thompson, Sarah; Luckman, Adrian (2017): Surface topography and velocities of Ngozumpa Glacier, Nepal, with links to GeoTIFFs [dataset]. PANGAEA.",
+ "license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+ "acquisition": "2015-01-05 WorldView-3 same-date pair, distributed 5 m (not original 0.5 m imagery or 1 m study DEM)",
+ "reference": "https://doi.org/10.1017/jog.2016.37",
+ "scope": "Study describes 17.4 km2 glacier coverage, distributed pair extent/validity not yet verified. Distinct western Everest-region glacier, not an Everest ascent route. Only metadata probe, no full source, no dated or present conditions or real access."
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "name": "2015_Ortho.tif",
+    "status": 206,
+    "headers": {
+      "server": "envoy",
+      "date": "Wed, 30 Dec 2026 06:20:05 GMT",
+      "content-type": "image/tiff",
+      "content-length": "3123",
+      "last-modified": "Fri, 25 Aug 2017 16:59:03 GMT",
+      "cache-control": "public",
+      "etag": "\"59a05757-1a32d2d\"",
+      "alt-svc": "clear",
+      "strict-transport-security": "max-age=31536000",
+      "x-ua-compatible": "IE=Edge",
+      "x-content-type-options": "nosniff",
+      "vary": "Cookie, Authorization",
+      "content-range": "bytes 27468026-27471148/27471149",
+      "x-envoy-upstream-service-time": "516",
+      "connection": "close"
+    },
+    "bytes": 3123,
+    "sha256": "7fb80026714c9673cbada50251b6f21ab783e573720d6aa778956f3ee0b3cc82",
+    "range_start": 27468026,
+    "range_requested_end": 27471148,
+    "scope": "Exact partial bytes only; no complete asset hash or valid pixel claim"
+  },
+  {
+    "name": "2015_DEM.tif",
+    "error": "HTTP Error 503: Service Unavailable",
+    "scope": "No body retained"
+  }
+]
