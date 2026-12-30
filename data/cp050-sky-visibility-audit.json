@@ -1,0 +1,226 @@
+{
+  "scope": "Actual unchanged geometry sky visibility and independent CPU source texture mapping at whole sky and ideal geometric depression band. Generic source angular lookup verification only; no local weather/photo truth. Below ideal horizon finite source coverage unknown.",
+  "source_sky_raw_sha256": "c1a9615482cf2699c46348236a30d2420e8296f5b9476be73730c75cad3a0412",
+  "actual_views": [
+    {
+      "view": 1,
+      "actual_sky_pixels": 124817,
+      "old_below_horizontal_sky_pixels": 15217,
+      "within_ideal_horizon_depression_pixels": 15217,
+      "below_ideal_horizon_unknown_pixels": 0,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 7,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.23315290316679907,
+        0.25964524602137595
+      ],
+      "within_depression_band_actual_abs_channel_change": 1.4890363847451316,
+      "vertical_adjacent_band_pairs": 14417,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.006589443018658528,
+        0.30898707544334236
+      ],
+      "whole_frame_abs_channel_change": 4.536690740740741
+    },
+    {
+      "view": 2,
+      "actual_sky_pixels": 125398,
+      "old_below_horizontal_sky_pixels": 15798,
+      "within_ideal_horizon_depression_pixels": 15798,
+      "below_ideal_horizon_unknown_pixels": 0,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 8,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.2316880169552294,
+        0.24764881069709638
+      ],
+      "within_depression_band_actual_abs_channel_change": 2.042811326328227,
+      "vertical_adjacent_band_pairs": 14998,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.01149042094501489,
+        0.3513801840245366
+      ],
+      "whole_frame_abs_channel_change": 3.869197222222222
+    },
+    {
+      "view": 3,
+      "actual_sky_pixels": 125222,
+      "old_below_horizontal_sky_pixels": 15622,
+      "within_ideal_horizon_depression_pixels": 15622,
+      "below_ideal_horizon_unknown_pixels": 0,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.22122572240244767,
+        0.2274836587359131
+      ],
+      "within_depression_band_actual_abs_channel_change": 2.25257116032945,
+      "vertical_adjacent_band_pairs": 14822,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.016889308685287634,
+        0.41789232222372147
+      ],
+      "whole_frame_abs_channel_change": 2.583123148148148
+    },
+    {
+      "view": 4,
+      "actual_sky_pixels": 131342,
+      "old_below_horizontal_sky_pixels": 21742,
+      "within_ideal_horizon_depression_pixels": 19283,
+      "below_ideal_horizon_unknown_pixels": 2459,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.22308803964070223,
+        0.2360005403371573
+      ],
+      "within_depression_band_actual_abs_channel_change": 2.915642448443361,
+      "vertical_adjacent_band_pairs": 18483,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.011433930278273729,
+        0.42154051470720844
+      ],
+      "whole_frame_abs_channel_change": 2.5666555555555557
+    },
+    {
+      "view": 5,
+      "actual_sky_pixels": 138047,
+      "old_below_horizontal_sky_pixels": 28447,
+      "within_ideal_horizon_depression_pixels": 23052,
+      "below_ideal_horizon_unknown_pixels": 5395,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.21896070796247108,
+        0.23755685854419903
+      ],
+      "within_depression_band_actual_abs_channel_change": 2.447943779281624,
+      "vertical_adjacent_band_pairs": 22252,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.008119120378692552,
+        0.3154023608364791
+      ],
+      "whole_frame_abs_channel_change": 2.8283796296296297
+    },
+    {
+      "view": 6,
+      "actual_sky_pixels": 136483,
+      "old_below_horizontal_sky_pixels": 26883,
+      "within_ideal_horizon_depression_pixels": 23044,
+      "below_ideal_horizon_unknown_pixels": 3839,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.2191776751360611,
+        0.23892613342388566
+      ],
+      "within_depression_band_actual_abs_channel_change": 3.681449979748886,
+      "vertical_adjacent_band_pairs": 22244,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.008181981657975184,
+        0.33277887670083317
+      ],
+      "whole_frame_abs_channel_change": 3.6399601851851853
+    },
+    {
+      "view": 7,
+      "actual_sky_pixels": 128940,
+      "old_below_horizontal_sky_pixels": 19340,
+      "within_ideal_horizon_depression_pixels": 18444,
+      "below_ideal_horizon_unknown_pixels": 896,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.22409557773588987,
+        0.24875407459321247
+      ],
+      "within_depression_band_actual_abs_channel_change": 4.821423407792959,
+      "vertical_adjacent_band_pairs": 17644,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.007103453487493388,
+        0.3940149625935162
+      ],
+      "whole_frame_abs_channel_change": 4.459212037037037
+    },
+    {
+      "view": 8,
+      "actual_sky_pixels": 123811,
+      "old_below_horizontal_sky_pixels": 14211,
+      "within_ideal_horizon_depression_pixels": 14211,
+      "below_ideal_horizon_unknown_pixels": 0,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 7,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.22936369622290798,
+        0.25815436838248945
+      ],
+      "within_depression_band_actual_abs_channel_change": 3.001829568644008,
+      "vertical_adjacent_band_pairs": 13411,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.005418437600974325,
+        0.3229935624984466
+      ],
+      "whole_frame_abs_channel_change": 4.459058333333333
+    },
+    {
+      "view": 9,
+      "actual_sky_pixels": 124816,
+      "old_below_horizontal_sky_pixels": 15216,
+      "within_ideal_horizon_depression_pixels": 15216,
+      "below_ideal_horizon_unknown_pixels": 0,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 7,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.23315409563327325,
+        0.2596538337089994
+      ],
+      "within_depression_band_actual_abs_channel_change": 1.4890466175955135,
+      "vertical_adjacent_band_pairs": 14416,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.006589900110987791,
+        0.30900850906400296
+      ],
+      "whole_frame_abs_channel_change": 4.536550925925926
+    },
+    {
+      "view": 10,
+      "actual_sky_pixels": 138047,
+      "old_below_horizontal_sky_pixels": 28447,
+      "within_ideal_horizon_depression_pixels": 23050,
+      "below_ideal_horizon_unknown_pixels": 5397,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.21896070796247108,
+        0.2375455906744764
+      ],
+      "within_depression_band_actual_abs_channel_change": 2.4481561822125815,
+      "vertical_adjacent_band_pairs": 22250,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.008119850187265918,
+        0.3154307116104869
+      ],
+      "whole_frame_abs_channel_change": 2.8283796296296297
+    },
+    {
+      "view": 11,
+      "actual_sky_pixels": 128939,
+      "old_below_horizontal_sky_pixels": 19339,
+      "within_ideal_horizon_depression_pixels": 18442,
+      "below_ideal_horizon_unknown_pixels": 897,
+      "source_lookup_rows_in_depression_band_old": 1,
+      "source_lookup_rows_in_depression_band_new": 9,
+      "actual_old_new_CPU_source_mapping_MAE_255": [
+        0.22409702232073883,
+        0.2487908541975448
+      ],
+      "within_depression_band_actual_abs_channel_change": 4.821675161768427,
+      "vertical_adjacent_band_pairs": 17642,
+      "actual_vertical_abs_channel_proxy_old_new": [
+        0.007104258776404792,
+        0.3940218418168764
+      ],
+      "whole_frame_abs_channel_change": 4.459123148148148
+    }
+  ]
+}

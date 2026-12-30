@@ -1,0 +1,77 @@
+{
+  "scope": "Actual subtle far-terrain sky-edge continuity proxy, not real world pixel truth. Geometry unchanged.",
+  "views": [
+    {
+      "view": 1,
+      "far_adjacent_sky_pixel_pairs": 800,
+      "old_new_mean_abs_channel_255": [
+        1.0175,
+        1.0583333333333333
+      ],
+      "old_new_median_abs_channel_255": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "view": 3,
+      "far_adjacent_sky_pixel_pairs": 745,
+      "old_new_mean_abs_channel_255": [
+        0.8881431767337807,
+        1.0250559284116332
+      ],
+      "old_new_median_abs_channel_255": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "view": 5,
+      "far_adjacent_sky_pixel_pairs": 800,
+      "old_new_mean_abs_channel_255": [
+        0.24875,
+        0.24875
+      ],
+      "old_new_median_abs_channel_255": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "view": 7,
+      "far_adjacent_sky_pixel_pairs": 800,
+      "old_new_mean_abs_channel_255": [
+        4.419583333333334,
+        4.357083333333334
+      ],
+      "old_new_median_abs_channel_255": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "view": 9,
+      "far_adjacent_sky_pixel_pairs": 800,
+      "old_new_mean_abs_channel_255": [
+        1.0154166666666666,
+        1.0541666666666667
+      ],
+      "old_new_median_abs_channel_255": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "view": 10,
+      "far_adjacent_sky_pixel_pairs": 800,
+      "old_new_mean_abs_channel_255": [
+        0.24875,
+        0.24875
+      ],
+      "old_new_median_abs_channel_255": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

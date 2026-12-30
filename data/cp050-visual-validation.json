@@ -1,0 +1,278 @@
+{
+  "scope": "Optional high-model generic sky angular presentation, geometry and original solar irradiance unchanged. No current weather/real conditions/access/photo accuracy/browser verification.",
+  "actual_high_matched": [
+    {
+      "previous": "egl-cp049-candidate-view-1.png",
+      "candidate": "egl-cp050-candidate-view-1.png",
+      "sha256": [
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+        "0e3805553438fb7e65d91986868f08f6d2c3757d7eabff8371216b73a9a2e07d"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 4.536690740740741
+    },
+    {
+      "previous": "egl-cp049-candidate-view-2.png",
+      "candidate": "egl-cp050-candidate-view-2.png",
+      "sha256": [
+        "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605",
+        "1916a885c015c52d28d9b198796321f5b559d0eb01eecd2d0cbe8df0ab5b09bd"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 3.869197222222222
+    },
+    {
+      "previous": "egl-cp049-candidate-view-3.png",
+      "candidate": "egl-cp050-candidate-view-3.png",
+      "sha256": [
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e",
+        "8719d0526550f90d457572e8611102deeb76861c3e1939b886abfd6ce4f4c455"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 2.583123148148148
+    },
+    {
+      "previous": "egl-cp049-candidate-view-4.png",
+      "candidate": "egl-cp050-candidate-view-4.png",
+      "sha256": [
+        "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88",
+        "1226e2fe2a5bf4e088c2b8d2df9ff9dfc16ff45a9571cee8bea83bbb99c79249"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 2.5666555555555557
+    },
+    {
+      "previous": "egl-cp049-candidate-view-5.png",
+      "candidate": "egl-cp050-candidate-view-5.png",
+      "sha256": [
+        "7c731312e1add382cd129a3aa534e28f9eb4ec7f58932941d14486499c07f2e7",
+        "b1af1aab8187712e8da893ab055ba39871fe38353185a6e60d5317418032fe0f"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 2.8283796296296297
+    },
+    {
+      "previous": "egl-cp049-candidate-view-6.png",
+      "candidate": "egl-cp050-candidate-view-6.png",
+      "sha256": [
+        "2a049337221b2c71d0eb26047771dfe1eb6cce5a444e33f56d17fff1db48bef6",
+        "8b6bead95ab904e6e9cb8f653487bd48f8783a0ea7231b721267b4776c7eed07"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 3.6399601851851853
+    },
+    {
+      "previous": "egl-cp049-candidate-view-7.png",
+      "candidate": "egl-cp050-candidate-view-7.png",
+      "sha256": [
+        "3a647d4ed89f36a7fb160cf4e29b76567bd38bb3eae8391ece853db3aaf4b483",
+        "aa2e0afff4dd0b26e5ea54ef39440c150a2c9ddc013e7d2dd82ff9d7c7af1ce9"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 4.459212037037037
+    },
+    {
+      "previous": "egl-cp049-candidate-view-8.png",
+      "candidate": "egl-cp050-candidate-view-8.png",
+      "sha256": [
+        "aba23760dfe9be01b86ac4f7742fee9e28626d0d72528f90e8202154f2dc55e1",
+        "14bafdccf890d017918e24ed63b4177d27a0c58aafc94227d02faeb6655d0609"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 4.459058333333333
+    },
+    {
+      "previous": "egl-cp049-candidate-view-9.png",
+      "candidate": "egl-cp050-candidate-view-9.png",
+      "sha256": [
+        "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1",
+        "64fd0803843eeacc59ca2915f134f4cc0823549d83b9bb1e97c7430ae352d00a"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 4.536550925925926
+    },
+    {
+      "previous": "egl-cp049-candidate-view-10.png",
+      "candidate": "egl-cp050-candidate-view-10.png",
+      "sha256": [
+        "435005465212db79b3bb0973f6f212a862dd3b67fa072cb660932c4bfb4560c3",
+        "ba3db8f82a44818de5751776304987e53a17b125deb135c860570b177831d929"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 2.8283796296296297
+    },
+    {
+      "previous": "egl-cp049-candidate-view-11.png",
+      "candidate": "egl-cp050-candidate-view-11.png",
+      "sha256": [
+        "2088886aea1dddab57fb4bd4cee5e9e04290284bedf235a2b6fd7c98849cbdb2",
+        "972a9ab8f94ed126414d25a17a86a233881be01e1fee2cdbe2d70fdd401b8bba"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 4.459123148148148
+    }
+  ],
+  "actual_lower_siblings": [
+    {
+      "previous": "egl-cp049-candidate-siblings-view-1.png",
+      "candidate": "egl-cp050-siblings-view-1.png",
+      "sha256": [
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-siblings-view-2.png",
+      "candidate": "egl-cp050-siblings-view-2.png",
+      "sha256": [
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20",
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-siblings-view-3.png",
+      "candidate": "egl-cp050-siblings-view-3.png",
+      "sha256": [
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-siblings-view-4.png",
+      "candidate": "egl-cp050-siblings-view-4.png",
+      "sha256": [
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-lower-view-1.png",
+      "candidate": "egl-cp050-lower-view-1.png",
+      "sha256": [
+        "ae14d27996e3af3fd0a42b7aecb9bfc8449ad83a97fafc864f7aaf91b2366b0e",
+        "ae14d27996e3af3fd0a42b7aecb9bfc8449ad83a97fafc864f7aaf91b2366b0e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-lower-view-2.png",
+      "candidate": "egl-cp050-lower-view-2.png",
+      "sha256": [
+        "a90c5ee8b3cd67ea294bfc24ecac5981dd55692acf63dfa17b57885c4168bed1",
+        "a90c5ee8b3cd67ea294bfc24ecac5981dd55692acf63dfa17b57885c4168bed1"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-lower-view-3.png",
+      "candidate": "egl-cp050-lower-view-3.png",
+      "sha256": [
+        "26f2b068a4fc70047e23f579ed37cb049246231a50a5b162787d67a9fc2e270e",
+        "26f2b068a4fc70047e23f579ed37cb049246231a50a5b162787d67a9fc2e270e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-lower-view-4.png",
+      "candidate": "egl-cp050-lower-view-4.png",
+      "sha256": [
+        "26488bdb0d373984eb27473414b95b41dd774979b803e4c2dc03f45116ed41a1",
+        "26488bdb0d373984eb27473414b95b41dd774979b803e4c2dc03f45116ed41a1"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-lower-view-5.png",
+      "candidate": "egl-cp050-lower-view-5.png",
+      "sha256": [
+        "6cb7981fcb77894e525959c13c48e5bc548a5dd0dfc69f73858d95962d0afaa1",
+        "6cb7981fcb77894e525959c13c48e5bc548a5dd0dfc69f73858d95962d0afaa1"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp049-candidate-lower-view-6.png",
+      "candidate": "egl-cp050-lower-view-6.png",
+      "sha256": [
+        "0f5f4cb8fc40d14f394de464ebdb2f7c16713792c5506485d1a3875461dc2261",
+        "0f5f4cb8fc40d14f394de464ebdb2f7c16713792c5506485d1a3875461dc2261"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    }
+  ],
+  "previous_exact_geometry": {
+    "vb": "e043a27d66d9bf1ecf2347bf2aaeea6a1e1b0047864c106c1c193cec98efb3d0",
+    "idx": "8da55edaf7a403516c9c5f7141d2a6467ce55ef5f1b5a8e934f97026fedcb9bd",
+    "color": "5b1ceea4518375dccf24f79c44fef62c50cf3c03150adeb94fa360022e0ffc47"
+  },
+  "final_vs_initial_high_actual_exact": {
+    "egl-cp050-candidate-view-1.png": "0e3805553438fb7e65d91986868f08f6d2c3757d7eabff8371216b73a9a2e07d",
+    "egl-cp050-candidate-view-10.png": "ba3db8f82a44818de5751776304987e53a17b125deb135c860570b177831d929",
+    "egl-cp050-candidate-view-11.png": "972a9ab8f94ed126414d25a17a86a233881be01e1fee2cdbe2d70fdd401b8bba",
+    "egl-cp050-candidate-view-2.png": "1916a885c015c52d28d9b198796321f5b559d0eb01eecd2d0cbe8df0ab5b09bd",
+    "egl-cp050-candidate-view-3.png": "8719d0526550f90d457572e8611102deeb76861c3e1939b886abfd6ce4f4c455",
+    "egl-cp050-candidate-view-4.png": "1226e2fe2a5bf4e088c2b8d2df9ff9dfc16ff45a9571cee8bea83bbb99c79249",
+    "egl-cp050-candidate-view-5.png": "b1af1aab8187712e8da893ab055ba39871fe38353185a6e60d5317418032fe0f",
+    "egl-cp050-candidate-view-6.png": "8b6bead95ab904e6e9cb8f653487bd48f8783a0ea7231b721267b4776c7eed07",
+    "egl-cp050-candidate-view-7.png": "aa2e0afff4dd0b26e5ea54ef39440c150a2c9ddc013e7d2dd82ff9d7c7af1ce9",
+    "egl-cp050-candidate-view-8.png": "14bafdccf890d017918e24ed63b4177d27a0c58aafc94227d02faeb6655d0609",
+    "egl-cp050-candidate-view-9.png": "64fd0803843eeacc59ca2915f134f4cc0823549d83b9bb1e97c7430ae352d00a"
+  },
+  "raw_archives": [
+    {
+      "path": "cp050-actual-sky-raw-01.zip",
+      "sha256": "8817ca9021e1eedcc900b6707881b8829edc647d1cb85b2260db14d548c6ef7f",
+      "files": [
+        "egl-cp050-candidate-view-1.png",
+        "egl-cp050-candidate-view-2.png",
+        "egl-cp050-candidate-view-3.png",
+        "egl-cp050-candidate-view-4.png"
+      ]
+    },
+    {
+      "path": "cp050-actual-sky-raw-02.zip",
+      "sha256": "ff3311aee89c5300e0049906ac6166fadc94fb457fa30095bc43a747d44a6458",
+      "files": [
+        "egl-cp050-candidate-view-5.png",
+        "egl-cp050-candidate-view-6.png",
+        "egl-cp050-candidate-view-7.png"
+      ]
+    },
+    {
+      "path": "cp050-actual-sky-raw-03.zip",
+      "sha256": "ac869167a2965efbdac41679d34bc7bf2000037cad580598ef6125e6a1b7e2ab",
+      "files": [
+        "egl-cp050-candidate-view-8.png",
+        "egl-cp050-candidate-view-9.png",
+        "egl-cp050-candidate-view-10.png",
+        "egl-cp050-candidate-view-11.png",
+        "egl-cp050-mask-view-1.png",
+        "egl-cp050-mask-view-2.png",
+        "egl-cp050-mask-view-3.png",
+        "egl-cp050-mask-view-4.png",
+        "egl-cp050-mask-view-5.png",
+        "egl-cp050-mask-view-6.png",
+        "egl-cp050-mask-view-7.png",
+        "egl-cp050-mask-view-8.png",
+        "egl-cp050-mask-view-9.png",
+        "egl-cp050-mask-view-10.png",
+        "egl-cp050-mask-view-11.png"
+      ]
+    }
+  ],
+  "browser_verified": false
+}
