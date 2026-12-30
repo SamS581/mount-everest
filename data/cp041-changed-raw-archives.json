@@ -1,0 +1,78 @@
+[
+  {
+    "archive": "data/cp041-changed-verification-raw-01.zip",
+    "sha256": "a6e34a1fa5045c30f2dfad783a2932d0dade21a1f67c3a42fab30fb8cf6d5b37",
+    "bytes": 1116273,
+    "raw_frames": [
+      "egl-cp041-curved-matched-view-1.png",
+      "egl-cp041-curved-matched-view-2.png",
+      "egl-cp041-curved-matched-view-3.png",
+      "egl-cp041-curved-matched-view-4.png"
+    ]
+  },
+  {
+    "archive": "data/cp041-changed-verification-raw-02.zip",
+    "sha256": "78248682a9467eb97e76c3580caf82c88ec8ec95d86432f5650927e62e625ff4",
+    "bytes": 1042935,
+    "raw_frames": [
+      "egl-cp041-curved-matched-view-5.png",
+      "egl-cp041-curved-matched-view-8.png",
+      "egl-cp041-curved-matched-view-9.png",
+      "egl-cp041-curved-matched-view-10.png"
+    ]
+  },
+  {
+    "archive": "data/cp041-changed-verification-raw-03.zip",
+    "sha256": "38d40d730fa95053c7b8c9471474c265328882b87eb3b69bf83988dc4d83f1b2",
+    "bytes": 1305930,
+    "raw_frames": [
+      "egl-cp041-curved-siblings-view-1.png",
+      "egl-cp041-curved-siblings-view-2.png",
+      "egl-cp041-curved-siblings-view-3.png",
+      "egl-cp041-curved-siblings-view-4.png"
+    ]
+  },
+  {
+    "archive": "data/cp041-changed-verification-raw-04.zip",
+    "sha256": "75c961e1dcb4bb7f28cdeb6495bd88832f273fe2dcc2c0622c41ebe908e54598",
+    "bytes": 2186019,
+    "raw_frames": [
+      "egl-cp041-curved-siblings-moraine-view-1.png",
+      "egl-cp041-curved-siblings-moraine-view-2.png",
+      "egl-cp041-curved-siblings-moraine-view-4.png",
+      "egl-cp041-curved-siblings-moraine-view-5.png"
+    ]
+  },
+  {
+    "archive": "data/cp041-changed-verification-raw-05.zip",
+    "sha256": "c3339728cbc17ff0d497eea0a4aa27d266aaff8a73ec4e27169c88733e98e483",
+    "bytes": 1722380,
+    "raw_frames": [
+      "egl-cp041-curved-siblings-vista-view-1.png",
+      "egl-cp041-curved-siblings-vista-view-2.png",
+      "egl-cp041-curved-snow-siblings-view-1.png",
+      "egl-cp041-curved-snow-siblings-view-2.png"
+    ]
+  },
+  {
+    "archive": "data/cp041-changed-verification-raw-06.zip",
+    "sha256": "f0280f4f3c563f241cb952b67cc7171f4c133fe3e7ea809c15ae519545057ecc",
+    "bytes": 1443289,
+    "raw_frames": [
+      "egl-cp041-curved-snow-siblings-view-3.png",
+      "egl-cp041-curved-snow-siblings-view-4.png",
+      "egl-cp041-curved-snow-siblings-view-5.png",
+      "egl-cp041-curved-mixed-siblings-view-1.png"
+    ]
+  },
+  {
+    "archive": "data/cp041-changed-verification-raw-07.zip",
+    "sha256": "9a6253dd52c0e948234512300bb13d68c386279a25a65c999125fb9d097ed888",
+    "bytes": 935147,
+    "raw_frames": [
+      "egl-cp041-curved-mixed-siblings-view-2.png",
+      "egl-cp041-curved-mixed-siblings-view-3.png",
+      "egl-cp041-curved-mixed-siblings-view-4.png"
+    ]
+  }
+]
