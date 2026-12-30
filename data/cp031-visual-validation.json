@@ -1,0 +1,135 @@
+{
+  "selection": "rejected; modern CP022/CP019 retained",
+  "actual_views": [
+    {
+      "scope": "general",
+      "view": 1,
+      "baseline_sha256": "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+      "candidate_sha256": "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 2,
+      "baseline_sha256": "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+      "candidate_sha256": "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 3,
+      "baseline_sha256": "a15c61101ef86747c4968f303af6b85359326e9a8173228b51c59ffe308ee194",
+      "candidate_sha256": "a15c61101ef86747c4968f303af6b85359326e9a8173228b51c59ffe308ee194",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 4,
+      "baseline_sha256": "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+      "candidate_sha256": "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "-vista",
+      "view": 1,
+      "baseline_sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+      "candidate_sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "-vista",
+      "view": 2,
+      "baseline_sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+      "candidate_sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "-moraine",
+      "view": 1,
+      "baseline_sha256": "80c2498e28d44270952a0816f54fa166e1a86043146eeaf599e557c08f6d812a",
+      "candidate_sha256": "80b8a0301573611fef89e4896c4e1937667be14a027f071662452d7c6687bd53",
+      "pixel_identical": false,
+      "mean_absolute_RGB_255": 0.8944722222222222,
+      "fraction_pixel_max_delta_gt5": 0.059463888888888886
+    },
+    {
+      "scope": "-moraine",
+      "view": 2,
+      "baseline_sha256": "fab1c422d05cdb458bb77606edfb41d3ac8f97d9a6c04559169ed2cef9f3126d",
+      "candidate_sha256": "7833b658d7b87cad04eebdc7528da8151209d4eb1c44e369c5e3181da986ffc4",
+      "pixel_identical": false,
+      "mean_absolute_RGB_255": 1.2237453703703705,
+      "fraction_pixel_max_delta_gt5": 0.08506111111111112
+    },
+    {
+      "scope": "-moraine",
+      "view": 3,
+      "baseline_sha256": "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+      "candidate_sha256": "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+      "pixel_identical": true,
+      "mean_absolute_RGB_255": 0.0,
+      "fraction_pixel_max_delta_gt5": 0.0
+    },
+    {
+      "scope": "-moraine",
+      "view": 4,
+      "baseline_sha256": "06ad28d0b28714c836566146e63d6f067c82051282d3d268c329bba3bb593736",
+      "candidate_sha256": "d5085335fba4e964003dda0388d4cf7855de6f55312e29d4cb56877c42c1e77b",
+      "pixel_identical": false,
+      "mean_absolute_RGB_255": 1.7483870370370371,
+      "fraction_pixel_max_delta_gt5": 0.13191944444444445
+    },
+    {
+      "scope": "-moraine",
+      "view": 5,
+      "baseline_sha256": "a12b076da632a068a449216bcc1432971a1468c0afdadac9693a8950631df4ef",
+      "candidate_sha256": "141bb2be073529c1c4f8726759923988d8dd7b462280e889334eed2e8f2a0a47",
+      "pixel_identical": false,
+      "mean_absolute_RGB_255": 2.079702777777778,
+      "fraction_pixel_max_delta_gt5": 0.15862777777777778
+    }
+  ],
+  "exact_geometry_and_packages": {
+    "cp027-restored-cp019.html": {
+      "sha256": "a48e13428cf55b46776655e452b90413c965c607e9a5acbdc3b708447f2012fb",
+      "bytes": 29694806
+    },
+    "everest-cp022.html": {
+      "sha256": "8f45a56f897c0d605e0546dc32898c7fbad878b6c5669c1377200394c3e2624a",
+      "bytes": 31799163
+    },
+    "cp027-restored-historic.html": {
+      "sha256": "7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e",
+      "bytes": 32944403
+    },
+    "everest-cp022-update.zip": {
+      "sha256": "d1685706a2212416e398d5b5573947c90092e1ae9b4d0bf48ba62a85faab8df4",
+      "bytes": 647001
+    },
+    "mesh-vb.bin": {
+      "sha256": "810e2f6e3939b1fa5d243103235d15fa2b9d2568cc852b10b040ea68251d6bc9",
+      "bytes": 34691776
+    },
+    "mesh-idx.bin": {
+      "sha256": "18987a846f3beaabec75a86786dcca541adc3130f87126838773f7240d1b3567",
+      "bytes": 23000136
+    },
+    "scan-color.bin": {
+      "sha256": "be4063b66997fc1222d6799b7d9411b98303f896c9845abb0474b1ba7f640552",
+      "bytes": 4336472
+    }
+  },
+  "limitation": "Actual native EGL; material mip-filtered at physical scale, middle distance visibly more homogeneous and softer; no gain. No browser or real-world terrain/access claims."
+}

@@ -1,0 +1,13 @@
+# CP031 — continuous physical-scale moraine material, rejected
+
+CP030 optional dated 1984 native study, CP022 modern normal-day, CP019 modern geometry, and preceding CP016/CP021/CP024 dated options remain selected as previously; no changes to their runtime/assets. No new measured fine terrain, local lithology, contemporary conditions, real access, climbing directions or safety claim.
+
+The predeclared single material experiment (CP031_PREFLIGHT.md) extended the existing generic CC0 1.5m Rock Ground and 8.1m Marble Cliff 06 scans, actual authentic source dimensions only, across the broader source-supported exposed moraine region with smooth world-fixed blending and projected normal gradients. The selected modern DEM and camera remain exact. The same source historical debris and variable optical snow support limit the candidate. No camera-facing imagery, no scaled-up imaginary rocks, no true geographic fine detail claim. Existing bounded contemporary source audit: approximately 30m Copernicus GLO30 remains the higher qualified modern DEM locally; earlier official GEM15 (15m) data did not pass independent geometry/visual gate. Other finer reported datasets were gated, large, or had unclear usable imagery rights. No new bulk acquisition.
+
+Eleven actual 800×450 native EGL GLES3 renders (1.65m virtual eye, 2m translations) compiled and had zero GL errors. All six unrelated sibling frames and the downward nearfield frame are pixel/byte-identical to the prior selected proofs; other four actual moraine views change 0.894–2.080/255 mean channel values, 5.95–15.86% of pixels with any channel change >5. Physically scaled scans are appropriately mip-filtered at intermediate distance, but the result looks even more homogeneous brown-gray, with less apparent relief on the side slope. The true underlying intermediate-scale geographical detail is missing. Thus the single experiment does not pass the visual gate, and no further coefficient tuning or scan scale inflation is warranted. Preserve exact selected geometry and packages; not a browser verification or a lifelike quality claim.
+
+Actual matching proof: proof/CP031-fixed-translated-comparison.jpg and proof/CP031-turned-translated-comparison.jpg. Raw proof, exact comparison code and all frame/checksum evidence on experiment-continuous-moraine. Local verified SHA-256:
+- CP019 a48e13428cf55b46776655e452b90413c965c607e9a5acbdc3b708447f2012fb
+- CP022 8f45a56f897c0d605e0546dc32898c7fbad878b6c5669c1377200394c3e2624a
+- CP016 7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e
+- CP022 update d1685706a2212416e398d5b5573947c90092e1ae9b4d0bf48ba62a85faab8df4
