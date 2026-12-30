@@ -1,0 +1,16 @@
+{
+  "scope": "Reference only; no source pixels embedded in scene or render or posted in repository, numerical image-geometry measurements only. Different historic illumination, no present conditions or ascent/access guidance.",
+  "source": "https://commons.wikimedia.org/wiki/File:Amanecer_desde_la_cima_del_Everest_por_Carlos_Pauner.JPG",
+  "credit": "Carlos Pauner, 22 May 2013, own landscape photograph",
+  "license": "CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+  "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amanecer_desde_la_cima_del_Everest_por_Carlos_Pauner.JPG/1280px-Amanecer_desde_la_cima_del_Everest_por_Carlos_Pauner.JPG",
+  "thumbnail_bytes": 174953,
+  "thumbnail_sha256": "9542c9a023763547f031a8a1a68c78308ebf76209253438e425c8d36dc8f9a65",
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_EXIF": "Panasonic DMC-TZ7, focal 4.1mm, exposure 1/320, f/4, ISO80, sRGB; source photo date 2013-05-22 00:49:58 author labels sunrise; timezone not verified.",
+  "source_annotation": "Nuptse region x1751,y1532,w260,h251 normalized by original3648x2736; not precise summit pixel or surveyed angle",
+  "comparison": "Actual 2013 sunrise vs modeled generic daylight, illumination different, ridge geometry only where identifiable; contrast qualitative/relative not calibrated exposure."
+}

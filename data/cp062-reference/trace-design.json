@@ -1,0 +1,13 @@
+{
+ "scope": "Manual numerical visible far snow-ridge upper edge picks on Carlos Pauner CC BY-SA 3.0 reference thumbnail, not camera pose or actual survey; cloudy distant background means these need not be the absolute terrain horizon. No source pixels redistributed or incorporated. Separate dated illumination, no real ascent/access.",
+ "reference_thumbnail_pixels": [1280,960],
+ "trace_picks_xy": [[430,396],[456,385],[477,383],[495,389],[514,400],[539,384],[550,378],[565,393],[576,383],[590,383],[609,391],[632,398],[649,405],[666,394],[677,394],[690,402],[707,393],[720,393],[735,402],[750,397],[773,407],[792,409],[810,403],[829,400],[848,409],[868,411],[884,416],[903,408],[923,405],[938,412],[953,414],[970,413],[991,425],[1010,415],[1024,414],[1040,425],[1056,438],[1070,427],[1090,432],[1104,430],[1120,425],[1140,439],[1160,417],[1178,412],[1192,418],[1210,413],[1228,423],[1244,444]],
+ "manual_trace_uncertainty_px": 8,
+ "frozen_train_x_lt": 850,
+ "frozen_hold_x_ge": 850,
+ "approximate_source_optics": "Panasonic DMC-TZ7 confirmed manufacturer 4.1mm wide = 25mm 35mm equivalent, source photo EXIF 4.1mm. Approx pixel focal length 924 (image diagonal1600px /35mm frame diagonal43.3mm*25mm); unknown lens correction/crop, allow 850–1000px.",
+ "manufacturer_reference": "https://panasonic.ae/EN/Manuals/DMC-TZ7.pdf",
+ "approximate_landmark_annotation": {"source_label":"Nuptse", "thumbnail_annotation_center_x_y":[660,582], "thumbnail_annotation_radius_px":[46,44], "approx_view_direction_prior_deg":[238,-12], "direction_uncertainty_deg":[4,3], "scope":"Scenic camera constraint only, not real navigation or actual location claim. Broad angular prior from known geographic relative peak and source published annotation box established before fits."},
+ "pose_bounds_deg_or_pixels": {"yaw":[230,246],"pitch":[-16,4],"roll":[-12,12],"focal_pixels":[850,1000]},
+ "candidate_gate": "Independent held trace median angular absolute residual <=0.75deg, p90 <=1.5deg, lower than fixed approximate prior; approximate anchor inside angular uncertainty. Need clarity that visible far ridge matches actual sky-terrain horizon. If source ridge is obscured/different layer, withhold calibration regardless of score."
+}
