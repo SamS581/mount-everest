@@ -1,0 +1,45 @@
+{
+  "candidate": "optional CP032 geometry exact; one normal-only physical correction",
+  "source_posting_m": 8,
+  "triangle_sampler_vertices": 276100,
+  "triangle_sampler_faces": 550808,
+  "eligible_modified_geometry_vertices": 228678,
+  "updated_normals": 224534,
+  "normal_change": {
+    "count": 224534,
+    "median_deg": 0.37740937435993493,
+    "p95_deg": 2.225380039637812
+  },
+  "old_vs_actual_12m_tangent": {
+    "count": 224534,
+    "median_deg": 1.1817370941971488,
+    "p95_deg": 4.758042660726525
+  },
+  "candidate_vs_actual_12m_tangent": {
+    "count": 224534,
+    "median_deg": 1.0412725450775921,
+    "p95_deg": 3.860059157262739
+  },
+  "native_8m_vs_12m_tangent": {
+    "count": 224534,
+    "median_deg": 0.9796097709212426,
+    "p95_deg": 3.5197363764844685
+  },
+  "native_4m_vs_8m_tangent": {
+    "count": 224534,
+    "median_deg": 0.0,
+    "p95_deg": 2.4835756485367355
+  },
+  "actual_local_ray_audit": {
+    "samples": 2400,
+    "all_local_samples_covered": 685,
+    "local_confirmed_occluded": 80,
+    "local_occluded_with_old_shade_over_half": 18,
+    "covered_2p4km_unoccluded_old_shade_under_half": 1,
+    "disposition": "audit only: local 2.4km horizon cannot establish farther-world sun visibility, inherited shadow field and atlas unchanged"
+  },
+  "exact_XYZ_idx_colour_shadow": true,
+  "exact_90m_eye_support": true,
+  "normal_candidate_sha256": "33e502c326e95ebe28eb0ed346a9dd16ffbe62e6a59cb4dfc6686cf0aeb5d450",
+  "limits": "Finite differences of actual candidate triangle surface at physical scale, not independently measured true slope; preserve source geometry and source strip structures. Local sun ray audit only, no true local weather or terrain access."
+}
