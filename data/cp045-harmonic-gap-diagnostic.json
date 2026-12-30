@@ -1,0 +1,205 @@
+{
+  "scope": "Image-selected model ray hits; partial supported interpolation is diagnostic, not measured truth in gaps. Revised geometry using bounded inferred harmonic gaps; no measured truth in gaps.",
+  "rays": [
+    {
+      "pixel": [
+        465,
+        245
+      ],
+      "parameter_m": 1010.5708629413492,
+      "model_minus_partial_supported_interpolation_proxy_m": 5277.359358998413,
+      "source_support_bilinear": 0.0,
+      "source_gap_clearance_proxy_m": 0.0
+    },
+    {
+      "pixel": [
+        740,
+        245
+      ],
+      "parameter_m": 304.6369338001397,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.00944176753910142,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 27.33629001232797
+    },
+    {
+      "pixel": [
+        465,
+        275
+      ],
+      "parameter_m": 388.48261849849814,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.021987018107211043,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 123.95614218644582
+    },
+    {
+      "pixel": [
+        520,
+        275
+      ],
+      "parameter_m": 337.8559825841998,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.09070401067128842,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 99.70022128390768
+    },
+    {
+      "pixel": [
+        575,
+        275
+      ],
+      "parameter_m": 272.2077349438931,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.0752607487829664,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 104.89499336404756
+    },
+    {
+      "pixel": [
+        630,
+        275
+      ],
+      "parameter_m": 263.5665449969609,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.22757981077938894,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 87.53943900844426
+    },
+    {
+      "pixel": [
+        685,
+        275
+      ],
+      "parameter_m": 250.12751867241278,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.08409981823569979,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 62.97101242289783
+    },
+    {
+      "pixel": [
+        740,
+        275
+      ],
+      "parameter_m": 235.60148182391475,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.1020727413269924,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 42.05575581911337
+    },
+    {
+      "pixel": [
+        465,
+        320
+      ],
+      "parameter_m": 59.281233105675206,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.09768988314408489,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 41.08697994740969
+    },
+    {
+      "pixel": [
+        520,
+        320
+      ],
+      "parameter_m": 65.21037126235603,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.09381301329540292,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 31.505868783482395
+    },
+    {
+      "pixel": [
+        575,
+        320
+      ],
+      "parameter_m": 70.67362028247545,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.0638516205453925,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 21.150168321234624
+    },
+    {
+      "pixel": [
+        630,
+        320
+      ],
+      "parameter_m": 74.39694609425992,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.06926617575300043,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 13.457729818416107
+    },
+    {
+      "pixel": [
+        685,
+        320
+      ],
+      "parameter_m": 76.05296277137192,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.02536477402463788,
+      "source_support_bilinear": 0.9788873620809275,
+      "source_gap_clearance_proxy_m": 9.75266717853579
+    },
+    {
+      "pixel": [
+        740,
+        320
+      ],
+      "parameter_m": 76.28249221029974,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.0772295831284282,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 8.791001706354553
+    },
+    {
+      "pixel": [
+        465,
+        380
+      ],
+      "parameter_m": 13.644851337850588,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.03263295005126565,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 47.47604126713014
+    },
+    {
+      "pixel": [
+        520,
+        380
+      ],
+      "parameter_m": 16.273767459976483,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.017093814742111135,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 48.63237233326351
+    },
+    {
+      "pixel": [
+        575,
+        380
+      ],
+      "parameter_m": 20.161303796506793,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.013968789930004277,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 51.05222700674749
+    },
+    {
+      "pixel": [
+        630,
+        380
+      ],
+      "parameter_m": 24.18991594829083,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.019579798235099588,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 53.59717505385182
+    },
+    {
+      "pixel": [
+        685,
+        380
+      ],
+      "parameter_m": 27.322143003340177,
+      "model_minus_partial_supported_interpolation_proxy_m": 0.03466782142277225,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 55.48202863310711
+    },
+    {
+      "pixel": [
+        740,
+        380
+      ],
+      "parameter_m": 29.49504055222397,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.01066169098339742,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 55.4109177073016
+    }
+  ]
+}

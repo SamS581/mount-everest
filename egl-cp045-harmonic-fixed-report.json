@@ -1,0 +1,45 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 5263028,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 21.991979275751163,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 43.22272037892775,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 21.969368688437868,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 43.20813115003804,
+      "glError": 0,
+      "horizontalTranslation_m": -2
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 21.996339087339294,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 43.236758182809496,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    },
+    {
+      "view": 4,
+      "cameraHeight_m": 21.991979275751163,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 47.86566490836491,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    }
+  ],
+  "scope": "Native EGL GLES3 using byte-exact JS mesh, packed material textures and browser GLSL. Not browser interaction or hardware performance verification. Fixed previous absolute ordinate is elevated over new model ground, NOT an eye-height walk. Corrected heights independently checked by triangle contact."
+}
