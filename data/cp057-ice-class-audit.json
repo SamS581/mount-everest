@@ -1,0 +1,103 @@
+{
+  "scope": "2016 Pl\u00e9iades 2m SC cliff class polygons corroborated within 10m by 2016 Sentinel2 LSU-s method, exclude pond-adjacent \u22644m, actual separately dated March2017 native4m qualified geometry slope\u226520 degrees. Class evidence, not mapped cliff exact shape or current conditions. Prior actual CP047 ray hits used only for visibility preflight; no CP054 coordinate actuals yet.",
+  "grid_gt": [
+    484400.0,
+    2.0,
+    0,
+    3095900.0,
+    0,
+    -2.0
+  ],
+  "size": [
+    1200,
+    900
+  ],
+  "source_features": {
+    "aoi": {
+      "total_published_features": 2,
+      "null_geometry_features": 1,
+      "total_projected_area_m2": 5963885.66094094,
+      "scene_cells": 218395,
+      "scene_area_m2": 873580
+    },
+    "Pcliff": {
+      "total_published_features": 1978,
+      "null_geometry_features": 0,
+      "total_projected_area_m2": 523464.0,
+      "scene_cells": 31251,
+      "scene_area_m2": 125004
+    },
+    "Scliff": {
+      "total_published_features": 349,
+      "null_geometry_features": 0,
+      "total_projected_area_m2": 221000.0,
+      "scene_cells": 13790,
+      "scene_area_m2": 55160
+    },
+    "Ppond": {
+      "total_published_features": 463,
+      "null_geometry_features": 0,
+      "total_projected_area_m2": 141604.0,
+      "scene_cells": 7521,
+      "scene_area_m2": 30084
+    },
+    "Spond": {
+      "total_published_features": 278,
+      "null_geometry_features": 0,
+      "total_projected_area_m2": 179600.0,
+      "scene_cells": 10418,
+      "scene_area_m2": 41672
+    }
+  },
+  "source_Pcliff_cells": 31141,
+  "source_Scliff_cells": 13771,
+  "exact_dual_overlap": 6742,
+  "exact_overlap_IoU": 0.1766308619334556,
+  "source_Pcliff_corroborated_near_S_cells": 6662,
+  "qualified_steep_ice_cells": 2192,
+  "qualified_steep_ice_area_m2": 8768,
+  "qualified_model_slope_quantiles_deg": [
+    21.370610237121582,
+    29.454201698303223,
+    47.32299880981446
+  ],
+  "actual_prior_visibility": [
+    {
+      "view": 1,
+      "valid_scene_rays": 318724,
+      "Pcliff_rays": 45,
+      "corroborated_rays": 0,
+      "qualified_steep_rays": 0,
+      "close_lt100m_rays": 0,
+      "mid_lt1000m_rays": 0
+    },
+    {
+      "view": 2,
+      "valid_scene_rays": 318758,
+      "Pcliff_rays": 47,
+      "corroborated_rays": 0,
+      "qualified_steep_rays": 0,
+      "close_lt100m_rays": 0,
+      "mid_lt1000m_rays": 0
+    },
+    {
+      "view": 3,
+      "valid_scene_rays": 318696,
+      "Pcliff_rays": 28,
+      "corroborated_rays": 0,
+      "qualified_steep_rays": 0,
+      "close_lt100m_rays": 0,
+      "mid_lt1000m_rays": 0
+    },
+    {
+      "view": 4,
+      "valid_scene_rays": 258439,
+      "Pcliff_rays": 8381,
+      "corroborated_rays": 4223,
+      "qualified_steep_rays": 2121,
+      "close_lt100m_rays": 0,
+      "mid_lt1000m_rays": 2121
+    }
+  ],
+  "atlas_sha256": "a35c1b8b656255e227115b828308280ad0bdff6dc38fc8f36e2c6bf36c12493f"
+}
