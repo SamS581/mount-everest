@@ -1,0 +1,56 @@
+{
+  "training_dates": [
+    "2024-10-28",
+    "2024-11-07"
+  ],
+  "heldout_date": "2024-11-17",
+  "S": [
+    [
+      0.22966494281235536,
+      0.7273987103497203,
+      0.6466414232204439
+    ],
+    [
+      0.22638590955013185,
+      0.6904899025715254,
+      0.6870029944650349
+    ],
+    [
+      0.2279817591362767,
+      0.6562880862132809,
+      0.7192428417409782
+    ]
+  ],
+  "training_rank": 2,
+  "training_condition_on_nonzero_singular": 36.48855431677895,
+  "all_condition": 774.6814676124874,
+  "training_singular_values": [
+    1.4136827669982974,
+    0.038743183813896055
+  ],
+  "all_singular_values": [
+    1.7305547317539707,
+    0.07193976737856785,
+    0.0022338919983298632
+  ],
+  "all_date_bare_and_positive_incidence": 66505,
+  "all_date_bare_interior_one_cell": 58583,
+  "mask_gate": "Seasonal >=10000 bare and >=5000 eroded interior pixels, condition <=30; masks alone not reflectance or stability proof.",
+  "training_bright_bare": 41569,
+  "held_bright_bare": 38500,
+  "green": {
+    "holdout_n": 38500,
+    "baseline_MAE": 0.017693607290425163,
+    "prior_constrained_MAE": 0.019955304207753967,
+    "median_normal_change_deg": 8.50859490095172,
+    "p95_normal_change_deg": 46.94171929547902
+  },
+  "nir": {
+    "holdout_n": 38500,
+    "baseline_MAE": 0.01679791140893356,
+    "prior_constrained_MAE": 0.01869219384708197,
+    "median_normal_change_deg": 8.917460016024027,
+    "p95_normal_change_deg": 42.79008704050397
+  },
+  "qualification": "Ideal conditional Lambertian proxy, not true source albedo, measured geometry/current conditions; held data not used in fitting."
+}
