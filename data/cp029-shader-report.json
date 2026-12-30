@@ -1,0 +1,9 @@
+{
+  "source_approximate_regional_lower_hemisphere_mean": [
+    0.5962809312359291,
+    0.5929453919436963,
+    0.5737563227763443
+  ],
+  "source_pixels": 169683,
+  "scope": "Generic one-ground-bounce Lambertian approximation; no measured local sky/reflectance or true multiple ray tracing. Geometry and source materials untouched except bound reflectance to physical [0,1]."
+}
