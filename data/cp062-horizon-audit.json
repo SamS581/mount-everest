@@ -1,0 +1,610 @@
+{
+  "scope": "Manual numerical visible far snow-ridge upper edge picks on Carlos Pauner CC BY-SA 3.0 reference thumbnail, not camera pose or actual survey; cloudy distant background means these need not be the absolute terrain horizon. No source pixels redistributed or incorporated. Separate dated illumination, no real ascent/access.",
+  "source_credit_license": "Carlos Pauner, 22 May 2013, own landscape photograph; CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+  "source_thumbnail_sha256": "9542c9a023763547f031a8a1a68c78308ebf76209253438e425c8d36dc8f9a65",
+  "mask_SHA256": {
+    "1": "41decc9410b3e2e27460899330e292c16d4a5b19a70927c5e9ad2a82a133ba18",
+    "2": "b829d4d678c0f8bbdc0ef6e782d912987bdd8dac809bd330bc0b3b21eefdb8d4",
+    "3": "6ee1a4e3218af8315d602923f18e72ccf80789dadc74db8036b2909898f2f594",
+    "4": "1be8525a0d8206cbc483be1b0e6b75d3b69b6632e3cac0d96c4a042d2ff31f2f",
+    "5": "9be379ff5fef4f9c7b42263e9b2eaa1a1f5aadfeed245cd1f2742d926132fcb8",
+    "6": "c56bd9cca07968904b5182663dbeab7a725d9ac76590d119020a56601a810872",
+    "7": "fefce2d1e4ad5971358e8f28374eac703f4ee392426aa80283b3c151236c9e6c",
+    "8": "85ce5ebbad06ca5e73b3dc9c4ef23dedd5812511f03d5808e5a68354d601432c"
+  },
+  "trace_license": "Numeric picks attributed to Carlos Pauner reference available CC BY-SA 3.0, no actual photo copied to repository.",
+  "train_count": 25,
+  "held_count": 23,
+  "actual_model_horizon_samples": 6400,
+  "azimuth_grid_filled_fraction": 0.9622222222222222,
+  "approximate_prior_yaw_pitch_roll_focal": [
+    238,
+    -6,
+    -5,
+    924
+  ],
+  "fit_yaw_pitch_roll_focal_not_survey": [
+    236.68150546178825,
+    -8.213387760206682,
+    3.6225471205477326,
+    977.7802771616674
+  ],
+  "approx_anchor_residual_deg": [
+    0.26794402609641566,
+    -2.0785621455967593
+  ],
+  "prior_train": {
+    "count": 25,
+    "median_abs_deg": 2.655460564229983,
+    "p90_abs_deg": 3.8665224217453096,
+    "mean_signed_deg": 2.5841206322841606
+  },
+  "prior_held": {
+    "count": 23,
+    "median_abs_deg": 1.3431573816531257,
+    "p90_abs_deg": 2.015525155748934,
+    "mean_signed_deg": -1.0910383610038465
+  },
+  "fit_train": {
+    "count": 25,
+    "median_abs_deg": 0.2815364982006976,
+    "p90_abs_deg": 0.6081377874119597,
+    "mean_signed_deg": 0.1614923791496831
+  },
+  "fit_held": {
+    "count": 23,
+    "median_abs_deg": 0.23097933618988264,
+    "p90_abs_deg": 0.772227576571165,
+    "mean_signed_deg": 0.13663147739342538
+  },
+  "numeric_gate_pass": true,
+  "photo_visible_ridge_not_true_skyline": true,
+  "selection": "Qualifies approximate broad angular consistency with held manual visible-ridge trace, not exact matching camera or terrain peak landmark truth. Shape residual correlation modest and source background cloud-obscured. No geometry or measured lighting correction. Preserve prior scene.",
+  "trace_rows": [
+    {
+      "x": 430.0,
+      "y": 396.0,
+      "held": false,
+      "estimated_azimuth": 224.28723260862157,
+      "estimated_elevation": -3.9907566188641805,
+      "model_topmost_terrain_predicted_elevation": -3.4001728087034033,
+      "residual_deg": -0.5905838101607772
+    },
+    {
+      "x": 456.0,
+      "y": 385.0,
+      "held": false,
+      "estimated_azimuth": 225.72586270692602,
+      "estimated_elevation": -3.289737803646406,
+      "model_topmost_terrain_predicted_elevation": -3.4001671485878684,
+      "residual_deg": 0.11042934494146239
+    },
+    {
+      "x": 477.0,
+      "y": 383.0,
+      "held": false,
+      "estimated_azimuth": 226.9093917115739,
+      "estimated_elevation": -3.1116917856663586,
+      "model_topmost_terrain_predicted_elevation": -3.3984680344692872,
+      "residual_deg": 0.2867762488029286
+    },
+    {
+      "x": 495.0,
+      "y": 389.0,
+      "held": false,
+      "estimated_azimuth": 227.94788803200353,
+      "estimated_elevation": -3.39977951056587,
+      "model_topmost_terrain_predicted_elevation": -3.395950841437139,
+      "residual_deg": -0.0038286691287310326
+    },
+    {
+      "x": 514.0,
+      "y": 400.0,
+      "held": false,
+      "estimated_azimuth": 229.06382338854658,
+      "estimated_elevation": -3.97372816220562,
+      "model_topmost_terrain_predicted_elevation": -3.5088314742888467,
+      "residual_deg": -0.4648966879167733
+    },
+    {
+      "x": 539.0,
+      "y": 384.0,
+      "held": false,
+      "estimated_azimuth": 230.46160972332956,
+      "estimated_elevation": -2.9701627846206993,
+      "model_topmost_terrain_predicted_elevation": -3.501736943300243,
+      "residual_deg": 0.5315741586795437
+    },
+    {
+      "x": 550.0,
+      "y": 378.0,
+      "held": false,
+      "estimated_azimuth": 231.07978339999295,
+      "estimated_elevation": -2.5872054510779474,
+      "model_topmost_terrain_predicted_elevation": -3.468767069125044,
+      "residual_deg": 0.8815616180470967
+    },
+    {
+      "x": 565.0,
+      "y": 393.0,
+      "held": false,
+      "estimated_azimuth": 231.99200308943642,
+      "estimated_elevation": -3.4030944241682803,
+      "model_topmost_terrain_predicted_elevation": -3.3217295110941722,
+      "residual_deg": -0.08136491307410809
+    },
+    {
+      "x": 576.0,
+      "y": 383.0,
+      "held": false,
+      "estimated_azimuth": 232.5999999936878,
+      "estimated_elevation": -2.7868565915367935,
+      "model_topmost_terrain_predicted_elevation": -3.2548931268750896,
+      "residual_deg": 0.46803653533829603
+    },
+    {
+      "x": 590.0,
+      "y": 383.0,
+      "held": false,
+      "estimated_azimuth": 233.4130937799779,
+      "estimated_elevation": -2.7381102293944117,
+      "model_topmost_terrain_predicted_elevation": -3.1091015691365795,
+      "residual_deg": 0.3709913397421678
+    },
+    {
+      "x": 609.0,
+      "y": 391.0,
+      "held": false,
+      "estimated_azimuth": 234.54528219723034,
+      "estimated_elevation": -3.1345293205405715,
+      "model_topmost_terrain_predicted_elevation": -3.349863461852757,
+      "residual_deg": 0.21533414131218542
+    },
+    {
+      "x": 632.0,
+      "y": 398.0,
+      "held": false,
+      "estimated_azimuth": 235.91136141528247,
+      "estimated_elevation": -3.458221558467978,
+      "model_topmost_terrain_predicted_elevation": -3.4926029733922492,
+      "residual_deg": 0.03438141492427116
+    },
+    {
+      "x": 649.0,
+      "y": 405.0,
+      "held": false,
+      "estimated_azimuth": 236.9299610545812,
+      "estimated_elevation": -3.80270928359055,
+      "model_topmost_terrain_predicted_elevation": -3.63697897423016,
+      "residual_deg": -0.16573030936038968
+    },
+    {
+      "x": 666.0,
+      "y": 394.0,
+      "held": false,
+      "estimated_azimuth": 237.8803976617995,
+      "estimated_elevation": -3.1007132947127163,
+      "model_topmost_terrain_predicted_elevation": -3.5711287779958014,
+      "residual_deg": 0.47041548328308513
+    },
+    {
+      "x": 677.0,
+      "y": 394.0,
+      "held": false,
+      "estimated_azimuth": 238.52142258671307,
+      "estimated_elevation": -3.059415248744462,
+      "model_topmost_terrain_predicted_elevation": -3.4169921299456845,
+      "residual_deg": 0.35757688120122255
+    },
+    {
+      "x": 690.0,
+      "y": 402.0,
+      "held": false,
+      "estimated_azimuth": 239.31075547228068,
+      "estimated_elevation": -3.4739336681973625,
+      "model_topmost_terrain_predicted_elevation": -3.5222309706811115,
+      "residual_deg": 0.04829730248374897
+    },
+    {
+      "x": 707.0,
+      "y": 393.0,
+      "held": false,
+      "estimated_azimuth": 240.26201203042132,
+      "estimated_elevation": -2.8872128945287234,
+      "model_topmost_terrain_predicted_elevation": -3.5070533334414713,
+      "residual_deg": 0.6198404389127479
+    },
+    {
+      "x": 720.0,
+      "y": 393.0,
+      "held": false,
+      "estimated_azimuth": 241.01581357423808,
+      "estimated_elevation": -2.8370128222046387,
+      "model_topmost_terrain_predicted_elevation": -3.488116697188943,
+      "residual_deg": 0.6511038749843041
+    },
+    {
+      "x": 735.0,
+      "y": 402.0,
+      "held": false,
+      "estimated_azimuth": 241.9232360354839,
+      "estimated_elevation": -3.298332927593551,
+      "model_topmost_terrain_predicted_elevation": -3.288035470800248,
+      "residual_deg": -0.010297456793303184
+    },
+    {
+      "x": 750.0,
+      "y": 397.0,
+      "held": false,
+      "estimated_azimuth": 242.7666279444755,
+      "estimated_elevation": -2.9502485928703264,
+      "model_topmost_terrain_predicted_elevation": -3.231785091071024,
+      "residual_deg": 0.2815364982006976
+    },
+    {
+      "x": 773.0,
+      "y": 407.0,
+      "held": false,
+      "estimated_azimuth": 244.13473333719656,
+      "estimated_elevation": -3.433605309628484,
+      "model_topmost_terrain_predicted_elevation": -3.339769043975185,
+      "residual_deg": -0.09383626565329939
+    },
+    {
+      "x": 792.0,
+      "y": 409.0,
+      "held": false,
+      "estimated_azimuth": 245.23077604903125,
+      "estimated_elevation": -3.470195233702235,
+      "model_topmost_terrain_predicted_elevation": -3.2990698852975027,
+      "residual_deg": -0.17112534840473215
+    },
+    {
+      "x": 810.0,
+      "y": 403.0,
+      "held": false,
+      "estimated_azimuth": 246.22444520558292,
+      "estimated_elevation": -3.0518829194053922,
+      "model_topmost_terrain_predicted_elevation": -3.156742452002222,
+      "residual_deg": 0.10485953259682956
+    },
+    {
+      "x": 829.0,
+      "y": 400.0,
+      "held": false,
+      "estimated_azimuth": 247.28174134607218,
+      "estimated_elevation": -2.8023157546398085,
+      "model_topmost_terrain_predicted_elevation": -3.1653684059108453,
+      "residual_deg": 0.3630526512710368
+    },
+    {
+      "x": 848.0,
+      "y": 409.0,
+      "held": false,
+      "estimated_azimuth": 248.392811984439,
+      "estimated_elevation": -3.2345968140305743,
+      "model_topmost_terrain_predicted_elevation": -3.0578022885431415,
+      "residual_deg": -0.1767945254874328
+    },
+    {
+      "x": 868.0,
+      "y": 411.0,
+      "held": true,
+      "estimated_azimuth": 249.51567763491505,
+      "estimated_elevation": -3.2624092640624713,
+      "model_topmost_terrain_predicted_elevation": -3.185689357183641,
+      "residual_deg": -0.07671990687883046
+    },
+    {
+      "x": 884.0,
+      "y": 416.0,
+      "held": true,
+      "estimated_azimuth": 250.42542144373192,
+      "estimated_elevation": -3.4752042692189,
+      "model_topmost_terrain_predicted_elevation": -3.0714976732429404,
+      "residual_deg": -0.40370659597595937
+    },
+    {
+      "x": 903.0,
+      "y": 408.0,
+      "held": true,
+      "estimated_azimuth": 251.42112456180496,
+      "estimated_elevation": -2.943159908971354,
+      "model_topmost_terrain_predicted_elevation": -3.04686942089763,
+      "residual_deg": 0.10370951192627631
+    },
+    {
+      "x": 923.0,
+      "y": 405.0,
+      "held": true,
+      "estimated_azimuth": 252.48697625243938,
+      "estimated_elevation": -2.690214198288498,
+      "model_topmost_terrain_predicted_elevation": -3.1211832942340756,
+      "residual_deg": 0.4309690959455774
+    },
+    {
+      "x": 938.0,
+      "y": 412.0,
+      "held": true,
+      "estimated_azimuth": 253.33071646383928,
+      "estimated_elevation": -3.0149641234361573,
+      "model_topmost_terrain_predicted_elevation": -3.161338963922891,
+      "residual_deg": 0.14637484048673377
+    },
+    {
+      "x": 953.0,
+      "y": 414.0,
+      "held": true,
+      "estimated_azimuth": 254.1398052183656,
+      "estimated_elevation": -3.060116237679881,
+      "model_topmost_terrain_predicted_elevation": -3.2708222394835684,
+      "residual_deg": 0.21070600180368748
+    },
+    {
+      "x": 970.0,
+      "y": 413.0,
+      "held": true,
+      "estimated_azimuth": 255.0294360069066,
+      "estimated_elevation": -2.930449406419458,
+      "model_topmost_terrain_predicted_elevation": -3.1566030078529104,
+      "residual_deg": 0.22615360143345242
+    },
+    {
+      "x": 991.0,
+      "y": 425.0,
+      "held": true,
+      "estimated_azimuth": 256.1932695224708,
+      "estimated_elevation": -3.4943996145020426,
+      "model_topmost_terrain_predicted_elevation": -3.410772631825627,
+      "residual_deg": -0.08362698267641555
+    },
+    {
+      "x": 1010.0,
+      "y": 415.0,
+      "held": true,
+      "estimated_azimuth": 257.11034779757773,
+      "estimated_elevation": -2.86433887154835,
+      "model_topmost_terrain_predicted_elevation": -3.4284469182675665,
+      "residual_deg": 0.5641080467192165
+    },
+    {
+      "x": 1024.0,
+      "y": 414.0,
+      "held": true,
+      "estimated_azimuth": 257.81557772756537,
+      "estimated_elevation": -2.748930711868461,
+      "model_topmost_terrain_predicted_elevation": -3.464237840562493,
+      "residual_deg": 0.715307128694032
+    },
+    {
+      "x": 1040.0,
+      "y": 425.0,
+      "held": true,
+      "estimated_azimuth": 258.68663170036837,
+      "estimated_elevation": -3.270147307634989,
+      "model_topmost_terrain_predicted_elevation": -3.122251207056494,
+      "residual_deg": -0.14789610057849512
+    },
+    {
+      "x": 1056.0,
+      "y": 438.0,
+      "held": true,
+      "estimated_azimuth": 259.56187560802795,
+      "estimated_elevation": -3.892218075117916,
+      "model_topmost_terrain_predicted_elevation": -3.105760386577468,
+      "residual_deg": -0.7864576885404482
+    },
+    {
+      "x": 1070.0,
+      "y": 427.0,
+      "held": true,
+      "estimated_azimuth": 260.1829170408506,
+      "estimated_elevation": -3.239967537064596,
+      "model_topmost_terrain_predicted_elevation": -3.351090379969843,
+      "residual_deg": 0.11112284290524688
+    },
+    {
+      "x": 1090.0,
+      "y": 432.0,
+      "held": true,
+      "estimated_azimuth": 261.18483118201186,
+      "estimated_elevation": -3.4124537617017476,
+      "model_topmost_terrain_predicted_elevation": -3.313321600507741,
+      "residual_deg": -0.09913216119400658
+    },
+    {
+      "x": 1104.0,
+      "y": 430.0,
+      "held": true,
+      "estimated_azimuth": 261.8431300376337,
+      "estimated_elevation": -3.242470786345438,
+      "model_topmost_terrain_predicted_elevation": -3.1917832463106954,
+      "residual_deg": -0.05068754003474263
+    },
+    {
+      "x": 1120.0,
+      "y": 425.0,
+      "held": true,
+      "estimated_azimuth": 262.56918724335037,
+      "estimated_elevation": -2.908605845213617,
+      "model_topmost_terrain_predicted_elevation": -3.1527246968230673,
+      "residual_deg": 0.24411885160945035
+    },
+    {
+      "x": 1140.0,
+      "y": 439.0,
+      "held": true,
+      "estimated_azimuth": 263.5902178065667,
+      "estimated_elevation": -3.5433232935163246,
+      "model_topmost_terrain_predicted_elevation": -3.37916153811532,
+      "residual_deg": -0.16416175540100442
+    },
+    {
+      "x": 1160.0,
+      "y": 417.0,
+      "held": true,
+      "estimated_azimuth": 264.3686793849487,
+      "estimated_elevation": -2.321836487729123,
+      "model_topmost_terrain_predicted_elevation": -3.131104376346353,
+      "residual_deg": 0.8092678886172298
+    },
+    {
+      "x": 1178.0,
+      "y": 412.0,
+      "held": true,
+      "estimated_azimuth": 265.14914802130306,
+      "estimated_elevation": -1.992472076130858,
+      "model_topmost_terrain_predicted_elevation": -3.0960808816630583,
+      "residual_deg": 1.1036088055322002
+    },
+    {
+      "x": 1192.0,
+      "y": 418.0,
+      "held": true,
+      "estimated_azimuth": 265.8101548632589,
+      "estimated_elevation": -2.238556689335068,
+      "model_topmost_terrain_predicted_elevation": -2.5641342007625445,
+      "residual_deg": 0.3255775114274764
+    },
+    {
+      "x": 1210.0,
+      "y": 413.0,
+      "held": true,
+      "estimated_azimuth": 266.568128524853,
+      "estimated_elevation": -1.9136562772518035,
+      "model_topmost_terrain_predicted_elevation": -2.345579217710523,
+      "residual_deg": 0.43192294045871926
+    },
+    {
+      "x": 1228.0,
+      "y": 423.0,
+      "held": true,
+      "estimated_azimuth": 267.40906304120443,
+      "estimated_elevation": -2.3384776022723766,
+      "model_topmost_terrain_predicted_elevation": -2.569456938462259,
+      "residual_deg": 0.23097933618988264
+    },
+    {
+      "x": 1244.0,
+      "y": 444.0,
+      "held": true,
+      "estimated_azimuth": 268.223794076218,
+      "estimated_elevation": -3.3082258774217,
+      "model_topmost_terrain_predicted_elevation": -2.6092121850012044,
+      "residual_deg": -0.6990136924204955
+    }
+  ],
+  "separate_display_color_samples_not_albedo_or_equal_conditions": {
+    "historical_sunrise_photo_top_sky": {
+      "median_RGB_255": [
+        83.0,
+        148.0,
+        207.0
+      ],
+      "median_linear_display_luminance": 0.2747504033106285,
+      "p10_p90_linear_display_luminance": [
+        0.2357894756102398,
+        0.32375512084576463
+      ]
+    },
+    "historical_sunrise_photo_lower_sky": {
+      "median_RGB_255": [
+        196.0,
+        236.0,
+        250.0
+      ],
+      "median_linear_display_luminance": 0.7883622512619821,
+      "p10_p90_linear_display_luminance": [
+        0.7419905882210536,
+        0.8185623958092527
+      ]
+    },
+    "historical_sunrise_photo_lit_far_snow": {
+      "median_RGB_255": [
+        224.0,
+        219.0,
+        213.0
+      ],
+      "median_linear_display_luminance": 0.7144550256611595,
+      "p10_p90_linear_display_luminance": [
+        0.41706430534578615,
+        0.9580847808858327
+      ]
+    },
+    "historical_sunrise_photo_blue_shadow_near_snow": {
+      "median_RGB_255": [
+        40.0,
+        84.0,
+        125.0
+      ],
+      "median_linear_display_luminance": 0.08252650858480999,
+      "p10_p90_linear_display_luminance": [
+        0.06419723704132854,
+        0.0997986040779428
+      ]
+    },
+    "model_generic_southwest_top_sky": {
+      "median_RGB_255": [
+        122.0,
+        142.0,
+        169.0
+      ],
+      "median_linear_display_luminance": 0.26389507457677475,
+      "p10_p90_linear_display_luminance": [
+        0.2220042179287473,
+        0.36956622373060055
+      ]
+    },
+    "model_generic_southwest_lower_sky": {
+      "median_RGB_255": [
+        155.0,
+        159.0,
+        169.0
+      ],
+      "median_linear_display_luminance": 0.3469134706258449,
+      "p10_p90_linear_display_luminance": [
+        0.2786980647762355,
+        0.3845340449582884
+      ]
+    },
+    "model_generic_southwest_bright_snow": {
+      "median_RGB_255": [
+        136.0,
+        144.0,
+        159.0
+      ],
+      "median_linear_display_luminance": 0.27683961216553377,
+      "p10_p90_linear_display_luminance": [
+        0.17107969163135878,
+        0.35379061332317546
+      ]
+    },
+    "model_generic_southwest_shadow": {
+      "median_RGB_255": [
+        50.0,
+        54.0,
+        67.0
+      ],
+      "median_linear_display_luminance": 0.03708656512429625,
+      "p10_p90_linear_display_luminance": [
+        0.017932754902185155,
+        0.316466315841237
+      ]
+    }
+  },
+  "post_fit_descriptive_smooth_trend_null_not_preregistered": [
+    {
+      "polynomial_order": 1,
+      "source_train_only_null_held_median_abs_deg": 0.34457188782994397,
+      "source_train_only_null_held_p90_abs_deg": 0.8251141666027166,
+      "held_detrended_shape_correlation": 0.39640802907904954
+    },
+    {
+      "polynomial_order": 2,
+      "source_train_only_null_held_median_abs_deg": 0.597775558226592,
+      "source_train_only_null_held_p90_abs_deg": 2.1058296027087016,
+      "held_detrended_shape_correlation": 0.2769146365096431
+    }
+  ],
+  "replayed_after_reset": true
+}
