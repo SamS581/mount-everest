@@ -1,0 +1,249 @@
+{
+  "scope": "Actual paired native EGL same geometry and lights; change magnitude is not photographic accuracy. Binary actual depth-tested historical class weight >0.5, not independently surveyed debris pixels.",
+  "actual_matched_pairs": [
+    {
+      "previous": "egl-cp043-candidate-view-1.png",
+      "candidate": "egl-cp044-debris-view-1.png",
+      "sha256": [
+        "c77469e5e229186445804f890a645e6bd69ab3cebcc1cc942c53a18da4a9b0c1",
+        "492c6fb29581290795b2f353ab14d3a02054a1a406bbc26b189806eb5edd6b41"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 25.197103703703704,
+      "mask": "egl-cp044-mask-view-1.png",
+      "mask_sha256": "4041a7a9f44f22a31876bdbd60a38673d6d501b10d8ce0c75597bfdd666dac82",
+      "visible_mask_pixels": 168728,
+      "visible_mask_fraction": 0.4686888888888889,
+      "inside_mask_mean_abs_channel": 53.534758111674805,
+      "outside_mask_mean_abs_channel": 0.19942629693142053
+    },
+    {
+      "previous": "egl-cp043-candidate-view-2.png",
+      "candidate": "egl-cp044-debris-view-2.png",
+      "sha256": [
+        "bade1c16df5b71a6f03d175f291f34ab99e198c52aef08011fe1ca34028136e3",
+        "edb0192883a70a4befb4457e1e38ea7b85d2550af45ceb90c8481b94724f8bc9"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 25.322410185185184,
+      "mask": "egl-cp044-mask-view-2.png",
+      "mask_sha256": "ef4181f06ec90f9547d4cf8a95c8afcb109289b31746f68fa12d0c789e3dea25",
+      "visible_mask_pixels": 169081,
+      "visible_mask_fraction": 0.4696694444444444,
+      "inside_mask_mean_abs_channel": 53.688068637714075,
+      "outside_mask_mean_abs_channel": 0.2013174871716976
+    },
+    {
+      "previous": "egl-cp043-candidate-view-3.png",
+      "candidate": "egl-cp044-debris-view-3.png",
+      "sha256": [
+        "37d90a11ada1b96fd2fbef62e3bc6b3aa1e104ecc5bf5426f1235a8fae10268b",
+        "f87ef3af3e4ad24484d93fb899b8d83597ad370b313951e70ae932d6dc487ac5"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 25.103625,
+      "mask": "egl-cp044-mask-view-3.png",
+      "mask_sha256": "568d391185ab8d9d763551ff730859f6bec2305b4bb23468dba6be5fe3a93e76",
+      "visible_mask_pixels": 168396,
+      "visible_mask_fraction": 0.46776666666666666,
+      "inside_mask_mean_abs_channel": 53.442514469860726,
+      "outside_mask_mean_abs_channel": 0.1972784145076999
+    },
+    {
+      "previous": "egl-cp043-candidate-view-4.png",
+      "candidate": "egl-cp044-debris-view-4.png",
+      "sha256": [
+        "11c0ea154316510012fe385b9f05ec75a1d2457de172cca39293e7477f593be4",
+        "88235e79840a447e6ca712edf75a075b2fb83c4ec0c93c8943cefafadcafd26d"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 18.091241666666665,
+      "mask": "egl-cp044-mask-view-4.png",
+      "mask_sha256": "5b532c0c2985a08b728fa8dec3d2b529bcf464d54c587b264fbd5b739996618d",
+      "visible_mask_pixels": 135901,
+      "visible_mask_fraction": 0.3775027777777778,
+      "inside_mask_mean_abs_channel": 47.735734100558496,
+      "outside_mask_mean_abs_channel": 0.11384700511827361
+    }
+  ],
+  "siblings": [
+    {
+      "previous": "egl-cp043-candidate-siblings-view-1.png",
+      "candidate": "egl-cp044-debris-siblings-view-1.png",
+      "sha256": [
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-siblings-view-2.png",
+      "candidate": "egl-cp044-debris-siblings-view-2.png",
+      "sha256": [
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20",
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-siblings-view-3.png",
+      "candidate": "egl-cp044-debris-siblings-view-3.png",
+      "sha256": [
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-siblings-view-4.png",
+      "candidate": "egl-cp044-debris-siblings-view-4.png",
+      "sha256": [
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-1.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-1.png",
+      "sha256": [
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-2.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-2.png",
+      "sha256": [
+        "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605",
+        "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-3.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-3.png",
+      "sha256": [
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e",
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-4.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-4.png",
+      "sha256": [
+        "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88",
+        "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-5.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-5.png",
+      "sha256": [
+        "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea",
+        "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-6.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-6.png",
+      "sha256": [
+        "60d3b1b9b486a08a1ff17d76b4bbc4c8f51aaec3ab99e8c2b207b60cf99ebae4",
+        "affecb113d1b078bfa781b8ed4be9500905ce9000cd0403f79fd7bb484b4f894"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 0.0008268518518518518
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-7.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-7.png",
+      "sha256": [
+        "549f800d24ea4ab6f15272add7f915dd5f73691684ab11fd8993da6a623bf77d",
+        "13c0348c2f60485a4032f7743643fac8de9ba4db4f7e19a7b453407b4dbdc8b0"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 0.0407212962962963
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-8.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-8.png",
+      "sha256": [
+        "6c44374860871945519b2a8fb6af5def87a6156d0ff738abaadd5187c935e3c1",
+        "aba23760dfe9be01b86ac4f7742fee9e28626d0d72528f90e8202154f2dc55e1"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 0.07215555555555556
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-9.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-9.png",
+      "sha256": [
+        "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1",
+        "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp043-candidate-peak-siblings-view-10.png",
+      "candidate": "egl-cp044-debris-peak-siblings-view-10.png",
+      "sha256": [
+        "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74",
+        "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    }
+  ],
+  "siblings_exact": 11,
+  "unchanged_base_geometry": {
+    "vb": "b628d7dbb166be955d1f5ae7dcdba8362bf92ccc6c2076aef86147e1cd366c80",
+    "idx": "3c2fc6c72495ae7de476ff6da4bc3e787524a23e7d1e41248aef1ed5e21a5b17",
+    "color": "d29d4bfad6a9a883fdf39e347ff814806fc4623216a7cc0a86358387d2e9e473"
+  },
+  "raw_archives": [
+    {
+      "path": "cp044-actual-raw-01.zip",
+      "sha256": "ec47f77059d1b9e3e420ceae0954c2c7a73e8fb4290e88f3518f5d4390fe5759",
+      "files": [
+        "egl-cp044-debris-view-1.png",
+        "egl-cp044-mask-view-1.png",
+        "egl-cp044-debris-view-2.png",
+        "egl-cp044-mask-view-2.png",
+        "egl-cp044-debris-view-3.png",
+        "egl-cp044-mask-view-3.png"
+      ]
+    },
+    {
+      "path": "cp044-actual-raw-02.zip",
+      "sha256": "b82663559877bddb3ac640192dfbc01b249d06721aff96f5e77be41722df512f",
+      "files": [
+        "egl-cp044-debris-view-4.png",
+        "egl-cp044-mask-view-4.png",
+        "egl-cp044-debris-peak-siblings-view-6.png",
+        "egl-cp044-debris-peak-siblings-view-7.png"
+      ]
+    },
+    {
+      "path": "cp044-actual-raw-03.zip",
+      "sha256": "d4ffc0c8feb9094d4ab6f2c3fca64ab5cb533876825a420447ea647aeb50b2bc",
+      "files": [
+        "egl-cp044-debris-peak-siblings-view-8.png"
+      ]
+    }
+  ],
+  "browser_verified": false
+}
