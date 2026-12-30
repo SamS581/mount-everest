@@ -1,0 +1,22 @@
+{
+ "scope": "Source-terrain conservative visibility preflight over prior actual CP049 world-ray intersections; not native exact ray tracing, actual date/weather, real access, summit conditions or route. Compare generic artificial dawn light with original higher-angle generic sun, no photo color fitting.",
+ "generic_sun_azimuth_deg_clockwise_from_north": 70,
+ "generic_sun_elevation_deg": 8,
+ "prior_generic_sun_east_up_south": [0.22638590955013188,0.6904899025715255,0.687002994465035],
+ "actual_archived_cardinal_order": [0,2,4,6,8,9],
+ "pixel_stratification_stride": 8,
+ "pixel_center_grid_offset": 3,
+ "receiver_abs_relative_source_residual_limit_m": 25,
+ "native_source_full_margin_m": 48,
+ "native_source_expected_uncertainty_limit_m": 10,
+ "first_ray_distance_m": 80,
+ "inner_ray_step_m": 40,
+ "inner_ray_range_m": 2000,
+ "outer_ray_step_m": 100,
+ "maximum_horizontal_ray_m": 32000,
+ "base_occluder_above_line_m": 30,
+ "occluder_additional_uncertainty": "Half local source posting times height slope; add actual expected native error where available. Require at least two consecutive samples above threshold. Coarse source is broad measured-product evidence, not native survey; unknown beyond model source.",
+ "clear_source_top_threshold_m": 9000,
+ "direct_potential_normal_dot_min": 0.10,
+ "gate": "Known additional shadow=conservative low-angle occluder plus known unobstructed high-angle ray, counting only qualified actual source-consistent receiver. At least 10% of all stratified valid actual terrain rays in two fixed cardinal views, including west or south; at least one original and translated counterpart both pass 10% and additional fraction difference <=5 percentage points. Report positive-facing direct relevance separately; no lit claim for a ray beyond source coverage."
+}

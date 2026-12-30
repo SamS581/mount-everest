@@ -1,0 +1,233 @@
+{
+  "scope": "Source-terrain conservative visibility preflight over prior actual CP049 world-ray intersections; not native exact ray tracing, actual date/weather, real access, summit conditions or route. Compare generic artificial dawn light with original higher-angle generic sun, no photo color fitting.",
+  "config_SHA256": "13aa4220a3b3fe74cbfb18e9d31dc42cb973551f630346e14927d9299f82d730",
+  "central_source_payload_sha256": "430fb93de34de99e48c856867055a0b9e879920ecaf6b336da917518f9d67a14",
+  "coarse_source_payload_sha256": "c162e86bbe3a87035e066e5eccbd16d4bd0974c5ed06964118de59524cc27449",
+  "native_source_hashes": {
+    "dem": "7b85effb57ce480b7da0c048f8bd56730f2d12dd1605eae1e9396fa2c7907d5b",
+    "aux": "43dcb98c13f2c765706dabe386840d43dd75914acf277c15d7fb37db2e05554b"
+  },
+  "coordinate_archives": [
+    {
+      "path": "cp051-coordinate-raw-01.zip",
+      "sha256": "900b4a71f27192e645df421401e4077f78c02a59c1c078c7dce36a5106d5f670",
+      "files": [
+        "egl-cp051-peak-world-x-view-1.png",
+        "egl-cp051-peak-world-x-view-2.png",
+        "egl-cp051-peak-world-x-view-3.png",
+        "egl-cp051-peak-world-x-view-4.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-02.zip",
+      "sha256": "896a9d44759aff9349d95c90a38385e7ecef9c9e05f9b145dc1088022f273de4",
+      "files": [
+        "egl-cp051-peak-world-x-view-5.png",
+        "egl-cp051-peak-world-x-view-6.png",
+        "egl-cp051-peak-world-y-view-1.png",
+        "egl-cp051-peak-world-y-view-2.png",
+        "egl-cp051-peak-world-y-view-3.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-03.zip",
+      "sha256": "17d20927008aee25fbbef8a6c3ab1a8978b60482285ed1f805a67a81ea2af2ca",
+      "files": [
+        "egl-cp051-peak-world-y-view-4.png",
+        "egl-cp051-peak-world-y-view-5.png",
+        "egl-cp051-peak-world-y-view-6.png",
+        "egl-cp051-peak-world-z-view-1.png",
+        "egl-cp051-peak-world-z-view-2.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-04.zip",
+      "sha256": "5c006a791d830d04734d4de828d1e0a16bfbd4804a9e11dced75eaae3c2d25d2",
+      "files": [
+        "egl-cp051-peak-world-z-view-3.png",
+        "egl-cp051-peak-world-z-view-4.png",
+        "egl-cp051-peak-world-z-view-5.png",
+        "egl-cp051-peak-world-z-view-6.png"
+      ]
+    }
+  ],
+  "generic_low_sun_vector_east_up_south": [
+    0.9305475967963662,
+    0.13917310096006544,
+    -0.3386916268018252
+  ],
+  "gate": "Known additional shadow=conservative low-angle occluder plus known unobstructed high-angle ray, counting only qualified actual source-consistent receiver. At least 10% of all stratified valid actual terrain rays in two fixed cardinal views, including west or south; at least one original and translated counterpart both pass 10% and additional fraction difference <=5 percentage points. Report positive-facing direct relevance separately; no lit claim for a ray beyond source coverage.",
+  "gate_pass": true,
+  "report": [
+    {
+      "archived_view": 1,
+      "prior_camera_index": 0,
+      "actual_stratified_terrain_rays": 3639,
+      "source_consistent_receiver_rays": 2695,
+      "source_consistent_fraction": 0.7405880736466062,
+      "generic_high_known_clear": 2695,
+      "generic_high_definite_shadow": 0,
+      "generic_high_unknown": 0,
+      "generic_low_known_clear": 1189,
+      "generic_low_definite_shadow": 1145,
+      "generic_low_unknown": 361,
+      "confirmed_additional_shadow": 1145,
+      "confirmed_additional_shadow_fraction_all_actual_terrain": 0.3146468810112668,
+      "confirmed_additional_shadow_and_direct_facing": 430,
+      "confirmed_additional_shadow_and_direct_facing_fraction_all_actual_terrain": 0.11816433086012641,
+      "confirmed_shadow_first_occluder_distance_quantiles_m": [
+        120.0,
+        360.0,
+        2800.0,
+        7200.0
+      ],
+      "confirmed_shadow_min_obstruction_m": 31.608399219932835,
+      "actual_qualified_receiver_residual_p50_p90": [
+        0.77685546875,
+        12.716210937499994
+      ]
+    },
+    {
+      "archived_view": 2,
+      "prior_camera_index": 2,
+      "actual_stratified_terrain_rays": 3632,
+      "source_consistent_receiver_rays": 2903,
+      "source_consistent_fraction": 0.799284140969163,
+      "generic_high_known_clear": 2492,
+      "generic_high_definite_shadow": 362,
+      "generic_high_unknown": 49,
+      "generic_low_known_clear": 218,
+      "generic_low_definite_shadow": 1014,
+      "generic_low_unknown": 1671,
+      "confirmed_additional_shadow": 922,
+      "confirmed_additional_shadow_fraction_all_actual_terrain": 0.2538546255506608,
+      "confirmed_additional_shadow_and_direct_facing": 144,
+      "confirmed_additional_shadow_and_direct_facing_fraction_all_actual_terrain": 0.039647577092511016,
+      "confirmed_shadow_first_occluder_distance_quantiles_m": [
+        120.0,
+        240.0,
+        920.0,
+        4100.0
+      ],
+      "confirmed_shadow_min_obstruction_m": 34.881193585712936,
+      "actual_qualified_receiver_residual_p50_p90": [
+        0.25732421875,
+        2.9116210937500027
+      ]
+    },
+    {
+      "archived_view": 3,
+      "prior_camera_index": 4,
+      "actual_stratified_terrain_rays": 3415,
+      "source_consistent_receiver_rays": 1657,
+      "source_consistent_fraction": 0.48521229868228405,
+      "generic_high_known_clear": 1304,
+      "generic_high_definite_shadow": 105,
+      "generic_high_unknown": 248,
+      "generic_low_known_clear": 642,
+      "generic_low_definite_shadow": 774,
+      "generic_low_unknown": 241,
+      "confirmed_additional_shadow": 577,
+      "confirmed_additional_shadow_fraction_all_actual_terrain": 0.16896046852122987,
+      "confirmed_additional_shadow_and_direct_facing": 395,
+      "confirmed_additional_shadow_and_direct_facing_fraction_all_actual_terrain": 0.11566617862371889,
+      "confirmed_shadow_first_occluder_distance_quantiles_m": [
+        120.0,
+        1880.0,
+        7400.0,
+        12100.0
+      ],
+      "confirmed_shadow_min_obstruction_m": 34.17557895234768,
+      "actual_qualified_receiver_residual_p50_p90": [
+        0.556640625,
+        7.07333984375
+      ]
+    },
+    {
+      "archived_view": 4,
+      "prior_camera_index": 6,
+      "actual_stratified_terrain_rays": 3576,
+      "source_consistent_receiver_rays": 2383,
+      "source_consistent_fraction": 0.6663870246085011,
+      "generic_high_known_clear": 2222,
+      "generic_high_definite_shadow": 160,
+      "generic_high_unknown": 1,
+      "generic_low_known_clear": 758,
+      "generic_low_definite_shadow": 1619,
+      "generic_low_unknown": 6,
+      "confirmed_additional_shadow": 1465,
+      "confirmed_additional_shadow_fraction_all_actual_terrain": 0.409675615212528,
+      "confirmed_additional_shadow_and_direct_facing": 1260,
+      "confirmed_additional_shadow_and_direct_facing_fraction_all_actual_terrain": 0.3523489932885906,
+      "confirmed_shadow_first_occluder_distance_quantiles_m": [
+        120.0,
+        2900.0,
+        8100.0,
+        17500.0
+      ],
+      "confirmed_shadow_min_obstruction_m": 35.82720057677852,
+      "actual_qualified_receiver_residual_p50_p90": [
+        3.076171875,
+        14.999707031250008
+      ]
+    },
+    {
+      "archived_view": 5,
+      "prior_camera_index": 8,
+      "actual_stratified_terrain_rays": 3640,
+      "source_consistent_receiver_rays": 2687,
+      "source_consistent_fraction": 0.7381868131868132,
+      "generic_high_known_clear": 2687,
+      "generic_high_definite_shadow": 0,
+      "generic_high_unknown": 0,
+      "generic_low_known_clear": 1209,
+      "generic_low_definite_shadow": 1121,
+      "generic_low_unknown": 357,
+      "confirmed_additional_shadow": 1121,
+      "confirmed_additional_shadow_fraction_all_actual_terrain": 0.307967032967033,
+      "confirmed_additional_shadow_and_direct_facing": 430,
+      "confirmed_additional_shadow_and_direct_facing_fraction_all_actual_terrain": 0.11813186813186813,
+      "confirmed_shadow_first_occluder_distance_quantiles_m": [
+        120.0,
+        400.0,
+        2800.0,
+        7200.0
+      ],
+      "confirmed_shadow_min_obstruction_m": 31.952637501182835,
+      "actual_qualified_receiver_residual_p50_p90": [
+        0.88330078125,
+        12.966015625000004
+      ]
+    },
+    {
+      "archived_view": 6,
+      "prior_camera_index": 9,
+      "actual_stratified_terrain_rays": 3415,
+      "source_consistent_receiver_rays": 1533,
+      "source_consistent_fraction": 0.44890190336749636,
+      "generic_high_known_clear": 1214,
+      "generic_high_definite_shadow": 58,
+      "generic_high_unknown": 261,
+      "generic_low_known_clear": 416,
+      "generic_low_definite_shadow": 865,
+      "generic_low_unknown": 252,
+      "confirmed_additional_shadow": 675,
+      "confirmed_additional_shadow_fraction_all_actual_terrain": 0.19765739385065886,
+      "confirmed_additional_shadow_and_direct_facing": 415,
+      "confirmed_additional_shadow_and_direct_facing_fraction_all_actual_terrain": 0.12152269399707175,
+      "confirmed_shadow_first_occluder_distance_quantiles_m": [
+        120.0,
+        1520.0,
+        7060.000000000002,
+        12100.0
+      ],
+      "confirmed_shadow_min_obstruction_m": 33.97440707734768,
+      "actual_qualified_receiver_residual_p50_p90": [
+        0.5966796875,
+        7.13857421875
+      ]
+    }
+  ],
+  "no_new_native_render": true,
+  "source_visibility_only_not_exact_model": true
+}
