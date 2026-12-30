@@ -1,0 +1,640 @@
+{
+  "commit": "8c76ef61034c6869800e31d884c2c80fce444779",
+  "bytes": 25016733,
+  "records": [
+    {
+      "src": "mesh-lod.js",
+      "dst": "mesh-lod.js",
+      "size": 34485,
+      "sha": "5e66422300ce04c62bffbaa1c3f80e538bd98158",
+      "reused": false
+    },
+    {
+      "src": "everest-cp019.html.gz.part-00",
+      "dst": "everest-cp019.html.gz.part-00",
+      "size": 6500000,
+      "sha": "31ce4d1443e43ac17f7dca018df38eed55adf24c",
+      "reused": false
+    },
+    {
+      "src": "everest-cp019.html.gz.part-01",
+      "dst": "everest-cp019.html.gz.part-01",
+      "size": 6500000,
+      "sha": "2914dc8ede4b20e7489ecfbc5640b5a1eedf2fe0",
+      "reused": false
+    },
+    {
+      "src": "everest-cp019.html.gz.part-02",
+      "dst": "everest-cp019.html.gz.part-02",
+      "size": 911117,
+      "sha": "7a8f49fd5f985d055fd90db45b428033c5483ec2",
+      "reused": false
+    },
+    {
+      "src": "data/cp032-source-audit.json",
+      "dst": "data/cp032-source-audit.json",
+      "size": 1526,
+      "sha": "fb41574f650b2ca74c2034ff23fec4ff60d7d00e",
+      "reused": false
+    },
+    {
+      "src": "data/cp032-nepaldtm-dem.tif",
+      "dst": "data/cp032-nepaldtm-dem.tif",
+      "size": 722686,
+      "sha": "a5b9f2f00ddc471c37d8ac2470c49f5d3fac2331",
+      "reused": false
+    },
+    {
+      "src": "data/cp032-nepaldtm-aux.tif",
+      "dst": "data/cp032-nepaldtm-aux.tif",
+      "size": 341322,
+      "sha": "a3579400ad1c5e30fbb3a4993ae0ebf0550528f7",
+      "reused": false
+    },
+    {
+      "src": "data/cp034-source-alignment-report.json",
+      "dst": "data/cp034-source-alignment-report.json",
+      "size": 1514,
+      "sha": "615d3c821d6e6411edffb3a083d1e60067e3de08",
+      "reused": false
+    },
+    {
+      "src": "data/cp034-pleiades-crop-acquisition.json",
+      "dst": "data/cp034-pleiades-crop-acquisition.json",
+      "size": 1438,
+      "sha": "fefda2ec4f3bf4deffd35378a32cdc9bc2b3845b",
+      "reused": false
+    },
+    {
+      "src": "data/cp034-pleiades-2017-crop.tif",
+      "dst": "data/cp034-pleiades-2017-crop.tif",
+      "size": 1723160,
+      "sha": "86eeea8b3607c73f4bb1b4e7786cc03eebe66625",
+      "reused": false
+    },
+    {
+      "src": "data/cp036-scenic-vista.json",
+      "dst": "data/cp036-scenic-vista.json",
+      "size": 24362,
+      "sha": "980cee037d5d638ea34409e500b62aa360ef4013",
+      "reused": false
+    },
+    {
+      "src": "data/cp037-snow-scan-report.json",
+      "dst": "data/cp037-snow-scan-report.json",
+      "size": 946,
+      "sha": "c0f7ffffca406f41825b91a6e18d2433f3104e0d",
+      "reused": false
+    },
+    {
+      "src": "data/cp037-snow02-256-height.u16",
+      "dst": "data/cp037-snow02-256-height.u16",
+      "size": 131072,
+      "sha": "36eff5e04b19b5c70df69972c22d78c983f26977",
+      "reused": false
+    },
+    {
+      "src": "data/cp038-region-report.json",
+      "dst": "data/cp038-region-report.json",
+      "size": 23149,
+      "sha": "b53b7a5854c65081fe678497e58ca8b95993ad17",
+      "reused": false
+    },
+    {
+      "src": "data/cp038-transition-mask.json",
+      "dst": "data/cp038-transition-mask.json",
+      "size": 3644,
+      "sha": "e7290c242c55682aa54c1bc0709673f4227dd66e",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-peak-baseline.json",
+      "dst": "data/cp040-peak-baseline.json",
+      "size": 20134,
+      "sha": "8781b4142fa0188820db5abb252cb0887c5f745b",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-far-acquisition.json",
+      "dst": "data/cp040-far-acquisition.json",
+      "size": 5673,
+      "sha": "c95baf840dbc286a05b5e505925e4375069c1af7",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-far-tiles.zip",
+      "dst": "data/cp040-far-tiles.zip",
+      "size": 1609864,
+      "sha": "9718617fc200a539b9d671c3a7dc7d5b391ba4ca",
+      "reused": false
+    },
+    {
+      "src": "data/cp043-source-audit.json",
+      "dst": "data/cp043-source-audit.json",
+      "size": 1249,
+      "sha": "6f07222d1ab6c2f74ace297728597048be7abee5",
+      "reused": false
+    },
+    {
+      "src": "data/cp043-native-dem.tif",
+      "dst": "data/cp043-native-dem.tif",
+      "size": 191585,
+      "sha": "841ed3daae31d503484db4a383e20f18c180bcda",
+      "reused": false
+    },
+    {
+      "src": "data/cp043-native-aux.tif",
+      "dst": "data/cp043-native-aux.tif",
+      "size": 131581,
+      "sha": "baa937c98fd3999ebbb23678f880c03cee7f15fa",
+      "reused": false
+    },
+    {
+      "src": "data/cp043-rgi1999-mask.tif",
+      "dst": "data/cp043-rgi1999-mask.tif",
+      "size": 3219,
+      "sha": "fa9a0d908aada0abe88a0802d0d1fc5679eb3b17",
+      "reused": false
+    },
+    {
+      "src": "data/cp043-glacier-views.json",
+      "dst": "data/cp043-glacier-views.json",
+      "size": 20160,
+      "sha": "ad88a294c43933a58bac6227c36afa55ec70dff1",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-source-audit.json",
+      "dst": "data/cp045-source-audit.json",
+      "size": 1368,
+      "sha": "6ad2d86018e25a212f727de41cdfdfcb31f0b73e",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-near-dem.tif",
+      "dst": "data/cp045-near-dem.tif",
+      "size": 41658,
+      "sha": "9bf644ff251d04e47a52c4da18c2ee6062987a18",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-near-aux.tif",
+      "dst": "data/cp045-near-aux.tif",
+      "size": 30789,
+      "sha": "40e5358b3e963406e6a50db64c8fc22893916e85",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-harmonic-audit.json",
+      "dst": "data/cp045-harmonic-audit.json",
+      "size": 36160,
+      "sha": "64ead521ee58093a27ff753b0aee9fec2c80fadd",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-harmonic-inferred-mask.tif",
+      "dst": "data/cp045-harmonic-inferred-mask.tif",
+      "size": 1622,
+      "sha": "c4d2a92bacf15896f5d21c385d1322ce6a38921c",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-harmonic-height.tif",
+      "dst": "data/cp045-harmonic-height.tif",
+      "size": 45487,
+      "sha": "77ccdf96abb316f118f5f0bc884e7f1f2a63459f",
+      "reused": false
+    },
+    {
+      "src": "data/cp045-harmonic-eye-report.json",
+      "dst": "data/cp045-harmonic-eye-report.json",
+      "size": 11945,
+      "sha": "b57a04e5376657d3fc8abe965cbb6aaef11c5164",
+      "reused": false
+    },
+    {
+      "src": "data/cp047-turned-source-report.json",
+      "dst": "data/cp047-turned-source-report.json",
+      "size": 962,
+      "sha": "9ff621280bee3489e599b6f7c80a4ee1aed4d6f9",
+      "reused": false
+    },
+    {
+      "src": "data/cp047-visible-source-audit.json",
+      "dst": "data/cp047-visible-source-audit.json",
+      "size": 6006,
+      "sha": "430e5dec5286e1d6ea2b68349d78d1df4a1f4756",
+      "reused": false
+    },
+    {
+      "src": "data/cp047-turned-aux.tif",
+      "dst": "data/cp047-turned-aux.tif",
+      "size": 36186,
+      "sha": "2ce8298d56c7c50eccd66de222b5aea8ec225180",
+      "reused": false
+    },
+    {
+      "src": "data/cp047-turned-dem.tif",
+      "dst": "data/cp047-turned-dem.tif",
+      "size": 52101,
+      "sha": "ef736963f6def19f8bf71dccde42e3fadfaeb041",
+      "reused": false
+    },
+    {
+      "src": "data/cp049-landform-source-report.json",
+      "dst": "data/cp049-landform-source-report.json",
+      "size": 1410,
+      "sha": "37b388893359533c24826fde1d39cf1f61fa6fc0",
+      "reused": false
+    },
+    {
+      "src": "data/cp049-peak-visible-source-audit.json",
+      "dst": "data/cp049-peak-visible-source-audit.json",
+      "size": 8496,
+      "sha": "6fd755f65fd66ae816a6f24d5ad0dc62afc33077",
+      "reused": false
+    },
+    {
+      "src": "data/cp049-landform-dem.tif",
+      "dst": "data/cp049-landform-dem.tif",
+      "size": 129999,
+      "sha": "e0a8895ad4069a2269c01ee160b89996e11de669",
+      "reused": false
+    },
+    {
+      "src": "data/cp049-landform-aux.tif",
+      "dst": "data/cp049-landform-aux.tif",
+      "size": 87143,
+      "sha": "9d8c146eb2f52317a89efba6ee7196d47f60c3ec",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-multisector-source-report.json",
+      "dst": "data/cp051-multisector-source-report.json",
+      "size": 10234,
+      "sha": "0744d4153840b08e1605b3a86f6363b555b62d03",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-multisector-visible-audit.json",
+      "dst": "data/cp051-multisector-visible-audit.json",
+      "size": 13914,
+      "sha": "3b0bc7c8a2e1f70a26a23d5af70449368d3ee95f",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-sector1-dem.tif",
+      "dst": "data/cp051-sector1-dem.tif",
+      "size": 119428,
+      "sha": "2fd5caf2007d58dbafb8101c30921a98e6c718f3",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-sector1-aux.tif",
+      "dst": "data/cp051-sector1-aux.tif",
+      "size": 81392,
+      "sha": "1540251b2b53d8e676ec884b50a7f760a3dfc6cc",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-sector2-dem.tif",
+      "dst": "data/cp051-sector2-dem.tif",
+      "size": 132756,
+      "sha": "d3fd1b37f4fc45386c4b3f2168e544d721efef1a",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-sector2-aux.tif",
+      "dst": "data/cp051-sector2-aux.tif",
+      "size": 90137,
+      "sha": "95e77f9cce98ab5e0ec9d82996bf451a10326ee2",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-sector3-dem.tif",
+      "dst": "data/cp051-sector3-dem.tif",
+      "size": 135698,
+      "sha": "9f3c3fdebb5da7e95c85e900555cc0b1fcd23c07",
+      "reused": false
+    },
+    {
+      "src": "data/cp051-sector3-aux.tif",
+      "dst": "data/cp051-sector3-aux.tif",
+      "size": 90440,
+      "sha": "95bab8a86d9db69f1b3b11e77a3d89c2cbdea218",
+      "reused": false
+    },
+    {
+      "src": "data/cp022-sky-hdr.json",
+      "dst": "data/cp022-sky-hdr.json",
+      "size": 2101470,
+      "sha": "50a7588b896c070d2639fa1f82ecb79182754698",
+      "reused": false
+    },
+    {
+      "src": "build_cp032_native_terrain.py",
+      "dst": "build_cp032_native_terrain.py",
+      "size": 8185,
+      "sha": "7024524791284f71ca2d235925b2b57990b77d9a",
+      "reused": true
+    },
+    {
+      "src": "build_cp034_pleiades_terrain.py",
+      "dst": "build_cp034_pleiades_terrain.py",
+      "size": 4588,
+      "sha": "69195255d23cb009689e528a7c9d099c16406f87",
+      "reused": true
+    },
+    {
+      "src": "build_cp037_snow_skin.py",
+      "dst": "build_cp037_snow_skin.py",
+      "size": 9578,
+      "sha": "4b19975eb10b86bdb448b0e0ba06123cd78f784e",
+      "reused": true
+    },
+    {
+      "src": "build_cp038_mixed_surface.py",
+      "dst": "build_cp038_mixed_surface.py",
+      "size": 4669,
+      "sha": "a23aee3945252a8ca76416928e7d6cda397d7472",
+      "reused": true
+    },
+    {
+      "src": "build_cp040_peak_native.py",
+      "dst": "build_cp040_peak_native.py",
+      "size": 2806,
+      "sha": "df91b0e5dd61dce1425e436bb294e2cfb836565d",
+      "reused": true
+    },
+    {
+      "src": "build_cp041_far_context.py",
+      "dst": "build_cp041_far_context.py",
+      "size": 10281,
+      "sha": "11edd063e0047497f86fa4d2f470ebdf2f9eb476",
+      "reused": true
+    },
+    {
+      "src": "build_cp043_native_glacier.py",
+      "dst": "build_cp043_native_glacier.py",
+      "size": 2372,
+      "sha": "a15c247cb3784cb2f415b4a2062c001e15df3319",
+      "reused": true
+    },
+    {
+      "src": "build_cp045_harmonic_mesh.py",
+      "dst": "build_cp045_harmonic_mesh.py",
+      "size": 2349,
+      "sha": "79ee98c9fd2329d72d915781c6009311609c3adc",
+      "reused": true
+    },
+    {
+      "src": "build_cp045_near_native.py",
+      "dst": "build_cp045_near_native.py",
+      "size": 2318,
+      "sha": "e621fd52bdf87db837194f9efdbc18bd9a0973e5",
+      "reused": true
+    },
+    {
+      "src": "build_cp047_turned_native.py",
+      "dst": "build_cp047_turned_native.py",
+      "size": 3132,
+      "sha": "45d879be1cf2749ccbc9ee55e4e300f90013f80f",
+      "reused": true
+    },
+    {
+      "src": "build_cp049_peak_landform.py",
+      "dst": "build_cp049_peak_landform.py",
+      "size": 1226,
+      "sha": "19aa1a6365e433fb887b7ab17c7df9207807c71a",
+      "reused": true
+    },
+    {
+      "src": "build_cp051_multisector_mesh.py",
+      "dst": "build_cp051_multisector_mesh.py",
+      "size": 6022,
+      "sha": "ae5b846be1447dce4317a506df3b04b6696a908b",
+      "reused": true
+    },
+    {
+      "src": "test-lod.cjs",
+      "dst": "test-lod.cjs",
+      "size": 18580,
+      "sha": "d610957bb3c3ee480427f72b1989a75122bd824d",
+      "reused": true
+    },
+    {
+      "src": "render_egl.py",
+      "dst": "render_egl.py",
+      "size": 13201,
+      "sha": "2a05d2ad90b603fd4813816e075e0a3f23c3d2ea",
+      "reused": true
+    },
+    {
+      "src": "render_cp042_qa.py",
+      "dst": "render_cp042_qa.py",
+      "size": 2615,
+      "sha": "1f703e397e3aa8d457152102fc5d61a03a9b924b",
+      "reused": true
+    },
+    {
+      "src": "render_cp022_egl.py",
+      "dst": "render_cp022_egl.py",
+      "size": 1019,
+      "sha": "5a0c701d4807efb899fdcd84f3ebe00bcb4f5a43",
+      "reused": true
+    },
+    {
+      "src": "render_cp052_sun_depth.py",
+      "dst": "render_cp052_sun_depth.py",
+      "size": 4249,
+      "sha": "c2cfa6f191df583eff77be0bc73520e178d72ded",
+      "reused": true
+    },
+    {
+      "src": "render_cp052_sun.py",
+      "dst": "render_cp052_sun.py",
+      "size": 1850,
+      "sha": "9dbdd68d1ee2c1f04102bb26cd6c8a5bbfc777c9",
+      "reused": true
+    },
+    {
+      "src": "cp050-horizon-template.html",
+      "dst": "cp050-horizon-template.html",
+      "size": 47262,
+      "sha": "6645af5530b08e70bc2bafcf9fbc782cd317ca9f",
+      "reused": true
+    },
+    {
+      "src": "cp044-historic-debris-template.html",
+      "dst": "cp044-historic-debris-template.html",
+      "size": 46280,
+      "sha": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2",
+      "reused": true
+    },
+    {
+      "src": "prepare_cp036_scenic_vista.py",
+      "dst": "prepare_cp036_scenic_vista.py",
+      "size": 7535,
+      "sha": "3ee0d5173a98532a2d2282c8093545e64c664539",
+      "reused": true
+    },
+    {
+      "src": "data/lod-report.json",
+      "dst": "data/lod-report.json",
+      "size": 5162,
+      "sha": "4d3d0fe81dc34a00cfba46ab35e0d0f1f824c57c",
+      "reused": false
+    },
+    {
+      "src": "data/lod-inner.json",
+      "dst": "data/lod-inner.json",
+      "size": 1754583,
+      "sha": "33475087ef291f06a639fae6ddcddf5e3e5634bf",
+      "reused": false
+    },
+    {
+      "src": "data/lod-coarse.json",
+      "dst": "data/lod-coarse.json",
+      "size": 437030,
+      "sha": "c1df6685c7b96ae2e68870bebaf26f2b4265ae29",
+      "reused": false
+    },
+    {
+      "src": "data/satellite-acquisition.json",
+      "dst": "data/satellite-acquisition.json",
+      "size": 39782,
+      "sha": "7c7c6a6129653030c52a1114a04c1d5479f56039",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-summit-native-dem.tif",
+      "dst": "data/cp040-summit-native-dem.tif",
+      "size": 175759,
+      "sha": "5df824b9d7d128046833a83269adc14e68f4f999",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-summit-native-aux.tif",
+      "dst": "data/cp040-summit-native-aux.tif",
+      "size": 118991,
+      "sha": "3fcae2ef4b447a451d05d9536a3ac131aacc69dc",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-peak-native-views.json",
+      "dst": "data/cp040-peak-native-views.json",
+      "size": 39532,
+      "sha": "8014fa629d91dc56ace11dafb62b0367baac7344",
+      "reused": false
+    },
+    {
+      "src": "data/cp063-low-sun-design.json",
+      "dst": "data/cp063-low-sun-design.json",
+      "size": 1797,
+      "sha": "2370551249a5a706fda2abfd1ff9c7ae3649304b",
+      "reused": false
+    },
+    {
+      "src": "data/cp063-low-sun-preflight.json",
+      "dst": "data/cp063-low-sun-preflight.json",
+      "size": 9345,
+      "sha": "b92a83f73ac239464325170c3bd31b321f40548d",
+      "reused": false
+    },
+    {
+      "src": "data/cp040-summit-source-audit.json",
+      "dst": "data/cp040-summit-source-audit.json",
+      "size": 1564,
+      "sha": "83f277b83f3bccc2bb886f8ff118a4e01aceaf33",
+      "reused": false
+    },
+    {
+      "src": "data/cp032-mesh-report.json",
+      "dst": "expected-mesh/cp032-mesh-report.json",
+      "size": 1523,
+      "sha": "79f750f35b0e545fd149a7029fe5bde3c9f47177",
+      "sha256": "cdcf2613834fcc86add8b9b4291bba7060fdbd78d5b9a0b8b5cc58596fc91335",
+      "reused": true
+    },
+    {
+      "src": "data/cp034-mesh-report.json",
+      "dst": "expected-mesh/cp034-mesh-report.json",
+      "size": 1866,
+      "sha": "93bb1d90376f30a1f29fcbc63916dc470bcfc355",
+      "sha256": "52ae48a0f7c15625cea16103f07fd825308dbdff8b2b7f3497838fcf449f8075",
+      "reused": true
+    },
+    {
+      "src": "data/cp037-snow-skin-report.json",
+      "dst": "expected-mesh/cp037-snow-skin-report.json",
+      "size": 21719,
+      "sha": "96f6b6114859ebe211a8e9173628efcb50ba8e58",
+      "sha256": "1a5db61f7f431c58e84dcde2512975f0517de17c3849baac354ce8f561564635",
+      "reused": true
+    },
+    {
+      "src": "data/cp038-mixed-surface-report.json",
+      "dst": "expected-mesh/cp038-mixed-surface-report.json",
+      "size": 23124,
+      "sha": "a4092b5b8dfad5f61f10d05d26dc2ba7082f87a6",
+      "sha256": "496fd1798468e1f76ea6128b0ae025fe013c8ff4f788eed22aa75d81e5d8aea3",
+      "reused": true
+    },
+    {
+      "src": "data/cp040-peak-native-mesh-report.json",
+      "dst": "expected-mesh/cp040-peak-native-mesh-report.json",
+      "size": 2021,
+      "sha": "5a4bd6b0e6d04593c13afd0afaf8ec17ab3f9f04",
+      "sha256": "a035765fb1a701102a184cfc2996204fa40f8140267026b66683aea4f18a8ae7",
+      "reused": true
+    },
+    {
+      "src": "data/cp041-far-mesh-report.json",
+      "dst": "expected-mesh/cp041-far-mesh-report.json",
+      "size": 2419,
+      "sha": "64d010663f38c20c10e87e4de5747363257b5b15",
+      "sha256": "85470379fdce48b7381ba377f03b7030620fa41edb269a7835bbba36370ec8d8",
+      "reused": true
+    },
+    {
+      "src": "data/cp043-mesh-report.json",
+      "dst": "expected-mesh/cp043-mesh-report.json",
+      "size": 1725,
+      "sha": "88a53637e56d00f6f00fb24a6312de4787518896",
+      "sha256": "bb6db9c8619ac853acdb24cedb9e670f9188e277a01139aa0aa8b5e1798564f2",
+      "reused": true
+    },
+    {
+      "src": "data/cp045-harmonic-mesh-report.json",
+      "dst": "expected-mesh/cp045-harmonic-mesh-report.json",
+      "size": 2229,
+      "sha": "cf0a451c23b66c345cdb1a9c5298920e75e84358",
+      "sha256": "d9c873a9525bbbd60832c6e10471e12aa97148954e45b2b125d4ae77b4747299",
+      "reused": true
+    },
+    {
+      "src": "data/cp047-turned-mesh-report.json",
+      "dst": "expected-mesh/cp047-turned-mesh-report.json",
+      "size": 1798,
+      "sha": "0fe21e8fc9cbca755ce9ae97836f045a845774d4",
+      "sha256": "4a0b64ef3d4b6fd239207f7f0ecca43a1bcf58cc2ff496450a4b87849ec31446",
+      "reused": true
+    },
+    {
+      "src": "data/cp049-landform-mesh-report.json",
+      "dst": "expected-mesh/cp049-landform-mesh-report.json",
+      "size": 1810,
+      "sha": "821380fa9a9646883ac0b6e33f717f2b01804487",
+      "sha256": "77dcc41ef9d748593f5bb0c192bd078d12cc166395936b052ca70fc9230a1cf6",
+      "reused": true
+    },
+    {
+      "src": "data/cp051-multisector-mesh-report.json",
+      "dst": "expected-mesh/cp051-multisector-mesh-report.json",
+      "size": 2150,
+      "sha": "287efee5bca1b21e7f393cf7e262a55049a0dc4a",
+      "sha256": "e1ceb79a2fb9d776f09dfacd309c9ae22514508584ec79b862b642bfeac9f9b7",
+      "reused": true
+    }
+  ]
+}
