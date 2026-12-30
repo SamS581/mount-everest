@@ -1,0 +1,19 @@
+{
+  "actual_scan_triangles": 92462,
+  "rasterized_triangles_hitting_grid_centers": 1690,
+  "atlas_resolution": 512,
+  "atlas_pixel_m": [
+    0.13182303958724262,
+    0.13182303958724306
+  ],
+  "height_raster_above_ground_pixels": 715,
+  "local_shadow_pixels": 924,
+  "local_ambient_pixels": 875,
+  "independent_actual_rock_ray_count": 260,
+  "independent_ray_shadow_hits": 24,
+  "proxy_binary_agreement": 0.9615384615384616,
+  "proxy_visibility_MAE": 0.04737402659307609,
+  "prior_four_tiles_sha256": "600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8",
+  "new_shadow_atlas_sha256": "34261dfc99197f537ee2535dcba36d7d587f3f9024dc54cadf999879e2d35d5b",
+  "scope": "Projected heightfield approximation from actual generic scan meshes; direct visibility ray comparison only against rock triangles. No site-measured irradiance/lighting or surveyed terrain."
+}

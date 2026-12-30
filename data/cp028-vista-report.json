@@ -1,0 +1,977 @@
+{
+  "ground_bounds": [
+    -9482.822175747915,
+    539.9471701493475,
+    -9415.328779479247,
+    607.4405664180159
+  ],
+  "source_step_m": 33.74669813433422,
+  "modeled_step_m": 0.26364607917448607,
+  "removed_triangles": 8,
+  "new_ground_triangles": 130056,
+  "exact_border_edges": 8,
+  "projected_area_m2": 4555.34375,
+  "max_modeled_relief_m": 0.3382215021402768,
+  "original_vertices_exact": true,
+  "retained_faces_exact": true,
+  "scan_instances": 100,
+  "core_unique_scans": 3,
+  "rock_first_triangle": 2046726,
+  "rock_triangles": 92462,
+  "max_lower_contact_gap_m": 0.02229545623845297,
+  "scans": [
+    {
+      "model": "rock_07",
+      "lod": "fine",
+      "core": true,
+      "radius_m": 1.58,
+      "embedded_lower_vertices": 490,
+      "max_lower_gap_m": 0.02229545623845297,
+      "height_m": 1.6844771787624495
+    },
+    {
+      "model": "rock_09",
+      "lod": "fine",
+      "core": true,
+      "radius_m": 0.74,
+      "embedded_lower_vertices": 379,
+      "max_lower_gap_m": -0.024703978501008805,
+      "height_m": 0.4740685568897334
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": true,
+      "radius_m": 0.78,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.039569519009489795,
+      "height_m": 0.6792228280454538
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08632131659793636,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.004508746896476623,
+      "height_m": 0.07855614883891349
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.31472453074720375,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.028812255985201318,
+      "height_m": 0.3073486833955599
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.24556169226404062,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.022196379497529506,
+      "height_m": 0.21019800022259005
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09601612581247533,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.004136869806643517,
+      "height_m": 0.08144098730656424
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.12569895453055607,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.003291504842195536,
+      "height_m": 0.11901516372807919
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09665998259966378,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0047183455416188735,
+      "height_m": 0.11795669343860027
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.15818062223019635,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.012131035200752649,
+      "height_m": 0.16722768010185973
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08766718539023627,
+      "embedded_lower_vertices": 43,
+      "max_lower_gap_m": 0.0007218233335493096,
+      "height_m": 0.13267465659998834
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08506687257986784,
+      "embedded_lower_vertices": 42,
+      "max_lower_gap_m": 0.0016900392787988494,
+      "height_m": 0.13274433484184556
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.4517508499985797,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.03361655489158011,
+      "height_m": 0.2810401374347862
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.10918215744208982,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.008287412179754483,
+      "height_m": 0.11449404568674026
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09379097718547524,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.008212593088444464,
+      "height_m": 0.06718180966635146
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.12714033130356853,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.012234234028426272,
+      "height_m": 0.1497173172518842
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09057145603823324,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.007097145501404611,
+      "height_m": 0.05996818693796513
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.43262070059742175,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.02299307701662201,
+      "height_m": 0.45527556345484754
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.3070742699279861,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.0191150607378745,
+      "height_m": 0.37223449990767676
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.10447506967542446,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.00793773297249345,
+      "height_m": 0.09372364953185297
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08526105892878996,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.00637376261852296,
+      "height_m": 0.07543214184886438
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.25747086434908906,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.024406692527747964,
+      "height_m": 0.19475606302336246
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.3297139387504772,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.0313534058312257,
+      "height_m": 0.37441364879634875
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.6802153936215858,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.007356400994410706,
+      "height_m": 0.7156038897106214
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.31669751375837596,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.010001171141084342,
+      "height_m": 0.32761486485088653
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.27470333973445793,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.02695164669097494,
+      "height_m": 0.20218832228692918
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09047760340165314,
+      "embedded_lower_vertices": 43,
+      "max_lower_gap_m": 0.0005937093798138449,
+      "height_m": 0.12457402263464701
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.2643131078965679,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.023859833860967683,
+      "height_m": 0.23332156504744717
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.41427369499593586,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.0313142361875407,
+      "height_m": 0.2578093404412698
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.1354524836210306,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0007184216826203738,
+      "height_m": 0.12270415326463535
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.4554191613484038,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.036509961056594875,
+      "height_m": 0.3251254282389482
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.4253800897326765,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.02949472298934097,
+      "height_m": 0.4460227511140147
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.16019387781607397,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.012770635604510971,
+      "height_m": 0.10834468394415353
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.1877866611298621,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.01713518906922218,
+      "height_m": 0.20543628783201484
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.2416346918909849,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.017723395180667012,
+      "height_m": 0.21387825182858933
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08500029062503084,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.0076248422461731025,
+      "height_m": 0.08248639010662373
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.2699942935771783,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.024512933254698055,
+      "height_m": 0.2831352103902418
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.10484843336562515,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.008767180974246003,
+      "height_m": 0.07724724481602152
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08501505064073021,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.004201255131931703,
+      "height_m": 0.07074665004563485
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.4124356742357485,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.0354778379524987,
+      "height_m": 0.4413026961641435
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.1956651353880966,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.01521666820764267,
+      "height_m": 0.2080294022724729
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.28755369675478265,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.024216152868461904,
+      "height_m": 0.2861219777749966
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08505277240189958,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.008586823695452495,
+      "height_m": 0.04499235379512356
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.24899330077472637,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.019208007985412223,
+      "height_m": 0.23276404595702616
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.15521762559355679,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.002921415691787388,
+      "height_m": 0.13658076155951449
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.19896152634592407,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.017149057101335075,
+      "height_m": 0.2582070146457909
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09605605537687999,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0051327407874168784,
+      "height_m": 0.09276022193046174
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.29501707309665093,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.018161378188779054,
+      "height_m": 0.41547257294820383
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.43356239825229215,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.007142629760096497,
+      "height_m": 0.6268705541565964
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.2523404737038928,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.01053180584187885,
+      "height_m": 0.27155558404524527
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.1843083302517786,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.011566420016322354,
+      "height_m": 0.2568850537390972
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08975127072056585,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.008207615700655424,
+      "height_m": 0.06426908708942847
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08532549459304917,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.002717386999563587,
+      "height_m": 0.10628862056529442
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.4561481787428357,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.017833954960167375,
+      "height_m": 0.4727812037309036
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.0857890312098858,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0029545208500394438,
+      "height_m": 0.12219717483276327
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.29772182074619047,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.02500177496250444,
+      "height_m": 0.24772843984760584
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.17619937573337147,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.016729743222924753,
+      "height_m": 0.20289698387296085
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.1340235109218229,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.013496121999708066,
+      "height_m": 0.12544780562711821
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.1203681754750236,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.005653204872714923,
+      "height_m": 0.12052329425830521
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.36656946298513826,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.019533762325806947,
+      "height_m": 0.31257703595463227
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.21166467205727646,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.017922450028549974,
+      "height_m": 0.2567312534478674
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09536601880730236,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0019472815063750204,
+      "height_m": 0.10321171095853288
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.11823318522272924,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.006511185245130946,
+      "height_m": 0.1035205590326882
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.0859274627753306,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.00736595690403874,
+      "height_m": 0.05740192166979341
+    },
+    {
+      "model": "rock_07",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.5886571337745191,
+      "embedded_lower_vertices": 489,
+      "max_lower_gap_m": 0.012766980630885882,
+      "height_m": 0.5893451758824426
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.15662165788306204,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.012282779602571736,
+      "height_m": 0.11861548372553443
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.0919647983562817,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.008019656559611121,
+      "height_m": 0.07742699562038524
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.09572100656054333,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.0077804226268085586,
+      "height_m": 0.08694172914152887
+    },
+    {
+      "model": "rock_07",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.41598565987854075,
+      "embedded_lower_vertices": 493,
+      "max_lower_gap_m": -0.014949554703548529,
+      "height_m": 0.3512017923431472
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.3063914903799871,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.023626140042779298,
+      "height_m": 0.3030090409729951
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.473243218020214,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.023403938087824372,
+      "height_m": 0.494261973657558
+    },
+    {
+      "model": "rock_09",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.6810659777105834,
+      "embedded_lower_vertices": 379,
+      "max_lower_gap_m": -0.04276820563950423,
+      "height_m": 0.45010279189091307
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.27329752811269975,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.025085332306161945,
+      "height_m": 0.2638953625573208
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.0970348374443663,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.004195362914629186,
+      "height_m": 0.09352122347445402
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08526775919830354,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0009269573418464461,
+      "height_m": 0.0980087190327481
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08502055443163298,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0023332241905791307,
+      "height_m": 0.08849977032309653
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.0861537747350182,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.006015782096653766,
+      "height_m": 0.07972686311040889
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.3358230204443153,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.02585583003587999,
+      "height_m": 0.4146325474729906
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08670240958602021,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.004192572324598132,
+      "height_m": 0.0800200091632064
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.15476525865994373,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.01499394204120108,
+      "height_m": 0.16125105179736465
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08955617977061472,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.007418248049020804,
+      "height_m": 0.08817496896307375
+    },
+    {
+      "model": "rock_07",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.45707144933236493,
+      "embedded_lower_vertices": 493,
+      "max_lower_gap_m": -0.004002135395467121,
+      "height_m": 0.34480165469932444
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09040580647431555,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0014201329019556397,
+      "height_m": 0.0811832800098955
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.1640183064991676,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.006505595998987701,
+      "height_m": 0.24212805388333436
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.17085200437154968,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.01663795565258397,
+      "height_m": 0.13783540111990078
+    },
+    {
+      "model": "stone_01",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.1491658618432456,
+      "embedded_lower_vertices": 125,
+      "max_lower_gap_m": -0.013397424436163874,
+      "height_m": 0.11596279489907602
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.18025750160555848,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.006789394800307491,
+      "height_m": 0.24728073037078957
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.21464945423863313,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.01999603836583219,
+      "height_m": 0.19606630911113143
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.11870574394695399,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.0033780217775642996,
+      "height_m": 0.17426415633661918
+    },
+    {
+      "model": "rock_09",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.3767588984475996,
+      "embedded_lower_vertices": 115,
+      "max_lower_gap_m": -0.03462722468435686,
+      "height_m": 0.3442658488455663
+    },
+    {
+      "model": "rock_07",
+      "lod": "medium",
+      "core": false,
+      "radius_m": 0.3887087019239603,
+      "embedded_lower_vertices": 170,
+      "max_lower_gap_m": -0.00647526588807068,
+      "height_m": 0.5963114985166271
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.12828666279596504,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.013199958452617011,
+      "height_m": 0.14004270276768693
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.37110869668886237,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.022546190979824132,
+      "height_m": 0.4313389629180051
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.08690737318845031,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.008975142895963018,
+      "height_m": 0.0334261294686371
+    },
+    {
+      "model": "stone_01",
+      "lod": "fine",
+      "core": false,
+      "radius_m": 0.43181887480982284,
+      "embedded_lower_vertices": 380,
+      "max_lower_gap_m": -0.021808543302540784,
+      "height_m": 0.46057762904047195
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.17183228817082857,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.018053026543668693,
+      "height_m": 0.14056285007126235
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09266581964583012,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.009833973428612808,
+      "height_m": 0.07040175249824188
+    },
+    {
+      "model": "rock_09",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.22803598264349884,
+      "embedded_lower_vertices": 38,
+      "max_lower_gap_m": -0.0191648626106371,
+      "height_m": 0.18087031241145723
+    },
+    {
+      "model": "stone_01",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.1007161021923879,
+      "embedded_lower_vertices": 48,
+      "max_lower_gap_m": -0.008196983976006322,
+      "height_m": 0.13840344616073708
+    },
+    {
+      "model": "rock_07",
+      "lod": "coarse",
+      "core": false,
+      "radius_m": 0.09572271640864656,
+      "embedded_lower_vertices": 44,
+      "max_lower_gap_m": -0.001803238431648424,
+      "height_m": 0.10752258758896005
+    }
+  ],
+  "vertices": 1193894,
+  "triangles": 2139188,
+  "views": [
+    {
+      "x": -9449.07547761358,
+      "z": 573.6938682836817,
+      "eye": 468.65,
+      "yaw": 1.6289601427947145,
+      "pitch": 0.11011325291381566,
+      "vfov": 42.41074981787246,
+      "roll": -0.018595149102465954,
+      "candidate_eye_height": 1.6500000000004889,
+      "baseline_eye_height": 1.6500000000002046
+    },
+    {
+      "x": -9447.07547761358,
+      "z": 573.6938682836817,
+      "eye": 467.9980843692489,
+      "yaw": 1.6289601427947145,
+      "pitch": 0.11011325291381566,
+      "vfov": 42.41074981787246,
+      "roll": -0.018595149102465954,
+      "translated_m": 2,
+      "candidate_eye_height": 1.6499999999998636,
+      "baseline_eye_height": 1.6499999999999204
+    },
+    {
+      "x": -9449.07547761358,
+      "z": 573.6938682836817,
+      "eye": 468.65,
+      "yaw": 1.6289601427947145,
+      "pitch": -0.23988674708618432,
+      "vfov": 42.41074981787246,
+      "roll": -0.018595149102465954,
+      "candidate_eye_height": 1.6500000000004889,
+      "baseline_eye_height": 1.6500000000002046,
+      "downward_test": true
+    },
+    {
+      "x": -9447.07547761358,
+      "z": 573.6938682836817,
+      "eye": 467.9980843692489,
+      "yaw": 1.6289601427947145,
+      "pitch": -0.23988674708618432,
+      "vfov": 42.41074981787246,
+      "roll": -0.018595149102465954,
+      "translated_m": 2,
+      "candidate_eye_height": 1.6499999999998636,
+      "baseline_eye_height": 1.6499999999999204,
+      "downward_test": true
+    }
+  ],
+  "qualification": "Fictional visual scene, terrain source exact outside patch, all placed generic scans, microrelief and contacts inferred, not actual site/current conditions/usable access."
+}
