@@ -1,0 +1,75 @@
+{
+  "scope": "Separate dates, two clear training SCL class observations; source log green highpass per class, NIR and temporal corroboration; excludes class2 shadows; native-like 10m resample not true albedo or photo/render accuracy",
+  "dates_training": [
+    "2024-10-28",
+    "2024-11-07"
+  ],
+  "held": "2024-11-17",
+  "source_grid": 1080,
+  "scale_m": 9.999021669432361,
+  "stable_class_cells": 924901,
+  "held_eligible": 777666,
+  "all": {
+    "count": 777666,
+    "zero_mae": 0.19454273581504822,
+    "proxy512_mae": 0.14079292118549347,
+    "native_mae": 0.11669473467803139,
+    "native_corr": 0.7685507157021091
+  },
+  "strong": {
+    "count": 639232,
+    "zero_mae": 0.1882057636976242,
+    "proxy512_mae": 0.12545263767242432,
+    "native_mae": 0.09736571465354779,
+    "native_corr": 0.8373743583790514
+  },
+  "strong_detail": {
+    "count": 313793,
+    "zero_mae": 0.31546750664711,
+    "proxy512_mae": 0.20429858565330505,
+    "native_mae": 0.15455820599714748,
+    "native_corr": 0.8533557665121243
+  },
+  "snow": {
+    "count": 773365,
+    "zero_mae": 0.19464348256587982,
+    "proxy512_mae": 0.14074085652828217,
+    "native_mae": 0.1166011797798375,
+    "native_corr": 0.7690255188573073
+  },
+  "bare": {
+    "count": 4301,
+    "zero_mae": 0.17642651498317719,
+    "proxy512_mae": 0.15015049278736115,
+    "native_mae": 0.13351688855892604,
+    "native_corr": 0.6635041715344292
+  },
+  "visible": [
+    {
+      "view": 1,
+      "terrain_in_crop": 111175,
+      "strong_train": 27155,
+      "strong_detail": 19004,
+      "held_strong": 24808,
+      "strong_class": 38622
+    },
+    {
+      "view": 2,
+      "terrain_in_crop": 56411,
+      "strong_train": 22669,
+      "strong_detail": 11733,
+      "held_strong": 21442,
+      "strong_class": 29662
+    },
+    {
+      "view": 3,
+      "terrain_in_crop": 135616,
+      "strong_train": 94458,
+      "strong_detail": 62550,
+      "held_strong": 87613,
+      "strong_class": 99242
+    }
+  ],
+  "atlas_sha256": "a71f764257a69fc42710c94ecaa74809cd9ea6e28de77ffe505c21e4b7ae46cc",
+  "atlas_raw_sha256": "ee9cc6892abc5ab271c0c942febd0eb41667e63270914bfaad8dacb61d93bff6"
+}

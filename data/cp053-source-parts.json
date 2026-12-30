@@ -1,0 +1,84 @@
+{
+  "data/cp053-exact-optical.zip": {
+    "bytes": 14874112,
+    "sha256": "64384b023e8ccc46f61eb6dbfab1acea56f82e5bd59de68dc7a9b5ebf9455655",
+    "parts": [
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-00.part",
+        "bytes": 1250000,
+        "sha256": "b11ce749d83c65674da2da2e7e79a90b88f34ef4d7f8ab24f7695d492b5b6f1b"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-01.part",
+        "bytes": 1250000,
+        "sha256": "3392d76721df862e5794d4954a67f98761e2808ae59ba59ea0c968be809dfb41"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-02.part",
+        "bytes": 1250000,
+        "sha256": "4df5d822336d320a8ee70e10e471eeb767f38942077d424ae96bdde71fefb8e4"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-03.part",
+        "bytes": 1250000,
+        "sha256": "7249577f7d99f65872af60f9b6853a6845974910df463bd33c25136ea24bb6d0"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-04.part",
+        "bytes": 1250000,
+        "sha256": "f50fdd56b499015d714c7c47f55a69c94c1b8e0db5d058e66526e84cff90e243"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-05.part",
+        "bytes": 1250000,
+        "sha256": "708cee3aa070414418bfe56babd437af2b720b1be90f5d6cbb5c209097ee4f45"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-06.part",
+        "bytes": 1250000,
+        "sha256": "6e57a0b10893252b1dc58b7cbb5047dd02b1f36ea2d617b89317498883dc4864"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-07.part",
+        "bytes": 1250000,
+        "sha256": "b6ff56ae1267464e5e990238306ee4285203b161cc291a5619efd07531c8136a"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-08.part",
+        "bytes": 1250000,
+        "sha256": "d046212404a67d908b3a2b78a4a94e148d24b436f18f4d68998727a5b0bcf44b"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-09.part",
+        "bytes": 1250000,
+        "sha256": "f1ee5698e391862e5cb133daa47e7fe5ce27f8ccbf5e7a62156ee148516f7ed5"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-10.part",
+        "bytes": 1250000,
+        "sha256": "48c200dc79c42dbdf282782f6767b4b12a1f41718ad1a9c380f5e056d2859506"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-exact-optical-11.part",
+        "bytes": 1124112,
+        "sha256": "62ddd46b3580df1d2ff038f25358c203ed17b67ee4b10ad69a4f39e1d6970850"
+      }
+    ]
+  },
+  "data/cp053-high-source-atlas.png": {
+    "bytes": 2258902,
+    "sha256": "a71f764257a69fc42710c94ecaa74809cd9ea6e28de77ffe505c21e4b7ae46cc",
+    "parts": [
+      {
+        "path": "data/cp053-source-parts/cp053-high-source-atlas-00.part",
+        "bytes": 1250000,
+        "sha256": "1b412f2a407345762d66129137b08fc0c7691eaaa131b95f55cc87275d8a813a"
+      },
+      {
+        "path": "data/cp053-source-parts/cp053-high-source-atlas-01.part",
+        "bytes": 1008902,
+        "sha256": "90098e54dad917a0b8e32f5357ac91b9725910eb70638425b48e1055c232852f"
+      }
+    ]
+  }
+}
