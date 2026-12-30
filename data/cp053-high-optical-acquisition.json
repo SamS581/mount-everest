@@ -1,0 +1,648 @@
+{
+  "scope": "Dated optional scenic material source audit, 2024 optics vs separately dated stereo terrain; no true albedo, current coverage or actual access",
+  "credit": "Contains modified Copernicus Sentinel data 2024. Source: Sentinel-2 L2A COGs, Element 84 Earth Search.",
+  "license": "https://dataspace.copernicus.eu/terms-and-conditions",
+  "crs": "EPSG:3857",
+  "bounds": [
+    9670182.213157147,
+    3242172.101001108,
+    9682412.137682775,
+    3254402.025526736
+  ],
+  "size": 1080,
+  "dem_pixel_center": [
+    511.0,
+    511.0
+  ],
+  "dem_window": 160.0,
+  "dates": {
+    "2024-10-28": {
+      "items": [
+        "S2A_45RVL_20241028_0_L2A",
+        "S2A_45RVM_20241028_0_L2A",
+        "S2A_45RWL_20241028_0_L2A",
+        "S2A_45RWM_20241028_0_L2A"
+      ],
+      "bands": {
+        "scl": {
+          "sha256": "2ca7ac427dd8419a69c095967643156977b0c7c3aa45f32669e120a4bfff1183",
+          "bytes": 25559,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/10/S2A_45RVL_20241028_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/10/S2A_45RWL_20241028_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/10/S2A_45RVM_20241028_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/10/S2A_45RWM_20241028_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 20,
+          "valid_positive_fraction": 1.0,
+          "class_counts": {
+            "2": 156310,
+            "5": 26043,
+            "6": 612,
+            "7": 240,
+            "8": 176,
+            "11": 983019
+          }
+        },
+        "green": {
+          "sha256": "9ed5545695682de2a707c16a568f0329433e5800374296d7bba5d93ba16abda6",
+          "bytes": 2402678,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/10/S2A_45RVL_20241028_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/10/S2A_45RWL_20241028_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/10/S2A_45RVM_20241028_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/10/S2A_45RWM_20241028_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 10,
+          "valid_positive_fraction": 1.0
+        },
+        "nir": {
+          "sha256": "a396d721ea3bf6001d01f5ced92d59604f5216aa1e704f0d16df68018e05d39e",
+          "bytes": 2421252,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/10/S2A_45RVL_20241028_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/10/S2A_45RWL_20241028_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/10/S2A_45RVM_20241028_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/10/S2A_45RWM_20241028_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 10,
+          "valid_positive_fraction": 1.0
+        }
+      }
+    },
+    "2024-11-07": {
+      "items": [
+        "S2A_45RVL_20241107_0_L2A",
+        "S2A_45RVM_20241107_0_L2A",
+        "S2A_45RWL_20241107_0_L2A",
+        "S2A_45RWM_20241107_0_L2A"
+      ],
+      "bands": {
+        "scl": {
+          "sha256": "ba08710ffe7167ac6e8ba4883afe6e62137753695819235de24925df61312257",
+          "bytes": 24422,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/11/S2A_45RVL_20241107_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/11/S2A_45RWL_20241107_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241107_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/11/S2A_45RWM_20241107_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 20,
+          "valid_positive_fraction": 1.0,
+          "class_counts": {
+            "2": 193505,
+            "5": 10240,
+            "6": 1204,
+            "9": 8,
+            "11": 961443
+          }
+        },
+        "green": {
+          "sha256": "b508a92b0d23995caf04926d2666955ea60766e0745281cf6d5d8c2595c8565e",
+          "bytes": 2526405,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/11/S2A_45RVL_20241107_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/11/S2A_45RWL_20241107_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241107_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/11/S2A_45RWM_20241107_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 10,
+          "valid_positive_fraction": 1.0
+        },
+        "nir": {
+          "sha256": "2ce9895f0e4bbcfe98f4a67ceb3c8dddade2686f20f342b959c90e002b22d4cb",
+          "bytes": 2454585,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/11/S2A_45RVL_20241107_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/11/S2A_45RWL_20241107_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241107_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/11/S2A_45RWM_20241107_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 10,
+          "valid_positive_fraction": 1.0
+        }
+      }
+    },
+    "2024-11-17": {
+      "items": [
+        "S2A_45RVL_20241117_0_L2A",
+        "S2A_45RVM_20241117_0_L2A",
+        "S2A_45RWL_20241117_0_L2A",
+        "S2A_45RWM_20241117_0_L2A"
+      ],
+      "bands": {
+        "scl": {
+          "sha256": "8df53433b84d7cbd592fbcd469cefb19d381f689fa9d1c74e6c77503075d1d91",
+          "bytes": 28835,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/11/S2A_45RVL_20241117_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/11/S2A_45RWL_20241117_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241117_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/11/S2A_45RWM_20241117_0_L2A/SCL.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint8",
+                  "spatial_resolution": 20
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 20,
+          "valid_positive_fraction": 1.0,
+          "class_counts": {
+            "2": 270611,
+            "5": 58209,
+            "6": 1466,
+            "8": 2012,
+            "11": 834102
+          }
+        },
+        "green": {
+          "sha256": "cf69f0660dea28b69901015f8ba8a043bc4c18f87d5042c4116c7f18a18de877",
+          "bytes": 2536538,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/11/S2A_45RVL_20241117_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/11/S2A_45RWL_20241117_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241117_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/11/S2A_45RWM_20241117_0_L2A/B03.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 10,
+          "valid_positive_fraction": 1.0
+        },
+        "nir": {
+          "sha256": "228e4b5eeeef040e3b59e9baaa64bbaf4e79a11cfae37622e6fdb40654c9382e",
+          "bytes": 2452544,
+          "geotransform": [
+            9670182.213157147,
+            11.324004190396172,
+            0.0,
+            3254402.025526736,
+            0.0,
+            -11.324004190396172
+          ],
+          "assets": [
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/11/S2A_45RVL_20241117_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WL/2024/11/S2A_45RWL_20241117_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241117_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            },
+            {
+              "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/WM/2024/11/S2A_45RWM_20241117_0_L2A/B08.tif",
+              "raster:bands": [
+                {
+                  "nodata": 0,
+                  "data_type": "uint16",
+                  "bits_per_sample": 15,
+                  "spatial_resolution": 10,
+                  "scale": 0.0001,
+                  "offset": -0.1
+                }
+              ]
+            }
+          ],
+          "native_posting_ground_m": 10,
+          "valid_positive_fraction": 1.0
+        }
+      }
+    }
+  }
+}

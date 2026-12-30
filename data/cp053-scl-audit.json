@@ -1,0 +1,44 @@
+{
+  "scope": "Predeclared bound, visible actual CP051 ray intersections tested against three separately dated 2024 SCL 20m source class grids; resampled 10m grid cells not independent samples; shadow class2 not identified bare; source not current state",
+  "total_train_supported": 1164732,
+  "total_held_supported": 1162074,
+  "snow": 934676,
+  "snow_corroborated": 830948,
+  "bare": 5881,
+  "bare_corroborated": 5853,
+  "actual": [
+    {
+      "view": 1,
+      "hits": 111175,
+      "all_terrain": 234804,
+      "train_supported": 111170,
+      "held_supported": 111164,
+      "two_date_snow": 57437,
+      "snow_held": 52931,
+      "two_date_bare": 119,
+      "bare_held": 119
+    },
+    {
+      "view": 2,
+      "hits": 56411,
+      "all_terrain": 232175,
+      "train_supported": 55977,
+      "held_supported": 55972,
+      "two_date_snow": 29395,
+      "snow_held": 27171,
+      "two_date_bare": 1985,
+      "bare_held": 1980
+    },
+    {
+      "view": 3,
+      "hits": 135616,
+      "all_terrain": 208530,
+      "train_supported": 135602,
+      "held_supported": 135602,
+      "two_date_snow": 101123,
+      "snow_held": 91006,
+      "two_date_bare": 19,
+      "bare_held": 19
+    }
+  ]
+}
