@@ -1,0 +1,136 @@
+{
+  "views": [
+    {
+      "view": 1,
+      "first_MAE_255": 0.30649262536873156,
+      "tangent_MAE_255": 0.6893407079646018,
+      "tangent_pct_changed_gt5": 2.029203539823009,
+      "upper35_tangent_exact": true,
+      "sha256": [
+        "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+        "53bd4df7aabd05c19ec0770e9eaef5fa8dae0bdd84286c378986201a575e6e24",
+        "b46dff07f3a4ef8d8bbb1fa097afa8bb9d920e6922cf3b7a12f5de96c10c81b3"
+      ]
+    },
+    {
+      "view": 2,
+      "first_MAE_255": 0.30457669616519173,
+      "tangent_MAE_255": 0.6948879056047198,
+      "tangent_pct_changed_gt5": 1.9440265486725665,
+      "upper35_tangent_exact": true,
+      "sha256": [
+        "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+        "becb765095e055af1277a5cc82fb3992482cc04e6b15e5d6df98e053461f0aca",
+        "ee244cb0bf4cb79a6e9d648621230d6b8f79b0685636c5514aa6c72a0fc11009"
+      ]
+    },
+    {
+      "view": 3,
+      "first_MAE_255": 5.3993598820059,
+      "tangent_MAE_255": 9.543441740412979,
+      "tangent_pct_changed_gt5": 32.233628318584074,
+      "upper35_tangent_exact": true,
+      "sha256": [
+        "98ed11e0ef8dbe12d1d83fbd04d840eac05c81a059fa2bd10bc8a0f6440e6a9b",
+        "0505040e9522d9daf7304ea84f58cbadd3ba32710fdc676104c399c208beec5a",
+        "6543b6e4f3155d72a3f1bee505391542bddd2d91cdbc5aa68d8b41a0d06f8d43"
+      ]
+    },
+    {
+      "view": 4,
+      "first_MAE_255": 5.900410766961652,
+      "tangent_MAE_255": 10.024263274336283,
+      "tangent_pct_changed_gt5": 31.9825221238938,
+      "upper35_tangent_exact": true,
+      "sha256": [
+        "734c07287ed93303a38aac90a7341b2df1ed5566bd6b501afb8525d63578dcb5",
+        "437c09a60f42543839a0652917ab82c15df4b2e629419af1b4d9c194087d8ea5",
+        "568521b4380584d266c3f1ea4e2960ab7c1c9c3d68e5fa742166db5e9c3014ea"
+      ]
+    }
+  ],
+  "siblings": [
+    {
+      "view": "1",
+      "pixel_exact": true,
+      "MAE": 0.0,
+      "sha256": [
+        "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+        "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4"
+      ]
+    },
+    {
+      "view": "2",
+      "pixel_exact": true,
+      "MAE": 0.0,
+      "sha256": [
+        "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+        "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc"
+      ]
+    },
+    {
+      "view": "3",
+      "pixel_exact": true,
+      "MAE": 0.0,
+      "sha256": [
+        "a15c61101ef86747c4968f303af6b85359326e9a8173228b51c59ffe308ee194",
+        "a15c61101ef86747c4968f303af6b85359326e9a8173228b51c59ffe308ee194"
+      ]
+    },
+    {
+      "view": "4",
+      "pixel_exact": true,
+      "MAE": 0.0,
+      "sha256": [
+        "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+        "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b"
+      ]
+    },
+    {
+      "view": "moraine-1",
+      "pixel_exact": false,
+      "MAE": 1.2962962962962962e-05,
+      "sha256": [
+        "80c2498e28d44270952a0816f54fa166e1a86043146eeaf599e557c08f6d812a",
+        "73a385f1c907afea5d3792c62b8e3b10c8481eb6b3804bb9aad6ef1673e18b26"
+      ]
+    },
+    {
+      "view": "moraine-2",
+      "pixel_exact": false,
+      "MAE": 1.9444444444444445e-05,
+      "sha256": [
+        "fab1c422d05cdb458bb77606edfb41d3ac8f97d9a6c04559169ed2cef9f3126d",
+        "b5e2839ddfc165b58272b50fb3b08d244bce7971927df19ddb778d298354efa5"
+      ]
+    },
+    {
+      "view": "moraine-3",
+      "pixel_exact": false,
+      "MAE": 7.4074074074074075e-06,
+      "sha256": [
+        "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+        "d6eef0a38121a6dcdaa2bde2cbef6f96cb9814c2068cc01fb6e8b1db64c11f27"
+      ]
+    },
+    {
+      "view": "moraine-4",
+      "pixel_exact": true,
+      "MAE": 0.0,
+      "sha256": [
+        "06ad28d0b28714c836566146e63d6f067c82051282d3d268c329bba3bb593736",
+        "06ad28d0b28714c836566146e63d6f067c82051282d3d268c329bba3bb593736"
+      ]
+    },
+    {
+      "view": "moraine-5",
+      "pixel_exact": false,
+      "MAE": 9.259259259259259e-07,
+      "sha256": [
+        "a12b076da632a068a449216bcc1432971a1468c0afdadac9693a8950631df4ef",
+        "d609e2ec7a54113f2cf4ba5c12615cf45c6df952d2cff0b8502058668cb96a02"
+      ]
+    }
+  ],
+  "scope": "RGB differences, not photographic error. All views actual native EGL."
+}
