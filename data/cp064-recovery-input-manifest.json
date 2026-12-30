@@ -1,0 +1,483 @@
+{
+  "scope": "Immutable prior public source dependency records only; no raw private data or mesh or render built.",
+  "base_commit": "8c76ef61034c6869800e31d884c2c80fce444779",
+  "tree": [
+    {
+      "path": "mesh-lod.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e66422300ce04c62bffbaa1c3f80e538bd98158",
+      "size": 34485
+    },
+    {
+      "path": "everest-cp019.html.gz.part-00",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31ce4d1443e43ac17f7dca018df38eed55adf24c",
+      "size": 6500000
+    },
+    {
+      "path": "everest-cp019.html.gz.part-01",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2914dc8ede4b20e7489ecfbc5640b5a1eedf2fe0",
+      "size": 6500000
+    },
+    {
+      "path": "everest-cp019.html.gz.part-02",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a8f49fd5f985d055fd90db45b428033c5483ec2",
+      "size": 911117
+    },
+    {
+      "path": "data/cp032-source-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb41574f650b2ca74c2034ff23fec4ff60d7d00e",
+      "size": 1526
+    },
+    {
+      "path": "data/cp032-nepaldtm-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5b9f2f00ddc471c37d8ac2470c49f5d3fac2331",
+      "size": 722686
+    },
+    {
+      "path": "data/cp032-nepaldtm-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3579400ad1c5e30fbb3a4993ae0ebf0550528f7",
+      "size": 341322
+    },
+    {
+      "path": "data/cp034-source-alignment-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "615d3c821d6e6411edffb3a083d1e60067e3de08",
+      "size": 1514
+    },
+    {
+      "path": "data/cp034-pleiades-crop-acquisition.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fefda2ec4f3bf4deffd35378a32cdc9bc2b3845b",
+      "size": 1438
+    },
+    {
+      "path": "data/cp034-pleiades-2017-crop.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86eeea8b3607c73f4bb1b4e7786cc03eebe66625",
+      "size": 1723160
+    },
+    {
+      "path": "data/cp036-scenic-vista.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "980cee037d5d638ea34409e500b62aa360ef4013",
+      "size": 24362
+    },
+    {
+      "path": "data/cp037-snow-scan-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0f7ffffca406f41825b91a6e18d2433f3104e0d",
+      "size": 946
+    },
+    {
+      "path": "data/cp037-snow02-256-height.u16",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36eff5e04b19b5c70df69972c22d78c983f26977",
+      "size": 131072
+    },
+    {
+      "path": "data/cp038-region-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b53b7a5854c65081fe678497e58ca8b95993ad17",
+      "size": 23149
+    },
+    {
+      "path": "data/cp038-transition-mask.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7290c242c55682aa54c1bc0709673f4227dd66e",
+      "size": 3644
+    },
+    {
+      "path": "data/cp040-peak-baseline.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8781b4142fa0188820db5abb252cb0887c5f745b",
+      "size": 20134
+    },
+    {
+      "path": "data/cp040-far-acquisition.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c95baf840dbc286a05b5e505925e4375069c1af7",
+      "size": 5673
+    },
+    {
+      "path": "data/cp040-far-tiles.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9718617fc200a539b9d671c3a7dc7d5b391ba4ca",
+      "size": 1609864
+    },
+    {
+      "path": "data/cp043-source-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f07222d1ab6c2f74ace297728597048be7abee5",
+      "size": 1249
+    },
+    {
+      "path": "data/cp043-native-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "841ed3daae31d503484db4a383e20f18c180bcda",
+      "size": 191585
+    },
+    {
+      "path": "data/cp043-native-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baa937c98fd3999ebbb23678f880c03cee7f15fa",
+      "size": 131581
+    },
+    {
+      "path": "data/cp043-rgi1999-mask.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa9a0d908aada0abe88a0802d0d1fc5679eb3b17",
+      "size": 3219
+    },
+    {
+      "path": "data/cp043-glacier-views.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad88a294c43933a58bac6227c36afa55ec70dff1",
+      "size": 20160
+    },
+    {
+      "path": "data/cp045-source-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ad2d86018e25a212f727de41cdfdfcb31f0b73e",
+      "size": 1368
+    },
+    {
+      "path": "data/cp045-near-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf644ff251d04e47a52c4da18c2ee6062987a18",
+      "size": 41658
+    },
+    {
+      "path": "data/cp045-near-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40e5358b3e963406e6a50db64c8fc22893916e85",
+      "size": 30789
+    },
+    {
+      "path": "data/cp045-harmonic-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64ead521ee58093a27ff753b0aee9fec2c80fadd",
+      "size": 36160
+    },
+    {
+      "path": "data/cp045-harmonic-inferred-mask.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4d2a92bacf15896f5d21c385d1322ce6a38921c",
+      "size": 1622
+    },
+    {
+      "path": "data/cp045-harmonic-height.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77ccdf96abb316f118f5f0bc884e7f1f2a63459f",
+      "size": 45487
+    },
+    {
+      "path": "data/cp045-harmonic-eye-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b57a04e5376657d3fc8abe965cbb6aaef11c5164",
+      "size": 11945
+    },
+    {
+      "path": "data/cp047-turned-source-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ff621280bee3489e599b6f7c80a4ee1aed4d6f9",
+      "size": 962
+    },
+    {
+      "path": "data/cp047-visible-source-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "430e5dec5286e1d6ea2b68349d78d1df4a1f4756",
+      "size": 6006
+    },
+    {
+      "path": "data/cp047-turned-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ce8298d56c7c50eccd66de222b5aea8ec225180",
+      "size": 36186
+    },
+    {
+      "path": "data/cp047-turned-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef736963f6def19f8bf71dccde42e3fadfaeb041",
+      "size": 52101
+    },
+    {
+      "path": "data/cp049-landform-source-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37b388893359533c24826fde1d39cf1f61fa6fc0",
+      "size": 1410
+    },
+    {
+      "path": "data/cp049-peak-visible-source-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fd755f65fd66ae816a6f24d5ad0dc62afc33077",
+      "size": 8496
+    },
+    {
+      "path": "data/cp049-landform-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0a8895ad4069a2269c01ee160b89996e11de669",
+      "size": 129999
+    },
+    {
+      "path": "data/cp049-landform-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d8c146eb2f52317a89efba6ee7196d47f60c3ec",
+      "size": 87143
+    },
+    {
+      "path": "data/cp051-multisector-source-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0744d4153840b08e1605b3a86f6363b555b62d03",
+      "size": 10234
+    },
+    {
+      "path": "data/cp051-multisector-visible-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b0bc7c8a2e1f70a26a23d5af70449368d3ee95f",
+      "size": 13914
+    },
+    {
+      "path": "data/cp051-sector1-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fd5caf2007d58dbafb8101c30921a98e6c718f3",
+      "size": 119428
+    },
+    {
+      "path": "data/cp051-sector1-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1540251b2b53d8e676ec884b50a7f760a3dfc6cc",
+      "size": 81392
+    },
+    {
+      "path": "data/cp051-sector2-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3fd1b37f4fc45386c4b3f2168e544d721efef1a",
+      "size": 132756
+    },
+    {
+      "path": "data/cp051-sector2-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95e77f9cce98ab5e0ec9d82996bf451a10326ee2",
+      "size": 90137
+    },
+    {
+      "path": "data/cp051-sector3-dem.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f3c3fdebb5da7e95c85e900555cc0b1fcd23c07",
+      "size": 135698
+    },
+    {
+      "path": "data/cp051-sector3-aux.tif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95bab8a86d9db69f1b3b11e77a3d89c2cbdea218",
+      "size": 90440
+    },
+    {
+      "path": "data/cp022-sky-hdr.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50a7588b896c070d2639fa1f82ecb79182754698",
+      "size": 2101470
+    },
+    {
+      "path": "build_cp032_native_terrain.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7024524791284f71ca2d235925b2b57990b77d9a",
+      "size": 8185
+    },
+    {
+      "path": "build_cp034_pleiades_terrain.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69195255d23cb009689e528a7c9d099c16406f87",
+      "size": 4588
+    },
+    {
+      "path": "build_cp037_snow_skin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b19975eb10b86bdb448b0e0ba06123cd78f784e",
+      "size": 9578
+    },
+    {
+      "path": "build_cp038_mixed_surface.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a23aee3945252a8ca76416928e7d6cda397d7472",
+      "size": 4669
+    },
+    {
+      "path": "build_cp040_peak_native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df91b0e5dd61dce1425e436bb294e2cfb836565d",
+      "size": 2806
+    },
+    {
+      "path": "build_cp041_far_context.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11edd063e0047497f86fa4d2f470ebdf2f9eb476",
+      "size": 10281
+    },
+    {
+      "path": "build_cp043_native_glacier.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a15c247cb3784cb2f415b4a2062c001e15df3319",
+      "size": 2372
+    },
+    {
+      "path": "build_cp045_harmonic_mesh.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79ee98c9fd2329d72d915781c6009311609c3adc",
+      "size": 2349
+    },
+    {
+      "path": "build_cp045_near_native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e621fd52bdf87db837194f9efdbc18bd9a0973e5",
+      "size": 2318
+    },
+    {
+      "path": "build_cp047_turned_native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45d879be1cf2749ccbc9ee55e4e300f90013f80f",
+      "size": 3132
+    },
+    {
+      "path": "build_cp049_peak_landform.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19aa1a6365e433fb887b7ab17c7df9207807c71a",
+      "size": 1226
+    },
+    {
+      "path": "build_cp051_multisector_mesh.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae5b846be1447dce4317a506df3b04b6696a908b",
+      "size": 6022
+    },
+    {
+      "path": "test-lod.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d610957bb3c3ee480427f72b1989a75122bd824d",
+      "size": 18580
+    },
+    {
+      "path": "render_egl.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a05d2ad90b603fd4813816e075e0a3f23c3d2ea",
+      "size": 13201
+    },
+    {
+      "path": "render_cp042_qa.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f703e397e3aa8d457152102fc5d61a03a9b924b",
+      "size": 2615
+    },
+    {
+      "path": "render_cp022_egl.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a0c701d4807efb899fdcd84f3ebe00bcb4f5a43",
+      "size": 1019
+    },
+    {
+      "path": "render_cp052_sun_depth.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2cfa6f191df583eff77be0bc73520e178d72ded",
+      "size": 4249
+    },
+    {
+      "path": "render_cp052_sun.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9dbdd68d1ee2c1f04102bb26cd6c8a5bbfc777c9",
+      "size": 1850
+    },
+    {
+      "path": "cp050-horizon-template.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6645af5530b08e70bc2bafcf9fbc782cd317ca9f",
+      "size": 47262
+    },
+    {
+      "path": "cp044-historic-debris-template.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2",
+      "size": 46280
+    },
+    {
+      "path": "prepare_cp036_scenic_vista.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ee0d5173a98532a2d2282c8093545e64c664539",
+      "size": 7535
+    }
+  ],
+  "portable_and_native_input_bytes": 22170687
+}
