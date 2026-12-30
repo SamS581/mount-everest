@@ -1,0 +1,48 @@
+{
+  "selection": "candidate optional March2017 local terrain study only",
+  "registered_vertical_offset_to_previous_scene_m": 38.787109375,
+  "offset_scope": "independent 2017-to-HMA relative alignment plus exact CP032 scene offset, not datum conversion or raw source alteration",
+  "horizontal_source_sampling_offset_m": [
+    -4,
+    -4
+  ],
+  "mesh_original_vertices": 1226064,
+  "vertices": 1484379,
+  "triangles": 2717200,
+  "original_changed_vertices": 106503,
+  "unchanged_original_vertices": 1119514,
+  "new_vertices": 258315,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 252835,
+      "removed_faces": 171331,
+      "replacement_faces": 677001,
+      "exact_local_boundary_edges": 4917,
+      "positive_projected_min_double_area_m2": 4.446887969970703
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 5480,
+      "removed_faces": 7426,
+      "replacement_faces": 18386,
+      "exact_local_boundary_edges": 7182,
+      "positive_projected_min_double_area_m2": 2.2234439849853516
+    }
+  ],
+  "source_near_full_weight_vertices": 289524,
+  "source_near_full_weight_registered_surface_MAE_m": 0.0053007109090685844,
+  "same_vertices_previous_interpolation_MAE_m": 2.4821672439575195,
+  "source_fit_only_not_independent_survey": true,
+  "scenic_eye_and_90m_support_exact": true,
+  "source_expected_error_max_m_for_independent_HMA_mask": 10,
+  "native_Pleiades_source_posting_m": 4,
+  "qualified_4m_cross_sensor_source_cells": 562322,
+  "cross_sensor_smoothed_residual_limit_m": 18,
+  "source_epoch": "2017-03-23, local optional replacement within CP032 dated context",
+  "mesh_hashes": {
+    "vb": "44ab8407c4cd481a75942ee6f86a6d11489cefcc6bf4403e7734e4bc4710946a",
+    "idx": "52bd4ebe3060c0ea571896c4e40f1bf9237db7df2a40815f93dcfd23c01d0516",
+    "color": "b6928543770c8483429569ee6ce614d75b8d6bfa14c38e7e95263f47036ffc12"
+  }
+}
