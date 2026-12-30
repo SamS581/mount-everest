@@ -1,0 +1,57 @@
+{
+  "scope": "Actual separate physically path-traced generic daylight study, CP054 exact mesh and virtual eye. Not local site photograph, real route, current conditions, browser or real-time performance.",
+  "blender_version": "4.3.2",
+  "camera": {
+    "x": -7650.0,
+    "z": 950.0,
+    "eye": 165.51510609849012,
+    "yaw": 2.055153809787869,
+    "pitch": 0.16,
+    "vfov": 50,
+    "roll": 0,
+    "translated_m": 0,
+    "prior_eye": 166.4017464014105,
+    "fixed_prior_eye_new_ground_clearance_m": 2.5366403029203752,
+    "vertical_eye_shift_m": -0.8866403029203695,
+    "fixed_absolute_eye_render_valid": true
+  },
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "denoising": false,
+  "geometry_vertices": 393638,
+  "geometry_triangles": 786079,
+  "mesh_validation_repairs": 0,
+  "mesh_coordinates_exact": true,
+  "mesh_topology_exact": true,
+  "camera_projection_tests": {
+    "center": [
+      0.5,
+      0.49999991059303284
+    ],
+    "upper": [
+      0.4999999701976776,
+      0.9999998807907104
+    ],
+    "right": [
+      0.9999999403953552,
+      0.4999999701976776
+    ]
+  },
+  "sun_direction": [
+    0.2263859063386917,
+    -0.6870030164718628,
+    0.6904898881912231
+  ],
+  "sun_energy": 3.099095582962036,
+  "world_radiance_hashes": [
+    "429b3cc6de0f2a3baf9e2146d6b0c613658c5bcc0f5963ee1d4a4b7e42c8bdb9",
+    "cc16e98deb3dbe39c497a18391bfb6c979a1eb72cfcd4aa2d90ac01f5fd7d7c1"
+  ],
+  "elapsed_s": 51.34116743699997,
+  "process_max_rss_KiB": 993848,
+  "actual_png_sha256": "fff0ac10a446040b837f50e831eeb3efce8bd57c0c47f6a3cf612ac76ff7acb0"
+}

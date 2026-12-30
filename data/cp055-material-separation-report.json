@@ -1,0 +1,169 @@
+{
+  "scope": "Generic real CC0 grit height rank texture and approximate phase-mixed coverage model, not actual snow depth, local stone position, or observed site material. Same broad source fractional coverage; bounded near-debris implementation only.",
+  "rank_source_sha256": "0638e6640cdaef2ea1deaad49ba6a58cfa1908b17fa255cc795038a8591b3914",
+  "rank_png_sha256": "d85ac8abb86653713ea07fc116715964079e6e216055702f3c1b6a13d2d933e5",
+  "coverage_lut_sha256": "9c62175657ba682bc2b9998d10d6b2d1a938db1e5220adc39f5910eef9cf8dda",
+  "source_rank_training_pairs": 100000,
+  "held_independent_generic_pairs": 100000,
+  "mean_abs_generic_fraction_error": 0.0013896240440524803,
+  "max_abs_generic_fraction_error": 0.0031232724149180546,
+  "tests": [
+    {
+      "phase": 0.0,
+      "desired_fraction": 0.1,
+      "estimated_generic_continuous_fraction": 0.09998532508991466,
+      "abs_error": 1.4674910085346604e-05
+    },
+    {
+      "phase": 0.0,
+      "desired_fraction": 0.31,
+      "estimated_generic_continuous_fraction": 0.3112515937747409,
+      "abs_error": 0.0012515937747408779
+    },
+    {
+      "phase": 0.0,
+      "desired_fraction": 0.5,
+      "estimated_generic_continuous_fraction": 0.4979945349471791,
+      "abs_error": 0.0020054650528208984
+    },
+    {
+      "phase": 0.0,
+      "desired_fraction": 0.7,
+      "estimated_generic_continuous_fraction": 0.6988002701489974,
+      "abs_error": 0.0011997298510025844
+    },
+    {
+      "phase": 0.0,
+      "desired_fraction": 0.9,
+      "estimated_generic_continuous_fraction": 0.9008501982928923,
+      "abs_error": 0.0008501982928922347
+    },
+    {
+      "phase": 0.25,
+      "desired_fraction": 0.1,
+      "estimated_generic_continuous_fraction": 0.10112963948578871,
+      "abs_error": 0.0011296394857887027
+    },
+    {
+      "phase": 0.25,
+      "desired_fraction": 0.31,
+      "estimated_generic_continuous_fraction": 0.30912988597758956,
+      "abs_error": 0.0008701140224104398
+    },
+    {
+      "phase": 0.25,
+      "desired_fraction": 0.5,
+      "estimated_generic_continuous_fraction": 0.4973241333263836,
+      "abs_error": 0.0026758666736164116
+    },
+    {
+      "phase": 0.25,
+      "desired_fraction": 0.7,
+      "estimated_generic_continuous_fraction": 0.6982326809532367,
+      "abs_error": 0.0017673190467633049
+    },
+    {
+      "phase": 0.25,
+      "desired_fraction": 0.9,
+      "estimated_generic_continuous_fraction": 0.8989648920364459,
+      "abs_error": 0.001035107963554105
+    },
+    {
+      "phase": 0.5,
+      "desired_fraction": 0.1,
+      "estimated_generic_continuous_fraction": 0.10312327241491806,
+      "abs_error": 0.0031232724149180546
+    },
+    {
+      "phase": 0.5,
+      "desired_fraction": 0.31,
+      "estimated_generic_continuous_fraction": 0.3080946166722527,
+      "abs_error": 0.001905383327747312
+    },
+    {
+      "phase": 0.5,
+      "desired_fraction": 0.5,
+      "estimated_generic_continuous_fraction": 0.49729608410861176,
+      "abs_error": 0.002703915891388242
+    },
+    {
+      "phase": 0.5,
+      "desired_fraction": 0.7,
+      "estimated_generic_continuous_fraction": 0.6978376395724719,
+      "abs_error": 0.002162360427528043
+    },
+    {
+      "phase": 0.5,
+      "desired_fraction": 0.9,
+      "estimated_generic_continuous_fraction": 0.8978715440773603,
+      "abs_error": 0.0021284559226397715
+    },
+    {
+      "phase": 0.75,
+      "desired_fraction": 0.1,
+      "estimated_generic_continuous_fraction": 0.10028936086020335,
+      "abs_error": 0.0002893608602033415
+    },
+    {
+      "phase": 0.75,
+      "desired_fraction": 0.31,
+      "estimated_generic_continuous_fraction": 0.3116718802276619,
+      "abs_error": 0.0016718802276619038
+    },
+    {
+      "phase": 0.75,
+      "desired_fraction": 0.5,
+      "estimated_generic_continuous_fraction": 0.49718252517597356,
+      "abs_error": 0.0028174748240264447
+    },
+    {
+      "phase": 0.75,
+      "desired_fraction": 0.7,
+      "estimated_generic_continuous_fraction": 0.6993619884516401,
+      "abs_error": 0.0006380115483598514
+    },
+    {
+      "phase": 0.75,
+      "desired_fraction": 0.9,
+      "estimated_generic_continuous_fraction": 0.8988488418708959,
+      "abs_error": 0.0011511581291041573
+    },
+    {
+      "phase": 1.0,
+      "desired_fraction": 0.1,
+      "estimated_generic_continuous_fraction": 0.09955496585808093,
+      "abs_error": 0.00044503414191907065
+    },
+    {
+      "phase": 1.0,
+      "desired_fraction": 0.31,
+      "estimated_generic_continuous_fraction": 0.310576763857977,
+      "abs_error": 0.0005767638579770029
+    },
+    {
+      "phase": 1.0,
+      "desired_fraction": 0.5,
+      "estimated_generic_continuous_fraction": 0.50155174475531,
+      "abs_error": 0.0015517447553099473
+    },
+    {
+      "phase": 1.0,
+      "desired_fraction": 0.7,
+      "estimated_generic_continuous_fraction": 0.7004379294075058,
+      "abs_error": 0.00043792940750586595
+    },
+    {
+      "phase": 1.0,
+      "desired_fraction": 0.9,
+      "estimated_generic_continuous_fraction": 0.8996618537086519,
+      "abs_error": 0.00033814629134809593
+    }
+  ],
+  "mask_transition_rank_half_width": 0.04,
+  "near_fade_m": [
+    80,
+    200
+  ],
+  "source_scan_width_m": 1.5,
+  "source_height_model_amplitude_inferred": true
+}

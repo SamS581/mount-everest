@@ -1,0 +1,29 @@
+{
+  "scope": "Generic CC0 photometric/texture sources only, exact original previously verified hashes. Not Everest site survey, photos/current weather or real-world guidance.",
+  "sources": [
+    {
+      "name": "generic-sky-source.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "bytes": 5451493,
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+      "credit": "Greg Zaal (original / photography), Jarod Guest (sky edits / processing)",
+      "license": "CC0 1.0 https://polyhaven.com/license"
+    },
+    {
+      "name": "snow-diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+      "bytes": 325497,
+      "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+      "credit": "Rob Tuytel / Poly Haven",
+      "license": "CC0 https://polyhaven.com/license"
+    },
+    {
+      "name": "snow-height.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_02/snow_02_disp_1k.png",
+      "bytes": 1889438,
+      "sha256": "7ea857f5b1f4c3f4cf99471fbd9e4b5885d25e5e79296a9d9aedd39bbf7035c4",
+      "credit": "Rob Tuytel / Poly Haven",
+      "license": "CC0 https://polyhaven.com/license"
+    }
+  ]
+}
