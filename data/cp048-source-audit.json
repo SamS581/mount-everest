@@ -1,0 +1,59 @@
+{
+  "scope": "Persistent two-date SCL class agreement; held Nov17 temporally varying contextual label, not actual same-time conditions, fine geology or photo error.",
+  "train_overlap": 549466,
+  "train_agreement": 494894,
+  "train_agreed_bare": 66824,
+  "train_agreed_snow": 428070,
+  "held_eligible_agreed": 464838,
+  "held_agreement": 0.8873500015059009,
+  "held_bare_agreement": 0.9985003449206682,
+  "held_snow_agreement": 0.8687348677402827,
+  "observed_class_grid": "prior native SCL20m resampled to 800\u00d7800 10.124m scene grid, no finer coverage claim",
+  "packed_sha256": "f01ed6c9f7329a211db2bfcd415b54816fceb92f172466dca9989318903d3cf1",
+  "actual_visible_support": [
+    {
+      "view": 1,
+      "actual_terrain_pixels": 345537,
+      "actual_candidate_broad_supported": 37535,
+      "actual_candidate_bare": 7140,
+      "actual_candidate_snow": 30395,
+      "held_visible_eligible": 32236,
+      "held_visible_agreement": 0.9515448566819704,
+      "held_visible_bare_agreement": 1.0,
+      "held_visible_snow_agreement": 0.9377590054191903
+    },
+    {
+      "view": 2,
+      "actual_terrain_pixels": 345533,
+      "actual_candidate_broad_supported": 37177,
+      "actual_candidate_bare": 6825,
+      "actual_candidate_snow": 30352,
+      "held_visible_eligible": 31861,
+      "held_visible_agreement": 0.9509431593484197,
+      "held_visible_bare_agreement": 1.0,
+      "held_visible_snow_agreement": 0.9375698993449433
+    },
+    {
+      "view": 3,
+      "actual_terrain_pixels": 345534,
+      "actual_candidate_broad_supported": 37938,
+      "actual_candidate_bare": 7448,
+      "actual_candidate_snow": 30490,
+      "held_visible_eligible": 32624,
+      "held_visible_agreement": 0.9514774399215301,
+      "held_visible_bare_agreement": 1.0,
+      "held_visible_snow_agreement": 0.9371226564982523
+    },
+    {
+      "view": 4,
+      "actual_terrain_pixels": 276687,
+      "actual_candidate_broad_supported": 29727,
+      "actual_candidate_bare": 102,
+      "actual_candidate_snow": 29625,
+      "held_visible_eligible": 19727,
+      "held_visible_agreement": 0.8731180615400213,
+      "held_visible_bare_agreement": null,
+      "held_visible_snow_agreement": 0.8731180615400213
+    }
+  ]
+}
