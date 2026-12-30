@@ -1,0 +1,113 @@
+{
+  "selection": "rejected candidate; CP032 optional dated geometry, CP022/19 modern and CP016 historical unchanged",
+  "actual_views": [
+    {
+      "scope": "general",
+      "view": 1,
+      "baseline_sha256": "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+      "candidate_sha256": "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 2,
+      "baseline_sha256": "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+      "candidate_sha256": "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 3,
+      "baseline_sha256": "ca879758f29a570268ed5ac1dbd30753e3a770dd16e459d81c69da17c647ed2a",
+      "candidate_sha256": "267edbdcadeec813c71977882d42398499c3a92940d26fe1b421cf17a2a6f3bf",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.06204166666666667,
+      "fraction_any_channel_delta_gt5": 0.0008888888888888889
+    },
+    {
+      "scope": "general",
+      "view": 4,
+      "baseline_sha256": "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+      "candidate_sha256": "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "-vista",
+      "view": 1,
+      "baseline_sha256": "5c201e8f2cfec089cc11f30bedbf2b8533aaba9f3a3c3c921e98cf882608ebdc",
+      "candidate_sha256": "8945af637ddccbc733d9bb11acdfcf6cb135e373f344ee835996c76d8f24bfdf",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.08293436578171091,
+      "fraction_any_channel_delta_gt5": 0.0012212389380530974
+    },
+    {
+      "scope": "-vista",
+      "view": 2,
+      "baseline_sha256": "6f9f7f88e863dee1b13b3c9932ace2f6a9375b9f6b5988259f09e34ed8c6f550",
+      "candidate_sha256": "b64219ae6d4e51820f75ddf9f08a5f257acbf7ad2a325882d90d7bad9f158148",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.0833429203539823,
+      "fraction_any_channel_delta_gt5": 0.0012986725663716814
+    },
+    {
+      "scope": "-moraine",
+      "view": 1,
+      "baseline_sha256": "1c3634e6dea6a0c8833dfdaf376232daf0cac554567a9a6860045feb09322547",
+      "candidate_sha256": "94dbb9e10ddcf653678b4198371fa25eccb1b1015cb23668ad4372ddc40fb87d",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.02803240740740741,
+      "fraction_any_channel_delta_gt5": 8.333333333333334e-06
+    },
+    {
+      "scope": "-moraine",
+      "view": 2,
+      "baseline_sha256": "5a3c265d48323dc6728bc9f276af4469c571e81d84cee4d4fa76a4c28d199113",
+      "candidate_sha256": "884e8f88cd342b3c09e5cff442c6d4fc3f37ab8a7941e45973f4b5e0d7d16681",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.028485185185185186,
+      "fraction_any_channel_delta_gt5": 1.6666666666666667e-05
+    },
+    {
+      "scope": "-moraine",
+      "view": 3,
+      "baseline_sha256": "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+      "candidate_sha256": "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "-moraine",
+      "view": 4,
+      "baseline_sha256": "2718889c629fb44c04b856e725b6ab60657dc5586e3404e9eb4da7ebd1ebf0df",
+      "candidate_sha256": "d66e4c3a82fea79c1d8b8caa3b3ebf2679d08a351eed1f495824261de20d0830",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.02382962962962963,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "-moraine",
+      "view": 5,
+      "baseline_sha256": "b85c998fae13d55706a9e1e423911cd481bec87fa4a4f24e43425f28f472b491",
+      "candidate_sha256": "6aec9f985fc1ccd2603e4fadb7666b147db76fe7df43a5a4fcda6ace0c6ef95b",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 0.025290740740740742,
+      "fraction_any_channel_delta_gt5": 0.0
+    }
+  ],
+  "prior_exact_package_and_geometry_sha256": {
+    "cp027-restored-cp019.html": "a48e13428cf55b46776655e452b90413c965c607e9a5acbdc3b708447f2012fb",
+    "everest-cp022.html": "8f45a56f897c0d605e0546dc32898c7fbad878b6c5669c1377200394c3e2624a",
+    "cp027-restored-historic.html": "7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e",
+    "everest-cp022-update.zip": "d1685706a2212416e398d5b5573947c90092e1ae9b4d0bf48ba62a85faab8df4",
+    "cp032-nepal-vb.bin": "32197e35a1d14317d96322cb55121f9cb010f51f75e9f1609d39fd3c0c6e70f5",
+    "cp032-nepal-idx.bin": "731d7690c68689b74e8ff20c79d35797ae97ccb454dac4f7b03c91c2e04ceefa",
+    "cp032-nepal-color.bin": "5c3e3f84369f2fcd9e23b1f6454c85da7432d980bd1c34100fd27e79b37b38f5"
+  }
+}
