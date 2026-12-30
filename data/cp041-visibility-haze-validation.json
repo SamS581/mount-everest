@@ -1,0 +1,133 @@
+{
+  "scope": "Binary actual depth-occluded mask identifies visible far terrain, not photographic accuracy. Legacy versus physical haze compares same curved geometry and pose. Adjacent topmost far-terrain pixel transition is an actual edge proxy, not survey or image error.",
+  "far_geometry_masks": [
+    {
+      "view": 1,
+      "far_geometry_visible_pixels": 0,
+      "far_geometry_fraction": 0.0,
+      "raw_sha256": "35321f5333f67e1f7321f8db579be96f98d609efa0bb3a424899c8cb7b0c6c42"
+    },
+    {
+      "view": 2,
+      "far_geometry_visible_pixels": 44057,
+      "far_geometry_fraction": 0.12238055555555556,
+      "raw_sha256": "ba744448b0961679a346672042d17e47eff778fd5780a18717f12b3f138e2fa9"
+    },
+    {
+      "view": 3,
+      "far_geometry_visible_pixels": 48332,
+      "far_geometry_fraction": 0.13425555555555554,
+      "raw_sha256": "d78b1638b15ec9931baa74a2f5d821512767a7da54de5fec32b2e186e12630b7"
+    },
+    {
+      "view": 4,
+      "far_geometry_visible_pixels": 45076,
+      "far_geometry_fraction": 0.1252111111111111,
+      "raw_sha256": "925e3f30b3c8915f43d97b7d09bcb49192719eebffd8ba562c4188c2fa221eed"
+    },
+    {
+      "view": 5,
+      "far_geometry_visible_pixels": 32701,
+      "far_geometry_fraction": 0.09083611111111112,
+      "raw_sha256": "5ddd686886845101e523d8cb052f6734706fc89a2c41af7f67b9ed09bce69805"
+    },
+    {
+      "view": 6,
+      "far_geometry_visible_pixels": 40683,
+      "far_geometry_fraction": 0.11300833333333334,
+      "raw_sha256": "8cf0c4cfd331c7a6e6682a7b2caa3a28a143de33617a091ce1abd0d969638580"
+    },
+    {
+      "view": 7,
+      "far_geometry_visible_pixels": 51520,
+      "far_geometry_fraction": 0.1431111111111111,
+      "raw_sha256": "f4ae6e3c6ac05f5c1a612aa1575d1395c158d835a02717630061f01abc47240c"
+    },
+    {
+      "view": 8,
+      "far_geometry_visible_pixels": 44605,
+      "far_geometry_fraction": 0.12390277777777778,
+      "raw_sha256": "9acc4b70257675a15b97b174ff92bc00910f8d7c39b7beaaf62ab0fffb2e08cb"
+    },
+    {
+      "view": 9,
+      "far_geometry_visible_pixels": 44732,
+      "far_geometry_fraction": 0.12425555555555555,
+      "raw_sha256": "36887a09958aa3c44bf09bea5133b9f4b787221b85e7413cf94b970c5b15db7f"
+    },
+    {
+      "view": 10,
+      "far_geometry_visible_pixels": 44047,
+      "far_geometry_fraction": 0.12235277777777778,
+      "raw_sha256": "54595fe1acee505bd6c4a65e5cef35a91dedd0ffd8aa2b7c34762de46d4e4936"
+    },
+    {
+      "view": 11,
+      "far_geometry_visible_pixels": 40618,
+      "far_geometry_fraction": 0.11282777777777778,
+      "raw_sha256": "9ef318e0eb5838b29a7f5bf64efd1c4d1ad8a666ed240c84e0c0fe93f096111b"
+    }
+  ],
+  "legacy_haze_ablation": [
+    {
+      "curved_view": 2,
+      "legacy_view": 2,
+      "boundary_samples": 800,
+      "old_haze_boundary_median_abs_channel_jump": 14.833333333333332,
+      "new_haze_boundary_median_abs_channel_jump": 1.0,
+      "old_haze_boundary_mean_jump": 13.273333333333335,
+      "new_haze_boundary_mean_jump": 1.0175,
+      "mean_abs_channel_change": 0.6645388888888889,
+      "raw_sha256": [
+        "37a8a6a63a34daa23a3d33c125447d0ce4c162d9e8858e46914ee5d01f42403b",
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+        "ba744448b0961679a346672042d17e47eff778fd5780a18717f12b3f138e2fa9"
+      ]
+    },
+    {
+      "curved_view": 4,
+      "legacy_view": 3,
+      "boundary_samples": 745,
+      "old_haze_boundary_median_abs_channel_jump": 12.333333333333334,
+      "new_haze_boundary_median_abs_channel_jump": 1.0,
+      "old_haze_boundary_mean_jump": 12.337807606263985,
+      "new_haze_boundary_mean_jump": 0.8881431767337808,
+      "mean_abs_channel_change": 0.8548398148148149,
+      "raw_sha256": [
+        "a023f224754725a5c104b8d8b0852d5177b63e62dfbf9a54164ca2ba82c06ae0",
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e",
+        "925e3f30b3c8915f43d97b7d09bcb49192719eebffd8ba562c4188c2fa221eed"
+      ]
+    },
+    {
+      "curved_view": 6,
+      "legacy_view": 4,
+      "boundary_samples": 800,
+      "old_haze_boundary_median_abs_channel_jump": 16.666666666666668,
+      "new_haze_boundary_median_abs_channel_jump": 0.0,
+      "old_haze_boundary_mean_jump": 16.905416666666667,
+      "new_haze_boundary_mean_jump": 0.24874999999999997,
+      "mean_abs_channel_change": 1.3042592592592592,
+      "raw_sha256": [
+        "b64e88b7c3574a8b3818a0af065ddbe9e13aee59c860f175820145a6495b038f",
+        "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea",
+        "8cf0c4cfd331c7a6e6682a7b2caa3a28a143de33617a091ce1abd0d969638580"
+      ]
+    },
+    {
+      "curved_view": 8,
+      "legacy_view": 5,
+      "boundary_samples": 800,
+      "old_haze_boundary_median_abs_channel_jump": 18.833333333333336,
+      "new_haze_boundary_median_abs_channel_jump": 1.0,
+      "old_haze_boundary_mean_jump": 17.10125,
+      "new_haze_boundary_mean_jump": 4.419583333333334,
+      "mean_abs_channel_change": 1.0231537037037037,
+      "raw_sha256": [
+        "f2b631f3a621961690a9d9757a7ceacfa8cbef5ce5694eca5e2146d3716f47a9",
+        "d170223fc5b097b2e93d7f6deb029854be98ccf44e54dcb5154a88f5262c0f2f",
+        "9acc4b70257675a15b97b174ff92bc00910f8d7c39b7beaaf62ab0fffb2e08cb"
+      ]
+    }
+  ]
+}

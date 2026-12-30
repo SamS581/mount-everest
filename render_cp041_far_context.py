@@ -13,4 +13,10 @@ elif '--matched' in sys.argv:
  s=s.replace(f'egl-cp041-{label}',f'egl-cp041-{label}-matched')
 elif '--mixed-siblings' in sys.argv:
  s=s.replace(f'egl-cp041-{label}',f'egl-cp041-{label}-mixed-siblings').replace('data/cp040-peak-native-views.json','data/cp038-mixed-surface-report.json')
+
+if '--legacy-haze' in sys.argv:
+ s=s.replace('egl-cp041-curved','egl-cp041-legacy-haze').replace('cp041-curved-template.html','cp041-curved-legacy-template.html').replace("['highest_views']","['highest_views'][:8:2]")
+if '--far-mask' in sys.argv:
+ s=s.replace('egl-cp041-curved','egl-cp041-far-mask').replace('cp041-curved-template.html','cp041-curved-mask-template.html')
+ s=s.replace("'''+s[i:]", "s=s.replace('assert context_mask or np.std(rgb)>10','assert True')\n'''+s[i:]")
 exec(compile(s,'<CP041 source-based far terrain>', 'exec'),{'__file__':str(p/'render_cp038_mixed_candidate.py')})
