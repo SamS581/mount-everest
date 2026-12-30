@@ -1,0 +1,41 @@
+{
+  "scope": "Actual depth-tested corresponding native CP051 ray positions vs later Sentinel SCL known class, separately dated. Source class 20m / terrain dates different, not precise measured material or photographic accuracy. Training class agreement and confidence gate; held class not used for atlas.",
+  "rows": [
+    {
+      "view": 1,
+      "eligible": 24758,
+      "held_snow": 24200,
+      "held_bare": 558,
+      "baseline": {
+        "agreement": 0.977461830519428,
+        "bounded_class_error": 0.05956339721444762,
+        "snow_recall": 1.0,
+        "bare_recall": 0.0
+      }
+    },
+    {
+      "view": 2,
+      "eligible": 17059,
+      "held_snow": 16628,
+      "held_bare": 431,
+      "baseline": {
+        "agreement": 0.9882759833518964,
+        "bounded_class_error": 0.03649226617195913,
+        "snow_recall": 0.9998195814289151,
+        "bare_recall": 0.54292343387471
+      }
+    },
+    {
+      "view": 3,
+      "eligible": 21757,
+      "held_snow": 21383,
+      "held_bare": 374,
+      "baseline": {
+        "agreement": 0.9828101300730799,
+        "bounded_class_error": 0.03527447105146236,
+        "snow_recall": 1.0,
+        "bare_recall": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "scope": "Actual matched native EGL optional material appearance trial on exact CP051 geometry/light/sky. Separately dated optical data not intrinsic measured albedo, current condition, photographic metric, access or route.",
+  "actual_matched": [
+    {
+      "before": "egl-cp051-candidate-view-1.png",
+      "after": "egl-cp053-contrast-view-1.png",
+      "before_sha256": "1f206a20cf57c21aa4e35ceb904177e1d21edf834b4a79c64e6cbed4db082acf",
+      "after_sha256": "5a3d88e678c67b5f76a53fd7a8f4c69904c9221e94b46d654ba34a63c93fafda",
+      "mean_abs_channel_255": 0.3020833333333333,
+      "fraction_any_channel_over_5": 0.018069444444444444,
+      "max_channel_change": 24
+    },
+    {
+      "before": "egl-cp051-candidate-view-2.png",
+      "after": "egl-cp053-contrast-view-2.png",
+      "before_sha256": "1916a885c015c52d28d9b198796321f5b559d0eb01eecd2d0cbe8df0ab5b09bd",
+      "after_sha256": "e488e08877e709091fec99b5bb16e3e533fbbe24b6d21be60f4d1dcb182ede84",
+      "mean_abs_channel_255": 0.2815888888888889,
+      "fraction_any_channel_over_5": 0.01381388888888889,
+      "max_channel_change": 26
+    },
+    {
+      "before": "egl-cp051-candidate-view-3.png",
+      "after": "egl-cp053-contrast-view-3.png",
+      "before_sha256": "78c1f1de7174719c70ede259a05a0d3dee9079da1b5ab0739a6c901628099f54",
+      "after_sha256": "b5c2e17608a2bad4706e6bba4a723da90408fbb257f6b1af58412be61d91e42b",
+      "mean_abs_channel_255": 0.1970388888888889,
+      "fraction_any_channel_over_5": 0.010494444444444445,
+      "max_channel_change": 25
+    },
+    {
+      "before": "egl-cp051-candidate-view-4.png",
+      "after": "egl-cp053-contrast-view-4.png",
+      "before_sha256": "bdf9af91a912449bb62ba44605eaa803e5f084cbc88a83f43049fd4c39690787",
+      "after_sha256": "d4a945389a039b370a70a51df811d13936cab875c7cb37c7934fc016bc44d89f",
+      "mean_abs_channel_255": 0.3188935185185185,
+      "fraction_any_channel_over_5": 0.028580555555555557,
+      "max_channel_change": 26
+    },
+    {
+      "before": "egl-cp051-candidate-view-5.png",
+      "after": "egl-cp053-contrast-view-5.png",
+      "before_sha256": "270597c9b19eea370ac19b762b3cbb4878507dd904ffc166dd5829f87d340e6a",
+      "after_sha256": "dbc9c7702b18309407e976b3f447c8962329f138fa293e242b4d8f136b319676",
+      "mean_abs_channel_255": 0.3852453703703704,
+      "fraction_any_channel_over_5": 0.03191666666666667,
+      "max_channel_change": 26
+    },
+    {
+      "before": "egl-cp051-candidate-view-6.png",
+      "after": "egl-cp053-contrast-view-6.png",
+      "before_sha256": "ff6a29a0371dc64f43377e3b8e062fcbfdf07447d2f27af39857ee34e314ad29",
+      "after_sha256": "ae526a006ba51283a2bd59b22c828a2bd76dc4d765491709450d45926c908599",
+      "mean_abs_channel_255": 0.7035074074074074,
+      "fraction_any_channel_over_5": 0.05405833333333333,
+      "max_channel_change": 26
+    },
+    {
+      "before": "egl-cp051-candidate-view-7.png",
+      "after": "egl-cp053-contrast-view-7.png",
+      "before_sha256": "aa2e0afff4dd0b26e5ea54ef39440c150a2c9ddc013e7d2dd82ff9d7c7af1ce9",
+      "after_sha256": "d4d7213ff1fc0e553a1902609013ab5793d87da18375befa1922c90c5bd2f163",
+      "mean_abs_channel_255": 0.6563962962962963,
+      "fraction_any_channel_over_5": 0.048794444444444446,
+      "max_channel_change": 26
+    },
+    {
+      "before": "egl-cp051-candidate-view-8.png",
+      "after": "egl-cp053-contrast-view-8.png",
+      "before_sha256": "abd006d0c600307d7bb364cd18d0b207918d871dc2cbfb941cf14e0774ce350e",
+      "after_sha256": "e20e4d5232bb7fd7c82d5a4809b7788052b776822b461a3da00520b59b8c20ca",
+      "mean_abs_channel_255": 0.365175,
+      "fraction_any_channel_over_5": 0.0234,
+      "max_channel_change": 25
+    },
+    {
+      "before": "egl-cp051-candidate-view-9.png",
+      "after": "egl-cp053-contrast-view-9.png",
+      "before_sha256": "37ce16b654dc280e438e7c706bbfc946c103e5c5dff237b6d718d9a63b2042b1",
+      "after_sha256": "e043879190631ec31cd8d5ef01c25b64aca24da20a730c670b5a24fcf80d7ef3",
+      "mean_abs_channel_255": 0.2882722222222222,
+      "fraction_any_channel_over_5": 0.017108333333333333,
+      "max_channel_change": 24
+    },
+    {
+      "before": "egl-cp051-candidate-view-10.png",
+      "after": "egl-cp053-contrast-view-10.png",
+      "before_sha256": "de7a76316ca7191dcd8827cad3e4ab15fe94b98d4ab51d50047031026fe647a8",
+      "after_sha256": "a217332b9ee55403f6380e2ee6bf82e0d90fa71e8b214ff5c1397787102282ee",
+      "mean_abs_channel_255": 0.25441296296296295,
+      "fraction_any_channel_over_5": 0.018530555555555557,
+      "max_channel_change": 26
+    },
+    {
+      "before": "egl-cp051-candidate-view-11.png",
+      "after": "egl-cp053-contrast-view-11.png",
+      "before_sha256": "972a9ab8f94ed126414d25a17a86a233881be01e1fee2cdbe2d70fdd401b8bba",
+      "after_sha256": "38168fc4405d4dcdb26fb91310e67a8b6ad7d5f30100160cb0d6468c5a6ce5f4",
+      "mean_abs_channel_255": 0.3951027777777778,
+      "fraction_any_channel_over_5": 0.02954722222222222,
+      "max_channel_change": 25
+    },
+    {
+      "before": "egl-cp051-candidate-view-12.png",
+      "after": "egl-cp053-contrast-view-12.png",
+      "before_sha256": "fe795ac28611c46eb49b6443d077fa61323128bf69a67cde2737a35d8074cbde",
+      "after_sha256": "bc7e055b41448c5f52e6bc26a2c33f3a8bd6e49f217f04eef886cf1062966da1",
+      "mean_abs_channel_255": 0.10789722222222223,
+      "fraction_any_channel_over_5": 0.005419444444444445,
+      "max_channel_change": 25
+    }
+  ],
+  "source_visible_scope": [
+    {
+      "view": 1,
+      "strong_detail_actual_hits": 12118,
+      "within_strong_mean_change": 6.099796446058205,
+      "predicted_sign_agreement": 1.0,
+      "outside_crop_changed_pixels": 0,
+      "actual_sky_changed_pixels": 0
+    },
+    {
+      "view": 3,
+      "strong_detail_actual_hits": 6102,
+      "within_strong_mean_change": 6.2021195236534465,
+      "predicted_sign_agreement": 1.0,
+      "outside_crop_changed_pixels": 0,
+      "actual_sky_changed_pixels": 0
+    },
+    {
+      "view": 5,
+      "strong_detail_actual_hits": 15004,
+      "within_strong_mean_change": 7.482071447613969,
+      "predicted_sign_agreement": 1.0,
+      "outside_crop_changed_pixels": 0,
+      "actual_sky_changed_pixels": 0
+    }
+  ],
+  "siblings": [],
+  "siblings_exact": 0,
+  "raw_archives": [
+    {
+      "path": "data/cp053-actual-raw-01.zip",
+      "sha256": "51d83a352fd2db7bdaedd0432bdc66a6ef54cf810c5be8a8ef3e030a5cc91b80",
+      "bytes": 1172435,
+      "files": [
+        "egl-cp053-contrast-view-1.png",
+        "egl-cp053-contrast-view-2.png",
+        "egl-cp053-contrast-view-3.png"
+      ]
+    },
+    {
+      "path": "data/cp053-actual-raw-02.zip",
+      "sha256": "07ec66cacb81b4368b11a82f33497466aeeaaef82a8bc508af9f6b36d9794ca4",
+      "bytes": 1281659,
+      "files": [
+        "egl-cp053-contrast-view-4.png",
+        "egl-cp053-contrast-view-5.png",
+        "egl-cp053-contrast-view-6.png"
+      ]
+    },
+    {
+      "path": "data/cp053-actual-raw-03.zip",
+      "sha256": "fd6daf471f906497ec9c7fb00dc36a6a6e67519dfcb9fb93b1db58c5058d026e",
+      "bytes": 1236834,
+      "files": [
+        "egl-cp053-contrast-view-7.png",
+        "egl-cp053-contrast-view-8.png",
+        "egl-cp053-contrast-view-9.png"
+      ]
+    },
+    {
+      "path": "data/cp053-actual-raw-04.zip",
+      "sha256": "04e11a872124c6527facaf52a0d3eaae8638f109527725691329cd79a3353eff",
+      "bytes": 1194962,
+      "files": [
+        "egl-cp053-contrast-view-10.png",
+        "egl-cp053-contrast-view-11.png",
+        "egl-cp053-contrast-view-12.png"
+      ]
+    },
+    {
+      "path": "data/cp053-actual-raw-05.zip",
+      "sha256": "35becf52d080f0fca3831b8b566be2a1a01a45b40112e609823949278f1405d8",
+      "bytes": 413873,
+      "files": [
+        "egl-cp053-mask-base-view-1.png",
+        "egl-cp053-mask-base-view-2.png",
+        "egl-cp053-mask-base-view-3.png"
+      ]
+    }
+  ],
+  "browser_verified": false
+}
