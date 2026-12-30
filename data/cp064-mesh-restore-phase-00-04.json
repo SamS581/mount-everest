@@ -1,0 +1,57 @@
+{
+  "scope": "Exact predecessor public source geometry reconstruction; no rendering. Stage hash checks match committed prior output.",
+  "stages": [
+    {
+      "stage": "cp019-base",
+      "hashes": {
+        "vb": "810e2f6e3939b1fa5d243103235d15fa2b9d2568cc852b10b040ea68251d6bc9",
+        "idx": "18987a846f3beaabec75a86786dcca541adc3130f87126838773f7240d1b3567",
+        "color": "be4063b66997fc1222d6799b7d9411b98303f896c9845abb0474b1ba7f640552",
+        "shadow": "600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8",
+        "camera": "b758b00c6fffdb4694904a74f399a76afef5d09c68f35ef177f8bfbcceb6726c"
+      },
+      "seconds": 25.674157828000034,
+      "cumulative_child_peak_rss_KiB": 1153696
+    },
+    {
+      "stage": "cp032-nepal",
+      "hashes": {
+        "vb": "32197e35a1d14317d96322cb55121f9cb010f51f75e9f1609d39fd3c0c6e70f5",
+        "idx": "731d7690c68689b74e8ff20c79d35797ae97ccb454dac4f7b03c91c2e04ceefa",
+        "color": "5c3e3f84369f2fcd9e23b1f6454c85da7432d980bd1c34100fd27e79b37b38f5"
+      },
+      "seconds": 5.01320798200004,
+      "cumulative_child_peak_rss_KiB": 1153696
+    },
+    {
+      "stage": "cp034-pleiades",
+      "hashes": {
+        "vb": "44ab8407c4cd481a75942ee6f86a6d11489cefcc6bf4403e7734e4bc4710946a",
+        "idx": "52bd4ebe3060c0ea571896c4e40f1bf9237db7df2a40815f93dcfd23c01d0516",
+        "color": "b6928543770c8483429569ee6ce614d75b8d6bfa14c38e7e95263f47036ffc12"
+      },
+      "seconds": 8.858213650999915,
+      "cumulative_child_peak_rss_KiB": 1153696
+    },
+    {
+      "stage": "cp037-snow",
+      "hashes": {
+        "vb": "9bafeb37ffeca7ac50c7f60af44d30ae4c95e4b90b42a59c57514cc928619ab9",
+        "idx": "779ebf7701bf96f35dae1740c35db719e25b24e1508075d315c2a6cdaf3ddeb8",
+        "color": "729c720a7227893d083390356af505b16e12ea73c2587e4a6fabd4b2620f2bd1"
+      },
+      "seconds": 34.172737549999965,
+      "cumulative_child_peak_rss_KiB": 1202356
+    },
+    {
+      "stage": "cp038-mixed",
+      "hashes": {
+        "vb": "5d6f1918fa307a971cbe8a6015cc954aacc900bb543acb2c25e13a6165ae7884",
+        "idx": "04ebf5009cd595748e2cfac6391037bf1216caa817674ef75976aea1bbb41a11",
+        "color": "9b2019a77039c9d92b857660fbd016df8939accc6e3253c8d799b8ca2c259384"
+      },
+      "seconds": 34.05937426499986,
+      "cumulative_child_peak_rss_KiB": 1351844
+    }
+  ]
+}

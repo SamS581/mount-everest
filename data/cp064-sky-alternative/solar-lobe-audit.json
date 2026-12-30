@@ -1,0 +1,31 @@
+{
+  "scope": "Generic source pure sky asset solar lobe compatibility: no actual Everest weather, date, scene geography, navigation or exposure calibration.",
+  "source": "https://polyhaven.com/a/hilly_terrain_01_puresky",
+  "credits": "Sergej Majboroda/Jarod Guest, CC0",
+  "bytes": 1216388,
+  "sha256": "47b997cf6e4f48b93ddf7f81fbc06c43a50d80b822996e899d04c8e4f340a535",
+  "md5": "c2663d360bfc98605bf0226f568a3429",
+  "decoded_size": [
+    1024,
+    512
+  ],
+  "bright_lobe_pixels": 7,
+  "peak_over_local_ambient_ratio": 2239.6356951807634,
+  "lobe_direction_azimuth_deg_arbitrary_source_orientation": 215.90881000388785,
+  "lobe_elevation_deg": 11.393320585640852,
+  "frozen_target_elevation_deg": 8,
+  "elevation_tolerance_deg": 3,
+  "solar_angular_exclusion_radius_deg": 2.0,
+  "direct_rgb_relative_irradiance": [
+    3.1038188237611375,
+    2.3935644296327996,
+    0.9014014920931475
+  ],
+  "horizontal_nonsolar_RGB_relative_irradiance": [
+    1.5469992028299955,
+    2.154524541369086,
+    2.541316388799338
+  ],
+  "direct_over_horizontal_diffuse_luma": 1.18679248052928,
+  "gate_pass": false
+}
