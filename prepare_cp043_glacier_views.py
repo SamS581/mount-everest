@@ -6,7 +6,7 @@ import numpy as np,json,hashlib
 from osgeo import gdal
 from pyproj import Transformer
 from scipy.ndimage import map_coordinates
-import matplotlib.tri as mtri
+from scipy.spatial import cKDTree
 p=Path(__file__).parent;d=p/'data'
 q=json.load(open(d/'cp043-source-audit.json'));gt=q['crop_geotransform'];A=gdal.Open(str(d/'cp043-native-dem.tif')).ReadAsArray();B=gdal.Open(str(d/'cp043-native-aux.tif')).ReadAsArray();G=gdal.Open(str(d/'cp043-rgi1999-mask.tif')).ReadAsArray()
 ok=(B[0]==1)&(B[1]>0)&(B[1]<=100)&np.isfinite(A)&(A>4000)&(A<9000)
@@ -20,8 +20,20 @@ def source(x,z):
 def load(prefix):
  V=np.fromfile(p/f'{prefix}-vb.bin','<f4').reshape(-1,8);F=np.fromfile(p/f'{prefix}-idx.bin','<u4').reshape(-1,3);C=np.fromfile(p/f'{prefix}-color.bin',np.uint8).reshape(-1,4)
  mask=(V[:,7]==0)&(C[:,3]==0)&(V[:,0]>-11000)&(V[:,0]<-1800)&(V[:,2]>-3000)&(V[:,2]<7000)
- f=F[mask[F].all(axis=1)];I=np.unique(f);T=mtri.Triangulation(V[I,0],V[I,2],triangles=np.searchsorted(I,f)[:,[0,2,1]])
- return mtri.LinearTriInterpolator(T,V[I,1])
+ f=F[mask[F].all(axis=1)];T=V[f,:3].astype(float)
+ C2=T[:,:,[0,2]];cent=C2.mean(1);tree=cKDTree(cent)
+ def sample(x,z):
+  x,z=np.broadcast_arrays(x,z);shape=x.shape;pts=np.stack([x,z],axis=-1).reshape(-1,2);out=np.zeros(len(pts));valid=np.zeros(len(pts),bool)
+  # Nearby triangle centroid search, exact barycentric support for every
+  # accepted sample. Any missed unusually elongated triangle is rejected.
+  for j in range(0,len(pts),512):
+   q=pts[j:j+512];_,ii=tree.query(q,k=32)
+   tr=T[ii];A=tr[:,:,0,[0,2]];ab=tr[:,:,1,[0,2]]-A;ac=tr[:,:,2,[0,2]]-A;u=q[:,None,:]-A;det=ab[:,:,0]*ac[:,:,1]-ab[:,:,1]*ac[:,:,0];det=np.where(abs(det)<1e-9,1e-9,det)
+   alpha=(u[:,:,0]*ac[:,:,1]-u[:,:,1]*ac[:,:,0])/det;beta=(ab[:,:,0]*u[:,:,1]-ab[:,:,1]*u[:,:,0])/det
+   hit=(alpha>=-1e-7)&(beta>=-1e-7)&(alpha+beta<=1+1e-7);h=tr[:,:,0,1]+alpha*(tr[:,:,1,1]-tr[:,:,0,1])+beta*(tr[:,:,2,1]-tr[:,:,0,1]);v=hit.any(1)
+   out[j:j+len(q)]=np.sum(np.where(hit,h,0),1)/np.maximum(hit.sum(1),1);valid[j:j+len(q)]=v
+  return np.ma.array(out.reshape(shape),mask=~valid.reshape(shape))
+ return sample
 base=load('cp041-curved');new=load('cp043-glacier')
 rr,cc=np.where(G.astype(bool)&ok);cx,cz=world(gt[0]+(np.mean(cc)+.5)*8,gt[3]-(np.mean(rr)+.5)*8)
 # Candidate camera positions restricted to unchanged outside crop ring.

@@ -1,0 +1,227 @@
+{
+  "scope": "Actual identical pose render comparisons and source-dependent change, not photo accuracy. Existing CP041 portable/native options untouched; optional dated geometry only.",
+  "actual_matched_pairs": [
+    {
+      "previous": "egl-cp043-baseline-view-1.png",
+      "candidate": "egl-cp043-candidate-view-1.png",
+      "sha256": [
+        "738fd6ac0bb6016dddc3f7e2ec487357d2a54a8d5193d9256c55432b9c935989",
+        "c77469e5e229186445804f890a645e6bd69ab3cebcc1cc942c53a18da4a9b0c1"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 7.3665
+    },
+    {
+      "previous": "egl-cp043-baseline-view-2.png",
+      "candidate": "egl-cp043-candidate-view-2.png",
+      "sha256": [
+        "a38511fae12abc912ba152e3bbf22713da1af33fb0bb694b782b8b927dbde594",
+        "bade1c16df5b71a6f03d175f291f34ab99e198c52aef08011fe1ca34028136e3"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 7.320969444444445
+    },
+    {
+      "previous": "egl-cp043-baseline-view-3.png",
+      "candidate": "egl-cp043-candidate-view-3.png",
+      "sha256": [
+        "211de7ee5e9b9c9e37d6afd4b5119cd8fa9f319b02da4db13558565a53363b61",
+        "37d90a11ada1b96fd2fbef62e3bc6b3aa1e104ecc5bf5426f1235a8fae10268b"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 7.410964814814815
+    },
+    {
+      "previous": "egl-cp043-baseline-view-4.png",
+      "candidate": "egl-cp043-candidate-view-4.png",
+      "sha256": [
+        "208eb6bca6ced1a970225546631e30593a3bcc8728476c07dc1e4d091b485acc",
+        "11c0ea154316510012fe385b9f05ec75a1d2457de172cca39293e7477f593be4"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 5.207638888888889
+    }
+  ],
+  "siblings": [
+    {
+      "previous": "egl-cp041-curved-siblings-view-1.png",
+      "candidate": "egl-cp043-candidate-siblings-view-1.png",
+      "sha256": [
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-siblings-view-2.png",
+      "candidate": "egl-cp043-candidate-siblings-view-2.png",
+      "sha256": [
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20",
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-siblings-view-3.png",
+      "candidate": "egl-cp043-candidate-siblings-view-3.png",
+      "sha256": [
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-siblings-view-4.png",
+      "candidate": "egl-cp043-candidate-siblings-view-4.png",
+      "sha256": [
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-2.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-1.png",
+      "sha256": [
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+        "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-3.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-2.png",
+      "sha256": [
+        "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605",
+        "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-4.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-3.png",
+      "sha256": [
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e",
+        "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-5.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-4.png",
+      "sha256": [
+        "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88",
+        "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-6.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-5.png",
+      "sha256": [
+        "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea",
+        "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-7.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-6.png",
+      "sha256": [
+        "840cdec621b42103ce77ec8feeb66c00f43e1d391368cd95a4fdafcbf81073a3",
+        "60d3b1b9b486a08a1ff17d76b4bbc4c8f51aaec3ab99e8c2b207b60cf99ebae4"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 0.18884722222222222
+    },
+    {
+      "previous": "egl-cp041-curved-view-8.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-7.png",
+      "sha256": [
+        "d170223fc5b097b2e93d7f6deb029854be98ccf44e54dcb5154a88f5262c0f2f",
+        "549f800d24ea4ab6f15272add7f915dd5f73691684ab11fd8993da6a623bf77d"
+      ],
+      "exact": false,
+      "mean_abs_channel_255": 0.1463
+    },
+    {
+      "previous": "egl-cp041-curved-view-9.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-8.png",
+      "sha256": [
+        "6c44374860871945519b2a8fb6af5def87a6156d0ff738abaadd5187c935e3c1",
+        "6c44374860871945519b2a8fb6af5def87a6156d0ff738abaadd5187c935e3c1"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-10.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-9.png",
+      "sha256": [
+        "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1",
+        "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    },
+    {
+      "previous": "egl-cp041-curved-view-11.png",
+      "candidate": "egl-cp043-candidate-peak-siblings-view-10.png",
+      "sha256": [
+        "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74",
+        "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74"
+      ],
+      "exact": true,
+      "mean_abs_channel_255": 0.0
+    }
+  ],
+  "siblings_exact": 12,
+  "unchanged_source_mesh_hashes": {
+    "cp041-curved-vb.bin": "84df257b911d1783699514e112d22ec1d605c86e37e20dfc87eaa8a3b9d7f0ac",
+    "cp041-curved-idx.bin": "3c97b79aaf4c62496c670ba6c49e7192e62d419ab72adf44c2076ada8a81e62c",
+    "cp041-curved-color.bin": "ffa90ea9a5f920b87c2403254c81292b097ccc133c94af9ea0027ce61b185913",
+    "mesh-vb.bin": "810e2f6e3939b1fa5d243103235d15fa2b9d2568cc852b10b040ea68251d6bc9",
+    "mesh-idx.bin": "18987a846f3beaabec75a86786dcca541adc3130f87126838773f7240d1b3567",
+    "scan-color.bin": "be4063b66997fc1222d6799b7d9411b98303f896c9845abb0474b1ba7f640552"
+  },
+  "raw_archives": [
+    {
+      "path": "cp043-actual-raw-01.zip",
+      "sha256": "9c1f8bafa0163eadaa620bbd50de1559799629e0ecb59d3cc5de2ca492e8e279",
+      "files": [
+        "egl-cp043-baseline-view-1.png",
+        "egl-cp043-candidate-view-1.png",
+        "egl-cp043-baseline-view-2.png",
+        "egl-cp043-candidate-view-2.png"
+      ]
+    },
+    {
+      "path": "cp043-actual-raw-02.zip",
+      "sha256": "f7fc898f725874992179e35ffe8fa93d70181f995c98968363fb3a2bf2ebc49d",
+      "files": [
+        "egl-cp043-baseline-view-3.png",
+        "egl-cp043-candidate-view-3.png",
+        "egl-cp043-baseline-view-4.png",
+        "egl-cp043-candidate-view-4.png"
+      ]
+    },
+    {
+      "path": "cp043-actual-raw-03.zip",
+      "sha256": "5433fe8163bb9b5f862495d635f3c1d155c0d4816a9e159ab7bda3059770eff9",
+      "files": [
+        "egl-cp043-candidate-peak-siblings-view-6.png",
+        "egl-cp043-candidate-peak-siblings-view-7.png"
+      ]
+    }
+  ],
+  "browser_verified": false
+}
