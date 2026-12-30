@@ -1,0 +1,45 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 2092164,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 43.85109745137621,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 43.67392644640104,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 47.81023409966416,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 4,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 47.57443949264962,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    }
+  ],
+  "scope": "Native EGL GLES3 separate historic terrain proof using actual source mesh and previous generic physical GLSL; not selected browser runtime or actual conditions."
+}
