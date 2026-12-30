@@ -1,0 +1,132 @@
+{
+  "scope": "Mask-first existing actual prior terrain scene visibility and preregistered stable-bare proxy in full prior CP040 independent native 8m source only. No true stability, current/real summit conditions or routes. No new fine DEM retrieved.",
+  "actual_eligible": [
+    72208,
+    2858,
+    74092
+  ],
+  "selected_scene": {
+    "bounds": [
+      491200.0,
+      3095100.0,
+      493600.0,
+      3096900.0
+    ],
+    "actual_counts": [
+      72158,
+      2849,
+      74092
+    ],
+    "weighted_fraction": [
+      0.9999122824744588,
+      0.9997637652297088,
+      1.0
+    ],
+    "score": 0.9999342118558441
+  },
+  "top_candidates": [
+    {
+      "bounds": [
+        491200.0,
+        3095100.0,
+        493600.0,
+        3096900.0
+      ],
+      "actual_counts": [
+        72158,
+        2849,
+        74092
+      ],
+      "weighted_fraction": [
+        0.9999122824744588,
+        0.9997637652297088,
+        1.0
+      ],
+      "score": 0.9999342118558441
+    },
+    {
+      "bounds": [
+        491400.0,
+        3095100.0,
+        493800.0,
+        3096900.0
+      ],
+      "actual_counts": [
+        72158,
+        2849,
+        74092
+      ],
+      "weighted_fraction": [
+        0.9999122824744588,
+        0.9997637652297088,
+        1.0
+      ],
+      "score": 0.9999342118558441
+    },
+    {
+      "bounds": [
+        491600.0,
+        3095100.0,
+        494000.0,
+        3096900.0
+      ],
+      "actual_counts": [
+        72158,
+        2849,
+        74092
+      ],
+      "weighted_fraction": [
+        0.9999122824744588,
+        0.9997637652297088,
+        1.0
+      ],
+      "score": 0.9999342118558441
+    },
+    {
+      "bounds": [
+        491800.0,
+        3095100.0,
+        494200.0,
+        3096900.0
+      ],
+      "actual_counts": [
+        72158,
+        2849,
+        74092
+      ],
+      "weighted_fraction": [
+        0.9999122824744588,
+        0.9997637652297088,
+        1.0
+      ],
+      "score": 0.9999342118558441
+    },
+    {
+      "bounds": [
+        490800.0,
+        3094500.0,
+        493200.0,
+        3096300.0
+      ],
+      "actual_counts": [
+        72109,
+        2849,
+        74092
+      ],
+      "weighted_fraction": [
+        0.9997939244717431,
+        0.9997637652297088,
+        1.0
+      ],
+      "score": 0.9998454433538073
+    }
+  ],
+  "qualified_prior_8m": 109180,
+  "historic_glacier_cells": 47932,
+  "three_date_bare": 27,
+  "train": 0,
+  "held": 0,
+  "train_blocks": 0,
+  "held_blocks": 0,
+  "pass_preflight": false
+}
