@@ -1,0 +1,31 @@
+{
+  "scope": "Generic source pure sky asset solar lobe compatibility: no actual Everest weather, date, scene geography, navigation or exposure calibration.",
+  "source": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+  "credits": "Greg Zaal/Jarod Guest, CC0",
+  "bytes": 1033946,
+  "sha256": "af34ac1f1e859b44956eda8f6eedc2b8fc0b71a2beac74a5a365fab03f20f574",
+  "md5": "9803c0c384d5175805c28f83b8489338",
+  "decoded_size": [
+    1024,
+    512
+  ],
+  "bright_lobe_pixels": 4,
+  "peak_over_local_ambient_ratio": 119.98244288541106,
+  "lobe_direction_azimuth_deg_arbitrary_source_orientation": 216.0964572190345,
+  "lobe_elevation_deg": 2.085038607488096,
+  "frozen_target_elevation_deg": 8,
+  "elevation_tolerance_deg": 3,
+  "solar_angular_exclusion_radius_deg": 2.0,
+  "direct_rgb_relative_irradiance": [
+    0.40083985489752116,
+    0.04201720879259868,
+    0.0
+  ],
+  "horizontal_nonsolar_RGB_relative_irradiance": [
+    2.7756536632305835,
+    3.4552092908172374,
+    4.649931550595328
+  ],
+  "direct_over_horizontal_diffuse_luma": 0.0339327172008289,
+  "gate_pass": false
+}
