@@ -122,8 +122,93 @@
       }
     }
   ],
-  "siblings": [],
-  "siblings_exact": 0,
+  "siblings": [
+    {
+      "actual": "egl-cp054-siblings-view-1.png",
+      "prior_hash": "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+      "actual_hash": "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-siblings-view-2.png",
+      "prior_hash": "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20",
+      "actual_hash": "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-siblings-view-3.png",
+      "prior_hash": "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+      "actual_hash": "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-siblings-view-4.png",
+      "prior_hash": "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+      "actual_hash": "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-1.png",
+      "prior_hash": "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+      "actual_hash": "ecaa9ebcf17b26eb33a047840b58fa91c30a952987eb0eae211a7003e581730f",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-2.png",
+      "prior_hash": "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605",
+      "actual_hash": "fbdc3ff2d93bfe455355dc9ac5ff621e9e6c523e0240cabe1b4801906d949605",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-3.png",
+      "prior_hash": "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e",
+      "actual_hash": "2c906607f0fabefd81b02d30939f928e3f3de2e368a20cea277dfd6aa993a91e",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-4.png",
+      "prior_hash": "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88",
+      "actual_hash": "21de8b9f1d92cac1a3351868f34ce1d170d9afce16b5843d2cfd7df979b8ad88",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-5.png",
+      "prior_hash": "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea",
+      "actual_hash": "1550ac0346aa6bc7e6ae985bd910491798dfc0a7c716767b8a19db1cabbeb1ea",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-6.png",
+      "prior_hash": "affecb113d1b078bfa781b8ed4be9500905ce9000cd0403f79fd7bb484b4f894",
+      "actual_hash": "affecb113d1b078bfa781b8ed4be9500905ce9000cd0403f79fd7bb484b4f894",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-7.png",
+      "prior_hash": "adf53ce6fc364fa1b14cd48792ab783c5a1833131f0ddd07cc14e2c86edcecdb",
+      "actual_hash": "adf53ce6fc364fa1b14cd48792ab783c5a1833131f0ddd07cc14e2c86edcecdb",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-8.png",
+      "prior_hash": "aba23760dfe9be01b86ac4f7742fee9e28626d0d72528f90e8202154f2dc55e1",
+      "actual_hash": "aba23760dfe9be01b86ac4f7742fee9e28626d0d72528f90e8202154f2dc55e1",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-9.png",
+      "prior_hash": "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1",
+      "actual_hash": "dcb3a31cffe4e11fd5e5a916bf0384cf116925137ac223d28490c4ad2a46dfa1",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp054-peak-siblings-view-10.png",
+      "prior_hash": "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74",
+      "actual_hash": "fb273fcb28d0581a2d5340e9fa90c777532f1d9eb3776a3203f648f8115d5c74",
+      "pixel_file_exact": true
+    }
+  ],
+  "siblings_exact": 14,
   "raw_archives": [
     {
       "path": "data/cp054-actual-raw-01.zip",
