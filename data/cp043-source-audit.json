@@ -1,0 +1,37 @@
+{
+  "scope": "Dated 2002\u20132016 stereo landform; historical RGI polygon acquired 1999-04-27 is separate geographic context, not same-date ice or current conditions/access. No real route or crevasse survey.",
+  "source_license": "NepalDTM v2.1 CC BY 4.0 https://doi.org/10.5281/zenodo.24483836; RGI v7 CC BY 4.0 (prior verified source)",
+  "source_crop_checksums": {
+    "dem": "7e8426143cedc8bea4ea3a0fe9ae3b7e2298332bf74cfe9b9e171050830cd37f",
+    "aux": "66b485fa2381d11a6450e6c3415ad78dace14b3053f56e6036d3729cdea53767",
+    "historic_outline": "2473a916a783ff9c9e4e6e05b01b03fc40b66563af71c046a62f5853db027882"
+  },
+  "source_crop_window": [
+    637,
+    12,
+    350,
+    350
+  ],
+  "crop_geotransform": [
+    485096.0,
+    8,
+    0,
+    3095904.0,
+    0,
+    -8
+  ],
+  "native_source_m": 8,
+  "source_expected_error_max_m": 10,
+  "qualified_source_cells": 101907,
+  "qualified_fraction": 0.8318938775510204,
+  "historic_polygon_cells": 46579,
+  "qualified_historic_polygon_cells": 41165,
+  "qualified_historic_polygon_fraction": 0.8837673629747311,
+  "interior_native_minus_16m_gaussian_absolute_quantiles_m": [
+    0.53564453125,
+    1.890625,
+    4.931722917909251
+  ],
+  "interior_samples": 18781,
+  "scene_fixed_offset_m": 7.658203125
+}
