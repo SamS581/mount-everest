@@ -1,0 +1,142 @@
+{
+  "source": "Modified Copernicus Sentinel data 2017; Sentinel-2 L2A, Element84 Earth Search public COG",
+  "license": "https://dataspace.copernicus.eu/terms-and-conditions",
+  "training_dates": [
+    "2017-03-09",
+    "2017-03-29"
+  ],
+  "whole_date_holdout": "2017-04-18",
+  "source_native_bounds_utm45n": [
+    483480.0,
+    3097180.0,
+    488820.0,
+    3099020.0
+  ],
+  "dates": {
+    "2017-03-09": {
+      "item": "S2A_45RVL_20170309_0_L2A",
+      "datetime": "2017-03-09T04:59:33.699000Z",
+      "source_orbit": null,
+      "processing_baseline": "00.01",
+      "bands": {
+        "scl": {
+          "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2017/3/S2A_45RVL_20170309_0_L2A/SCL.tif",
+          "raster_bands": [
+            {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            }
+          ],
+          "native_geotransform": [
+            483480.0,
+            20.0,
+            0.0,
+            3099020.0,
+            0.0,
+            -20.0
+          ],
+          "shape": [
+            92,
+            267
+          ],
+          "bytes": 3176,
+          "sha256": "5370032fa5fa0e0f86e64e646a36cfcfd7c73882786a296fe22c0672f24c7a46",
+          "counts": {
+            "2": 785,
+            "7": 56,
+            "8": 9269,
+            "9": 9900,
+            "11": 4554
+          }
+        }
+      },
+      "clear_fraction": 0.1853932584269663
+    },
+    "2017-03-29": {
+      "item": "S2A_45RVM_20170329_0_L2A",
+      "datetime": "2017-03-29T04:58:27.150000Z",
+      "source_orbit": null,
+      "processing_baseline": "00.01",
+      "bands": {
+        "scl": {
+          "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2017/3/S2A_45RVM_20170329_0_L2A/SCL.tif",
+          "raster_bands": [
+            {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            }
+          ],
+          "native_geotransform": [
+            483480.0,
+            20.0,
+            0.0,
+            3099020.0,
+            0.0,
+            -20.0
+          ],
+          "shape": [
+            92,
+            267
+          ],
+          "bytes": 3888,
+          "sha256": "284b44892a00a16320bfe45c2d16c08d10f12a952c4a3bb695a8224c60dc7e00",
+          "counts": {
+            "2": 329,
+            "3": 6,
+            "5": 719,
+            "6": 27,
+            "7": 372,
+            "8": 10338,
+            "9": 3897,
+            "11": 8876
+          }
+        }
+      },
+      "clear_fraction": 0.39171144764696303
+    },
+    "2017-04-18": {
+      "item": "S2A_45RVL_20170418_0_L2A",
+      "datetime": "2017-04-18T05:00:10.562000Z",
+      "source_orbit": null,
+      "processing_baseline": "00.01",
+      "bands": {
+        "scl": {
+          "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2017/4/S2A_45RVL_20170418_0_L2A/SCL.tif",
+          "raster_bands": [
+            {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            }
+          ],
+          "native_geotransform": [
+            483480.0,
+            20.0,
+            0.0,
+            3099020.0,
+            0.0,
+            -20.0
+          ],
+          "shape": [
+            92,
+            267
+          ],
+          "bytes": 3210,
+          "sha256": "c448a81007fdbabb7f18708750668722104517da975f1d9ce28af20917591b3f",
+          "counts": {
+            "2": 261,
+            "5": 5,
+            "6": 12,
+            "7": 145,
+            "8": 10845,
+            "9": 6701,
+            "11": 6595
+          }
+        }
+      },
+      "clear_fraction": 0.26917440156326333
+    }
+  }
+}
