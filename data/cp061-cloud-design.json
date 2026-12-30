@@ -1,0 +1,20 @@
+{
+ "scope": "Optional fictional above-cloud atmosphere, offline depth-space compositing over earlier actual CP050 high-model terrain and matching CP051 preflight CP049 geometry world coordinates. Not historical/present weather, actual summit conditions, route/access, cloud retrieval, browser or new native terrain rendering.",
+ "visual_reference_only": "https://science.nasa.gov/image-article/apod-2011-april-17-the-view-from-everest/ (Roddy Mackenzie, 1989 photograph, no pixels used or redistributed)",
+ "physical_reference": "https://cloudatlas.wmo.int/observation-of-clouds-from-aircraft-descriptions-altocumulus.html (generic mid-level cloud altitude range)",
+ "earth_radius_m": 6371000,
+ "base_m": 5500,
+ "max_top_m": 6800,
+ "min_top_m": 6050,
+ "density_horizontal_scales_m": [9500, 3200, 1050, 340],
+ "horizontal_weights": [0.48, 0.30, 0.15, 0.07],
+ "macro_threshold": 0.47,
+ "density_extinction_per_m": 0.0075,
+ "far_fade_m": [60000, 95000],
+ "integration_samples_per_interval": 72,
+ "generic_cloud_scattering_linear_rgb": [0.79, 0.83, 0.88],
+ "sun_vector_original": [0.22638590955013188,0.6904899025715255,0.687002994465035],
+ "fixed_views_zero_based": [0,2,4,6,8,9],
+ "scope_selection": "One frozen broken mid-level cloud sheet with world-space density, curved altitude slab, exact original model terrain depth truncation. No fitted cloud image, no added terrain, no clouds after nearest surface. Sky and terrain underlying original unchanged. Cloud surface multiple scattering, terrain cast shadows and historical illumination not solved. Original generic high model sky can remain above. Separate optional visual proof only.",
+ "visual_gate": "Evaluate fixed four compass and two translated views, no cloud occlusion in front of known near high terrain unless actual ray intersects cloud volume; at least meaningful coherent broken cloud layer across multiple views, no repeated planar bands, no flat hard edges, no distorted visibility. Reject if artificial or overwhelming."
+}

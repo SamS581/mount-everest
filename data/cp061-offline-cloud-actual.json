@@ -1,0 +1,255 @@
+{
+  "scope": "Optional fictional above-cloud atmosphere, offline depth-space compositing over earlier actual CP050 high-model terrain and matching CP051 preflight CP049 geometry world coordinates. Not historical/present weather, actual summit conditions, route/access, cloud retrieval, browser or new native terrain rendering.",
+  "configuration_sha256": "bfc081ae0b429bb59c0f604792558dd50551c1584e7028893c3f3ba6691601ca",
+  "raw_RGB_archives": [
+    {
+      "path": "cp050-actual-sky-raw-01.zip",
+      "sha256": "8817ca9021e1eedcc900b6707881b8829edc647d1cb85b2260db14d548c6ef7f",
+      "files": [
+        "egl-cp050-candidate-view-1.png",
+        "egl-cp050-candidate-view-2.png",
+        "egl-cp050-candidate-view-3.png",
+        "egl-cp050-candidate-view-4.png"
+      ]
+    },
+    {
+      "path": "cp050-actual-sky-raw-02.zip",
+      "sha256": "ff3311aee89c5300e0049906ac6166fadc94fb457fa30095bc43a747d44a6458",
+      "files": [
+        "egl-cp050-candidate-view-5.png",
+        "egl-cp050-candidate-view-6.png",
+        "egl-cp050-candidate-view-7.png"
+      ]
+    },
+    {
+      "path": "cp050-actual-sky-raw-03.zip",
+      "sha256": "ac869167a2965efbdac41679d34bc7bf2000037cad580598ef6125e6a1b7e2ab",
+      "files": [
+        "egl-cp050-candidate-view-8.png",
+        "egl-cp050-candidate-view-9.png",
+        "egl-cp050-candidate-view-10.png",
+        "egl-cp050-candidate-view-11.png",
+        "egl-cp050-mask-view-1.png",
+        "egl-cp050-mask-view-2.png",
+        "egl-cp050-mask-view-3.png",
+        "egl-cp050-mask-view-4.png",
+        "egl-cp050-mask-view-5.png",
+        "egl-cp050-mask-view-6.png",
+        "egl-cp050-mask-view-7.png",
+        "egl-cp050-mask-view-8.png",
+        "egl-cp050-mask-view-9.png",
+        "egl-cp050-mask-view-10.png",
+        "egl-cp050-mask-view-11.png"
+      ]
+    }
+  ],
+  "raw_world_archives": [
+    {
+      "path": "cp051-coordinate-raw-01.zip",
+      "sha256": "900b4a71f27192e645df421401e4077f78c02a59c1c078c7dce36a5106d5f670",
+      "files": [
+        "egl-cp051-peak-world-x-view-1.png",
+        "egl-cp051-peak-world-x-view-2.png",
+        "egl-cp051-peak-world-x-view-3.png",
+        "egl-cp051-peak-world-x-view-4.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-02.zip",
+      "sha256": "896a9d44759aff9349d95c90a38385e7ecef9c9e05f9b145dc1088022f273de4",
+      "files": [
+        "egl-cp051-peak-world-x-view-5.png",
+        "egl-cp051-peak-world-x-view-6.png",
+        "egl-cp051-peak-world-y-view-1.png",
+        "egl-cp051-peak-world-y-view-2.png",
+        "egl-cp051-peak-world-y-view-3.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-03.zip",
+      "sha256": "17d20927008aee25fbbef8a6c3ab1a8978b60482285ed1f805a67a81ea2af2ca",
+      "files": [
+        "egl-cp051-peak-world-y-view-4.png",
+        "egl-cp051-peak-world-y-view-5.png",
+        "egl-cp051-peak-world-y-view-6.png",
+        "egl-cp051-peak-world-z-view-1.png",
+        "egl-cp051-peak-world-z-view-2.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-04.zip",
+      "sha256": "5c006a791d830d04734d4de828d1e0a16bfbd4804a9e11dced75eaae3c2d25d2",
+      "files": [
+        "egl-cp051-peak-world-z-view-3.png",
+        "egl-cp051-peak-world-z-view-4.png",
+        "egl-cp051-peak-world-z-view-5.png",
+        "egl-cp051-peak-world-z-view-6.png"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "source_view": 1,
+      "archived_coordinate_view": 1,
+      "RGB_source_sha256": "0e3805553438fb7e65d91986868f08f6d2c3757d7eabff8371216b73a9a2e07d",
+      "coordinate_sha256": {
+        "x": "93abfd6b268eaf9a47a6260726029aa16ab53d81b50fae0009b971326b9a1427",
+        "y": "e4cfababe9c3a4c5b61e7238033a8492357da37f86ef3939f6f38e7b54f9ed7f",
+        "z": "33dda9fab09fa4a3e2b37cf5ac5942add2907ae388e0169aeb7fe334c4c67002"
+      },
+      "sky_mask_sha256": "41decc9410b3e2e27460899330e292c16d4a5b19a70927c5e9ad2a82a133ba18",
+      "projection_error_pixel_p50_p95_p99": [
+        0.0023469279688441624,
+        0.1917807670662602,
+        0.28253085622059
+      ],
+      "sky_terrain_mismatch_pixels": 0,
+      "positive_volume_samples": 5112951,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.30104166666666665,
+      "actual_frame_opacity_gt60_fraction": 0.23393055555555556,
+      "actual_terrain_opacity_gt08_pixels": 107278,
+      "actual_sky_opacity_gt08_pixels": 1097,
+      "opacity_mean": 0.2460329681634903,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "6561508584b997149006d6ba823f5065f1c90d0552c8cc2243348c32329c6f9e",
+      "opacity_sha256": "eac6c773f1ca8c6736e7aee8426afc946c7757c8145871e7063224daf50245a3"
+    },
+    {
+      "source_view": 3,
+      "archived_coordinate_view": 2,
+      "RGB_source_sha256": "8719d0526550f90d457572e8611102deeb76861c3e1939b886abfd6ce4f4c455",
+      "coordinate_sha256": {
+        "x": "4bc71224f0897af475fb454dce196f90dd52a9a27ccb7493a9aec350efd71de6",
+        "y": "f668a49952be07ea49e86a5da22328c7bf9eaa2ee430e7fa77be41b6db0f6bde",
+        "z": "c2469e6c10d5b0ebd7dc9057a93c0dcd2c94b3e5ec52bd191df0a7a56bbe2b9d"
+      },
+      "sky_mask_sha256": "6ee1a4e3218af8315d602923f18e72ccf80789dadc74db8036b2909898f2f594",
+      "projection_error_pixel_p50_p95_p99": [
+        0.001786076419083607,
+        0.008780729827980477,
+        0.041478737386802654
+      ],
+      "sky_terrain_mismatch_pixels": 7,
+      "positive_volume_samples": 6140050,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.37075833333333336,
+      "actual_frame_opacity_gt60_fraction": 0.31853333333333333,
+      "actual_terrain_opacity_gt08_pixels": 131444,
+      "actual_sky_opacity_gt08_pixels": 2029,
+      "opacity_mean": 0.32236310839653015,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "c58ede69ef35a42baf23740557733428ca81adfe9e850ea8a081060db74ce9ee",
+      "opacity_sha256": "c6a1c0250a85460b584fd4b25c707d8d7bc2a543499b9b8c51919c5648599dcf"
+    },
+    {
+      "source_view": 5,
+      "archived_coordinate_view": 3,
+      "RGB_source_sha256": "b1af1aab8187712e8da893ab055ba39871fe38353185a6e60d5317418032fe0f",
+      "coordinate_sha256": {
+        "x": "1ecc77de22718d5e653132680f6e858e078aeecfd3a45915d2b1ffbd34cc4513",
+        "y": "c6ab7a805d840f3e7c7cee3fb47b7c6fc90908cd53cf5e57ba67eb1a7265cf65",
+        "z": "67322aa5d1198f8fee58022e12a77557a0449c34ace8c9acffa35197797f89d5"
+      },
+      "sky_mask_sha256": "9be379ff5fef4f9c7b42263e9b2eaa1a1f5aadfeed245cd1f2742d926132fcb8",
+      "projection_error_pixel_p50_p95_p99": [
+        0.0017608999493976467,
+        0.012518267528849911,
+        0.03510892979231349
+      ],
+      "sky_terrain_mismatch_pixels": 0,
+      "positive_volume_samples": 2043211,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.15824444444444444,
+      "actual_frame_opacity_gt60_fraction": 0.13253055555555557,
+      "actual_terrain_opacity_gt08_pixels": 42575,
+      "actual_sky_opacity_gt08_pixels": 14393,
+      "opacity_mean": 0.13541866838932037,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "32216744694511cefbdb8256f8b647c71dd7c3c1e486f59c23055147cdcbbeb0",
+      "opacity_sha256": "f5f48fa1c04227d489e9ec3eebbe117f20024b98e89765d0dd1d941ddb63a7cb"
+    },
+    {
+      "source_view": 7,
+      "archived_coordinate_view": 4,
+      "RGB_source_sha256": "aa2e0afff4dd0b26e5ea54ef39440c150a2c9ddc013e7d2dd82ff9d7c7af1ce9",
+      "coordinate_sha256": {
+        "x": "0132f6b430a192b31466b7ade597e025f89e8d99716f5522d8506aea2d5636d4",
+        "y": "482092fa643d7a4a19783a90653002ecea37458385c2986d5494db280c5d928b",
+        "z": "cc91b866f32cd5a4d0cedc884652e456f72ccced4e89388c6aa8b3815044fa56"
+      },
+      "sky_mask_sha256": "fefce2d1e4ad5971358e8f28374eac703f4ee392426aa80283b3c151236c9e6c",
+      "projection_error_pixel_p50_p95_p99": [
+        0.001592698736262538,
+        0.0072702069114731725,
+        0.015605993120434074
+      ],
+      "sky_terrain_mismatch_pixels": 8,
+      "positive_volume_samples": 2315606,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.16265833333333332,
+      "actual_frame_opacity_gt60_fraction": 0.1422,
+      "actual_terrain_opacity_gt08_pixels": 52804,
+      "actual_sky_opacity_gt08_pixels": 5753,
+      "opacity_mean": 0.14439131319522858,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "924a14ee5e5bd5d861de087426833c2c8d9f5f731650249ff1c48588a4508651",
+      "opacity_sha256": "31b0cfc2221047f3897ea09edf832ff9f0b267d0762b7ecc140302cac047514b"
+    },
+    {
+      "source_view": 9,
+      "archived_coordinate_view": 5,
+      "RGB_source_sha256": "64fd0803843eeacc59ca2915f134f4cc0823549d83b9bb1e97c7430ae352d00a",
+      "coordinate_sha256": {
+        "x": "355854c2d44bbb473b1bafbf976e225417ae0dbcd56c7aca62c6ba0ade76c6dc",
+        "y": "268bdc6f0ad42756056b8fc2d2a1ecc6487dee2c78de8ac926e8005132accdf7",
+        "z": "928f51272e7e57dce55f92f3041bd8116c9772ad5e2078b98873ab5314b1b8e4"
+      },
+      "sky_mask_sha256": "e57a64ec458ff523d932dcc4f5d6aca47d7f5288335fea5b3e262d9e5c2698a8",
+      "projection_error_pixel_p50_p95_p99": [
+        0.0023806592478094,
+        0.20150388369866495,
+        0.28461327101495654
+      ],
+      "sky_terrain_mismatch_pixels": 0,
+      "positive_volume_samples": 5090773,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.3001111111111111,
+      "actual_frame_opacity_gt60_fraction": 0.2331,
+      "actual_terrain_opacity_gt08_pixels": 106942,
+      "actual_sky_opacity_gt08_pixels": 1098,
+      "opacity_mean": 0.24518410861492157,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "63619afcd698559bc43cec66fcf825f43d3efa56643a66400f3218c52ce4d61e",
+      "opacity_sha256": "5196e699f4ac72c17963a77a3c3bae25c60886a96ed714c18fd4be7375f6da59"
+    },
+    {
+      "source_view": 10,
+      "archived_coordinate_view": 6,
+      "RGB_source_sha256": "ba3db8f82a44818de5751776304987e53a17b125deb135c860570b177831d929",
+      "coordinate_sha256": {
+        "x": "4b193e79766fff94fc941947e923b4c767f29dafdd11c217d23e2d30ef4eee8c",
+        "y": "dbbbff36c3fb30da26c8cde348e98c2816f72108211beeb5001ab78546634f51",
+        "z": "069330e4852ab212f9da88e9e3b7c8d34f2724be1d627f33c2371fdfaa9dbf88"
+      },
+      "sky_mask_sha256": "9be379ff5fef4f9c7b42263e9b2eaa1a1f5aadfeed245cd1f2742d926132fcb8",
+      "projection_error_pixel_p50_p95_p99": [
+        0.0014414116967084308,
+        0.009061479099164148,
+        0.01348068306153339
+      ],
+      "sky_terrain_mismatch_pixels": 0,
+      "positive_volume_samples": 2135368,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.16254444444444444,
+      "actual_frame_opacity_gt60_fraction": 0.13724722222222221,
+      "actual_terrain_opacity_gt08_pixels": 44120,
+      "actual_sky_opacity_gt08_pixels": 14396,
+      "opacity_mean": 0.14007234573364258,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "85d001c7b23117ef319a55b0984e719f20f0d877d48000a416bb44a0c55566b7",
+      "opacity_sha256": "0d35d42a83456bd81975936e130f60a0c042806de9573ecfa1e8dab9849340b8"
+    }
+  ],
+  "no_new_native_render": true
+}

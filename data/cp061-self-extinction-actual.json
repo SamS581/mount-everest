@@ -1,0 +1,181 @@
+{
+  "scope": "One CP061 controlled offline light correction, observer opacity exactly unchanged; not new native terrain renderer or local weather.",
+  "configuration_sha256": "bfc081ae0b429bb59c0f604792558dd50551c1584e7028893c3f3ba6691601ca",
+  "raw_RGB_archives": [
+    {
+      "path": "cp050-actual-sky-raw-01.zip",
+      "sha256": "8817ca9021e1eedcc900b6707881b8829edc647d1cb85b2260db14d548c6ef7f",
+      "files": [
+        "egl-cp050-candidate-view-1.png",
+        "egl-cp050-candidate-view-2.png",
+        "egl-cp050-candidate-view-3.png",
+        "egl-cp050-candidate-view-4.png"
+      ]
+    },
+    {
+      "path": "cp050-actual-sky-raw-02.zip",
+      "sha256": "ff3311aee89c5300e0049906ac6166fadc94fb457fa30095bc43a747d44a6458",
+      "files": [
+        "egl-cp050-candidate-view-5.png",
+        "egl-cp050-candidate-view-6.png",
+        "egl-cp050-candidate-view-7.png"
+      ]
+    },
+    {
+      "path": "cp050-actual-sky-raw-03.zip",
+      "sha256": "ac869167a2965efbdac41679d34bc7bf2000037cad580598ef6125e6a1b7e2ab",
+      "files": [
+        "egl-cp050-candidate-view-8.png",
+        "egl-cp050-candidate-view-9.png",
+        "egl-cp050-candidate-view-10.png",
+        "egl-cp050-candidate-view-11.png",
+        "egl-cp050-mask-view-1.png",
+        "egl-cp050-mask-view-2.png",
+        "egl-cp050-mask-view-3.png",
+        "egl-cp050-mask-view-4.png",
+        "egl-cp050-mask-view-5.png",
+        "egl-cp050-mask-view-6.png",
+        "egl-cp050-mask-view-7.png",
+        "egl-cp050-mask-view-8.png",
+        "egl-cp050-mask-view-9.png",
+        "egl-cp050-mask-view-10.png",
+        "egl-cp050-mask-view-11.png"
+      ]
+    }
+  ],
+  "raw_world_archives": [
+    {
+      "path": "cp051-coordinate-raw-01.zip",
+      "sha256": "900b4a71f27192e645df421401e4077f78c02a59c1c078c7dce36a5106d5f670",
+      "files": [
+        "egl-cp051-peak-world-x-view-1.png",
+        "egl-cp051-peak-world-x-view-2.png",
+        "egl-cp051-peak-world-x-view-3.png",
+        "egl-cp051-peak-world-x-view-4.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-02.zip",
+      "sha256": "896a9d44759aff9349d95c90a38385e7ecef9c9e05f9b145dc1088022f273de4",
+      "files": [
+        "egl-cp051-peak-world-x-view-5.png",
+        "egl-cp051-peak-world-x-view-6.png",
+        "egl-cp051-peak-world-y-view-1.png",
+        "egl-cp051-peak-world-y-view-2.png",
+        "egl-cp051-peak-world-y-view-3.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-03.zip",
+      "sha256": "17d20927008aee25fbbef8a6c3ab1a8978b60482285ed1f805a67a81ea2af2ca",
+      "files": [
+        "egl-cp051-peak-world-y-view-4.png",
+        "egl-cp051-peak-world-y-view-5.png",
+        "egl-cp051-peak-world-y-view-6.png",
+        "egl-cp051-peak-world-z-view-1.png",
+        "egl-cp051-peak-world-z-view-2.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-04.zip",
+      "sha256": "5c006a791d830d04734d4de828d1e0a16bfbd4804a9e11dced75eaae3c2d25d2",
+      "files": [
+        "egl-cp051-peak-world-z-view-3.png",
+        "egl-cp051-peak-world-z-view-4.png",
+        "egl-cp051-peak-world-z-view-5.png",
+        "egl-cp051-peak-world-z-view-6.png"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "source_view": 1,
+      "archived_coordinate_view": 1,
+      "RGB_source_sha256": "0e3805553438fb7e65d91986868f08f6d2c3757d7eabff8371216b73a9a2e07d",
+      "coordinate_sha256": {
+        "x": "93abfd6b268eaf9a47a6260726029aa16ab53d81b50fae0009b971326b9a1427",
+        "y": "e4cfababe9c3a4c5b61e7238033a8492357da37f86ef3939f6f38e7b54f9ed7f",
+        "z": "33dda9fab09fa4a3e2b37cf5ac5942add2907ae388e0169aeb7fe334c4c67002"
+      },
+      "sky_mask_sha256": "41decc9410b3e2e27460899330e292c16d4a5b19a70927c5e9ad2a82a133ba18",
+      "projection_error_pixel_p50_p95_p99": [
+        0.0023469279688441624,
+        0.1917807670662602,
+        0.28253085622059
+      ],
+      "sky_terrain_mismatch_pixels": 0,
+      "positive_volume_samples": 5112951,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.30104166666666665,
+      "actual_frame_opacity_gt60_fraction": 0.23393055555555556,
+      "actual_terrain_opacity_gt08_pixels": 107278,
+      "actual_sky_opacity_gt08_pixels": 1097,
+      "opacity_mean": 0.2460329681634903,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "7a46e600a9250de20e67a38a4cc47b513f82365a158b6aa500613367429efa0c",
+      "opacity_sha256": "eac6c773f1ca8c6736e7aee8426afc946c7757c8145871e7063224daf50245a3"
+    },
+    {
+      "source_view": 9,
+      "archived_coordinate_view": 5,
+      "RGB_source_sha256": "64fd0803843eeacc59ca2915f134f4cc0823549d83b9bb1e97c7430ae352d00a",
+      "coordinate_sha256": {
+        "x": "355854c2d44bbb473b1bafbf976e225417ae0dbcd56c7aca62c6ba0ade76c6dc",
+        "y": "268bdc6f0ad42756056b8fc2d2a1ecc6487dee2c78de8ac926e8005132accdf7",
+        "z": "928f51272e7e57dce55f92f3041bd8116c9772ad5e2078b98873ab5314b1b8e4"
+      },
+      "sky_mask_sha256": "e57a64ec458ff523d932dcc4f5d6aca47d7f5288335fea5b3e262d9e5c2698a8",
+      "projection_error_pixel_p50_p95_p99": [
+        0.0023806592478094,
+        0.20150388369866495,
+        0.28461327101495654
+      ],
+      "sky_terrain_mismatch_pixels": 0,
+      "positive_volume_samples": 5090773,
+      "samples_behind_terrain": 0,
+      "actual_frame_opacity_gt08_fraction": 0.3001111111111111,
+      "actual_frame_opacity_gt60_fraction": 0.2331,
+      "actual_terrain_opacity_gt08_pixels": 106942,
+      "actual_sky_opacity_gt08_pixels": 1098,
+      "opacity_mean": 0.24518410861492157,
+      "unaffected_rgb_exact": true,
+      "RGB_composite_sha256": "5555eace25aad910c254912097473358c5a4d435454e6729f8820c7811aac296",
+      "opacity_sha256": "5196e699f4ac72c17963a77a3c3bae25c60886a96ed714c18fd4be7375f6da59"
+    }
+  ],
+  "no_new_native_render": true,
+  "original_opacity_pngs_bit_identical": true,
+  "lighting_design": {
+    "scope": "One controlled offline CP061 directional cloud self-extinction correction. Same scene, weather density, optics along camera ray, terrain, frozen camera and underlying actual RGB. No changes to physical geometry or source imagery. Not native or browser rendering, local actual weather or surveyed cloud.",
+    "frozen_reference_and_translated_coordinate_views": [
+      1,
+      5
+    ],
+    "sun_vector": [
+      0.22638590955013188,
+      0.6904899025715255,
+      0.687002994465035
+    ],
+    "light_ray_steps": 6,
+    "effective_self_extinction_fraction_of_direct_kappa": 0.3333333333333333,
+    "diffuse_fill_fraction": 0.52,
+    "direct_fraction": 0.48,
+    "sample_contribution_threshold": 1e-05,
+    "physical_scope": "Integrate actual same procedural volume density toward original solar direction, 6 midpoint samples to bounded layer top. Effective extinction one-third direct coefficient and diffuse fill are explicit heuristic for multiple scattering; no rigorous radiative transfer or cast shadows. Preserve exact observer opacity and use original distance haze. No output-based opacity/altitude/weather changes."
+  },
+  "comparisons": [
+    {
+      "view": 1,
+      "full_mean_abs_diff_255": 1.1573712962962963,
+      "visible_cloud_mean_abs_diff_255": 3.812892051450071,
+      "exact_opacity_bytes": true
+    },
+    {
+      "view": 5,
+      "full_mean_abs_diff_255": 1.1518916666666668,
+      "visible_cloud_mean_abs_diff_255": 3.806761406594763,
+      "exact_opacity_bytes": true
+    }
+  ],
+  "selection": "Reject both cloud variants: soft white banks obscure actual landforms and lack convincing volumetric cloud detail; prior scene unchanged."
+}
