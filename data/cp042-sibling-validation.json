@@ -1,0 +1,41 @@
+{
+  "scope": "Exact unmodified CP041 native shader and geometry, same general scenery camera poses, no optional jitter applied to old scenes.",
+  "four_native_actuals": [
+    {
+      "view": 1,
+      "exact": true,
+      "mean_abs_channel": 0.0,
+      "raw_sha256": [
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+        "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e"
+      ]
+    },
+    {
+      "view": 2,
+      "exact": true,
+      "mean_abs_channel": 0.0,
+      "raw_sha256": [
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20",
+        "a8164751d3969018549ff50b584d9477463a4a1447f499897b0221cf5cfbef20"
+      ]
+    },
+    {
+      "view": 3,
+      "exact": true,
+      "mean_abs_channel": 0.0,
+      "raw_sha256": [
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9",
+        "ae01147860d2de964042720a0c83a30cd848c7d052f37c53e20e75d5f9f3c0e9"
+      ]
+    },
+    {
+      "view": 4,
+      "exact": true,
+      "mean_abs_channel": 0.0,
+      "raw_sha256": [
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+        "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075"
+      ]
+    }
+  ]
+}

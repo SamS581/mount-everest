@@ -1,0 +1,47 @@
+{
+  "scope": "Native four-pass quality preview, no browser runtime or empirical photographic truth. Original geometry/materials/light/air retained; sample-average after tone-mapped framebuffer in presumed display-linear light.",
+  "pose_set": "four independently validated frozen camera pairs",
+  "actual_preview_frames": [
+    {
+      "view": 1,
+      "sample_hashes": [
+        "c688449917c0f6e7fd613f94822aa5726a883bbab33a8b47b6a14c9031c059b1",
+        "f78d8ef06ae1ab04f2279544f14da6703b19ee56b176253d3a7cec905cbe6c30",
+        "3fe68f4fe72fb2102ee54e8f5fc94caad05c07bb09f5d7d3b7c84bb47c0c37f9",
+        "141b5633b810e0c9a9760d7698cb53bfbbffadfce8060965a58eba212b70fb47"
+      ],
+      "output_sha256": "419b9b5fd0ff56e3b8411031c5381147d68b8722b6df24098f5e3e6b2b260a90"
+    },
+    {
+      "view": 2,
+      "sample_hashes": [
+        "cd045a168b1a017b5fa81cc34ab96c8a97ad877a65c3462804c4390e1e304da0",
+        "819a1eacbeaf1d1268becccbe7961ce3116171e4d457454fb3623c5f9fded848",
+        "b60da957d3388dc7fbb17c34d6d2af7d3f1fd36b338de860a120dbf9db92e905",
+        "e262331cc39dd7e7f4f8721708ac49334a0871d8f860ed28d42d19eda2c974a6"
+      ],
+      "output_sha256": "1382b42a4e0ee8526855922b2bf2474299f5a5b42561b0ca30c04d6e48b7538b"
+    },
+    {
+      "view": 3,
+      "sample_hashes": [
+        "009e64991cd6c3e00b0e41934c8cde3d398c29cb697d4d36bedd2bd5dcf2981e",
+        "b729afe74c5ced226a220d9fa1083e2dfed3dd1b35398bfa9b78a106c95af728",
+        "31caf4d033b449df5540dbfaa2655c288bb87b78c857778aae0a8ba28977baf7",
+        "9025f8b8c4e2b2508829b7ca360af81f40e4aac3fa8b8301579e4295c4c58d7f"
+      ],
+      "output_sha256": "b0ce1db13f6edab64cea75e46d693815069bc3003fee666b7f2d7fe171bf05be"
+    },
+    {
+      "view": 4,
+      "sample_hashes": [
+        "2150d29e8fcab99db5368bf3539921209973cf88cf0fe655474aeb505999876e",
+        "c0a2d779efd2b4b87fb5469c436e04e9e6ff4257c829e63234cc849638b8c7e8",
+        "283637f70560ab51e52a26da19f1af11a72f2168e069be3f452c8e37a02dcca7",
+        "eaf3119c11c381cecae0e264471b7448efde71916940645b9bf853b05f7f5185"
+      ],
+      "output_sha256": "564b64f48fc2761f46a11c88987a5a4b7f50186b17c3a8483acdd9b033cb8ffa"
+    }
+  ],
+  "reused_samples": true
+}

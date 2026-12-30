@@ -1,0 +1,49 @@
+{
+  "scope": "Four actual quarter-pixel projection samples at 800\u00d7450; exact CP041 materials, geometry, light, air, original derivative behavior. Linear-light averaging after tone mapped framebuffer; not physical radiance before tonemapping, not browser runtime or performance.",
+  "samples": [
+    {
+      "sample": 0,
+      "pixel_offsets": [
+        -0.25,
+        -0.25
+      ],
+      "ndc_projection_offsets": [
+        -0.000625,
+        -0.0011111111111111111
+      ]
+    },
+    {
+      "sample": 1,
+      "pixel_offsets": [
+        0.25,
+        -0.25
+      ],
+      "ndc_projection_offsets": [
+        0.000625,
+        -0.0011111111111111111
+      ]
+    },
+    {
+      "sample": 2,
+      "pixel_offsets": [
+        -0.25,
+        0.25
+      ],
+      "ndc_projection_offsets": [
+        -0.000625,
+        0.0011111111111111111
+      ]
+    },
+    {
+      "sample": 3,
+      "pixel_offsets": [
+        0.25,
+        0.25
+      ],
+      "ndc_projection_offsets": [
+        0.000625,
+        0.0011111111111111111
+      ]
+    }
+  ]
+}
