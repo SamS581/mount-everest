@@ -1,0 +1,36 @@
+{
+  "scope": "Native 4m source highpass vs its own smoothed component, mesh geometry deltas vs prior source/date; not independent survey accuracy or real route/conditions",
+  "native_qualified_cells": 230392,
+  "native_interior_cells": 200613,
+  "native_abs_minus_sigma3_2m_smoothed_quantiles_m": [
+    0.10498046875,
+    0.59765625,
+    0.9462890625,
+    1.8392968750000023
+  ],
+  "native_highpass_median_m": -0.01416015625,
+  "actual_original_height_changed_vertices": 131993,
+  "actual_abs_original_height_delta_quantiles_m": [
+    1.73291015625,
+    6.82550048828125,
+    8.371215820312498,
+    12.096123046875,
+    13.117630004882812
+  ],
+  "actual_signed_height_delta_quantiles_m": [
+    -12.079786987304688,
+    -6.793017578125,
+    -1.5083465576171875,
+    0.4160003662109377,
+    3.375532226562501
+  ],
+  "all_affected_faces_count": 257683,
+  "max_edge_horizontal_quantiles_m": [
+    5.965522766113281,
+    5.965609073638916,
+    5.965911388397217,
+    9.432756423950195,
+    47.72539138793945
+  ],
+  "native_source_posting_m": 4
+}
