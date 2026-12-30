@@ -1,0 +1,11 @@
+{
+ "scope": "One controlled offline CP061 directional cloud self-extinction correction. Same scene, weather density, optics along camera ray, terrain, frozen camera and underlying actual RGB. No changes to physical geometry or source imagery. Not native or browser rendering, local actual weather or surveyed cloud.",
+ "frozen_reference_and_translated_coordinate_views": [1,5],
+ "sun_vector": [0.22638590955013188,0.6904899025715255,0.687002994465035],
+ "light_ray_steps": 6,
+ "effective_self_extinction_fraction_of_direct_kappa": 0.3333333333333333,
+ "diffuse_fill_fraction": 0.52,
+ "direct_fraction": 0.48,
+ "sample_contribution_threshold": 0.00001,
+ "physical_scope": "Integrate actual same procedural volume density toward original solar direction, 6 midpoint samples to bounded layer top. Effective extinction one-third direct coefficient and diffuse fill are explicit heuristic for multiple scattering; no rigorous radiative transfer or cast shadows. Preserve exact observer opacity and use original distance haze. No output-based opacity/altitude/weather changes."
+}
