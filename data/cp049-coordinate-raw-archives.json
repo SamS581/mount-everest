@@ -1,0 +1,44 @@
+[
+  {
+    "path": "cp049-peak-coordinate-raw-01.zip",
+    "sha256": "a14ffcacc8ae34d26b6d926a1ec9f98e7ceb0544a20299d128e538a2357a3fad",
+    "files": [
+      "egl-cp049-peak-world-x-view-1.png",
+      "egl-cp049-peak-world-x-view-2.png",
+      "egl-cp049-peak-world-x-view-3.png",
+      "egl-cp049-peak-world-x-view-4.png"
+    ]
+  },
+  {
+    "path": "cp049-peak-coordinate-raw-02.zip",
+    "sha256": "715f9daefd2ec5a1b21c89462b7824fd1b65ee810ed843c612d836765dc708e7",
+    "files": [
+      "egl-cp049-peak-world-x-view-5.png",
+      "egl-cp049-peak-world-x-view-6.png",
+      "egl-cp049-peak-world-y-view-1.png",
+      "egl-cp049-peak-world-y-view-2.png",
+      "egl-cp049-peak-world-y-view-3.png"
+    ]
+  },
+  {
+    "path": "cp049-peak-coordinate-raw-03.zip",
+    "sha256": "c6e3041cf43dc3b31be1585806c290841e238eb1f026c0029fcea03a0129b24b",
+    "files": [
+      "egl-cp049-peak-world-y-view-4.png",
+      "egl-cp049-peak-world-y-view-5.png",
+      "egl-cp049-peak-world-y-view-6.png",
+      "egl-cp049-peak-world-z-view-1.png",
+      "egl-cp049-peak-world-z-view-2.png"
+    ]
+  },
+  {
+    "path": "cp049-peak-coordinate-raw-04.zip",
+    "sha256": "add0c3032716890f4261598d13dec00773bcda877eaa46712c6659dfca4eebbb",
+    "files": [
+      "egl-cp049-peak-world-z-view-3.png",
+      "egl-cp049-peak-world-z-view-4.png",
+      "egl-cp049-peak-world-z-view-5.png",
+      "egl-cp049-peak-world-z-view-6.png"
+    ]
+  }
+]

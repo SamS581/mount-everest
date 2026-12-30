@@ -1,0 +1,289 @@
+{
+  "scope": "Actual depth-tested source coverage, old model vs relative registered 8m source; NOT real accuracy or current ground/access. Source native 2002\u201316 separate from old coarse/different dates; high residual can be real temporal or product differences.",
+  "fixed_reference": "CP047 highest-model actual cardinal views and exact translated companions; 24-bit coordinates quantized 0.0625m, sky/nonterrain black",
+  "past_source_rectangles_excluded": [
+    [
+      483000.0,
+      3096000.0,
+      488800.0,
+      3100000.0,
+      "cp032-nepaldtm-dem.tif"
+    ],
+    [
+      483498.0,
+      3097198.0,
+      488802.0,
+      3099002.0,
+      "cp034-pleiades-2017-crop.tif"
+    ],
+    [
+      491272.0,
+      3094592.0,
+      494080.0,
+      3097400.0,
+      "cp040-summit-native-dem.tif"
+    ],
+    [
+      485096.0,
+      3093104.0,
+      487896.0,
+      3095904.0,
+      "cp043-native-dem.tif"
+    ],
+    [
+      484112.0,
+      3094936.0,
+      485560.0,
+      3096384.0,
+      "cp045-near-dem.tif"
+    ],
+    [
+      484000.0,
+      3093600.0,
+      485600.0,
+      3095200.0,
+      "cp047-turned-dem.tif"
+    ]
+  ],
+  "frozen_ranking": "2400m candidate crop, 1200m center grid, rank actual depth-tested prior-source-uncovered native source1 pixels (>500m,<18000m), four fixed cardinal views, conservative abs relative height discrepancy <=140m (prior native taper start), sum clipped abs difference above max(author expected error,10m) to 60m; no rendered RGB. Two translations withheld from crop ranking.",
+  "view_reports": [
+    {
+      "view": 1,
+      "actual_terrain_pixels": 235183,
+      "actual_mid_far_terrain_pixels": 109790,
+      "actual_qualified_source_pixels": 171966,
+      "uncovered_mid_far_qualified_source_pixels": 101119,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        5.001953125,
+        10.30078125,
+        32.53886718749999,
+        68.03431640624999
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.004597556294872416
+    },
+    {
+      "view": 2,
+      "actual_terrain_pixels": 234771,
+      "actual_mid_far_terrain_pixels": 188593,
+      "actual_qualified_source_pixels": 124254,
+      "uncovered_mid_far_qualified_source_pixels": 115570,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        3.37451171875,
+        7.7705078125,
+        35.047412109375,
+        111.59347167968744
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.008019721350916904
+    },
+    {
+      "view": 3,
+      "actual_terrain_pixels": 221953,
+      "actual_mid_far_terrain_pixels": 114579,
+      "actual_qualified_source_pixels": 162125,
+      "uncovered_mid_far_qualified_source_pixels": 71737,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        4.31201171875,
+        10.4248046875,
+        56.66513671875005,
+        124.92201171875
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.012656286328524705
+    },
+    {
+      "view": 4,
+      "actual_terrain_pixels": 231052,
+      "actual_mid_far_terrain_pixels": 165996,
+      "actual_qualified_source_pixels": 134330,
+      "uncovered_mid_far_qualified_source_pixels": 74730,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        3.1104736328125,
+        9.7900390625,
+        40.319628906250045,
+        109.65350585937524
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.0068144241115105425
+    },
+    {
+      "view": 5,
+      "actual_terrain_pixels": 235184,
+      "actual_mid_far_terrain_pixels": 107908,
+      "actual_qualified_source_pixels": 171459,
+      "uncovered_mid_far_qualified_source_pixels": 99186,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        4.9552001953125,
+        10.170654296875,
+        31.855712890625,
+        67.06096191406245
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.00458107266042732
+    },
+    {
+      "view": 6,
+      "actual_terrain_pixels": 221953,
+      "actual_mid_far_terrain_pixels": 95582,
+      "actual_qualified_source_pixels": 170201,
+      "uncovered_mid_far_qualified_source_pixels": 71603,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        4.08056640625,
+        9.4990234375,
+        35.746777343750026,
+        111.03452148437498
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.00914140315831526
+    }
+  ],
+  "ranked_candidate_count": 284,
+  "selected": {
+    "center_utm": [
+      489600.0,
+      3093600.0
+    ],
+    "training_pixel_count": [
+      0,
+      0,
+      12442,
+      39096
+    ],
+    "training_median_abs_diff": [
+      0.0,
+      0.0,
+      5.683837890625,
+      12.226806640625
+    ],
+    "rank_score": 445161.66162109375,
+    "held_translated": [
+      {
+        "view": 5,
+        "actual_candidate_source_pixels": 0,
+        "abs_relative_source_diff_quantiles_m": []
+      },
+      {
+        "view": 6,
+        "actual_candidate_source_pixels": 12493,
+        "abs_relative_source_diff_quantiles_m": [
+          2.43603515625,
+          5.65478515625,
+          32.53623046875002,
+          110.48066406249998
+        ]
+      }
+    ]
+  },
+  "top5": [
+    {
+      "score": 445161.66162109375,
+      "center_utm": [
+        489600.0,
+        3093600.0
+      ],
+      "counts": [
+        0,
+        0,
+        12442,
+        39096
+      ],
+      "median_abs": [
+        0.0,
+        0.0,
+        5.683837890625,
+        12.226806640625
+      ]
+    },
+    {
+      "score": 388594.17626953125,
+      "center_utm": [
+        498000.0,
+        3092400.0
+      ],
+      "counts": [
+        0,
+        17071,
+        0,
+        0
+      ],
+      "median_abs": [
+        0.0,
+        24.3388671875,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "score": 379687.28076171875,
+      "center_utm": [
+        488400.0,
+        3093600.0
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        29282
+      ],
+      "median_abs": [
+        0.0,
+        0.0,
+        0.0,
+        17.375
+      ]
+    },
+    {
+      "score": 338758.20166015625,
+      "center_utm": [
+        488400.0,
+        3094800.0
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        26805
+      ],
+      "median_abs": [
+        0.0,
+        0.0,
+        0.0,
+        14.79443359375
+      ]
+    },
+    {
+      "score": 319820.8125,
+      "center_utm": [
+        489600.0,
+        3094800.0
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        30617
+      ],
+      "median_abs": [
+        0.0,
+        0.0,
+        0.0,
+        12.10498046875
+      ]
+    }
+  ],
+  "actual_coordinate_raw_sha256": {
+    "egl-cp049-peak-world-x-view-1.png": "93abfd6b268eaf9a47a6260726029aa16ab53d81b50fae0009b971326b9a1427",
+    "egl-cp049-peak-world-y-view-1.png": "e4cfababe9c3a4c5b61e7238033a8492357da37f86ef3939f6f38e7b54f9ed7f",
+    "egl-cp049-peak-world-z-view-1.png": "33dda9fab09fa4a3e2b37cf5ac5942add2907ae388e0169aeb7fe334c4c67002",
+    "egl-cp049-peak-world-x-view-2.png": "4bc71224f0897af475fb454dce196f90dd52a9a27ccb7493a9aec350efd71de6",
+    "egl-cp049-peak-world-y-view-2.png": "f668a49952be07ea49e86a5da22328c7bf9eaa2ee430e7fa77be41b6db0f6bde",
+    "egl-cp049-peak-world-z-view-2.png": "c2469e6c10d5b0ebd7dc9057a93c0dcd2c94b3e5ec52bd191df0a7a56bbe2b9d",
+    "egl-cp049-peak-world-x-view-3.png": "154801f7e1fc2f656ef1e05beaa63e9f800c70614857cc7a3e478c00dd006f28",
+    "egl-cp049-peak-world-y-view-3.png": "1788df4fa95227c3d8d6ee53ceac9731cd438f5c15a399c1e891bb2eb107351b",
+    "egl-cp049-peak-world-z-view-3.png": "1f387ccfa68fc27a4127d5f5bedd9f2b5eb1debe3f8c97c076cea77894d08a96",
+    "egl-cp049-peak-world-x-view-4.png": "2d9c5527bfb421a3333d8abe79bfa6845bbc1101a472a7218ffcdbe7500622c8",
+    "egl-cp049-peak-world-y-view-4.png": "546b1f62cfb9cd1b3bb26dd6abe007ee8eaad486374bf77edfe1e673f48fe1ac",
+    "egl-cp049-peak-world-z-view-4.png": "52958229f16b54ae9c20dbd9fd9e99503678891be0139c0070721ac3ca701871",
+    "egl-cp049-peak-world-x-view-5.png": "355854c2d44bbb473b1bafbf976e225417ae0dbcd56c7aca62c6ba0ade76c6dc",
+    "egl-cp049-peak-world-y-view-5.png": "268bdc6f0ad42756056b8fc2d2a1ecc6487dee2c78de8ac926e8005132accdf7",
+    "egl-cp049-peak-world-z-view-5.png": "928f51272e7e57dce55f92f3041bd8116c9772ad5e2078b98873ab5314b1b8e4",
+    "egl-cp049-peak-world-x-view-6.png": "56a7cca06f920927d418f91bf50a9d7da741ad5fdd12ec672c540237c97fec81",
+    "egl-cp049-peak-world-y-view-6.png": "22ff35bb865434c335e90d533dcd58c34b8dcc82bb509303996a6009c43618e3",
+    "egl-cp049-peak-world-z-view-6.png": "eac4e7aac68b6503b3925eac73581681bb00cee8a77a6c401989b5d52cb82a43"
+  }
+}

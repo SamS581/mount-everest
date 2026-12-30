@@ -1,0 +1,45 @@
+{
+  "scope": "Dated 2002\u201316 HMA stereo, fixed relative model registration check at same locations and common bandwidth; not ground survey/actual summit/current access.",
+  "source_license": "CC BY 4.0 NepalDTM https://doi.org/10.5281/zenodo.24483836",
+  "source_crop_shape": [
+    300,
+    300
+  ],
+  "crop_geotransform": [
+    488400.0,
+    8,
+    0,
+    3094800.0,
+    0,
+    -8
+  ],
+  "native_source_m": 8,
+  "qualified_source_cells": 79796,
+  "qualified_fraction": 0.8866222222222222,
+  "unprotected_cells": 90000,
+  "unprotected_qualified_cells": 79796,
+  "unprotected_qualified_fraction": 0.8866222222222222,
+  "actual_old_mesh_supported_native_cells": 79796,
+  "relative_common_bandwidth": {
+    "count": 58501,
+    "correlation": 0.9947432266899222,
+    "median_m": -0.30675939007232955,
+    "MAE_m": 18.67922271704055,
+    "p90_abs_m": 53.75726305457283,
+    "p95_abs_m": 86.89122171444342
+  },
+  "native_abs_diff_quantiles_m": [
+    2.8031322686656495,
+    10.473868226740706,
+    81.47708508789083,
+    107.77228151359304,
+    212.82780497303645
+  ],
+  "raw_eligible_abs_difference_at_most_140m_fraction": 0.9722667802897388,
+  "source_expected_error_max_m": 10,
+  "scene_fixed_offset_m": 7.658203125,
+  "source_crop_checksums": {
+    "dem": "c169abd224e8f0a0bb732950bb3bf1c4cc8daedbd6fd954be1c0a557bbac6cb5",
+    "aux": "3bccf6b60c89408bf3afcd93bc042b18420bbf1efe6194bb6ecace9fe5585ebb"
+  }
+}

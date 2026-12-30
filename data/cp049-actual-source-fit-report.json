@@ -1,0 +1,28 @@
+{
+  "scope": "Actual old/new ray intersections evaluated against same relative registered fitting source at each own surface point. Common full-weight interior pixel mask, NOT independent accuracy or physically identical intersection; no real conditions/current/access claim.",
+  "common_interior_pixels": 29893,
+  "individual_full_weight_interior_pixels": [
+    31003,
+    30463
+  ],
+  "old_mean_abs_relative_fit_m": 13.934305190465786,
+  "new_mean_abs_relative_fit_m": 0.3478617028338574,
+  "old_abs_quantiles_m": [
+    11.4111328125,
+    29.584277343749996,
+    59.14259765624985
+  ],
+  "new_abs_quantiles_m": [
+    0.29248046875,
+    0.61767578125,
+    0.89892578125
+  ],
+  "raw_coordinate_sha256": {
+    "egl-cp049-peak-world-x-view-4.png": "2d9c5527bfb421a3333d8abe79bfa6845bbc1101a472a7218ffcdbe7500622c8",
+    "egl-cp049-peak-world-y-view-4.png": "546b1f62cfb9cd1b3bb26dd6abe007ee8eaad486374bf77edfe1e673f48fe1ac",
+    "egl-cp049-peak-world-z-view-4.png": "52958229f16b54ae9c20dbd9fd9e99503678891be0139c0070721ac3ca701871",
+    "egl-cp049-candidate-world-x-view-1.png": "0132f6b430a192b31466b7ade597e025f89e8d99716f5522d8506aea2d5636d4",
+    "egl-cp049-candidate-world-y-view-1.png": "482092fa643d7a4a19783a90653002ecea37458385c2986d5494db280c5d928b",
+    "egl-cp049-candidate-world-z-view-1.png": "cc91b866f32cd5a4d0cedc884652e456f72ccced4e89388c6aa8b3815044fa56"
+  }
+}
