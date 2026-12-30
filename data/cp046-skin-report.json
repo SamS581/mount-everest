@@ -1,0 +1,80 @@
+{
+  "scope": "Generic 1.5m CC0 scan near material microgeometry on original qualified dated source support only; not local lithology, measured relief or current conditions/access. No macro displacement or rocks.",
+  "source": "Rob Tuytel / Poly Haven Rock Ground CC0, actual 1.5m physical scan width; modeled 0.062m normalized height amplitude cap, not local or measured scan absolute height",
+  "height_hash": "8654474d88cc19b0a2ff81c34ddf35092c161521a6d0247fc27763b289e34449",
+  "physical_width_m": 1.5,
+  "amplitude_cap_m": 0.062,
+  "world_fixed_radius_m": 42,
+  "original_vertices": 2757339,
+  "vertex_count": 3063683,
+  "triangles": 5875716,
+  "new_vertices": 306344,
+  "exact_boundary_edges": 92,
+  "rounds": [
+    {
+      "round": 1,
+      "split_edges": 881,
+      "local_faces": 2924,
+      "positive_min_projected_double_area": 4.447917938232422
+    },
+    {
+      "round": 2,
+      "split_edges": 3442,
+      "local_faces": 9808,
+      "positive_min_projected_double_area": 1.1117219924926758
+    },
+    {
+      "round": 3,
+      "split_edges": 13654,
+      "local_faces": 37116,
+      "positive_min_projected_double_area": 0.2778017818927765
+    },
+    {
+      "round": 4,
+      "split_edges": 41258,
+      "local_faces": 119632,
+      "positive_min_projected_double_area": 0.06937804818153381
+    },
+    {
+      "round": 5,
+      "split_edges": 97951,
+      "local_faces": 315534,
+      "positive_min_projected_double_area": 0.017308324575424194
+    },
+    {
+      "round": 6,
+      "split_edges": 148777,
+      "local_faces": 613088,
+      "positive_min_projected_double_area": 0.0043089985847473145
+    },
+    {
+      "round": 7,
+      "split_edges": 377,
+      "local_faces": 613842,
+      "positive_min_projected_double_area": 0.0021223127841949463
+    },
+    {
+      "round": 8,
+      "split_edges": 3,
+      "local_faces": 613848,
+      "positive_min_projected_double_area": 0.004218459129333496
+    },
+    {
+      "round": 9,
+      "split_edges": 1,
+      "local_faces": 613850,
+      "positive_min_projected_double_area": 0.002109229564666748
+    }
+  ],
+  "displaced_original_measurement_supported_vertices": 306643,
+  "displacement_min_m": -0.030059814453125,
+  "displacement_max_m": 0.0291748046875,
+  "displacement_abs_p95_m": 0.0203857421875,
+  "actual_local_solar_sample_tests": 1532011,
+  "vertices_with_confirmed_local_occlusion": 0,
+  "hashes": {
+    "vb": "8a7bdc738c1bc057b0f4be6ba840feb2846fc3922b774d515483ccaa2b5bbb92",
+    "idx": "410e424c1250d0efcc77feac388a0975e29b28a607b4518f76f5ad09183706da",
+    "color": "6cc582133b8f7544af3d76aebefdb9daee55eb779023890d0130d6a07766d0cf"
+  }
+}
