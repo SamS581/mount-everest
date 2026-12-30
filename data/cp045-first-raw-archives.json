@@ -1,0 +1,28 @@
+[
+  {
+    "path": "cp045-first-raw-01.zip",
+    "sha256": "04281bde3b318f8e73cea9d6a8d38e900f173aea1b41b80685c8f13f2b39aad5",
+    "files": [
+      "egl-cp045-fixed-view-1.png",
+      "egl-cp045-fixed-view-2.png",
+      "egl-cp045-fixed-view-3.png"
+    ]
+  },
+  {
+    "path": "cp045-first-raw-02.zip",
+    "sha256": "7dbffb2599bf4733eec65e66fda2e1d148304d0eb65b048ee1f85b6e056054c7",
+    "files": [
+      "egl-cp045-fixed-view-4.png",
+      "egl-cp045-reanchored-view-1.png",
+      "egl-cp045-reanchored-view-2.png"
+    ]
+  },
+  {
+    "path": "cp045-first-raw-03.zip",
+    "sha256": "907817df8167fb79fc07856a37169b6050afb955d3d2686a54dbbcf0c6e213e1",
+    "files": [
+      "egl-cp045-reanchored-view-3.png",
+      "egl-cp045-reanchored-view-4.png"
+    ]
+  }
+]

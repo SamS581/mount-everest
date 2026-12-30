@@ -1,0 +1,1724 @@
+{
+  "scope": "Separated inferred harmonic continuation only enclosed small gaps <=24m to measured source. Original qualified cells and all other unqualified cells byte-identical. Synthetic held-out cells same-source interpolation test, NOT independent accuracy. No current access/terrain/climbing claim.",
+  "source_native_qualified_cells": 31222,
+  "filled_inferred_cells": 1336,
+  "unfilled_unqualified_cells": 203,
+  "filled_components": 140,
+  "max_filled_distance_m": 24.0,
+  "largest_filled_component_cells": 161,
+  "independent_synthetic_hole_holdouts": [
+    {
+      "radius_grid_cells": 1,
+      "max_nearest_measured_distance_m": 11.313708498984761,
+      "independent_disjoint_synthetic_holes": 24,
+      "held_native_samples": 120,
+      "MAE_m": 0.7287397596570447,
+      "median_abs_m": 0.49161275227834267,
+      "p95_abs_m": 2.2716598510742188
+    },
+    {
+      "radius_grid_cells": 2,
+      "max_nearest_measured_distance_m": 17.88854381999832,
+      "independent_disjoint_synthetic_holes": 24,
+      "held_native_samples": 312,
+      "MAE_m": 0.8171240018256097,
+      "median_abs_m": 0.5245681483229419,
+      "p95_abs_m": 2.571591166402003
+    },
+    {
+      "radius_grid_cells": 3,
+      "max_nearest_measured_distance_m": 25.298221281347036,
+      "independent_disjoint_synthetic_holes": 24,
+      "held_native_samples": 696,
+      "MAE_m": 1.0564776851652737,
+      "median_abs_m": 0.7793900129890972,
+      "p95_abs_m": 2.839721882699223
+    }
+  ],
+  "components": [
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5223.7998046875,
+        5228.39990234375
+      ],
+      "fill_minmax_m": [
+        5225.853287760417,
+        5226.213444010416
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5204.400390625,
+        5210.39990234375
+      ],
+      "fill_minmax_m": [
+        5207.557701697716,
+        5209.757652869592
+      ]
+    },
+    {
+      "cells": 36,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5219.60009765625,
+        5229.0
+      ],
+      "fill_minmax_m": [
+        5222.059083692675,
+        5228.035579270519
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5240.39990234375,
+        5245.80029296875
+      ],
+      "fill_minmax_m": [
+        5242.973470052083,
+        5244.493489583333
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5200.0,
+        5203.0
+      ],
+      "fill_minmax_m": [
+        5201.055463952733,
+        5202.4469417256205
+      ]
+    },
+    {
+      "cells": 7,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5201.7998046875,
+        5208.2001953125
+      ],
+      "fill_minmax_m": [
+        5203.46532801043,
+        5206.404576073568
+      ]
+    },
+    {
+      "cells": 19,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5194.0,
+        5207.80029296875
+      ],
+      "fill_minmax_m": [
+        5195.8296029711655,
+        5206.556007464634
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5205.39990234375,
+        5208.2001953125
+      ],
+      "fill_minmax_m": [
+        5206.5333984375,
+        5206.9333984375
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5201.60009765625,
+        5206.19970703125
+      ],
+      "fill_minmax_m": [
+        5204.0999755859375,
+        5204.0999755859375
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5205.0,
+        5206.60009765625
+      ],
+      "fill_minmax_m": [
+        5205.75,
+        5205.75
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5187.60009765625,
+        5189.0
+      ],
+      "fill_minmax_m": [
+        5188.189453125,
+        5188.810546875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5187.2001953125,
+        5190.0
+      ],
+      "fill_minmax_m": [
+        5188.5,
+        5188.5
+      ]
+    },
+    {
+      "cells": 5,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5187.19970703125,
+        5191.7998046875
+      ],
+      "fill_minmax_m": [
+        5188.351216424371,
+        5190.401265252496
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5190.39990234375,
+        5191.0
+      ],
+      "fill_minmax_m": [
+        5190.699951171875,
+        5190.699951171875
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5193.39990234375,
+        5197.00048828125
+      ],
+      "fill_minmax_m": [
+        5194.706705729167,
+        5195.226725260417
+      ]
+    },
+    {
+      "cells": 24,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5184.2001953125,
+        5193.60009765625
+      ],
+      "fill_minmax_m": [
+        5186.80518922474,
+        5191.920632614274
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5181.60009765625,
+        5185.00048828125
+      ],
+      "fill_minmax_m": [
+        5182.560221354167,
+        5183.640299479167
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5191.0,
+        5192.39990234375
+      ],
+      "fill_minmax_m": [
+        5191.75,
+        5191.75
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5191.00048828125,
+        5192.60009765625
+      ],
+      "fill_minmax_m": [
+        5191.9002685546875,
+        5191.9002685546875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5181.400390625,
+        5183.400390625
+      ],
+      "fill_minmax_m": [
+        5182.5504150390625,
+        5182.5504150390625
+      ]
+    },
+    {
+      "cells": 8,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5185.2001953125,
+        5195.2001953125
+      ],
+      "fill_minmax_m": [
+        5187.751446878079,
+        5193.417413097486
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5181.80029296875,
+        5191.2001953125
+      ],
+      "fill_minmax_m": [
+        5183.6396571568075,
+        5187.18958391462
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5174.2001953125,
+        5177.60009765625
+      ],
+      "fill_minmax_m": [
+        5175.7000732421875,
+        5175.7000732421875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5232.60009765625,
+        5236.2001953125
+      ],
+      "fill_minmax_m": [
+        5234.80029296875,
+        5234.80029296875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5184.80029296875,
+        5191.400390625
+      ],
+      "fill_minmax_m": [
+        5188.100341796875,
+        5188.100341796875
+      ]
+    },
+    {
+      "cells": 22,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5175.60009765625,
+        5184.400390625
+      ],
+      "fill_minmax_m": [
+        5177.232214092361,
+        5182.505038605387
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5210.0,
+        5210.80029296875
+      ],
+      "fill_minmax_m": [
+        5210.5001220703125,
+        5210.5001220703125
+      ]
+    },
+    {
+      "cells": 100,
+      "max_distance_to_qualified_m": 24.0,
+      "boundary_minmax_m": [
+        5151.400390625,
+        5189.00048828125
+      ],
+      "fill_minmax_m": [
+        5153.359755860103,
+        5186.451304770594
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5253.60009765625,
+        5283.19970703125
+      ],
+      "fill_minmax_m": [
+        5269.7999267578125,
+        5269.7999267578125
+      ]
+    },
+    {
+      "cells": 44,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5157.80029296875,
+        5172.80029296875
+      ],
+      "fill_minmax_m": [
+        5160.9963337904555,
+        5171.061280046134
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5238.0,
+        5279.400390625
+      ],
+      "fill_minmax_m": [
+        5254.506705729167,
+        5261.626920572917
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5190.7998046875,
+        5194.39990234375
+      ],
+      "fill_minmax_m": [
+        5192.4498291015625,
+        5192.4498291015625
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5235.0,
+        5273.00048828125
+      ],
+      "fill_minmax_m": [
+        5251.080208333333,
+        5256.720247395833
+      ]
+    },
+    {
+      "cells": 27,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5172.39990234375,
+        5190.7998046875
+      ],
+      "fill_minmax_m": [
+        5174.597820191084,
+        5188.9807898463705
+      ]
+    },
+    {
+      "cells": 11,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5161.400390625,
+        5167.400390625
+      ],
+      "fill_minmax_m": [
+        5163.784132865812,
+        5166.046426180618
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5234.39990234375,
+        5263.80029296875
+      ],
+      "fill_minmax_m": [
+        5247.2501220703125,
+        5247.2501220703125
+      ]
+    },
+    {
+      "cells": 11,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5158.2001953125,
+        5163.80029296875
+      ],
+      "fill_minmax_m": [
+        5159.338921786735,
+        5162.615924725961
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5165.2001953125,
+        5166.60009765625
+      ],
+      "fill_minmax_m": [
+        5166.0001220703125,
+        5166.0001220703125
+      ]
+    },
+    {
+      "cells": 15,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5257.60009765625,
+        5339.2001953125
+      ],
+      "fill_minmax_m": [
+        5275.59950981306,
+        5323.491649043325
+      ]
+    },
+    {
+      "cells": 5,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5158.80029296875,
+        5163.2001953125
+      ],
+      "fill_minmax_m": [
+        5160.670818935297,
+        5161.682299178686
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5167.400390625,
+        5171.400390625
+      ],
+      "fill_minmax_m": [
+        5169.80029296875,
+        5169.80029296875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5166.60009765625,
+        5174.60009765625
+      ],
+      "fill_minmax_m": [
+        5170.500244140625,
+        5170.500244140625
+      ]
+    },
+    {
+      "cells": 161,
+      "max_distance_to_qualified_m": 22.627416997969522,
+      "boundary_minmax_m": [
+        5144.00048828125,
+        5180.0
+      ],
+      "fill_minmax_m": [
+        5146.088712977683,
+        5177.3415629080855
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5377.7998046875,
+        5411.0
+      ],
+      "fill_minmax_m": [
+        5394.89990234375,
+        5394.89990234375
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5152.400390625,
+        5160.2001953125
+      ],
+      "fill_minmax_m": [
+        5156.4002685546875,
+        5156.4002685546875
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5206.80029296875,
+        5246.0
+      ],
+      "fill_minmax_m": [
+        5222.78193452826,
+        5229.181888270035
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5345.400390625,
+        5375.60009765625
+      ],
+      "fill_minmax_m": [
+        5361.850341796875,
+        5361.850341796875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5174.400390625,
+        5178.60009765625
+      ],
+      "fill_minmax_m": [
+        5176.6002197265625,
+        5176.6002197265625
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5158.2001953125,
+        5159.400390625
+      ],
+      "fill_minmax_m": [
+        5158.750244140625,
+        5158.750244140625
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5149.80029296875,
+        5152.2001953125
+      ],
+      "fill_minmax_m": [
+        5150.850341796875,
+        5150.850341796875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5156.60009765625,
+        5158.400390625
+      ],
+      "fill_minmax_m": [
+        5157.6002197265625,
+        5157.6002197265625
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5150.2001953125,
+        5152.2001953125
+      ],
+      "fill_minmax_m": [
+        5151.4002685546875,
+        5151.4002685546875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5150.400390625,
+        5152.60009765625
+      ],
+      "fill_minmax_m": [
+        5151.4501953125,
+        5151.4501953125
+      ]
+    },
+    {
+      "cells": 19,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5145.2001953125,
+        5158.0
+      ],
+      "fill_minmax_m": [
+        5148.74043039498,
+        5156.030305719432
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5159.80029296875,
+        5165.400390625
+      ],
+      "fill_minmax_m": [
+        5161.681661651465,
+        5163.739063901764
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5163.00048828125,
+        5165.400390625
+      ],
+      "fill_minmax_m": [
+        5164.05029296875,
+        5164.05029296875
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5160.0,
+        5165.400390625
+      ],
+      "fill_minmax_m": [
+        5161.624774243458,
+        5164.1248963137705
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5211.7998046875,
+        5220.2001953125
+      ],
+      "fill_minmax_m": [
+        5216.5,
+        5216.5
+      ]
+    },
+    {
+      "cells": 133,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5134.400390625,
+        5160.00048828125
+      ],
+      "fill_minmax_m": [
+        5135.34058235205,
+        5155.896029947675
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5157.400390625,
+        5160.00048828125
+      ],
+      "fill_minmax_m": [
+        5158.440299479167,
+        5158.760221354167
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5153.2001953125,
+        5162.2001953125
+      ],
+      "fill_minmax_m": [
+        5157.460911342076,
+        5160.243059430803
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5162.0,
+        5164.60009765625
+      ],
+      "fill_minmax_m": [
+        5163.300048828125,
+        5163.300048828125
+      ]
+    },
+    {
+      "cells": 27,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5148.80029296875,
+        5158.2001953125
+      ],
+      "fill_minmax_m": [
+        5151.225053277081,
+        5157.250420534448
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5146.80029296875,
+        5152.400390625
+      ],
+      "fill_minmax_m": [
+        5150.1502685546875,
+        5150.1502685546875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5134.60009765625,
+        5141.39990234375
+      ],
+      "fill_minmax_m": [
+        5138.25,
+        5138.25
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5134.2001953125,
+        5136.0
+      ],
+      "fill_minmax_m": [
+        5135.243024553572,
+        5135.61092703683
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5157.39990234375,
+        5159.7998046875
+      ],
+      "fill_minmax_m": [
+        5158.449951171875,
+        5158.449951171875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5141.0,
+        5146.60009765625
+      ],
+      "fill_minmax_m": [
+        5143.4500732421875,
+        5143.4500732421875
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5151.80029296875,
+        5159.0
+      ],
+      "fill_minmax_m": [
+        5154.81357421875,
+        5155.453515625
+      ]
+    },
+    {
+      "cells": 54,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5152.2001953125,
+        5165.39990234375
+      ],
+      "fill_minmax_m": [
+        5153.032574760829,
+        5163.62781137669
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5154.60009765625,
+        5159.2001953125
+      ],
+      "fill_minmax_m": [
+        5156.500244140625,
+        5156.500244140625
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5128.400390625,
+        5130.0
+      ],
+      "fill_minmax_m": [
+        5129.071602957589,
+        5129.16792515346
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5316.39990234375,
+        5348.19970703125
+      ],
+      "fill_minmax_m": [
+        5330.949951171875,
+        5330.949951171875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5359.60009765625,
+        5381.60009765625
+      ],
+      "fill_minmax_m": [
+        5370.750244140625,
+        5370.750244140625
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5125.80029296875,
+        5130.0
+      ],
+      "fill_minmax_m": [
+        5128.2001953125,
+        5128.2001953125
+      ]
+    },
+    {
+      "cells": 36,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5204.60009765625,
+        5296.2001953125
+      ],
+      "fill_minmax_m": [
+        5217.504933233557,
+        5289.495552612341
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5313.00048828125,
+        5341.400390625
+      ],
+      "fill_minmax_m": [
+        5328.2001953125,
+        5328.2001953125
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5154.2001953125,
+        5161.60009765625
+      ],
+      "fill_minmax_m": [
+        5155.753882431402,
+        5159.8440745283915
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5249.2001953125,
+        5268.80029296875
+      ],
+      "fill_minmax_m": [
+        5257.5003662109375,
+        5257.5003662109375
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5293.00048828125,
+        5323.60009765625
+      ],
+      "fill_minmax_m": [
+        5307.9501953125,
+        5307.9501953125
+      ]
+    },
+    {
+      "cells": 31,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5132.7998046875,
+        5139.2001953125
+      ],
+      "fill_minmax_m": [
+        5134.626006997688,
+        5137.666200364155
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5137.19970703125,
+        5139.7998046875
+      ],
+      "fill_minmax_m": [
+        5138.293196614583,
+        5139.173274739584
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5297.60009765625,
+        5336.00048828125
+      ],
+      "fill_minmax_m": [
+        5312.3068359375,
+        5324.42705078125
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5132.80029296875,
+        5134.400390625
+      ],
+      "fill_minmax_m": [
+        5133.6502685546875,
+        5133.6502685546875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5130.400390625,
+        5136.60009765625
+      ],
+      "fill_minmax_m": [
+        5134.250244140625,
+        5134.250244140625
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5128.60009765625,
+        5133.80029296875
+      ],
+      "fill_minmax_m": [
+        5131.48017578125,
+        5132.3201171875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5138.7998046875,
+        5139.7998046875
+      ],
+      "fill_minmax_m": [
+        5139.2999267578125,
+        5139.2999267578125
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5138.0,
+        5139.2001953125
+      ],
+      "fill_minmax_m": [
+        5138.5999755859375,
+        5138.5999755859375
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5125.400390625,
+        5135.2001953125
+      ],
+      "fill_minmax_m": [
+        5126.746686662947,
+        5131.396589006697
+      ]
+    },
+    {
+      "cells": 7,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5126.80029296875,
+        5133.80029296875
+      ],
+      "fill_minmax_m": [
+        5129.574681144391,
+        5131.92465673033
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5155.39990234375,
+        5158.400390625
+      ],
+      "fill_minmax_m": [
+        5156.949951171875,
+        5156.949951171875
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5159.2001953125,
+        5163.60009765625
+      ],
+      "fill_minmax_m": [
+        5160.842878069196,
+        5162.0107683454235
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5158.400390625,
+        5166.80029296875
+      ],
+      "fill_minmax_m": [
+        5161.136686394014,
+        5163.734522072666
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5146.80029296875,
+        5153.2001953125
+      ],
+      "fill_minmax_m": [
+        5148.6854440789475,
+        5150.7696340460525
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5150.400390625,
+        5155.2001953125
+      ],
+      "fill_minmax_m": [
+        5152.187044270833,
+        5152.946907552084
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5115.00048828125,
+        5120.80029296875
+      ],
+      "fill_minmax_m": [
+        5117.108703613281,
+        5118.916931152344
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5165.00048828125,
+        5166.80029296875
+      ],
+      "fill_minmax_m": [
+        5165.7003173828125,
+        5165.7003173828125
+      ]
+    },
+    {
+      "cells": 11,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5140.19970703125,
+        5148.2001953125
+      ],
+      "fill_minmax_m": [
+        5142.038540954468,
+        5146.272722252569
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5164.39990234375,
+        5168.2001953125
+      ],
+      "fill_minmax_m": [
+        5166.480110677084,
+        5166.520052083333
+      ]
+    },
+    {
+      "cells": 32,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5173.80029296875,
+        5192.60009765625
+      ],
+      "fill_minmax_m": [
+        5178.6383082989605,
+        5191.552203071779
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5173.2001953125,
+        5177.80029296875
+      ],
+      "fill_minmax_m": [
+        5175.4002685546875,
+        5175.4002685546875
+      ]
+    },
+    {
+      "cells": 5,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5134.39990234375,
+        5137.2001953125
+      ],
+      "fill_minmax_m": [
+        5135.262964141502,
+        5136.372011334708
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5161.80029296875,
+        5168.60009765625
+      ],
+      "fill_minmax_m": [
+        5165.30029296875,
+        5165.30029296875
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5132.80029296875,
+        5136.0
+      ],
+      "fill_minmax_m": [
+        5133.683383072827,
+        5135.374913783387
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5119.0,
+        5123.60009765625
+      ],
+      "fill_minmax_m": [
+        5121.337771532012,
+        5122.907298018292
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5132.0,
+        5134.80029296875
+      ],
+      "fill_minmax_m": [
+        5133.2001953125,
+        5133.2001953125
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5160.80029296875,
+        5167.400390625
+      ],
+      "fill_minmax_m": [
+        5163.750244140625,
+        5163.750244140625
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5190.60009765625,
+        5191.80029296875
+      ],
+      "fill_minmax_m": [
+        5191.2001953125,
+        5191.2001953125
+      ]
+    },
+    {
+      "cells": 24,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5128.400390625,
+        5139.60009765625
+      ],
+      "fill_minmax_m": [
+        5130.059921401117,
+        5138.28939877349
+      ]
+    },
+    {
+      "cells": 26,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5184.0,
+        5196.0
+      ],
+      "fill_minmax_m": [
+        5186.321732009521,
+        5193.797089015529
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5119.7998046875,
+        5123.60009765625
+      ],
+      "fill_minmax_m": [
+        5122.0999755859375,
+        5122.0999755859375
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5190.0,
+        5193.39990234375
+      ],
+      "fill_minmax_m": [
+        5191.199934895833,
+        5191.999934895834
+      ]
+    },
+    {
+      "cells": 8,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5148.39990234375,
+        5162.0
+      ],
+      "fill_minmax_m": [
+        5151.046715406128,
+        5157.804173213499
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5135.00048828125,
+        5139.80029296875
+      ],
+      "fill_minmax_m": [
+        5137.186848958333,
+        5137.746907552083
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5134.0,
+        5137.2001953125
+      ],
+      "fill_minmax_m": [
+        5135.550048828125,
+        5135.550048828125
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5146.60009765625,
+        5147.7998046875
+      ],
+      "fill_minmax_m": [
+        5147.300048828125,
+        5147.300048828125
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5117.400390625,
+        5118.80029296875
+      ],
+      "fill_minmax_m": [
+        5118.05029296875,
+        5118.05029296875
+      ]
+    },
+    {
+      "cells": 8,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5113.60009765625,
+        5118.400390625
+      ],
+      "fill_minmax_m": [
+        5115.115069262554,
+        5117.508611249097
+      ]
+    },
+    {
+      "cells": 68,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5144.2001953125,
+        5161.60009765625
+      ],
+      "fill_minmax_m": [
+        5146.485516879486,
+        5158.900424349769
+      ]
+    },
+    {
+      "cells": 6,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5116.400390625,
+        5120.400390625
+      ],
+      "fill_minmax_m": [
+        5117.734961949482,
+        5119.23061548737
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5140.80029296875,
+        5145.80029296875
+      ],
+      "fill_minmax_m": [
+        5143.089468819755,
+        5144.7394932338175
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5144.80029296875,
+        5147.80029296875
+      ],
+      "fill_minmax_m": [
+        5146.0003662109375,
+        5146.0003662109375
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5150.2001953125,
+        5156.2001953125
+      ],
+      "fill_minmax_m": [
+        5153.10009765625,
+        5153.10009765625
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5150.39990234375,
+        5154.7998046875
+      ],
+      "fill_minmax_m": [
+        5152.75,
+        5152.75
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5149.2001953125,
+        5155.60009765625
+      ],
+      "fill_minmax_m": [
+        5152.346712239583,
+        5153.186653645833
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5148.60009765625,
+        5154.7998046875
+      ],
+      "fill_minmax_m": [
+        5151.4000244140625,
+        5151.4000244140625
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5145.60009765625,
+        5153.60009765625
+      ],
+      "fill_minmax_m": [
+        5148.173470052083,
+        5150.693391927083
+      ]
+    },
+    {
+      "cells": 28,
+      "max_distance_to_qualified_m": 16.0,
+      "boundary_minmax_m": [
+        5132.400390625,
+        5146.00048828125
+      ],
+      "fill_minmax_m": [
+        5134.251709786958,
+        5144.5110201081725
+      ]
+    },
+    {
+      "cells": 7,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5158.0,
+        5161.39990234375
+      ],
+      "fill_minmax_m": [
+        5159.03138620362,
+        5160.233474615487
+      ]
+    },
+    {
+      "cells": 2,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5146.60009765625,
+        5150.60009765625
+      ],
+      "fill_minmax_m": [
+        5148.69345703125,
+        5149.1732421875
+      ]
+    },
+    {
+      "cells": 4,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5144.7998046875,
+        5150.60009765625
+      ],
+      "fill_minmax_m": [
+        5146.8498128255205,
+        5148.8498128255205
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5158.60009765625,
+        5161.60009765625
+      ],
+      "fill_minmax_m": [
+        5160.2501220703125,
+        5160.2501220703125
+      ]
+    },
+    {
+      "cells": 7,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5139.39990234375,
+        5149.19970703125
+      ],
+      "fill_minmax_m": [
+        5141.280654439839,
+        5146.158371604025
+      ]
+    },
+    {
+      "cells": 16,
+      "max_distance_to_qualified_m": 11.313708498984761,
+      "boundary_minmax_m": [
+        5178.80029296875,
+        5184.60009765625
+      ],
+      "fill_minmax_m": [
+        5180.006803782189,
+        5183.801913833575
+      ]
+    },
+    {
+      "cells": 64,
+      "max_distance_to_qualified_m": 22.627416997969522,
+      "boundary_minmax_m": [
+        5125.400390625,
+        5148.60009765625
+      ],
+      "fill_minmax_m": [
+        5127.320146850118,
+        5146.112933484119
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5181.39990234375,
+        5183.60009765625
+      ],
+      "fill_minmax_m": [
+        5182.4500732421875,
+        5182.4500732421875
+      ]
+    },
+    {
+      "cells": 1,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5134.39990234375,
+        5141.2001953125
+      ],
+      "fill_minmax_m": [
+        5137.9000244140625,
+        5137.9000244140625
+      ]
+    },
+    {
+      "cells": 9,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5138.60009765625,
+        5150.2001953125
+      ],
+      "fill_minmax_m": [
+        5140.034077280827,
+        5148.146670206122
+      ]
+    },
+    {
+      "cells": 27,
+      "max_distance_to_qualified_m": 17.88854381999832,
+      "boundary_minmax_m": [
+        5130.400390625,
+        5139.0
+      ],
+      "fill_minmax_m": [
+        5132.4640958338205,
+        5137.618471137091
+      ]
+    },
+    {
+      "cells": 3,
+      "max_distance_to_qualified_m": 8.0,
+      "boundary_minmax_m": [
+        5151.00048828125,
+        5156.400390625
+      ],
+      "fill_minmax_m": [
+        5153.01460484096,
+        5154.614580426897
+      ]
+    }
+  ],
+  "derived_hashes": {
+    "height": "c9b55822dc03a05094b932f3e78d034813469096c5cc63c9f0cfd12bd6482a07",
+    "inferred_mask": "75b3fb2a7c60b70e3d3bf390f8ae07d4b914ac44840c1d368c2cb0cab121710d"
+  }
+}
