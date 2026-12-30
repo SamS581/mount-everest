@@ -136,8 +136,69 @@
       "actual_sky_changed_pixels": 0
     }
   ],
-  "siblings": [],
-  "siblings_exact": 0,
+  "siblings": [
+    {
+      "actual": "egl-cp053-siblings-view-1.png",
+      "prior_hash": "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+      "actual_hash": "9a534416930a647c7874875c9d46bb4d664003388d30c38852600bca0f68f36e",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-siblings-view-2.png",
+      "prior_hash": "ac34b7ed1f2c0459d03ee98268ceafe189ea4c88b30f828f22a80e80614c551d",
+      "actual_hash": "ac34b7ed1f2c0459d03ee98268ceafe189ea4c88b30f828f22a80e80614c551d",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-siblings-view-3.png",
+      "prior_hash": "10a55fb47fe7a7570a8daef16d7a23d0b0e5205cb7ed5f717b14c51510cd295f",
+      "actual_hash": "10a55fb47fe7a7570a8daef16d7a23d0b0e5205cb7ed5f717b14c51510cd295f",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-siblings-view-4.png",
+      "prior_hash": "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+      "actual_hash": "0d0fc3de04b02b0f8be7f797267518b7254c242b8f746070e601ea99db8d0075",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-lower-view-1.png",
+      "prior_hash": "ae14d27996e3af3fd0a42b7aecb9bfc8449ad83a97fafc864f7aaf91b2366b0e",
+      "actual_hash": "ae14d27996e3af3fd0a42b7aecb9bfc8449ad83a97fafc864f7aaf91b2366b0e",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-lower-view-2.png",
+      "prior_hash": "a90c5ee8b3cd67ea294bfc24ecac5981dd55692acf63dfa17b57885c4168bed1",
+      "actual_hash": "a90c5ee8b3cd67ea294bfc24ecac5981dd55692acf63dfa17b57885c4168bed1",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-lower-view-3.png",
+      "prior_hash": "26f2b068a4fc70047e23f579ed37cb049246231a50a5b162787d67a9fc2e270e",
+      "actual_hash": "26f2b068a4fc70047e23f579ed37cb049246231a50a5b162787d67a9fc2e270e",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-lower-view-4.png",
+      "prior_hash": "26488bdb0d373984eb27473414b95b41dd774979b803e4c2dc03f45116ed41a1",
+      "actual_hash": "26488bdb0d373984eb27473414b95b41dd774979b803e4c2dc03f45116ed41a1",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-lower-view-5.png",
+      "prior_hash": "6cb7981fcb77894e525959c13c48e5bc548a5dd0dfc69f73858d95962d0afaa1",
+      "actual_hash": "6cb7981fcb77894e525959c13c48e5bc548a5dd0dfc69f73858d95962d0afaa1",
+      "pixel_file_exact": true
+    },
+    {
+      "actual": "egl-cp053-lower-view-6.png",
+      "prior_hash": "0f5f4cb8fc40d14f394de464ebdb2f7c16713792c5506485d1a3875461dc2261",
+      "actual_hash": "0f5f4cb8fc40d14f394de464ebdb2f7c16713792c5506485d1a3875461dc2261",
+      "pixel_file_exact": true
+    }
+  ],
+  "siblings_exact": 10,
   "raw_archives": [
     {
       "path": "data/cp053-actual-raw-01.zip",
