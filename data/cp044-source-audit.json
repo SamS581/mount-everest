@@ -1,0 +1,83 @@
+{
+  "scope": "Scene viewing ray planimetric samples, not actual visible pixel/independent survey; historical classes 1999\u20132017 separate from variable 2024 native SCL20m. Viewing samples are not a physical route.",
+  "ray_bands": [
+    {
+      "band": "near",
+      "samples": 55,
+      "historical_outline_positive": 55,
+      "historical_debris_positive": 55,
+      "dates": {
+        "2024-10-28": {
+          "all_bare": 28,
+          "all_snow": 27,
+          "historic_debris_bare": 28,
+          "historic_debris_snow": 27
+        },
+        "2024-11-07": {
+          "all_bare": 0,
+          "all_snow": 55,
+          "historic_debris_bare": 0,
+          "historic_debris_snow": 55
+        },
+        "2024-11-17": {
+          "all_bare": 44,
+          "all_snow": 11,
+          "historic_debris_bare": 44,
+          "historic_debris_snow": 11
+        }
+      }
+    },
+    {
+      "band": "mid",
+      "samples": 275,
+      "historical_outline_positive": 169,
+      "historical_debris_positive": 167,
+      "dates": {
+        "2024-10-28": {
+          "all_bare": 168,
+          "all_snow": 107,
+          "historic_debris_bare": 62,
+          "historic_debris_snow": 105
+        },
+        "2024-11-07": {
+          "all_bare": 137,
+          "all_snow": 138,
+          "historic_debris_bare": 37,
+          "historic_debris_snow": 130
+        },
+        "2024-11-17": {
+          "all_bare": 258,
+          "all_snow": 17,
+          "historic_debris_bare": 152,
+          "historic_debris_snow": 15
+        }
+      }
+    },
+    {
+      "band": "far",
+      "samples": 990,
+      "historical_outline_positive": 545,
+      "historical_debris_positive": 73,
+      "dates": {
+        "2024-10-28": {
+          "all_bare": 183,
+          "all_snow": 546,
+          "historic_debris_bare": 18,
+          "historic_debris_snow": 55
+        },
+        "2024-11-07": {
+          "all_bare": 29,
+          "all_snow": 646,
+          "historic_debris_bare": 1,
+          "historic_debris_snow": 71
+        },
+        "2024-11-17": {
+          "all_bare": 216,
+          "all_snow": 384,
+          "historic_debris_bare": 30,
+          "historic_debris_snow": 39
+        }
+      }
+    }
+  ]
+}

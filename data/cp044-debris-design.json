@@ -1,0 +1,21 @@
+{
+  "scope": "Dated GFZ 2013\u201317 debris-class visual material candidate on separate 2002\u201316 model geometry, 1999 RGI historic context; 2024 SCL variable seasonal context, not observed snow fraction or current conditions. No real access/route/safety.",
+  "fixed_base_geometry": "CP043 all exact",
+  "material_source": "CC0 Rob Tuytel / Poly Haven generic 1.5m Rock Ground and CC0 Amal Kumar / Poly Haven generic 8.1m Marble Cliff06, not local geology",
+  "source_mask_sha256": "b6312d4e47ad81f5a83cdccd35ceaff432582a2614dc8786d72e8f27c5cf09f5",
+  "generic_grit_color_hash": "e4d3946ecc0349b788155ab2252637f1979246237ed9465f688189ca0a31524c",
+  "generic_grit_mean_linear": [
+    0.1927146789340881,
+    0.16379714413052415,
+    0.13210778003151818
+  ],
+  "world_fixed_support_radius_m": [
+    2000,
+    2600
+  ],
+  "snow_fraction_model": [
+    0.06,
+    0.28
+  ],
+  "no_displacement": true
+}
