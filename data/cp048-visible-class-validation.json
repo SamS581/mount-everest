@@ -1,0 +1,181 @@
+{
+  "scope": "Actual depth-tested snow material blend (quantized grayscale), contextual 2024 held date class agreement only; not measured actual snow fraction or photographic accuracy, not same-date terrain conditions.",
+  "actual_views": [
+    {
+      "view": 1,
+      "held_eligible": 32237,
+      "train_class_agreement_old": {
+        "count": 37536,
+        "binary_agreement": 0.9641943734015346,
+        "class_fraction_absolute_error": 0.15303656202463933
+      },
+      "train_class_agreement_new": {
+        "count": 37536,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.022632181602393723
+      },
+      "held_class_old": {
+        "count": 32237,
+        "binary_agreement": 0.9318174768123585,
+        "class_fraction_absolute_error": 0.17585371090459323
+      },
+      "held_class_new": {
+        "count": 32237,
+        "binary_agreement": 0.951577380029159,
+        "class_fraction_absolute_error": 0.06668625200491214
+      },
+      "held_bare_old": {
+        "count": 8703,
+        "binary_agreement": 0.8058140870964036,
+        "class_fraction_absolute_error": 0.326271986445963
+      },
+      "held_bare_new": {
+        "count": 8703,
+        "binary_agreement": 0.8206365621050212,
+        "class_fraction_absolute_error": 0.20177941796045087
+      },
+      "held_snow_old": {
+        "count": 23534,
+        "binary_agreement": 0.9784142092292003,
+        "class_fraction_absolute_error": 0.12022822216334479
+      },
+      "held_snow_new": {
+        "count": 23534,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.016728071359418235
+      }
+    },
+    {
+      "view": 2,
+      "held_eligible": 31859,
+      "train_class_agreement_old": {
+        "count": 37174,
+        "binary_agreement": 0.9636573949534621,
+        "class_fraction_absolute_error": 0.15334478979088273
+      },
+      "train_class_agreement_new": {
+        "count": 37174,
+        "binary_agreement": 0.9999730994781298,
+        "class_fraction_absolute_error": 0.022725877352608868
+      },
+      "held_class_old": {
+        "count": 31859,
+        "binary_agreement": 0.9310712828400138,
+        "class_fraction_absolute_error": 0.17631204652362215
+      },
+      "held_class_new": {
+        "count": 31859,
+        "binary_agreement": 0.9508773031168587,
+        "class_fraction_absolute_error": 0.06728840128285847
+      },
+      "held_bare_old": {
+        "count": 8389,
+        "binary_agreement": 0.7994993443795446,
+        "class_fraction_absolute_error": 0.3325096590072434
+      },
+      "held_bare_new": {
+        "count": 8389,
+        "binary_agreement": 0.813446179520801,
+        "class_fraction_absolute_error": 0.2086527876140324
+      },
+      "held_snow_old": {
+        "count": 23470,
+        "binary_agreement": 0.978099701746911,
+        "class_fraction_absolute_error": 0.12048154924517741
+      },
+      "held_snow_new": {
+        "count": 23470,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.016759818541818083
+      }
+    },
+    {
+      "view": 3,
+      "held_eligible": 32620,
+      "train_class_agreement_old": {
+        "count": 37932,
+        "binary_agreement": 0.9642781820099124,
+        "class_fraction_absolute_error": 0.15288266102602593
+      },
+      "train_class_agreement_new": {
+        "count": 37932,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.022612704261289026
+      },
+      "held_class_old": {
+        "count": 32620,
+        "binary_agreement": 0.9315144083384427,
+        "class_fraction_absolute_error": 0.17595099842512107
+      },
+      "held_class_new": {
+        "count": 32620,
+        "binary_agreement": 0.951471489883507,
+        "class_fraction_absolute_error": 0.06668193457640566
+      },
+      "held_bare_old": {
+        "count": 9029,
+        "binary_agreement": 0.8098349761878392,
+        "class_fraction_absolute_error": 0.32128978737358277
+      },
+      "held_bare_new": {
+        "count": 9029,
+        "binary_agreement": 0.8246760438586775,
+        "class_fraction_absolute_error": 0.19728500105325106
+      },
+      "held_snow_old": {
+        "count": 23591,
+        "binary_agreement": 0.978084862871434,
+        "class_fraction_absolute_error": 0.12032538164687262
+      },
+      "held_snow_new": {
+        "count": 23591,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.016696131209891434
+      }
+    },
+    {
+      "view": 4,
+      "held_eligible": 19726,
+      "train_class_agreement_old": {
+        "count": 29722,
+        "binary_agreement": 0.9465379180405087,
+        "class_fraction_absolute_error": 0.1763068486933162
+      },
+      "train_class_agreement_new": {
+        "count": 29722,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.027586748312136904
+      },
+      "held_class_old": {
+        "count": 19726,
+        "binary_agreement": 0.8686505120146,
+        "class_fraction_absolute_error": 0.20449948609678079
+      },
+      "held_class_new": {
+        "count": 19726,
+        "binary_agreement": 0.8731116293217074,
+        "class_fraction_absolute_error": 0.13864969692632195
+      },
+      "held_bare_old": {
+        "count": 2503,
+        "binary_agreement": 0.0,
+        "class_fraction_absolute_error": 0.8738564702748859
+      },
+      "held_bare_new": {
+        "count": 2503,
+        "binary_agreement": 0.0,
+        "class_fraction_absolute_error": 0.9825354672432296
+      },
+      "held_snow_old": {
+        "count": 17223,
+        "binary_agreement": 0.9948905533298497,
+        "class_fraction_absolute_error": 0.1072225580704325
+      },
+      "held_snow_new": {
+        "count": 17223,
+        "binary_agreement": 1.0,
+        "class_fraction_absolute_error": 0.016008688791663665
+      }
+    }
+  ]
+}
