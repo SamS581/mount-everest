@@ -1,0 +1,20 @@
+{
+  "views": [
+    {
+      "x": -4825.777833209793,
+      "z": -1856.068397388382,
+      "eye": 1009.65,
+      "targetY": 3748
+    },
+    {
+      "x": -4823.777833209793,
+      "z": -1856.068397388382,
+      "eye": 1009.6418332211374,
+      "targetY": 3748,
+      "translated_m": 2
+    }
+  ],
+  "exact_pair_shared_geometry": true,
+  "actual_eye_clearance_m": 1.65,
+  "source_scope": "existing fictional mountain view repeated with fixed +2m translation; no actual access or walking path"
+}
