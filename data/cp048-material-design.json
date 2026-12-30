@@ -1,0 +1,19 @@
+{
+  "scope": "Separate 2024 dated appearance scenario over 2002\u201316 geometry. Not intrinsic albedo, measured snow fraction/current conditions; earlier mapped historical debris preserved. No photo projection or geometry changes.",
+  "map_raw_sha256": "f01ed6c9f7329a211db2bfcd415b54816fceb92f172466dca9989318903d3cf1",
+  "map_png_sha256": "a8614ce39944d845a3bf6e8674232d202a2e37b55f1f81154e2c8e65161c778e",
+  "shape": [
+    800,
+    800
+  ],
+  "world_bounds_m": [
+    -9820.289157091169,
+    -3408.416511567615,
+    -1721.0816048505449,
+    4690.791040672597
+  ],
+  "source_class_blend_max": 0.88,
+  "contrast_scale": 0.95,
+  "geometry_exact": "CP047",
+  "source_class_support": "two training-date SCL agreement only; prior source 20m resampled to existing 800 grid; held date not involved in selection"
+}
