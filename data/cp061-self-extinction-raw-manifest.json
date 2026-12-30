@@ -1,0 +1,32 @@
+[
+  {
+    "archive": "cp061-self-extinction-result-01.zip",
+    "archive_bytes": 330626,
+    "archive_sha256": "0812ad31735dfbf46d0897febbd0ccff509b1b4c2af1186552057aa5e7111ec9",
+    "members": [
+      {
+        "name": "cp061-self-extinction-view-1.png",
+        "sha256": "7a46e600a9250de20e67a38a4cc47b513f82365a158b6aa500613367429efa0c"
+      },
+      {
+        "name": "cp061-self-extinction-opacity-view-1.png",
+        "sha256": "eac6c773f1ca8c6736e7aee8426afc946c7757c8145871e7063224daf50245a3"
+      }
+    ]
+  },
+  {
+    "archive": "cp061-self-extinction-result-05.zip",
+    "archive_bytes": 329906,
+    "archive_sha256": "c4ee6ec7f7098282cbabc55d8885bd2d8ba0a3c25f30e0c4571084d9ba081509",
+    "members": [
+      {
+        "name": "cp061-self-extinction-view-5.png",
+        "sha256": "5555eace25aad910c254912097473358c5a4d435454e6729f8820c7811aac296"
+      },
+      {
+        "name": "cp061-self-extinction-opacity-view-5.png",
+        "sha256": "5196e699f4ac72c17963a77a3c3bae25c60886a96ed714c18fd4be7375f6da59"
+      }
+    ]
+  }
+]
