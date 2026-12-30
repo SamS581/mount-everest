@@ -3,8 +3,8 @@
 from pathlib import Path
 import sys,hashlib,tarfile,json
 p=Path(__file__).parent
-stage=sys.argv[1]; assert stage in ('cp038-mixed','cp045-harmonic','cp051-multisector')
-stage_report={'cp038-mixed':'cp038-mixed-surface-report.json','cp045-harmonic':'cp045-harmonic-mesh-report.json','cp051-multisector':'cp051-multisector-mesh-report.json'}[stage]
+stage=sys.argv[1]; assert stage in ('cp034-pleiades','cp037-snow','cp038-mixed','cp045-harmonic','cp051-multisector')
+stage_report={'cp034-pleiades':'cp034-mesh-report.json','cp037-snow':'cp037-snow-skin-report.json','cp038-mixed':'cp038-mixed-surface-report.json','cp045-harmonic':'cp045-harmonic-mesh-report.json','cp051-multisector':'cp051-multisector-mesh-report.json'}[stage]
 expected=json.load(open(p/'expected-mesh'/stage_report)); hashes=expected.get('mesh_hashes',expected.get('hashes')); assert hashes
 def digest(path,algo='sha256'):
  with path.open('rb') as f:return hashlib.file_digest(f,algo).hexdigest()
