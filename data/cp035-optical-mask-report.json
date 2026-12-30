@@ -1,0 +1,37 @@
+{
+  "native_classification_posting_m": 20,
+  "native_shape": [
+    92,
+    267
+  ],
+  "native_geotransform": [
+    483480.0,
+    20.0,
+    0.0,
+    3099020.0,
+    0.0,
+    -20.0
+  ],
+  "training_dates": [
+    "2017-03-09",
+    "2017-03-29"
+  ],
+  "whole_held_date": "2017-04-18",
+  "source_clear_counts": [
+    4554,
+    9622,
+    6612
+  ],
+  "source_clear_fractions": [
+    0.1853932584269663,
+    0.39171144764696303,
+    0.26917440156326333
+  ],
+  "training_both_clear_count": 4508,
+  "training_both_clear_fraction": 0.18352059925093633,
+  "three_date_clear_count": 4143,
+  "three_date_clear_fraction": 0.16866145578895944,
+  "three_date_clear_bare_agreement_count": 0,
+  "three_date_snow_agreement_count": 4141,
+  "disposition": "reject scene-scale color transfer before RGB acquisition; same-source dates insufficient clear bare support. No actual renderer, no simulated source image."
+}
