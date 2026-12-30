@@ -1,0 +1,26 @@
+[
+  {
+    "path": "cp047-coordinate-raw-01.zip",
+    "sha256": "e9b55121e5eef2a2f522a7ef8c733ea7d8ca04abd319e342dbb8c23c0e8d5a57",
+    "files": [
+      "egl-cp047-world-x-view-1.png",
+      "egl-cp047-world-x-view-2.png",
+      "egl-cp047-world-x-view-3.png",
+      "egl-cp047-world-x-view-4.png",
+      "egl-cp047-world-y-view-1.png",
+      "egl-cp047-world-y-view-2.png",
+      "egl-cp047-world-y-view-3.png"
+    ]
+  },
+  {
+    "path": "cp047-coordinate-raw-02.zip",
+    "sha256": "87e6c52a052bf507640570cbe3fc43fc54b48b0e69e0b8495c48e209c06daf77",
+    "files": [
+      "egl-cp047-world-y-view-4.png",
+      "egl-cp047-world-z-view-1.png",
+      "egl-cp047-world-z-view-2.png",
+      "egl-cp047-world-z-view-3.png",
+      "egl-cp047-world-z-view-4.png"
+    ]
+  }
+]

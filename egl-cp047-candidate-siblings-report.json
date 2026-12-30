@@ -1,0 +1,45 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 5384952,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 61.55449042098086,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 38.53098061444987,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 54.26825212307392,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 4,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 61.44963331869037,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    }
+  ],
+  "scope": "Native EGL GLES3 using byte-exact JS mesh, packed material textures and browser GLSL. Not browser interaction or hardware performance verification."
+}

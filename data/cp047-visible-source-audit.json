@@ -1,0 +1,204 @@
+{
+  "scope": "Actual depth-tested source coverage, old model vs relative registered 8m source; NOT real accuracy or current ground/access. Source native 2002\u201316 separate from old coarse/different dates; high residual can be real temporal or product differences.",
+  "fixed_reference": "CP045 reanchored actual poses; 24-bit coordinates quantized 0.0625m, sky/nonterrain black",
+  "past_source_rectangles_excluded": [
+    [
+      483000.0,
+      3096000.0,
+      488800.0,
+      3100000.0,
+      "cp032-nepaldtm-dem.tif"
+    ],
+    [
+      483498.0,
+      3097198.0,
+      488802.0,
+      3099002.0,
+      "cp034-pleiades-2017-crop.tif"
+    ],
+    [
+      491272.0,
+      3094592.0,
+      494080.0,
+      3097400.0,
+      "cp040-summit-native-dem.tif"
+    ],
+    [
+      485096.0,
+      3093104.0,
+      487896.0,
+      3095904.0,
+      "cp043-native-dem.tif"
+    ],
+    [
+      484112.0,
+      3094936.0,
+      485560.0,
+      3096384.0,
+      "cp045-near-dem.tif"
+    ]
+  ],
+  "frozen_ranking": "1600m candidate crop, 800m center grid, rank actual depth-tested prior-source-uncovered native source1 pixels (>400m,<8500m), two canonical views (main-facing candidate gate had no qualifying box; turned view retained as distinct scene using predeclared translated turn companions), sum clipped abs difference above max(author expected error,10m) to 60m; no rendered RGB. Two translations withheld from crop ranking.",
+  "view_reports": [
+    {
+      "view": 1,
+      "actual_terrain_pixels": 345537,
+      "actual_mid_far_terrain_pixels": 130633,
+      "actual_qualified_source_pixels": 300918,
+      "uncovered_mid_far_qualified_source_pixels": 0,
+      "uncovered_abs_relative_height_difference_quantiles_m": [],
+      "encoded_reprojection_p95_px_over_500m": 0.02605158180971894
+    },
+    {
+      "view": 2,
+      "actual_terrain_pixels": 345533,
+      "actual_mid_far_terrain_pixels": 129985,
+      "actual_qualified_source_pixels": 300784,
+      "uncovered_mid_far_qualified_source_pixels": 0,
+      "uncovered_abs_relative_height_difference_quantiles_m": [],
+      "encoded_reprojection_p95_px_over_500m": 0.026188280932438062
+    },
+    {
+      "view": 3,
+      "actual_terrain_pixels": 345534,
+      "actual_mid_far_terrain_pixels": 131289,
+      "actual_qualified_source_pixels": 300982,
+      "uncovered_mid_far_qualified_source_pixels": 0,
+      "uncovered_abs_relative_height_difference_quantiles_m": [],
+      "encoded_reprojection_p95_px_over_500m": 0.027073693800222683
+    },
+    {
+      "view": 4,
+      "actual_terrain_pixels": 276516,
+      "actual_mid_far_terrain_pixels": 133565,
+      "actual_qualified_source_pixels": 244013,
+      "uncovered_mid_far_qualified_source_pixels": 38570,
+      "uncovered_abs_relative_height_difference_quantiles_m": [
+        9.2830810546875,
+        16.608642578125,
+        40.748681640624994,
+        66.92154296874992
+      ],
+      "encoded_reprojection_p95_px_over_500m": 0.030105442421628895
+    }
+  ],
+  "ranked_candidate_count": 9,
+  "selected": {
+    "center_utm": [
+      484800.0,
+      3094400.0
+    ],
+    "training_pixel_count": [
+      0,
+      38570
+    ],
+    "training_median_abs_diff": [
+      0.0,
+      16.608642578125
+    ],
+    "rank_score": 428003.17822265625,
+    "held_translated": [
+      {
+        "view": 2,
+        "actual_candidate_source_pixels": 0,
+        "abs_relative_source_diff_quantiles_m": []
+      },
+      {
+        "view": 3,
+        "actual_candidate_source_pixels": 0,
+        "abs_relative_source_diff_quantiles_m": []
+      }
+    ]
+  },
+  "top5": [
+    {
+      "score": 428003.17822265625,
+      "center_utm": [
+        484800.0,
+        3094400.0
+      ],
+      "counts": [
+        0,
+        38570
+      ],
+      "median_abs": [
+        0.0,
+        16.608642578125
+      ]
+    },
+    {
+      "score": 284213.48291015625,
+      "center_utm": [
+        485600.0,
+        3094400.0
+      ],
+      "counts": [
+        0,
+        14105
+      ],
+      "median_abs": [
+        0.0,
+        25.8984375
+      ]
+    },
+    {
+      "score": 234733.69970703125,
+      "center_utm": [
+        484800.0,
+        3095200.0
+      ],
+      "counts": [
+        0,
+        28089
+      ],
+      "median_abs": [
+        0.0,
+        14.57470703125
+      ]
+    },
+    {
+      "score": 193269.478515625,
+      "center_utm": [
+        484800.0,
+        3093600.0
+      ],
+      "counts": [
+        0,
+        10481
+      ],
+      "median_abs": [
+        0.0,
+        25.25341796875
+      ]
+    },
+    {
+      "score": 167639.162109375,
+      "center_utm": [
+        485600.0,
+        3095200.0
+      ],
+      "counts": [
+        0,
+        10302
+      ],
+      "median_abs": [
+        0.0,
+        23.694580078125
+      ]
+    }
+  ],
+  "actual_coordinate_raw_sha256": {
+    "egl-cp047-world-x-view-1.png": "bb121e35f5134765ce270a39ac713cf8aa4b51f0346be42aec1dc57a7adbd246",
+    "egl-cp047-world-y-view-1.png": "ea56318664b8ccd1a0ebf16884657ed735199539c27c860b5fdeb8e4d1089818",
+    "egl-cp047-world-z-view-1.png": "501fb36a26c9502a4ca87b835d8f897ca24eedf6acd4cdffbc0207a09e6ffabe",
+    "egl-cp047-world-x-view-2.png": "5f8a9a1989041f2c36da38afe8deac4079c722e8cc312f1a4f08372c32b09ac3",
+    "egl-cp047-world-y-view-2.png": "bd82c6fee8b38b6b5afd9daf28f0393dd1e32dd1d206cc65d1b45b579b62f21b",
+    "egl-cp047-world-z-view-2.png": "cc9e9bac3c15bc00ac6947b6360fb6f14b835e0926f74dc0f672244feaedb5e6",
+    "egl-cp047-world-x-view-3.png": "b6783625265ea07403f357b0a869889b351ad8db7bd85269906992893365ccfd",
+    "egl-cp047-world-y-view-3.png": "43bf840b92f3a688fffe4f04b788a08e918fbf1f3629ed2721e856575f602d80",
+    "egl-cp047-world-z-view-3.png": "84d5f9bb1423779a66263436516c74f20b1d3332e7a754d7712b563328d2b793",
+    "egl-cp047-world-x-view-4.png": "0693c3da0e22bfe3c3f094b4a7aec64b846d178f2aefec17380074e2aa6996f2",
+    "egl-cp047-world-y-view-4.png": "406acb05f6c484042298cb2663fcbfebc940676f62b6ae35be68857e9132e972",
+    "egl-cp047-world-z-view-4.png": "0ea30cbd9b3dfa8c0df51d1f885c530caa9aab40d5dbb473b091d88a743fc763"
+  }
+}

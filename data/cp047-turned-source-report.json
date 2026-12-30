@@ -1,0 +1,34 @@
+{
+  "scope": "Dated 2002\u20132016 source-class1 author-adjusted HMA stereo, no actual current/access/route claim. CP045 prior source footprints conservatively protected.",
+  "source_license": "CC BY 4.0 NepalDTM https://doi.org/10.5281/zenodo.24483836",
+  "source_crop_checksums": {
+    "dem": "e6e5e69c1c2594ac6821eafeaabb76696dd4cfa2f2ba684271a343d1e289f7cf",
+    "aux": "85839b32bbb621c0f09bcf98a2ab99f2c9b02825478a37c8ad9d5f425b53651f"
+  },
+  "source_crop_shape": [
+    200,
+    200
+  ],
+  "crop_geotransform": [
+    484000.0,
+    8,
+    0,
+    3095200.0,
+    0,
+    -8
+  ],
+  "native_source_m": 8,
+  "qualified_source_cells": 37613,
+  "qualified_fraction": 0.940325,
+  "unprotected_cells": 23341,
+  "unprotected_qualified_cells": 22249,
+  "unprotected_qualified_fraction": 0.9532153720920269,
+  "source_expected_error_max_m": 10,
+  "unprotected_expected_error_m_quantiles": [
+    2.6,
+    3.7,
+    7.4,
+    9.7
+  ],
+  "scene_fixed_offset_m": 7.658203125
+}
