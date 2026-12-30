@@ -1,0 +1,82 @@
+{
+  "immutable_prior_commit": "8c76ef61034c6869800e31d884c2c80fce444779",
+  "stage_reports": [
+    {
+      "source_path": "data/cp032-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp032-mesh-report.json",
+      "git_blob_sha": "79f750f35b0e545fd149a7029fe5bde3c9f47177",
+      "sha256": "cdcf2613834fcc86add8b9b4291bba7060fdbd78d5b9a0b8b5cc58596fc91335",
+      "bytes": 1523
+    },
+    {
+      "source_path": "data/cp034-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp034-mesh-report.json",
+      "git_blob_sha": "93bb1d90376f30a1f29fcbc63916dc470bcfc355",
+      "sha256": "52ae48a0f7c15625cea16103f07fd825308dbdff8b2b7f3497838fcf449f8075",
+      "bytes": 1866
+    },
+    {
+      "source_path": "data/cp037-snow-skin-report.json",
+      "local_expected_path": "expected-mesh/cp037-snow-skin-report.json",
+      "git_blob_sha": "96f6b6114859ebe211a8e9173628efcb50ba8e58",
+      "sha256": "1a5db61f7f431c58e84dcde2512975f0517de17c3849baac354ce8f561564635",
+      "bytes": 21719
+    },
+    {
+      "source_path": "data/cp038-mixed-surface-report.json",
+      "local_expected_path": "expected-mesh/cp038-mixed-surface-report.json",
+      "git_blob_sha": "a4092b5b8dfad5f61f10d05d26dc2ba7082f87a6",
+      "sha256": "496fd1798468e1f76ea6128b0ae025fe013c8ff4f788eed22aa75d81e5d8aea3",
+      "bytes": 23124
+    },
+    {
+      "source_path": "data/cp040-peak-native-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp040-peak-native-mesh-report.json",
+      "git_blob_sha": "5a4bd6b0e6d04593c13afd0afaf8ec17ab3f9f04",
+      "sha256": "a035765fb1a701102a184cfc2996204fa40f8140267026b66683aea4f18a8ae7",
+      "bytes": 2021
+    },
+    {
+      "source_path": "data/cp041-far-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp041-far-mesh-report.json",
+      "git_blob_sha": "64d010663f38c20c10e87e4de5747363257b5b15",
+      "sha256": "85470379fdce48b7381ba377f03b7030620fa41edb269a7835bbba36370ec8d8",
+      "bytes": 2419
+    },
+    {
+      "source_path": "data/cp043-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp043-mesh-report.json",
+      "git_blob_sha": "88a53637e56d00f6f00fb24a6312de4787518896",
+      "sha256": "bb6db9c8619ac853acdb24cedb9e670f9188e277a01139aa0aa8b5e1798564f2",
+      "bytes": 1725
+    },
+    {
+      "source_path": "data/cp045-harmonic-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp045-harmonic-mesh-report.json",
+      "git_blob_sha": "cf0a451c23b66c345cdb1a9c5298920e75e84358",
+      "sha256": "d9c873a9525bbbd60832c6e10471e12aa97148954e45b2b125d4ae77b4747299",
+      "bytes": 2229
+    },
+    {
+      "source_path": "data/cp047-turned-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp047-turned-mesh-report.json",
+      "git_blob_sha": "0fe21e8fc9cbca755ce9ae97836f045a845774d4",
+      "sha256": "4a0b64ef3d4b6fd239207f7f0ecca43a1bcf58cc2ff496450a4b87849ec31446",
+      "bytes": 1798
+    },
+    {
+      "source_path": "data/cp049-landform-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp049-landform-mesh-report.json",
+      "git_blob_sha": "821380fa9a9646883ac0b6e33f717f2b01804487",
+      "sha256": "77dcc41ef9d748593f5bb0c192bd078d12cc166395936b052ca70fc9230a1cf6",
+      "bytes": 1810
+    },
+    {
+      "source_path": "data/cp051-multisector-mesh-report.json",
+      "local_expected_path": "expected-mesh/cp051-multisector-mesh-report.json",
+      "git_blob_sha": "287efee5bca1b21e7f393cf7e262a55049a0dc4a",
+      "sha256": "e1ceb79a2fb9d776f09dfacd309c9ae22514508584ec79b862b642bfeac9f9b7",
+      "bytes": 2150
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "immutable_commit": "8c76ef61034c6869800e31d884c2c80fce444779",
+  "inputs": [
+    {
+      "path": "mesh-lod.js",
+      "bytes": 34485,
+      "git_blob_sha": "5e66422300ce04c62bffbaa1c3f80e538bd98158",
+      "sha256": "6bbfe87ddb2cf4d554f45289d392546695150992682e76caef5de6217785440f",
+      "reused": false
+    },
+    {
+      "path": "everest-cp019.html.gz.part-00",
+      "bytes": 6500000,
+      "git_blob_sha": "31ce4d1443e43ac17f7dca018df38eed55adf24c",
+      "sha256": "fa99be2a2159b16796301c7abf172e6ec945906add46e6c0a143393f1c5d7cdb",
+      "reused": false
+    },
+    {
+      "path": "everest-cp019.html.gz.part-01",
+      "bytes": 6500000,
+      "git_blob_sha": "2914dc8ede4b20e7489ecfbc5640b5a1eedf2fe0",
+      "sha256": "a6c8851d62886f224d0e6216523ee5e16557d8f0475aca6e7fbbd37041febaa1",
+      "reused": false
+    },
+    {
+      "path": "everest-cp019.html.gz.part-02",
+      "bytes": 911117,
+      "git_blob_sha": "7a8f49fd5f985d055fd90db45b428033c5483ec2",
+      "sha256": "864e0a95f184989e5c18da67b52e2d66d587dc39e1ae3383745e9253872ef5b0",
+      "reused": false
+    },
+    {
+      "path": "data/cp032-source-audit.json",
+      "bytes": 1526,
+      "git_blob_sha": "fb41574f650b2ca74c2034ff23fec4ff60d7d00e",
+      "sha256": "a516df9c1021b942b74595ed272257e3556aa44d8e33d010cb15fc7c7b55d471",
+      "reused": false
+    },
+    {
+      "path": "data/cp032-nepaldtm-dem.tif",
+      "bytes": 722686,
+      "git_blob_sha": "a5b9f2f00ddc471c37d8ac2470c49f5d3fac2331",
+      "sha256": "77986a2a0449b800cc5c5cdc4a76d21fe5992a2cc17d95c16cfa49ef451ce3ab",
+      "reused": false
+    },
+    {
+      "path": "data/cp032-nepaldtm-aux.tif",
+      "bytes": 341322,
+      "git_blob_sha": "a3579400ad1c5e30fbb3a4993ae0ebf0550528f7",
+      "sha256": "2ba20a60b14fa75fa8f44921501f0a706276cba5417d18f30ab34f5aa1a78169",
+      "reused": false
+    },
+    {
+      "path": "data/cp034-source-alignment-report.json",
+      "bytes": 1514,
+      "git_blob_sha": "615d3c821d6e6411edffb3a083d1e60067e3de08",
+      "sha256": "112874da3ae5445af854fc75d1ecc82ae1b9ddd741058723b5b5975258bfdfb3",
+      "reused": false
+    },
+    {
+      "path": "data/cp034-pleiades-crop-acquisition.json",
+      "bytes": 1438,
+      "git_blob_sha": "fefda2ec4f3bf4deffd35378a32cdc9bc2b3845b",
+      "sha256": "024254aff50664ef8e57d0156fe08b1572ddb93a4681ede6e5fa5cd1d74b1d16",
+      "reused": false
+    },
+    {
+      "path": "data/cp034-pleiades-2017-crop.tif",
+      "bytes": 1723160,
+      "git_blob_sha": "86eeea8b3607c73f4bb1b4e7786cc03eebe66625",
+      "sha256": "de9a780b4af32439d6d0fcae04993b558a8968524ed013c8ad9b18dd820c3c39",
+      "reused": false
+    },
+    {
+      "path": "data/cp036-scenic-vista.json",
+      "bytes": 24362,
+      "git_blob_sha": "980cee037d5d638ea34409e500b62aa360ef4013",
+      "sha256": "e3aefe0a8c8edf340578631c13cb6ad55a8d0d3d4e95b9e740d34eeb6efc0068",
+      "reused": false
+    },
+    {
+      "path": "data/cp037-snow-scan-report.json",
+      "bytes": 946,
+      "git_blob_sha": "c0f7ffffca406f41825b91a6e18d2433f3104e0d",
+      "sha256": "4e4ddfc7e995d669a66dccbc67c2d9fcac1467ed07ffc446d931a8970851cbdb",
+      "reused": false
+    },
+    {
+      "path": "data/cp037-snow02-256-height.u16",
+      "bytes": 131072,
+      "git_blob_sha": "36eff5e04b19b5c70df69972c22d78c983f26977",
+      "sha256": "872177f0d22f27e52c7b2165d0e2cd9fe9c8081d77472157493692b9133b0b29",
+      "reused": false
+    },
+    {
+      "path": "data/cp038-region-report.json",
+      "bytes": 23149,
+      "git_blob_sha": "b53b7a5854c65081fe678497e58ca8b95993ad17",
+      "sha256": "5fcfa00599641bcfc4cf055e89f34d7b57abfc175344eb544928d5710481a7f9",
+      "reused": false
+    },
+    {
+      "path": "data/cp038-transition-mask.json",
+      "bytes": 3644,
+      "git_blob_sha": "e7290c242c55682aa54c1bc0709673f4227dd66e",
+      "sha256": "9863d27e0c6aea3bc039cc3fc5821832d72ea98ce8a07be0f5d539089dc915ef",
+      "reused": false
+    },
+    {
+      "path": "data/cp040-peak-baseline.json",
+      "bytes": 20134,
+      "git_blob_sha": "8781b4142fa0188820db5abb252cb0887c5f745b",
+      "sha256": "11ea4944191586d1b66df537205c5be0f99ac81b0c1ae89cba52169fa4ae7de3",
+      "reused": false
+    },
+    {
+      "path": "data/cp040-far-acquisition.json",
+      "bytes": 5673,
+      "git_blob_sha": "c95baf840dbc286a05b5e505925e4375069c1af7",
+      "sha256": "9b2eb4c58a07212db94c907e4881adc5aa9b3aa1f15356bf0c1b702e41a48d89",
+      "reused": false
+    },
+    {
+      "path": "data/cp040-far-tiles.zip",
+      "bytes": 1609864,
+      "git_blob_sha": "9718617fc200a539b9d671c3a7dc7d5b391ba4ca",
+      "sha256": "efa16d9aabe33226df09ce940f20d3a35e23713f1981dbf82a72040f66966f0b",
+      "reused": false
+    },
+    {
+      "path": "data/cp043-source-audit.json",
+      "bytes": 1249,
+      "git_blob_sha": "6f07222d1ab6c2f74ace297728597048be7abee5",
+      "sha256": "1cc7bb00655a546dbf908a3c14710e9e4f7148c54b1f930b1a623e12577328f6",
+      "reused": false
+    },
+    {
+      "path": "data/cp043-native-dem.tif",
+      "bytes": 191585,
+      "git_blob_sha": "841ed3daae31d503484db4a383e20f18c180bcda",
+      "sha256": "7e8426143cedc8bea4ea3a0fe9ae3b7e2298332bf74cfe9b9e171050830cd37f",
+      "reused": false
+    },
+    {
+      "path": "data/cp043-native-aux.tif",
+      "bytes": 131581,
+      "git_blob_sha": "baa937c98fd3999ebbb23678f880c03cee7f15fa",
+      "sha256": "66b485fa2381d11a6450e6c3415ad78dace14b3053f56e6036d3729cdea53767",
+      "reused": false
+    },
+    {
+      "path": "data/cp043-rgi1999-mask.tif",
+      "bytes": 3219,
+      "git_blob_sha": "fa9a0d908aada0abe88a0802d0d1fc5679eb3b17",
+      "sha256": "2473a916a783ff9c9e4e6e05b01b03fc40b66563af71c046a62f5853db027882",
+      "reused": false
+    },
+    {
+      "path": "data/cp043-glacier-views.json",
+      "bytes": 20160,
+      "git_blob_sha": "ad88a294c43933a58bac6227c36afa55ec70dff1",
+      "sha256": "bc6ee10b159426c791af5b153a6ad8f8410324f5dcb895af7e873775ea31e5fa",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-source-audit.json",
+      "bytes": 1368,
+      "git_blob_sha": "6ad2d86018e25a212f727de41cdfdfcb31f0b73e",
+      "sha256": "d01bf1fbd54368da92bc60c50d0a74362f8616b8528558d57533e1433e4736e8",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-near-dem.tif",
+      "bytes": 41658,
+      "git_blob_sha": "9bf644ff251d04e47a52c4da18c2ee6062987a18",
+      "sha256": "2eb68985a829f4cdfa13af1d453fd26495703db4b9e16d36a0bae633adcffee9",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-near-aux.tif",
+      "bytes": 30789,
+      "git_blob_sha": "40e5358b3e963406e6a50db64c8fc22893916e85",
+      "sha256": "6dc48412247a69c1b3f667516faa7c884d3ff1426feedb6add7e88cbf9d6591e",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-harmonic-audit.json",
+      "bytes": 36160,
+      "git_blob_sha": "64ead521ee58093a27ff753b0aee9fec2c80fadd",
+      "sha256": "f8cae7981eefed64bd5cb1f84851b2f9d6f74b99ed58a83d9291d7dd3a1840e6",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-harmonic-inferred-mask.tif",
+      "bytes": 1622,
+      "git_blob_sha": "c4d2a92bacf15896f5d21c385d1322ce6a38921c",
+      "sha256": "75b3fb2a7c60b70e3d3bf390f8ae07d4b914ac44840c1d368c2cb0cab121710d",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-harmonic-height.tif",
+      "bytes": 45487,
+      "git_blob_sha": "77ccdf96abb316f118f5f0bc884e7f1f2a63459f",
+      "sha256": "c9b55822dc03a05094b932f3e78d034813469096c5cc63c9f0cfd12bd6482a07",
+      "reused": false
+    },
+    {
+      "path": "data/cp045-harmonic-eye-report.json",
+      "bytes": 11945,
+      "git_blob_sha": "b57a04e5376657d3fc8abe965cbb6aaef11c5164",
+      "sha256": "6ba40900cd3ebf082f59b6f0c1acbe1fb941f6bff39d5d1dc53caf05dcac3413",
+      "reused": false
+    },
+    {
+      "path": "data/cp047-turned-source-report.json",
+      "bytes": 962,
+      "git_blob_sha": "9ff621280bee3489e599b6f7c80a4ee1aed4d6f9",
+      "sha256": "9cfeb20778c089c70a25d88c9f82f8d86d76f4153ce2e1dac5478c05250ed2bb",
+      "reused": false
+    },
+    {
+      "path": "data/cp047-visible-source-audit.json",
+      "bytes": 6006,
+      "git_blob_sha": "430e5dec5286e1d6ea2b68349d78d1df4a1f4756",
+      "sha256": "f7a7aaedf30dabcfae83ad25686a6bec1436282d0db258c1465136ff83db8126",
+      "reused": false
+    },
+    {
+      "path": "data/cp047-turned-aux.tif",
+      "bytes": 36186,
+      "git_blob_sha": "2ce8298d56c7c50eccd66de222b5aea8ec225180",
+      "sha256": "85839b32bbb621c0f09bcf98a2ab99f2c9b02825478a37c8ad9d5f425b53651f",
+      "reused": false
+    },
+    {
+      "path": "data/cp047-turned-dem.tif",
+      "bytes": 52101,
+      "git_blob_sha": "ef736963f6def19f8bf71dccde42e3fadfaeb041",
+      "sha256": "e6e5e69c1c2594ac6821eafeaabb76696dd4cfa2f2ba684271a343d1e289f7cf",
+      "reused": false
+    },
+    {
+      "path": "data/cp049-landform-source-report.json",
+      "bytes": 1410,
+      "git_blob_sha": "37b388893359533c24826fde1d39cf1f61fa6fc0",
+      "sha256": "06f6c762c25c8273e3a1cdbe1ed934fd5e671fac8c4807c166d497e6e1512970",
+      "reused": false
+    },
+    {
+      "path": "data/cp049-peak-visible-source-audit.json",
+      "bytes": 8496,
+      "git_blob_sha": "6fd755f65fd66ae816a6f24d5ad0dc62afc33077",
+      "sha256": "8786ab70dea0cb438c059ebca25fdfb4cc39e8926a7a042e90ef764d335bd0fd",
+      "reused": false
+    },
+    {
+      "path": "data/cp049-landform-dem.tif",
+      "bytes": 129999,
+      "git_blob_sha": "e0a8895ad4069a2269c01ee160b89996e11de669",
+      "sha256": "c169abd224e8f0a0bb732950bb3bf1c4cc8daedbd6fd954be1c0a557bbac6cb5",
+      "reused": false
+    },
+    {
+      "path": "data/cp049-landform-aux.tif",
+      "bytes": 87143,
+      "git_blob_sha": "9d8c146eb2f52317a89efba6ee7196d47f60c3ec",
+      "sha256": "3bccf6b60c89408bf3afcd93bc042b18420bbf1efe6194bb6ecace9fe5585ebb",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-multisector-source-report.json",
+      "bytes": 10234,
+      "git_blob_sha": "0744d4153840b08e1605b3a86f6363b555b62d03",
+      "sha256": "c4c09d20441943954bb65c2d77bb59e61d07bc196592680ccd10bc05cb1822ed",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-multisector-visible-audit.json",
+      "bytes": 13914,
+      "git_blob_sha": "3b0bc7c8a2e1f70a26a23d5af70449368d3ee95f",
+      "sha256": "052319154755528e673695f4d5c310da10d75931e8fe9aa685e24fb58a1afd70",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-sector1-dem.tif",
+      "bytes": 119428,
+      "git_blob_sha": "2fd5caf2007d58dbafb8101c30921a98e6c718f3",
+      "sha256": "fbcf62c468bcbc27a7e329bdc8bd27b6c4fa5c3d400fe796780b3fe8c4e44bd4",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-sector1-aux.tif",
+      "bytes": 81392,
+      "git_blob_sha": "1540251b2b53d8e676ec884b50a7f760a3dfc6cc",
+      "sha256": "28f4c2dd5a7c92908bcdf3c13e60ffdcadd5efc9bc8525305f9a4d7bcc928e3b",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-sector2-dem.tif",
+      "bytes": 132756,
+      "git_blob_sha": "d3fd1b37f4fc45386c4b3f2168e544d721efef1a",
+      "sha256": "d6d7a3b0178e078ebb48625d99031986fb616a3deb2b2c64cea3f451885a2f9b",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-sector2-aux.tif",
+      "bytes": 90137,
+      "git_blob_sha": "95e77f9cce98ab5e0ec9d82996bf451a10326ee2",
+      "sha256": "b74ee86b6ac3a409b73687f864c9d4e77deb6046c47c0a93e68e3cb3b8fe76ad",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-sector3-dem.tif",
+      "bytes": 135698,
+      "git_blob_sha": "9f3c3fdebb5da7e95c85e900555cc0b1fcd23c07",
+      "sha256": "77c46d735c8846e0c92dadbb8e232be6afbe343da56450ae4e0a18f22b7310a8",
+      "reused": false
+    },
+    {
+      "path": "data/cp051-sector3-aux.tif",
+      "bytes": 90440,
+      "git_blob_sha": "95bab8a86d9db69f1b3b11e77a3d89c2cbdea218",
+      "sha256": "400f47429cd43a0c47c6394cc1f9900789a8ec7aa4c37fbcab409e64aa76d0c1",
+      "reused": false
+    },
+    {
+      "path": "data/cp022-sky-hdr.json",
+      "bytes": 2101470,
+      "git_blob_sha": "50a7588b896c070d2639fa1f82ecb79182754698",
+      "sha256": "93ca132cd6cde4c8b3dc883d7bb7d1091fd694387f9494d604fb5e2107bde0a8",
+      "reused": false
+    }
+  ],
+  "bytes": 22170687
+}

@@ -1,0 +1,345 @@
+{
+  "scope": "Exact previously verified CP019 compressed artifact and embedded semantic texture/geometry payload reconstruction; no new source, no mesh build and no browser/runtime claim. Local renderer data adapter returns exact embedded atlas bytes.",
+  "gzip_sha256": "8059d52cde8779e0eb25943207b20c74c66f1aa3c31089a50becda25181cda72",
+  "html_sha256": "a48e13428cf55b46776655e452b90413c965c607e9a5acbdc3b708447f2012fb",
+  "decoded_payloads": [
+    {
+      "path": "terrain-data.inner",
+      "bytes": 1315845,
+      "sha256": "430fb93de34de99e48c856867055a0b9e879920ecaf6b336da917518f9d67a14"
+    },
+    {
+      "path": "terrain-data.coarse",
+      "bytes": 327680,
+      "sha256": "c162e86bbe3a87035e066e5eccbd16d4bd0974c5ed06964118de59524cc27449"
+    },
+    {
+      "path": "terrain-data.seam",
+      "bytes": 2560,
+      "sha256": "fa8ab6749f84993f027e3f2a73d0000492a0383df8438f3eb810483b6f50d8c1"
+    },
+    {
+      "path": "terrain-data.mountain",
+      "bytes": 329925,
+      "sha256": "658a4676e57ee5db6f25dc0076a0c60e113cbdaabb10ee1e9f80d6d04481fc81"
+    },
+    {
+      "path": "terrain-data.glacier",
+      "bytes": 338845,
+      "sha256": "c66513377e64b6640d69c2a9c2940d94c2617a3975c441a8bee105f5207ad241"
+    },
+    {
+      "path": "terrain-data.nuptse",
+      "bytes": 485925,
+      "sha256": "777b576b824b50d4a9421050d1e285bd3fd96283516742e91af1afe1cbf81d02"
+    },
+    {
+      "path": "terrain-data.west",
+      "bytes": 23085,
+      "sha256": "e5ca54487660e5f9a66007ccf877a2a9eb66d22411ed91c734b0247b94f2a6b0"
+    },
+    {
+      "path": "terrain-data.gritHeight",
+      "bytes": 65536,
+      "sha256": "8654474d88cc19b0a2ff81c34ddf35092c161521a6d0247fc27763b289e34449"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.fine.position",
+      "bytes": 18816,
+      "sha256": "74e31215997bb2e6a87c243e2dec5b472e8890b39316d9a8a4a816e3ba60e126"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.fine.normal",
+      "bytes": 18816,
+      "sha256": "c41154c85aa02c70fe8e7e0cbbf9dc25bb7bd971a2f471a4bc73ece07baf0fff"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.fine.color_ao",
+      "bytes": 6272,
+      "sha256": "4f2caf0c7232cc4805a4d40c5130ab5bbd1c27c5f36671ae93ca1072b81cdcb3"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.fine.indices",
+      "bytes": 18966,
+      "sha256": "616413e62a2eb2ee801fe4bed9b6fe8a38f3a437984358331cb5f6b97cc87cfc"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.medium.position",
+      "bytes": 6360,
+      "sha256": "e98dc07c2729deea8c9b5f1b6a1bb6688bfe9d82bd70e64bc35bf9cc213a02f2"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.medium.normal",
+      "bytes": 6360,
+      "sha256": "352e3eb1fca31842622b1fc9aa446594a28ba377b51335d7322c3cb3e5f0f0ff"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.medium.color_ao",
+      "bytes": 2120,
+      "sha256": "753a28ae9a3161b4ece2135f2cd9f00941a25e39e6264355c5b88a94d0aca094"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.medium.indices",
+      "bytes": 6486,
+      "sha256": "438c2e1ad7bd33da94c22b025ee1296a07d3424187866de41450e4d2a8a4a6d0"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.coarse.position",
+      "bytes": 2124,
+      "sha256": "204255989db330d8e938116f65c3c3afbb71539f4aa7cfe1bf90a1235547004c"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.coarse.normal",
+      "bytes": 2124,
+      "sha256": "57605c68c6b53ca354ebe77f3c8ff5bf6c9f87b67efba9f5703c4b2781867ac7"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.coarse.color_ao",
+      "bytes": 708,
+      "sha256": "788fac17ec82b8f825c5b56bd00af97546d2ee0591a201673b271cd1be8208b8"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_07.lods.coarse.indices",
+      "bytes": 2136,
+      "sha256": "fe5381000c5b3f9f6eaf4a80380f3175130b9998b83b532be19af591f4fab780"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.fine.position",
+      "bytes": 12660,
+      "sha256": "816475b4f775402d06c601a405f408af06ecfd36cd1c409e009b1056faf048a8"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.fine.normal",
+      "bytes": 12660,
+      "sha256": "58d6844d957eae325ae9c4116a97143c4bd7cb46d398ab78f0d0db5fe090fa12"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.fine.color_ao",
+      "bytes": 4220,
+      "sha256": "fdde56da5475f34d1d94bf6b23e7d0dfb8ae7846d7fb58d155b1d353c8729731"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.fine.indices",
+      "bytes": 13044,
+      "sha256": "43286cccdb0ad2af961bb3c2a45f41f231a357b2bbfdedd61e4a0f62abc62691"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.medium.position",
+      "bytes": 4044,
+      "sha256": "e213b7f922ab2b8a6fdd525323fb4032985458879afcf943638194899bf57ce2"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.medium.normal",
+      "bytes": 4044,
+      "sha256": "a1365e15ef48ea5047ef102f0748df19e3d7e74fbacf779f1259411978e41487"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.medium.color_ao",
+      "bytes": 1348,
+      "sha256": "d32d8bf448485896146b82ed3cb80f46fc5169d35751933b8f825fbfc55c3755"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.medium.indices",
+      "bytes": 4350,
+      "sha256": "0c73acd4dcd91b8dd5dcb2f9e4df0773798072978ca2a6f2928a2a69ecdf3b39"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.coarse.position",
+      "bytes": 1188,
+      "sha256": "c3efee8907af5fcd6ca6cc491abf00babefe82ebb6d64a088dc38cd9d302788f"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.coarse.normal",
+      "bytes": 1188,
+      "sha256": "2f642d352a7ea2f02bb2ae1eb2f93464185271f0f2756f817b1176189936b94f"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.coarse.color_ao",
+      "bytes": 396,
+      "sha256": "3d99e26eacf9555d001274e4f52813175e4e651fa1c5f7f93578b17038bb0f5b"
+    },
+    {
+      "path": "terrain-data.rockScans.rock_09.lods.coarse.indices",
+      "bytes": 1248,
+      "sha256": "8c2d14bf54e36d825e1504aec7da690a60295bf238b5adbc5e69fb423652cb02"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.fine.position",
+      "bytes": 19080,
+      "sha256": "7113b16ea98cc74b08237071e88436e51e36e8c61ebffa4e806308faf44431e3"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.fine.normal",
+      "bytes": 19080,
+      "sha256": "a6529393b4f90a0ef8ce5f6aa373d35abf8e6f368dfcf72e760a0f3aa94efae3"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.fine.color_ao",
+      "bytes": 6360,
+      "sha256": "c2cc7dde89e3ea7067cc68b840da70d62e35befe41d80112bb0ea8546f76d831"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.fine.indices",
+      "bytes": 19686,
+      "sha256": "4639c4789734f21d6ef8944f2e355a7fcf34334d3a021ff5803b505d0d52bae4"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.medium.position",
+      "bytes": 6180,
+      "sha256": "226d04d3771e3f3c8170e21bd3e3aa63cb129d4f582e7bdbe272b473fbe7b5c6"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.medium.normal",
+      "bytes": 6180,
+      "sha256": "65107fea7140ed4f7dc207a995dded9463754875c0a509b4f8a14b556a4a1656"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.medium.color_ao",
+      "bytes": 2060,
+      "sha256": "f0e9b2085ec675788960c80162e94ed5ae626294bbdad7c44dda7153e81eec69"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.medium.indices",
+      "bytes": 6432,
+      "sha256": "9a282fb66c8e853e3f7002866b948fea931e22d102894b6ee5aef4345b62c2d9"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.coarse.position",
+      "bytes": 2040,
+      "sha256": "1b6af5c8ed0e1d3ffef0b32ba7733d8194147c3cae3f54b1285a1a291431429e"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.coarse.normal",
+      "bytes": 2040,
+      "sha256": "02d0073f38e452fd52fcfa14336c496287c1b21e02fe619bf1c90d5c9573f1ad"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.coarse.color_ao",
+      "bytes": 680,
+      "sha256": "0618d233fa07de38199832ca3a9638cd7fed43b62f3f2e123ad172c33ac47bd5"
+    },
+    {
+      "path": "terrain-data.rockScans.stone_01.lods.coarse.indices",
+      "bytes": 2208,
+      "sha256": "89581b8c874d4125df74120adbb4c6cad4e286e986d5dd4c91324c8d1bc18612"
+    },
+    {
+      "path": "material-data.snow_02",
+      "bytes": 196608,
+      "sha256": "59cee35aab049c5343b4fafadd9a8a5a7534dcf4feaaad1fc9c87d8a5245ddc9"
+    },
+    {
+      "path": "material-data.rocks_ground_01",
+      "bytes": 196608,
+      "sha256": "fee19bbd3aaf135eb6370e1324f3a6f3e524a92cdb39b0b878b22e0ce71d2fbb"
+    },
+    {
+      "path": "material-data.satellite.mask",
+      "bytes": 786432,
+      "sha256": "20836e684dfd59372e89bdd78dcdcd4d9e7e4ec346717245bdb907fcfbf09973"
+    },
+    {
+      "path": "material-data.satellite.tint",
+      "bytes": 196608,
+      "sha256": "23ba06260b7a029704a6a6454eed18d9e5dea6d6058b391a71f983c6bdca47dd"
+    },
+    {
+      "path": "material-data.localSnow",
+      "bytes": 196608,
+      "sha256": "9db7d3759d01890cfc9532049e057d9c0677c4cabac1e6a5ee3399886d2ac338"
+    },
+    {
+      "path": "material-data.mountainMaterial.mask",
+      "bytes": 786432,
+      "sha256": "5218f7af98806d0d5e1d9e24fb546cdffe4c45438fa452fc6fec5da86b76033a"
+    },
+    {
+      "path": "material-data.mountainMaterial.tint",
+      "bytes": 786432,
+      "sha256": "b69642c8378fa345f54af51e00929e75e4548a2f13978a10fdf771a71bdb309a"
+    },
+    {
+      "path": "material-data.cliff",
+      "bytes": 786432,
+      "sha256": "243d85d7c1a993fc95d164d40ca379afb399eedc507ea929e3f3166b917a064c"
+    },
+    {
+      "path": "material-data.glacierContext",
+      "bytes": 786432,
+      "sha256": "b6312d4e47ad81f5a83cdccd35ceaff432582a2614dc8786d72e8f27c5cf09f5"
+    },
+    {
+      "path": "material-data.grit.color",
+      "bytes": 3145728,
+      "sha256": "e4d3946ecc0349b788155ab2252637f1979246237ed9465f688189ca0a31524c"
+    },
+    {
+      "path": "material-data.grit.normal",
+      "bytes": 3145728,
+      "sha256": "cb18269a7d0730ac80cbb7f6af2ad50c267eed5c64235b71bdf678f954a5a536"
+    },
+    {
+      "path": "material-data.grit.aux",
+      "bytes": 196608,
+      "sha256": "cb33a67713357cd55949390763b247a57a69dd0aebc29071633c683aa2c94f15"
+    },
+    {
+      "path": "material-data.westVista.mask",
+      "bytes": 1572864,
+      "sha256": "6e56f47956bdfedd0ee285a162c57ab1adcca08d3d8767dba5bada5f2e947371"
+    },
+    {
+      "path": "material-data.westVista.tint",
+      "bytes": 1572864,
+      "sha256": "4a7db072b179988eda365fd84e8c36f887221181ca29494974c8e2d96167bd6d"
+    },
+    {
+      "path": "material-data.westVista.shadow",
+      "bytes": 4718592,
+      "sha256": "91f39b9d1d5484faa35b835b086f3a9cee71cada90356f9a94588ae85b43b38c"
+    }
+  ],
+  "reconstructed_material_data_files": [
+    {
+      "path": "data/materials.json",
+      "sha256": "80f037f782700075a7e51f54630944e9e083e3fe3ab27cb1cd175e0f36056a47",
+      "bytes": 524728
+    },
+    {
+      "path": "data/satellite-appearance.json",
+      "sha256": "3aa1244cffebbc8a532dfd2561e2a132a75c5a84992912ffcdc60d97d37c572a",
+      "bytes": 1311116
+    },
+    {
+      "path": "data/local-snow.json",
+      "sha256": "7bf3958a363f2bb97db5e2cb75f3939f7fbbf5ce4f162e2cea9a2ed3e33509bc",
+      "bytes": 262312
+    },
+    {
+      "path": "data/mountain-material.json",
+      "sha256": "9ff8ceacd8352a48f7ff190924c8c9aff52eb519597021f1f1e21f6a1767d56e",
+      "bytes": 2097624
+    },
+    {
+      "path": "data/cliff-material.json",
+      "sha256": "e350aa9a2283b1e9ce3ffd708af735ddda06ba648cf596d7ea2257fe563bb3e6",
+      "bytes": 1048748
+    },
+    {
+      "path": "data/glacier-context-material.json",
+      "sha256": "0195ee6fa0b526bfb75664c2eb9ecb232b93da97ca602896a5569b453d4f8f70",
+      "bytes": 1048687
+    },
+    {
+      "path": "data/cp064-embedded-west-atlas.json",
+      "sha256": "edcba1050a2d2f0f9ccd5b36dad8e52faf9c0c06220001259a19cf2d30ff0b4f",
+      "bytes": 10486379
+    },
+    {
+      "path": "data/grit-material.json",
+      "sha256": "af5556555959abc46ce86d80148981d1fe3e00389ea9d3a1b55b4ec2581db206",
+      "bytes": 8738723
+    }
+  ],
+  "local_adapter_sha256": "b8535862b1c33d10de37e0d5b2c702e7c5675b61dd8cc28608a4db501f430929"
+}
