@@ -1,0 +1,66 @@
+{
+  "selection": "candidate optional dated scene only",
+  "registered_vertical_offset_to_previous_scene_m": 7.658203125,
+  "offset_scope": "existing CP032 relative local model offset not absolute datum conversion",
+  "mesh_original_vertices": 3019685,
+  "vertices": 3155338,
+  "triangles": 6059026,
+  "original_changed_vertices": 11596,
+  "unchanged_original_vertices": 3008081,
+  "new_vertices": 135653,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 28567,
+      "removed_faces": 21163,
+      "replacement_faces": 78297,
+      "exact_local_boundary_edges": 4715,
+      "positive_projected_min_double_area_m2": 71.1749267578125
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 107086,
+      "removed_faces": 75658,
+      "replacement_faces": 289830,
+      "exact_local_boundary_edges": 5976,
+      "positive_projected_min_double_area_m2": 35.58746337890625
+    }
+  ],
+  "source_near_full_weight_vertices": 102796,
+  "source_near_full_weight_registered_surface_MAE_m": 0.037207093089818954,
+  "same_vertices_previous_interpolation_MAE_m": 17.23166847229004,
+  "source_fit_only_not_independent_survey": true,
+  "scenic_eye_and_90m_support_exact": true,
+  "previous_native_source_footprints_exact": true,
+  "raw_relative_difference_taper_m": [
+    100,
+    140
+  ],
+  "selected_boxes": 3,
+  "source_expected_error_max_m": 10,
+  "mesh_hashes": {
+    "vb": "1427548c8644ee204a3a8b74fba6589964e5b681415a09990c6f30593993d5ff",
+    "idx": "9a626c475f7d6e8077c96c53c9a033e7eb3e2e0290aaf84019cf215017cc3013",
+    "color": "15db229c9ecec786d1ac45a5c81cfc0a7de495541ae5d6b352984025f43aa764"
+  },
+  "per_sector_full_weight_fit": [
+    {
+      "source": "sector1",
+      "full_weight_vertices": 48160,
+      "prior_fit_MAE_m": 13.498845100402832,
+      "new_fit_MAE_m": 0.022571895271539688
+    },
+    {
+      "source": "sector2",
+      "full_weight_vertices": 36192,
+      "prior_fit_MAE_m": 19.325401306152344,
+      "new_fit_MAE_m": 0.041578833013772964
+    },
+    {
+      "source": "sector3",
+      "full_weight_vertices": 18444,
+      "prior_fit_MAE_m": 22.870162963867188,
+      "new_fit_MAE_m": 0.06684324890375137
+    }
+  ]
+}
