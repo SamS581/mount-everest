@@ -1,0 +1,67 @@
+{
+  "scope": "Relative independent old HMA 8m native scene to 2017 4m source on preregistered separately dated stable-bare proxy blocks; not survey truth/geoid conversion or current conditions",
+  "train_count": 2338,
+  "held_count": 644,
+  "train_blocks": 34,
+  "held_blocks": 8,
+  "source_valid": 522255,
+  "source_total": 526451,
+  "fitted_horizontal_source_sampling_shift_m": [
+    -4,
+    -4
+  ],
+  "fitted_vertical_P_minus_NepalDTM_m": -31.52734375,
+  "cp032_scene_offset_m": 7.658203125,
+  "training_stable": {
+    "count": 2338,
+    "median_m": 0.0,
+    "MAE_m": 0.7773239016532898,
+    "NMAD_m": 0.7926987409591675,
+    "p95_abs_m": 2.255737066268921,
+    "p99_abs_m": 2.8947384357452393
+  },
+  "held_stable_aligned": {
+    "count": 644,
+    "median_m": -0.08447265625,
+    "MAE_m": 0.7828717827796936,
+    "NMAD_m": 0.6685454249382019,
+    "p95_abs_m": 2.5153563022613525,
+    "p99_abs_m": 3.2120509147644043
+  },
+  "held_stable_unaligned": {
+    "count": 644,
+    "median_m": -31.668212890625,
+    "MAE_m": 31.675447463989258,
+    "NMAD_m": 2.06101655960083,
+    "p95_abs_m": 34.76694107055664,
+    "p99_abs_m": 35.72284698486328
+  },
+  "held_vertical_only": {
+    "count": 644,
+    "median_m": 0.115234375,
+    "MAE_m": 1.5530732870101929,
+    "NMAD_m": 2.06101655960083,
+    "p95_abs_m": 3.47878360748291,
+    "p99_abs_m": 4.014814376831055
+  },
+  "full_independent_native_8m_overlap": {
+    "count": 101337,
+    "median_m": -1.275390625,
+    "MAE_m": 2.9870357513427734,
+    "NMAD_m": 2.4837892055511475,
+    "p95_abs_m": 9.34823989868164,
+    "p99_abs_m": 16.297698974609375
+  },
+  "scene_independent_native_8m_overlap": {
+    "count": 52706,
+    "median_m": -1.642578125,
+    "MAE_m": 3.2269012928009033,
+    "NMAD_m": 2.8707275390625,
+    "p95_abs_m": 9.582275390625,
+    "p99_abs_m": 15.760692596435547
+  },
+  "scene_within_18m_fraction": 0.9940234508405115,
+  "source_native_posting_m": 4,
+  "source_dates": "2017-03-23 Pl\u00e9iades; 2002\u20132016 adjusted HMA stereo; 2024 optical bare proxy",
+  "selected_for_source_geometry_test": true
+}
