@@ -1,0 +1,65 @@
+{
+  "doi": "https://doi.org/10.5281/zenodo.10463250",
+  "license": "CC BY4.0",
+  "source": "Zeller et al. (2024), official publisher distribution",
+  "archive_url": "https://zenodo.org/api/records/10463250/files/Drone%20surveys.zip/content",
+  "archive_bytes": 4883253856,
+  "zip_entry": "Drone surveys/Khumbu_Ortho_5cm.tif",
+  "zip_entry_compressed_bytes": 2036982618,
+  "zip_entry_uncompressed_bytes": 2081634180,
+  "declared_whole_entry_crc32_not_verified": 4141928896,
+  "local_payload_offset": 1155794080,
+  "range_requests": [
+    {
+      "start": 4883253834,
+      "end": 4883253855,
+      "bytes": 22,
+      "sha256": "59557c1ca6f272bf8ea657c6b22f039e5a5cd15b0677f45e3958fdd1fd30708c"
+    },
+    {
+      "start": 4883253814,
+      "end": 4883253833,
+      "bytes": 20,
+      "sha256": "155e110bad25d7e58da4bf856c4bda010f48269e3ebe0a026665deb320f2af9e"
+    },
+    {
+      "start": 4883253758,
+      "end": 4883253813,
+      "bytes": 56,
+      "sha256": "d7a75943e2d288d9c847209aa6dbf96c6bfeae96451cd81b8355139794b5be95"
+    },
+    {
+      "start": 4883253332,
+      "end": 4883253757,
+      "bytes": 426,
+      "sha256": "6610a0e63934df6ee41877ff73997c341278ed258ba064dd9f3b0aa847b649e6"
+    },
+    {
+      "start": 1155794016,
+      "end": 1155794045,
+      "bytes": 30,
+      "sha256": "77a839f11fd28ea298ef1b7af4ed904dbaaaab139a23afcf437722a3c5b3fd24"
+    },
+    {
+      "start": 1155794080,
+      "end": 1157694079,
+      "bytes": 1900000,
+      "sha256": "979531b99ef09de492ce84c2b225d475f9983462c1d6c9318c407112d93e035c"
+    }
+  ],
+  "downloaded_source_bytes_total": 1900554,
+  "compressed_prefix_sha256": "979531b99ef09de492ce84c2b225d475f9983462c1d6c9318c407112d93e035c",
+  "decompressed_prefix_bytes": 8000000,
+  "decoded_prefix_sha256": "2676efa40797d6e0cb155afdf0aece1d23fc217a0139efc4a54d0ef922106aaf",
+  "full_integrity_verified": false,
+  "partial_prefix_only": true,
+  "IFDs": [
+    {
+      "offset": 1550626990,
+      "accessible": false,
+      "conservative_all_pixel_bytes_accessible": false
+    }
+  ],
+  "tiff_magic": 42,
+  "feasibility": "No image decoded/exported; assess layout and geographic tags. A complete source preview requires independently verifiable registered overview, not partial tiles or full member CRC claim."
+}
