@@ -1,0 +1,40 @@
+{
+  "scope": "Exact CP051 geometry generic sun orthographic depth; rebuilt after reset, no historical weather/source measurement",
+  "map_size": [
+    3072,
+    3072
+  ],
+  "sun_direction": [
+    0.22638590955013188,
+    0.6904899025715255,
+    0.687002994465035
+  ],
+  "basis_R": [
+    0.9497623041454138,
+    0.0,
+    -0.3129721483205727
+  ],
+  "basis_U": [
+    -0.21610410820147327,
+    0.7233420314393222,
+    -0.6558012808554744
+  ],
+  "half_extent_sun_plane_m": 22000.0,
+  "texel_m": 14.322916666666666,
+  "depth_clip_half_m": 350000.0,
+  "encoding_origin_m": 350000,
+  "encoding_steps_per_m": 16,
+  "native_actual_renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "input_mesh_hashes": {
+    "vb": "1427548c8644ee204a3a8b74fba6589964e5b681415a09990c6f30593993d5ff",
+    "idx": "9a626c475f7d6e8077c96c53c9a033e7eb3e2e0290aaf84019cf215017cc3013",
+    "color": "15db229c9ecec786d1ac45a5c81cfc0a7de495541ae5d6b352984025f43aa764"
+  },
+  "input_triangles": 6059026,
+  "projected_overlap_triangles": 5643832,
+  "valid_depth_pixels": 9437184,
+  "png_sha256": "2e3caafe9e771366ddbce607b261f82f184ac1ece1da394a0d918674d9fbaed7",
+  "raw_rgb_sha256": "43776ee595954e754837c43d42c16b7574ff0318c5b57b14d9b344dc83add2f7",
+  "row_orientation": "original GL bottom row first; upload unchanged",
+  "prior_observed_raw_rgb_sha256": "69e01a96487eef60b78091de53772e1159ed67c80f5b825ab60be622e0468698"
+}

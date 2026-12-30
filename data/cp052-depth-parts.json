@@ -1,0 +1,47 @@
+{
+  "scope": "Lossless actual rebuilt native directional depth. Concatenate parts in lexical order to data/cp052-sun-depth.png; GL bottom row first.",
+  "sha256": "2e3caafe9e771366ddbce607b261f82f184ac1ece1da394a0d918674d9fbaed7",
+  "bytes": 10103584,
+  "parts": [
+    {
+      "path": "data/cp052-depth-parts/part-00",
+      "bytes": 1300000,
+      "sha256": "a0526475c28c28209ada18d305bec8eb3c25398ea3a1a5cc90b011a0cf4f5550"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-01",
+      "bytes": 1300000,
+      "sha256": "77d0ca8293c3bd453b69819be127d87e201d2013dca965127c7c8cd28b7520b2"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-02",
+      "bytes": 1300000,
+      "sha256": "0a7ae5ac40f27da895945daeef9cec78ce9680c2057702ec3c7afd2e6a7a6d43"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-03",
+      "bytes": 1300000,
+      "sha256": "9e11ecdbadaf558db775f6e6b66506cf9a367978082c10cc350c7a3464dfcbc1"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-04",
+      "bytes": 1300000,
+      "sha256": "d28dce8aee19d2777f5542f4602392dade81eb8c474fec755032a2ffe0cfc091"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-05",
+      "bytes": 1300000,
+      "sha256": "5938bcd08a70bff0920d8cfcc6f2bea00d085fd3c1a95786129a679dc3ba256a"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-06",
+      "bytes": 1300000,
+      "sha256": "20b2fecd297624dd472d65d2bace414fa5dfe7b485e1ac58c7d15855f0f8f50e"
+    },
+    {
+      "path": "data/cp052-depth-parts/part-07",
+      "bytes": 1003584,
+      "sha256": "8575beabbd6ffea6580edcc898e42f736fb6bbcae916bfec87ce6a4d132f1a23"
+    }
+  ]
+}
