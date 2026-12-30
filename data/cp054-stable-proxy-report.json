@@ -1,0 +1,25 @@
+{
+  "scope": "Mask-only independent-local source relative registration preflight, before evaluating finer 2017 DEM. Historical RGI and 2024 optical bare proxy do not establish actual stable geology/current state.",
+  "grid_gt": [
+    484400.0,
+    8,
+    0,
+    3095904.0,
+    0,
+    -8
+  ],
+  "shape": [
+    226,
+    300
+  ],
+  "native_8m_qualified": 61092,
+  "overlap_samples_exact": 17882,
+  "overlap_max_m": 0,
+  "historical_ice_cells": 39418,
+  "three_date_bare_cells": 2646,
+  "preflight_train": 154,
+  "preflight_held": 40,
+  "train_blocks": 6,
+  "held_blocks": 1,
+  "pass_preflight": false
+}
