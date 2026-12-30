@@ -1,0 +1,55 @@
+{
+  "scope": "Exact predecessor public source geometry reconstruction; no rendering. Stage hash checks match committed prior output.",
+  "stages": [
+    {
+      "stage": "cp038-mixed",
+      "hashes": {
+        "vb": "5d6f1918fa307a971cbe8a6015cc954aacc900bb543acb2c25e13a6165ae7884",
+        "idx": "04ebf5009cd595748e2cfac6391037bf1216caa817674ef75976aea1bbb41a11",
+        "color": "9b2019a77039c9d92b857660fbd016df8939accc6e3253c8d799b8ca2c259384"
+      },
+      "seconds": 52.60690575599995,
+      "cumulative_child_peak_rss_KiB": 1352856
+    },
+    {
+      "stage": "cp040-peak-native",
+      "hashes": {
+        "vb": "bc03213df19ce712d30656159d31c1ffa61adbde0487d97172d001c38924a08d",
+        "idx": "1eec7de12b106e0bac7c96c71e6ba750eed9a2e3e7314c93500c600ee9eb993e",
+        "color": "3dd832546ccbb5f490325acddd977a1d2c74687cc14ba141972d015e63fed732"
+      },
+      "seconds": 10.729441329999986,
+      "cumulative_child_peak_rss_KiB": 1352856
+    },
+    {
+      "stage": "cp041-curved",
+      "hashes": {
+        "vb": "84df257b911d1783699514e112d22ec1d605c86e37e20dfc87eaa8a3b9d7f0ac",
+        "idx": "3c97b79aaf4c62496c670ba6c49e7192e62d419ab72adf44c2076ada8a81e62c",
+        "color": "ffa90ea9a5f920b87c2403254c81292b097ccc133c94af9ea0027ce61b185913"
+      },
+      "seconds": 5.650562359999981,
+      "cumulative_child_peak_rss_KiB": 1352856
+    },
+    {
+      "stage": "cp043-glacier",
+      "hashes": {
+        "vb": "b628d7dbb166be955d1f5ae7dcdba8362bf92ccc6c2076aef86147e1cd366c80",
+        "idx": "3c2fc6c72495ae7de476ff6da4bc3e787524a23e7d1e41248aef1ed5e21a5b17",
+        "color": "d29d4bfad6a9a883fdf39e347ff814806fc4623216a7cc0a86358387d2e9e473"
+      },
+      "seconds": 11.077227044999972,
+      "cumulative_child_peak_rss_KiB": 1352856
+    },
+    {
+      "stage": "cp045-harmonic",
+      "hashes": {
+        "vb": "96ac556e06d538928a8ca1353ede010c6ba5289aed129487e4ade47355086785",
+        "idx": "35c188c9af991a6e375ba19c6e916739bca5f92b6fec1cb23498d6d5a9fc6b49",
+        "color": "9db06f3eca7f7cf7c5881ea20aa992477576efa1c69818d8b11547c2ce2fff38"
+      },
+      "seconds": 8.696527758999991,
+      "cumulative_child_peak_rss_KiB": 1352856
+    }
+  ]
+}

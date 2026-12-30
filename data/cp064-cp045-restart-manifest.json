@@ -1,0 +1,61 @@
+{
+  "stage": "cp045-harmonic",
+  "prior_expected_mesh": {
+    "vb": "96ac556e06d538928a8ca1353ede010c6ba5289aed129487e4ade47355086785",
+    "idx": "35c188c9af991a6e375ba19c6e916739bca5f92b6fec1cb23498d6d5a9fc6b49",
+    "color": "9db06f3eca7f7cf7c5881ea20aa992477576efa1c69818d8b11547c2ce2fff38"
+  },
+  "scope": "Lossless restart cache; public rights-cleared reconstruction derivatives only; not present conditions or browser runtime.",
+  "entries": [
+    {
+      "path": "cp045-harmonic-vb.bin",
+      "bytes": 88234848,
+      "sha256": "96ac556e06d538928a8ca1353ede010c6ba5289aed129487e4ade47355086785"
+    },
+    {
+      "path": "cp045-harmonic-idx.bin",
+      "bytes": 63156336,
+      "sha256": "35c188c9af991a6e375ba19c6e916739bca5f92b6fec1cb23498d6d5a9fc6b49"
+    },
+    {
+      "path": "cp045-harmonic-color.bin",
+      "bytes": 11029356,
+      "sha256": "9db06f3eca7f7cf7c5881ea20aa992477576efa1c69818d8b11547c2ce2fff38"
+    },
+    {
+      "path": "egl-camera.json",
+      "bytes": 1938,
+      "sha256": "b758b00c6fffdb4694904a74f399a76afef5d09c68f35ef177f8bfbcceb6726c"
+    },
+    {
+      "path": "shadow-raster.bin",
+      "bytes": 2097152,
+      "sha256": "600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8"
+    },
+    {
+      "path": "lod-test-report.json",
+      "bytes": 2842,
+      "sha256": "e5aa5abf44e6342080c80e30927d753645321d4835154605227634b8adc82de6"
+    },
+    {
+      "path": "data/cp045-harmonic-mesh-report.json",
+      "bytes": 2229,
+      "sha256": "d9c873a9525bbbd60832c6e10471e12aa97148954e45b2b125d4ae77b4747299"
+    },
+    {
+      "path": "expected-mesh/cp045-harmonic-mesh-report.json",
+      "bytes": 2229,
+      "sha256": "d9c873a9525bbbd60832c6e10471e12aa97148954e45b2b125d4ae77b4747299"
+    },
+    {
+      "path": "data/cp064-mesh-restore-phase-00-04.json",
+      "bytes": 1937,
+      "sha256": "f304c4942bb731ebc6c07134eda2cb25ed4644045f9e93b3963f2cf62cdadefc"
+    },
+    {
+      "path": "data/cp064-mesh-restore-phase-04-08.json",
+      "bytes": 2177,
+      "sha256": "0e0b64652e2f3b247d19682beb89dd3ddd9b630d433bade601a2a9a6011c77c8"
+    }
+  ]
+}
