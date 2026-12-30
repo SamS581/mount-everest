@@ -1,0 +1,21 @@
+{
+  "actual_source_vertex_normal": [
+    0.19685039438135465,
+    0.8796019187729819,
+    0.4330708795599095
+  ],
+  "world_tangent": [
+    0.9758609730861093,
+    -0.21839267663415846,
+    0.0
+  ],
+  "world_bitangent": [
+    -0.09457950855939791,
+    -0.42261696994259057,
+    0.9013598689076447
+  ],
+  "orthogonality": 0.0,
+  "source_scan_width_m": 1.5,
+  "footprint_filter_taps": 5,
+  "scope": "Fixed source-normal visual material tangent, no new measured terrain, no modified geometry, camera or survey."
+}
