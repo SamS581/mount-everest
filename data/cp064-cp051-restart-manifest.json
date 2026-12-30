@@ -1,0 +1,66 @@
+{
+  "stage": "cp051-multisector",
+  "prior_expected_mesh": {
+    "vb": "1427548c8644ee204a3a8b74fba6589964e5b681415a09990c6f30593993d5ff",
+    "idx": "9a626c475f7d6e8077c96c53c9a033e7eb3e2e0290aaf84019cf215017cc3013",
+    "color": "15db229c9ecec786d1ac45a5c81cfc0a7de495541ae5d6b352984025f43aa764"
+  },
+  "scope": "Lossless restart cache; public rights-cleared reconstruction derivatives only; not present conditions or browser runtime.",
+  "entries": [
+    {
+      "path": "cp051-multisector-vb.bin",
+      "bytes": 100970816,
+      "sha256": "1427548c8644ee204a3a8b74fba6589964e5b681415a09990c6f30593993d5ff"
+    },
+    {
+      "path": "cp051-multisector-idx.bin",
+      "bytes": 72708312,
+      "sha256": "9a626c475f7d6e8077c96c53c9a033e7eb3e2e0290aaf84019cf215017cc3013"
+    },
+    {
+      "path": "cp051-multisector-color.bin",
+      "bytes": 12621352,
+      "sha256": "15db229c9ecec786d1ac45a5c81cfc0a7de495541ae5d6b352984025f43aa764"
+    },
+    {
+      "path": "egl-camera.json",
+      "bytes": 1938,
+      "sha256": "b758b00c6fffdb4694904a74f399a76afef5d09c68f35ef177f8bfbcceb6726c"
+    },
+    {
+      "path": "shadow-raster.bin",
+      "bytes": 2097152,
+      "sha256": "600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8"
+    },
+    {
+      "path": "lod-test-report.json",
+      "bytes": 2842,
+      "sha256": "e5aa5abf44e6342080c80e30927d753645321d4835154605227634b8adc82de6"
+    },
+    {
+      "path": "data/cp051-multisector-mesh-report.json",
+      "bytes": 2150,
+      "sha256": "e1ceb79a2fb9d776f09dfacd309c9ae22514508584ec79b862b642bfeac9f9b7"
+    },
+    {
+      "path": "expected-mesh/cp051-multisector-mesh-report.json",
+      "bytes": 2150,
+      "sha256": "e1ceb79a2fb9d776f09dfacd309c9ae22514508584ec79b862b642bfeac9f9b7"
+    },
+    {
+      "path": "data/cp064-mesh-restore-phase-00-04.json",
+      "bytes": 1937,
+      "sha256": "f304c4942bb731ebc6c07134eda2cb25ed4644045f9e93b3963f2cf62cdadefc"
+    },
+    {
+      "path": "data/cp064-mesh-restore-phase-04-08.json",
+      "bytes": 2177,
+      "sha256": "0e0b64652e2f3b247d19682beb89dd3ddd9b630d433bade601a2a9a6011c77c8"
+    },
+    {
+      "path": "data/cp064-mesh-restore-phase-09-11.json",
+      "bytes": 1369,
+      "sha256": "959ef6ec964e895f1c66cff730f9b6d11d66ccc0706f25f8b90cf570ff4b0c8f"
+    }
+  ]
+}

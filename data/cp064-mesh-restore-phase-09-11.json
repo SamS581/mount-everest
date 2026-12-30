@@ -1,0 +1,35 @@
+{
+  "scope": "Exact predecessor public source geometry reconstruction; no rendering. Stage hash checks match committed prior output.",
+  "stages": [
+    {
+      "stage": "cp047-turned",
+      "hashes": {
+        "vb": "5854eb729475d5c2ec3bab49814871253643ad7d4d48b09a06399cc31505e6ab",
+        "idx": "dd9c5d36614b15ed366a6059360eace3ddada85ea8320f01197802faf0b24bf7",
+        "color": "746909cb59716fd867c56a06742e520d343b94eb96b8b65eeb4f2c111dee4f79"
+      },
+      "seconds": 14.016923178999946,
+      "cumulative_child_peak_rss_KiB": 740240
+    },
+    {
+      "stage": "cp049-landform",
+      "hashes": {
+        "vb": "e043a27d66d9bf1ecf2347bf2aaeea6a1e1b0047864c106c1c193cec98efb3d0",
+        "idx": "8da55edaf7a403516c9c5f7141d2a6467ce55ef5f1b5a8e934f97026fedcb9bd",
+        "color": "5b1ceea4518375dccf24f79c44fef62c50cf3c03150adeb94fa360022e0ffc47"
+      },
+      "seconds": 16.471667052000043,
+      "cumulative_child_peak_rss_KiB": 875672
+    },
+    {
+      "stage": "cp051-multisector",
+      "hashes": {
+        "vb": "1427548c8644ee204a3a8b74fba6589964e5b681415a09990c6f30593993d5ff",
+        "idx": "9a626c475f7d6e8077c96c53c9a033e7eb3e2e0290aaf84019cf215017cc3013",
+        "color": "15db229c9ecec786d1ac45a5c81cfc0a7de495541ae5d6b352984025f43aa764"
+      },
+      "seconds": 14.527274414999965,
+      "cumulative_child_peak_rss_KiB": 897408
+    }
+  ]
+}
