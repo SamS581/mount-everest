@@ -1,0 +1,17 @@
+{
+  "kind": "aux",
+  "url": "https://zenodo.org/api/records/24483836/files/NepalDTM_v2.1_aux_cog.zip/content",
+  "size": 3006843207,
+  "received_index_bytes": 21950,
+  "entry": {
+    "filename": "E0480N3072_aux.tif",
+    "compressed": 10497713,
+    "size": 10497713,
+    "offset": 2618909163,
+    "method": 0,
+    "crc": 3384751078
+  },
+  "retrieved_member_sha256": "0ddb379e483e24ce444becc7679d858cc207bef8dacc5179f15cfe99b97681fe",
+  "verified_zip_crc32": 3384751078,
+  "local_member": "data/cp040-adjacent-aux.tif"
+}

@@ -1,0 +1,48 @@
+{
+  "scope": "Two native 8m published 2002\u20132016 NepalDTM source tiles across exact adjacency, no precise actual summit/current conditions or ascent access claim.",
+  "sources": {
+    "north": "E0480N3096",
+    "south": "E0480N3072",
+    "north_member_crc_verified": true,
+    "south_member_crc_verified": true
+  },
+  "datum": "Author EGM2008; use existing CP032 fixed relative scene offset only, not geodetic datum conversion or official peak adjustment.",
+  "crop_shape": [
+    351,
+    351
+  ],
+  "crop_geotransform": [
+    491272.0,
+    8,
+    0,
+    3097400.0,
+    0,
+    -8
+  ],
+  "source_crop_checksums": {
+    "dem": "7b85effb57ce480b7da0c048f8bd56730f2d12dd1605eae1e9396fa2c7907d5b",
+    "aux": "43dcb98c13f2c765706dabe386840d43dd75914acf277c15d7fb37db2e05554b"
+  },
+  "qualified_source_cells": 109180,
+  "qualified_fraction": 0.8861941055673249,
+  "native_source_m": 8,
+  "source_expected_error_max_m": 10,
+  "published_source_crop_peak_m": 8844.2001953125,
+  "published_source_peak_expected_error_m": 6.2,
+  "scene_fixed_offset_m": 7.658203125,
+  "source_peak_model_world_xz": [
+    151.05638351208836,
+    720.7358072279603
+  ],
+  "official_2020_snow_height_m": 8848.86,
+  "source_peak_difference_from_official_m": 4.659804687500582,
+  "prior_model_peak_m": 8742.5,
+  "common_bandwidth_comparison": {
+    "samples": 76848,
+    "median_difference_m": 16.81757282331455,
+    "MAE_m": 28.149675776701404,
+    "p95_abs_m": 93.38934436773401,
+    "correlation": 0.9970331192335697
+  },
+  "selection": "candidate optional native geographic study only"
+}

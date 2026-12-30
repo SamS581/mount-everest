@@ -1,0 +1,59 @@
+{
+  "selection": "candidate optional peak-region native dated study only",
+  "registered_vertical_offset_to_previous_scene_m": 7.658203125,
+  "offset_scope": "use existing CP032 fixed source-to-scene offset; NOT official peak height adjustment, datum conversion or physical source alteration",
+  "mesh_original_vertices": 2010322,
+  "vertices": 2289256,
+  "triangles": 4326954,
+  "original_changed_vertices": 22548,
+  "unchanged_original_vertices": 1987756,
+  "new_vertices": 278934,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 56298,
+      "removed_faces": 39825,
+      "replacement_faces": 152421,
+      "exact_local_boundary_edges": 5585,
+      "positive_projected_min_double_area_m2": 71.17698669433594
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 219297,
+      "removed_faces": 150968,
+      "replacement_faces": 589562,
+      "exact_local_boundary_edges": 6840,
+      "positive_projected_min_double_area_m2": 17.793216705322266
+    },
+    {
+      "round": 3,
+      "split_shared_edges": 3339,
+      "removed_faces": 5355,
+      "replacement_faces": 12033,
+      "exact_local_boundary_edges": 7249,
+      "positive_projected_min_double_area_m2": 4.447917938232422
+    }
+  ],
+  "source_near_full_weight_vertices": 210135,
+  "source_near_full_weight_registered_surface_MAE_m": 0.05777956545352936,
+  "same_vertices_previous_interpolation_MAE_m": 24.854246139526367,
+  "source_fit_only_not_independent_survey": true,
+  "scenic_eye_and_90m_support_exact": true,
+  "source_peak_raw_m": 8844.2001953125,
+  "maximum_render_model_elevation_m": 8809.59375,
+  "prior_model_peak_m": 8742.5,
+  "source_mask_transition_m": [
+    8,
+    48
+  ],
+  "outlier_transition_m": [
+    140,
+    220
+  ],
+  "source_expected_error_max_m": 10,
+  "mesh_hashes": {
+    "vb": "bc03213df19ce712d30656159d31c1ffa61adbde0487d97172d001c38924a08d",
+    "idx": "1eec7de12b106e0bac7c96c71e6ba750eed9a2e3e7314c93500c600ee9eb993e",
+    "color": "3dd832546ccbb5f490325acddd977a1d2c74687cc14ba141972d015e63fed732"
+  }
+}
