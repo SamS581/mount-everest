@@ -1,0 +1,50 @@
+{
+  "selection": "candidate optional dated scene only",
+  "registered_vertical_offset_to_previous_scene_m": 7.658203125,
+  "offset_scope": "existing CP032 fixed relative local model offset, not absolute datum conversion",
+  "mesh_original_vertices": 2818301,
+  "vertices": 3019685,
+  "triangles": 5787720,
+  "original_changed_vertices": 14723,
+  "unchanged_original_vertices": 2803511,
+  "new_vertices": 201384,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 36430,
+      "removed_faces": 25607,
+      "replacement_faces": 98467,
+      "exact_local_boundary_edges": 3207,
+      "positive_projected_min_double_area_m2": 71.1749267578125
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 142762,
+      "removed_faces": 97756,
+      "replacement_faces": 383280,
+      "exact_local_boundary_edges": 3806,
+      "positive_projected_min_double_area_m2": 17.791671752929688
+    },
+    {
+      "round": 3,
+      "split_shared_edges": 22192,
+      "removed_faces": 19585,
+      "replacement_faces": 63969,
+      "exact_local_boundary_edges": 5151,
+      "positive_projected_min_double_area_m2": 4.447917938232422
+    }
+  ],
+  "source_near_full_weight_vertices": 161041,
+  "source_near_full_weight_registered_surface_MAE_m": 0.026722395792603493,
+  "same_vertices_previous_interpolation_MAE_m": 11.369341850280762,
+  "source_fit_only_not_independent_survey": true,
+  "scenic_eye_and_90m_support_exact": true,
+  "previous_native_source_footprint_protected": true,
+  "prior_source_taper_m": 90,
+  "source_expected_error_max_m": 10,
+  "mesh_hashes": {
+    "vb": "e043a27d66d9bf1ecf2347bf2aaeea6a1e1b0047864c106c1c193cec98efb3d0",
+    "idx": "8da55edaf7a403516c9c5f7141d2a6467ce55ef5f1b5a8e934f97026fedcb9bd",
+    "color": "5b1ceea4518375dccf24f79c44fef62c50cf3c03150adeb94fa360022e0ffc47"
+  }
+}
