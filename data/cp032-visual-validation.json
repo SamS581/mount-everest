@@ -1,0 +1,113 @@
+{
+  "scope": "optional dated native geometry only; earlier default unchanged; actual EGL, not browser",
+  "actual_views": [
+    {
+      "scope": "general",
+      "view": 1,
+      "baseline_sha256": "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+      "candidate_sha256": "ae18f45aedd9ec352eaac5e50f9b151d566127a1fac7ea25edd71556ec2c16b4",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 2,
+      "baseline_sha256": "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+      "candidate_sha256": "8140ff257abac1f54c90323b87ee6bca9f0448d6c0a682da7a53390f63cecedc",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "general",
+      "view": 3,
+      "baseline_sha256": "a15c61101ef86747c4968f303af6b85359326e9a8173228b51c59ffe308ee194",
+      "candidate_sha256": "ca879758f29a570268ed5ac1dbd30753e3a770dd16e459d81c69da17c647ed2a",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 5.162531481481482,
+      "fraction_any_channel_delta_gt5": 0.24281944444444445
+    },
+    {
+      "scope": "general",
+      "view": 4,
+      "baseline_sha256": "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+      "candidate_sha256": "24090cecdb83329c3a161a5656dc0b7b903d938c053c75b221b78655bfe6c63b",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "-vista",
+      "view": 1,
+      "baseline_sha256": "5ed509ec5d57645f4220ee337120d9f5e633372c9d473368aebd1eba59855c2d",
+      "candidate_sha256": "5c201e8f2cfec089cc11f30bedbf2b8533aaba9f3a3c3c921e98cf882608ebdc",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 1.473882005899705,
+      "fraction_any_channel_delta_gt5": 0.08242035398230088
+    },
+    {
+      "scope": "-vista",
+      "view": 2,
+      "baseline_sha256": "94bab46c712f9cb06727df770b2a1ddec679311e255bf84a8ba55c9928d67d00",
+      "candidate_sha256": "6f9f7f88e863dee1b13b3c9932ace2f6a9375b9f6b5988259f09e34ed8c6f550",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 1.48422197640118,
+      "fraction_any_channel_delta_gt5": 0.08255088495575222
+    },
+    {
+      "scope": "-moraine",
+      "view": 1,
+      "baseline_sha256": "80c2498e28d44270952a0816f54fa166e1a86043146eeaf599e557c08f6d812a",
+      "candidate_sha256": "1c3634e6dea6a0c8833dfdaf376232daf0cac554567a9a6860045feb09322547",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 2.668124074074074,
+      "fraction_any_channel_delta_gt5": 0.14138055555555556
+    },
+    {
+      "scope": "-moraine",
+      "view": 2,
+      "baseline_sha256": "fab1c422d05cdb458bb77606edfb41d3ac8f97d9a6c04559169ed2cef9f3126d",
+      "candidate_sha256": "5a3c265d48323dc6728bc9f276af4469c571e81d84cee4d4fa76a4c28d199113",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 2.7337972222222224,
+      "fraction_any_channel_delta_gt5": 0.14580833333333335
+    },
+    {
+      "scope": "-moraine",
+      "view": 3,
+      "baseline_sha256": "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+      "candidate_sha256": "8fed860c368bdb988634609cec7ae46875ffa9f645558813aa1d653b25f5162e",
+      "pixel_identical": true,
+      "mean_abs_RGB_255": 0.0,
+      "fraction_any_channel_delta_gt5": 0.0
+    },
+    {
+      "scope": "-moraine",
+      "view": 4,
+      "baseline_sha256": "06ad28d0b28714c836566146e63d6f067c82051282d3d268c329bba3bb593736",
+      "candidate_sha256": "2718889c629fb44c04b856e725b6ab60657dc5586e3404e9eb4da7ebd1ebf0df",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 2.8147611111111113,
+      "fraction_any_channel_delta_gt5": 0.15419166666666667
+    },
+    {
+      "scope": "-moraine",
+      "view": 5,
+      "baseline_sha256": "a12b076da632a068a449216bcc1432971a1468c0afdadac9693a8950631df4ef",
+      "candidate_sha256": "b85c998fae13d55706a9e1e423911cd481bec87fa4a4f24e43425f28f472b491",
+      "pixel_identical": false,
+      "mean_abs_RGB_255": 2.927728703703704,
+      "fraction_any_channel_delta_gt5": 0.16075277777777777
+    }
+  ],
+  "prior_exact_package_and_geometry_sha256": {
+    "cp027-restored-cp019.html": "a48e13428cf55b46776655e452b90413c965c607e9a5acbdc3b708447f2012fb",
+    "everest-cp022.html": "8f45a56f897c0d605e0546dc32898c7fbad878b6c5669c1377200394c3e2624a",
+    "cp027-restored-historic.html": "7a3249ee3e6b419499cc24be6028a954e394fe2aeaed3a9867fabb12449e729e",
+    "everest-cp022-update.zip": "d1685706a2212416e398d5b5573947c90092e1ae9b4d0bf48ba62a85faab8df4",
+    "mesh-vb.bin": "810e2f6e3939b1fa5d243103235d15fa2b9d2568cc852b10b040ea68251d6bc9",
+    "mesh-idx.bin": "18987a846f3beaabec75a86786dcca541adc3130f87126838773f7240d1b3567",
+    "scan-color.bin": "be4063b66997fc1222d6799b7d9411b98303f896c9845abb0474b1ba7f640552"
+  }
+}
