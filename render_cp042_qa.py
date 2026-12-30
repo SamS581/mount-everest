@@ -7,6 +7,7 @@ import sys,json
 p=Path(__file__).parent
 mode=sys.argv[1] if len(sys.argv)>1 else 'baseline'
 templates={'baseline':'cp041-curved-template.html','hires':'cp041-curved-template.html','distance-mask':'cp042-distance-mask-template.html','albedo-diag':'cp042-albedo-diag-template.html','normal-diag':'cp042-normal-diag-template.html','filtered':'cp042-filtered-template.html','filtered-hires':'cp042-filtered-template.html'}
+if mode.startswith('jitter-') and mode[-1] in '0123':templates[mode]='cp042-'+mode+'-template.html'
 assert mode in templates
 s=(p/'render_cp022_egl.py').read_text().replace('egl-cp022-hdr',f'egl-cp042-{mode}').replace('cp022-hdr-template.html',templates[mode])
 marker="exec(compile(s,'<CP022 native EGL>'";i=s.index(marker)
