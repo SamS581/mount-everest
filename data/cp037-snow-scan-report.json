@@ -1,0 +1,30 @@
+{
+  "author": "Rob Tuytel",
+  "title": "Snow 02",
+  "rights": "CC0",
+  "asset_page": "https://polyhaven.com/a/snow_02",
+  "license": "https://polyhaven.com/license",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_02/snow_02_disp_1k.png",
+  "source_sha256": "7ea857f5b1f4c3f4cf99471fbd9e4b5885d25e5e79296a9d9aedd39bbf7035c4",
+  "source_bytes": 1889438,
+  "source_pixels": [
+    1024,
+    1024
+  ],
+  "source_bits": 16,
+  "real_generic_scan_width_m": 2,
+  "derived_size": [
+    256,
+    256
+  ],
+  "derived_sha256": "872177f0d22f27e52c7b2165d0e2cd9fe9c8081d77472157493692b9133b0b29",
+  "derived_filter": "4x4 box-average 16-bit grayscale; alpha unused",
+  "derived_percentiles": [
+    1193.0,
+    15158.05,
+    36947.5,
+    54684.3,
+    63600.0
+  ],
+  "scope": "Generic CC0 scan, not site-specific. Absolute snow thickness not established; physical relief amplitude and broader drift shape in proposed skin modeled only."
+}
