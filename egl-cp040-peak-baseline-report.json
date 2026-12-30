@@ -1,0 +1,108 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 3769086,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 54.24714247491542,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 31.339138705733905,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 30.16969238051146,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 4,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 30.091713999879566,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 5,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 23.9407075441789,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 6,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 16.24116831199779,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 7,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 24.755530125174715,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 8,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 30.842795755170727,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 9,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 32.10440680610369,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 10,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 31.813018071592264,
+      "glError": 0,
+      "horizontalTranslation_m": 2
+    },
+    {
+      "view": 11,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 14.110339015548968,
+      "glError": 0,
+      "horizontalTranslation_m": -2
+    }
+  ],
+  "scope": "Native EGL GLES3 using byte-exact JS mesh, packed material textures and browser GLSL. Not browser interaction or hardware performance verification."
+}

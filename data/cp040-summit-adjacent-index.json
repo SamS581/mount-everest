@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "aux",
+    "url": "https://zenodo.org/api/records/24483836/files/NepalDTM_v2.1_aux_cog.zip/content",
+    "size": 3006843207,
+    "received_index_bytes": 21950,
+    "entry": {
+      "filename": "E0480N3072_aux.tif",
+      "compressed": 10497713,
+      "size": 10497713,
+      "offset": 2618909163,
+      "method": 0,
+      "crc": 3384751078
+    }
+  },
+  {
+    "kind": "dem",
+    "url": "https://zenodo.org/api/records/24483836/files/NepalDTM_v2.1_dem_cog.zip/content",
+    "size": 4387850510,
+    "received_index_bytes": 22850,
+    "entry": {
+      "filename": "E0480N3072_dem.tif",
+      "compressed": 15355160,
+      "size": 15355160,
+      "offset": 3840862641,
+      "method": 0,
+      "crc": 619910938
+    }
+  }
+]
