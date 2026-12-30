@@ -1,0 +1,36 @@
+{
+  "scope": "Generic CC0 source sky direction remap for high-model optional panorama. Physical geometric ideal sea-level horizon approximation only; generic sky/lighting not historical Everest weather. Below ideal horizon unknown terrain not synthesized. No geometric source or actual access/conditions change.",
+  "radius_m": 6371000,
+  "high_scope_altitude_m": [
+    7000,
+    8500
+  ],
+  "ideal_horizon_formula": "acos(R/(R+h)); angular remap shifts generic horizon to -dip, zenith fixed; low model gate zero, far haze uses same source direction",
+  "peak_model_eye_altitudes_m": [
+    8811.243505859375,
+    8811.243505859375,
+    8811.243505859375,
+    8811.243505859375,
+    8811.243505859375,
+    8811.243505859375,
+    8811.243505859375,
+    8811.243505859375,
+    8810.717296112674,
+    8810.844855817595
+  ],
+  "peak_model_ideal_horizon_depression_deg": [
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0116348495015464,
+    3.0115450238671504,
+    3.0115667989512787
+  ],
+  "source_sky": "Poly Haven Kloofendal 48d Partly Cloudy Pure Sky CC0, previously verified CP022, generic atmosphere",
+  "geometry_and_solar_irradiance_unchanged": true,
+  "below_ideal_horizon_no_new_terrain": true
+}
