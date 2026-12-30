@@ -1,0 +1,88 @@
+{
+  "scope": "Actual depth-tested old/new respective intersection consistency with original same fitting source under common fully supported pixel mask. Not independent absolute or photographic accuracy.",
+  "sectors": [
+    {
+      "source": "sector1",
+      "cardinal_view": 1,
+      "common_interior_pixels": 3994,
+      "individual_full_weight_interior_pixels": [
+        4867,
+        4620
+      ],
+      "old_mean_abs_relative_fit_m": 19.98854433994742,
+      "new_mean_abs_relative_fit_m": 0.302403556506635,
+      "old_abs_quantiles_m": [
+        18.780517578125,
+        41.907324218750006,
+        56.326650390625
+      ],
+      "new_abs_quantiles_m": [
+        0.2255859375,
+        0.6028808593750001,
+        1.5114501953125028
+      ]
+    },
+    {
+      "source": "sector2",
+      "cardinal_view": 2,
+      "common_interior_pixels": 6038,
+      "individual_full_weight_interior_pixels": [
+        7279,
+        7118
+      ],
+      "old_mean_abs_relative_fit_m": 23.05623830648083,
+      "new_mean_abs_relative_fit_m": 2.5818710504047284,
+      "old_abs_quantiles_m": [
+        15.671875,
+        57.05566406250001,
+        94.95298828125001
+      ],
+      "new_abs_quantiles_m": [
+        0.188232421875,
+        0.7956542968750004,
+        60.28672851562503
+      ]
+    },
+    {
+      "source": "sector3",
+      "cardinal_view": 3,
+      "common_interior_pixels": 9602,
+      "individual_full_weight_interior_pixels": [
+        9637,
+        11924
+      ],
+      "old_mean_abs_relative_fit_m": 17.72051517587482,
+      "new_mean_abs_relative_fit_m": 0.13660896045420226,
+      "old_abs_quantiles_m": [
+        11.729248046875,
+        44.248730468749976,
+        92.76598632812498
+      ],
+      "new_abs_quantiles_m": [
+        0.095703125,
+        0.2919921875,
+        0.6982324218749998
+      ]
+    }
+  ],
+  "raw_coordinate_sha256": {
+    "egl-cp051-peak-world-x-view-1.png": "93abfd6b268eaf9a47a6260726029aa16ab53d81b50fae0009b971326b9a1427",
+    "egl-cp051-peak-world-y-view-1.png": "e4cfababe9c3a4c5b61e7238033a8492357da37f86ef3939f6f38e7b54f9ed7f",
+    "egl-cp051-peak-world-z-view-1.png": "33dda9fab09fa4a3e2b37cf5ac5942add2907ae388e0169aeb7fe334c4c67002",
+    "egl-cp051-candidate-world-x-view-1.png": "8a0766f14da0afdead95f34712c0ccb7b61b550dee7bed06fab568f63a1cb820",
+    "egl-cp051-candidate-world-y-view-1.png": "7b172d4481634867c05da07a0b5ac1fa67d82e44d295e020e64af1bf42296e8b",
+    "egl-cp051-candidate-world-z-view-1.png": "ea2190602bb0e06f1d5002cef8472331fa64de7e637242fe315a0755b78e629d",
+    "egl-cp051-peak-world-x-view-2.png": "4bc71224f0897af475fb454dce196f90dd52a9a27ccb7493a9aec350efd71de6",
+    "egl-cp051-peak-world-y-view-2.png": "f668a49952be07ea49e86a5da22328c7bf9eaa2ee430e7fa77be41b6db0f6bde",
+    "egl-cp051-peak-world-z-view-2.png": "c2469e6c10d5b0ebd7dc9057a93c0dcd2c94b3e5ec52bd191df0a7a56bbe2b9d",
+    "egl-cp051-candidate-world-x-view-2.png": "b8f54bd8167eff70709eb2174ffff9cebc6e2db6016ab0ccbcaab4bcb1fdf282",
+    "egl-cp051-candidate-world-y-view-2.png": "d1612414268eea5fcf0dc5d660c7d8f2b6205aa33b14c756c3a0088ee302447b",
+    "egl-cp051-candidate-world-z-view-2.png": "4302b852599dec526276d1573e4bf432c4332919ccf0d46830e483544f50e58c",
+    "egl-cp051-peak-world-x-view-3.png": "1ecc77de22718d5e653132680f6e858e078aeecfd3a45915d2b1ffbd34cc4513",
+    "egl-cp051-peak-world-y-view-3.png": "c6ab7a805d840f3e7c7cee3fb47b7c6fc90908cd53cf5e57ba67eb1a7265cf65",
+    "egl-cp051-peak-world-z-view-3.png": "67322aa5d1198f8fee58022e12a77557a0449c34ace8c9acffa35197797f89d5",
+    "egl-cp051-candidate-world-x-view-3.png": "f87f504f87e42c3725f61c7ab20ccf47865c15cfda3712375a130ec89a880370",
+    "egl-cp051-candidate-world-y-view-3.png": "52d1ac55fa832c3368eedcf0451f6ca06dd198a31be9527d7a31bf48beb57393",
+    "egl-cp051-candidate-world-z-view-3.png": "5137b40da3526513b774c0bc611851db8326184cde918f64846a6a38b2ddd7a0"
+  }
+}
