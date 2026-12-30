@@ -1,0 +1,67 @@
+{
+  "scope": "Separate optional terrain extension using open coarse dated-region source; original CP040 local geometry exact. Approximate local-tangent Earth curvature and atmospheric haze interpretation, no current terrain, actual summit or real route/access claims.",
+  "source_levels": [
+    9,
+    8
+  ],
+  "nominal_scene_spacing_m": [
+    269.97358507467374,
+    539.9471701493475
+  ],
+  "source_data_not_native_survey": true,
+  "inner_square_half_extent_m": 17210.81640625,
+  "outer_square_half_extent_m": 150000,
+  "outer_extent_width_m": 300000,
+  "source_overlap_boundary_z9_vs_exact_local": {
+    "count": 1020,
+    "median_m": -0.712890625,
+    "MAE_m": 23.347824276194853,
+    "p95_abs_m": 69.24050292968748
+  },
+  "source_overlap_z9_z8": {
+    "count": 10368,
+    "median_m": -1.0275672812745142,
+    "MAE_m": 24.57691708642759,
+    "p95_abs_m": 68.89548741544232,
+    "transition_square_radius_m": [
+      68000,
+      88000
+    ]
+  },
+  "relative_boundary_correction_fade_m": 2700,
+  "no_vertical_datum_conversion": true,
+  "local_tangent_curvature": "sag\u2248r\u00b2/(2R), R=6371km, smooth activation over initial 12km beyond inner edge; original local geometry flat and exact; geographically approximate scene metric.",
+  "rings": 244,
+  "outer_added_vertices": 231076,
+  "outer_added_triangles": 462060,
+  "exact_original_perimeter_edges": 1020,
+  "outer_boundary_edges": 1112,
+  "all_other_new_edge_counts_two": true,
+  "min_projected_triangle_double_area_m2": 18223.154296875,
+  "variants": [
+    {
+      "variant": "flat",
+      "vertices": 2520332,
+      "triangles": 4789014,
+      "base_geometry_exact": true,
+      "curvature_max_drop_m": 0.0,
+      "mesh_hashes": {
+        "vb": "9a4cfb2c558b52df062a6a29b5d7c9c0905d8a545f3d699d0d41a9902b5cd55a",
+        "idx": "3c97b79aaf4c62496c670ba6c49e7192e62d419ab72adf44c2076ada8a81e62c",
+        "color": "ffa90ea9a5f920b87c2403254c81292b097ccc133c94af9ea0027ce61b185913"
+      }
+    },
+    {
+      "variant": "curved",
+      "vertices": 2520332,
+      "triangles": 4789014,
+      "base_geometry_exact": true,
+      "curvature_max_drop_m": 3531.6279296875,
+      "mesh_hashes": {
+        "vb": "84df257b911d1783699514e112d22ec1d605c86e37e20dfc87eaa8a3b9d7f0ac",
+        "idx": "3c97b79aaf4c62496c670ba6c49e7192e62d419ab72adf44c2076ada8a81e62c",
+        "color": "ffa90ea9a5f920b87c2403254c81292b097ccc133c94af9ea0027ce61b185913"
+      }
+    }
+  ]
+}
