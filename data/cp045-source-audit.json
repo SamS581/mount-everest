@@ -1,0 +1,41 @@
+{
+  "scope": "Exact dated native 2002\u20132016 author-adjusted HMA stereo. Same author EGM2008 dataset; inherited CP032 relative scene offset only, not absolute or current conditions. No real routes/access.",
+  "source_license": "CC BY 4.0 NepalDTM https://doi.org/10.5281/zenodo.24483836",
+  "source_crop_checksums": {
+    "dem": "2eb68985a829f4cdfa13af1d453fd26495703db4b9e16d36a0bae633adcffee9",
+    "aux": "6dc48412247a69c1b3f667516faa7c884d3ff1426feedb6add7e88cbf9d6591e"
+  },
+  "source_crop_shape": [
+    181,
+    181
+  ],
+  "crop_geotransform": [
+    484112.0,
+    8,
+    0,
+    3096384.0,
+    0,
+    -8
+  ],
+  "source_native_m": 8,
+  "qualified_source_cells": 31222,
+  "qualified_fraction": 0.9530234119837612,
+  "camera_center_author_expected_error_m": 6.6,
+  "camera_center_source_elevation_m": 5156.80029296875,
+  "camera_local_41x41_qualified_fraction": 0.9494348602022605,
+  "camera_source_gap_clearance_m": 32.984845004941285,
+  "source_exact_cp043_overlap_cells": 7018,
+  "source_seam_crossing_qualified_pairs": 178,
+  "source_seam_adjacent_abs_height_gradient_quantiles_m": [
+    2.599853515625,
+    4.39990234375,
+    6.584345703124992
+  ],
+  "interior_absolute_native_minus_16m_gaussian_quantiles_m": [
+    0.83251953125,
+    2.588910186225803,
+    5.492162925697585
+  ],
+  "scene_fixed_offset_m": 7.658203125,
+  "source_expected_error_max_m": 10
+}

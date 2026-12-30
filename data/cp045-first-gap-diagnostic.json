@@ -1,0 +1,265 @@
+{
+  "scope": "Image-selected model ray hits; partial supported interpolation is diagnostic, not measured truth in gaps. Raised visible mound associated with source gap taper retaining old high coarse terrain.",
+  "rays": [
+    {
+      "pixel": [
+        465,
+        220
+      ],
+      "parameter_m": 104.98879481629373,
+      "model_minus_partial_supported_interpolation_proxy_m": 14.152337514305145,
+      "source_support_bilinear": 0.8284105122353481,
+      "source_gap_clearance_proxy_m": 6.784869596256858
+    },
+    {
+      "pixel": [
+        520,
+        220
+      ],
+      "parameter_m": 102.44600513660986,
+      "model_minus_partial_supported_interpolation_proxy_m": 18.007934846535136,
+      "source_support_bilinear": 0.24952019803150027,
+      "source_gap_clearance_proxy_m": 1.9961615842520022
+    },
+    {
+      "pixel": [
+        465,
+        245
+      ],
+      "parameter_m": 88.55303554172393,
+      "model_minus_partial_supported_interpolation_proxy_m": 7.795178835601291,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 16.70799862894891
+    },
+    {
+      "pixel": [
+        520,
+        245
+      ],
+      "parameter_m": 86.66319316270982,
+      "model_minus_partial_supported_interpolation_proxy_m": 9.373163166224003,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 12.761359775629275
+    },
+    {
+      "pixel": [
+        575,
+        245
+      ],
+      "parameter_m": 78.2958168314651,
+      "model_minus_partial_supported_interpolation_proxy_m": 10.743092674012587,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 15.321250236479985
+    },
+    {
+      "pixel": [
+        630,
+        245
+      ],
+      "parameter_m": 75.43948735018012,
+      "model_minus_partial_supported_interpolation_proxy_m": 11.683221463457812,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 14.169576591454142
+    },
+    {
+      "pixel": [
+        685,
+        245
+      ],
+      "parameter_m": 73.57321564301392,
+      "model_minus_partial_supported_interpolation_proxy_m": 12.207331778032312,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 13.727055677642452
+    },
+    {
+      "pixel": [
+        740,
+        245
+      ],
+      "parameter_m": 84.32224991657722,
+      "model_minus_partial_supported_interpolation_proxy_m": 12.24036835877996,
+      "source_support_bilinear": 0.7453532910653108,
+      "source_gap_clearance_proxy_m": 5.962826328522486
+    },
+    {
+      "pixel": [
+        465,
+        275
+      ],
+      "parameter_m": 82.97710545388072,
+      "model_minus_partial_supported_interpolation_proxy_m": 2.33514847459719,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 20.253732083064335
+    },
+    {
+      "pixel": [
+        520,
+        275
+      ],
+      "parameter_m": 79.991973558552,
+      "model_minus_partial_supported_interpolation_proxy_m": 4.229519935368444,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 18.789386015214248
+    },
+    {
+      "pixel": [
+        575,
+        275
+      ],
+      "parameter_m": 74.63759511053702,
+      "model_minus_partial_supported_interpolation_proxy_m": 6.214370350616264,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 18.03210451014027
+    },
+    {
+      "pixel": [
+        630,
+        275
+      ],
+      "parameter_m": 72.22505115895703,
+      "model_minus_partial_supported_interpolation_proxy_m": 7.341975655507667,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 17.098657290632705
+    },
+    {
+      "pixel": [
+        685,
+        275
+      ],
+      "parameter_m": 70.5639133740159,
+      "model_minus_partial_supported_interpolation_proxy_m": 7.950620670682838,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 16.679387245901644
+    },
+    {
+      "pixel": [
+        740,
+        275
+      ],
+      "parameter_m": 69.03402779807641,
+      "model_minus_partial_supported_interpolation_proxy_m": 8.245326069531075,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 16.20242349283731
+    },
+    {
+      "pixel": [
+        465,
+        320
+      ],
+      "parameter_m": 59.281233105675206,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.09768988314408489,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 41.08697994740969
+    },
+    {
+      "pixel": [
+        520,
+        320
+      ],
+      "parameter_m": 65.21037126235603,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.09381301329540292,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 31.505868783482395
+    },
+    {
+      "pixel": [
+        575,
+        320
+      ],
+      "parameter_m": 68.88215737359506,
+      "model_minus_partial_supported_interpolation_proxy_m": 0.36894034522811125,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 23.112884578572753
+    },
+    {
+      "pixel": [
+        630,
+        320
+      ],
+      "parameter_m": 67.81367393435151,
+      "model_minus_partial_supported_interpolation_proxy_m": 1.5759434407136723,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 20.78846343621146
+    },
+    {
+      "pixel": [
+        685,
+        320
+      ],
+      "parameter_m": 66.45852409527104,
+      "model_minus_partial_supported_interpolation_proxy_m": 2.229323323452263,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 20.33430177970448
+    },
+    {
+      "pixel": [
+        740,
+        320
+      ],
+      "parameter_m": 64.59894199334974,
+      "model_minus_partial_supported_interpolation_proxy_m": 2.7661352225322844,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 20.191600669441872
+    },
+    {
+      "pixel": [
+        465,
+        380
+      ],
+      "parameter_m": 13.644851337850588,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.03263295005126565,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 47.47604126713014
+    },
+    {
+      "pixel": [
+        520,
+        380
+      ],
+      "parameter_m": 16.273767459976483,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.017093814742111135,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 48.63237233326351
+    },
+    {
+      "pixel": [
+        575,
+        380
+      ],
+      "parameter_m": 20.161303796506793,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.013968789930004277,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 51.05222700674749
+    },
+    {
+      "pixel": [
+        630,
+        380
+      ],
+      "parameter_m": 24.18991594829083,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.019579798235099588,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 53.59717505385182
+    },
+    {
+      "pixel": [
+        685,
+        380
+      ],
+      "parameter_m": 27.322143003340177,
+      "model_minus_partial_supported_interpolation_proxy_m": 0.03466782142277225,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 55.48202863310711
+    },
+    {
+      "pixel": [
+        740,
+        380
+      ],
+      "parameter_m": 29.49504055222397,
+      "model_minus_partial_supported_interpolation_proxy_m": -0.01066169098339742,
+      "source_support_bilinear": 1.0,
+      "source_gap_clearance_proxy_m": 55.4109177073016
+    }
+  ]
+}
