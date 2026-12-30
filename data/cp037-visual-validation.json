@@ -1,0 +1,60 @@
+{
+  "comparison_scope": "Actual change statistics, not measured photographic error. Same world x,z, heading, lighting; eye height adjusted to actual mesh.",
+  "comparisons": [
+    {
+      "view": 1,
+      "mean_abs_channel_change": 0.005382407407407408,
+      "bottom_45percent_change": 0.011990511551155115,
+      "pixel_fraction_gt_5": 0.00025277777777777777,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "6ea0dd85893cc5452aa6dec630ac57bfcb5bd4ef156a2fd015e5f758972d5826",
+        "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e"
+      ]
+    },
+    {
+      "view": 2,
+      "mean_abs_channel_change": 1.694089814814815,
+      "bottom_45percent_change": 3.609247112211221,
+      "pixel_fraction_gt_5": 0.12492777777777778,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "e3f5c62b99ff1b45dcbe15777c1a772625a434fdcf8ee65c765e6796a1e7eac4",
+        "a6aeb45ff9af0d40cf53074d5504f365530c2664e336d151b7af79618302d5b8"
+      ]
+    },
+    {
+      "view": 3,
+      "mean_abs_channel_change": 1.8945435185185184,
+      "bottom_45percent_change": 3.943065181518152,
+      "pixel_fraction_gt_5": 0.13285833333333333,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "6c745626707209d44f218d198f27c58c1caee8ff16fa7311674650686fac21e6",
+        "572c981704584122214767895043370ec6e21953ef08b3c63deae1fbf6b4c5d3"
+      ]
+    },
+    {
+      "view": 4,
+      "mean_abs_channel_change": 1.585362037037037,
+      "bottom_45percent_change": 3.4116728547854787,
+      "pixel_fraction_gt_5": 0.11775555555555556,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "5d703ad122ef3d565bcaca831f63ca47bd6341216f5cd4fe2ec97fa0700033e1",
+        "2b288346761e51f1fb7dbdb7f0a7efd87afb8ca8bd7381e73f92eff6ac787043"
+      ]
+    },
+    {
+      "view": 5,
+      "mean_abs_channel_change": 2.5980444444444446,
+      "bottom_45percent_change": 5.223106435643564,
+      "pixel_fraction_gt_5": 0.18681111111111112,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "2af999913da0a17933ca9438a04b373210b2a4b426cfa6a91356f2b3df7bb881",
+        "719ca421bcc634b98b38d989585b42950d4643fe0dbfbb591d30b55a9d61f321"
+      ]
+    }
+  ]
+}
