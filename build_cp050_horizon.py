@@ -14,7 +14,7 @@ b="""float elevationRaw=asin(clamp(ray.y,-1.,1.));
  // Scope: optional high-model sky only; lower prior sky remains exact.
  float h50Gate=smoothstep(7000.,8500.,h50);
  float dip50=acos(6371000./(6371000.+h50))*h50Gate;
- float elevation=clamp((elevationRaw+dip50)*(.5*3.14159265)/(.5*3.14159265+dip50),0.,.5*3.14159265);
+ float elevation=h50Gate<=0.?asin(clamp(ray.y,0.,1.)):clamp((elevationRaw+dip50)*(.5*3.14159265)/(.5*3.14159265+dip50),0.,.5*3.14159265);
  // Sky below ideal horizon remains unknown in this finite model.
  // No fabricated Earth/terrain fill; negative beyond dip clamps to source horizon."""
 s=s.replace(a,b)
