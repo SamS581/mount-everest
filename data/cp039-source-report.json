@@ -1,0 +1,56 @@
+{
+  "scope": "Measured dated 2017 broad geographic relief plus separate 2024 source-class evidence; fine generic material relief modeled only; no local lithology, current conditions, access, or real route.",
+  "training_dates": [
+    "2024-10-28",
+    "2024-11-07"
+  ],
+  "whole_held_date": "2024-11-17",
+  "source_geometry": [
+    "2017-03-23 Pleiades 4m",
+    "2002\u20132016 adjusted HMA stereo 8m"
+  ],
+  "independent_source_agreement": {
+    "qualified_4m_scene_samples": 3704,
+    "held_all_native_bare_same_class": 3704,
+    "local_relief_2017_m": 139.078125,
+    "local_relief_HMA_m": 137.50048828125,
+    "relative_elevation_corr": 0.9996694668294123,
+    "relative_elevation_median_abs_difference_m": 0.51953125,
+    "independent_common_bandwidth_normal_delta_median_deg": 1.5133607387542725,
+    "independent_common_bandwidth_normal_delta_p95_deg": 4.34256649017334
+  },
+  "material_source": {
+    "name": "Marble Cliff 05",
+    "author": "Amal Kumar",
+    "license": "CC0 https://polyhaven.com/license",
+    "asset_page": "https://polyhaven.com/a/marble_cliff_05",
+    "generic_scan_width_m": 20,
+    "source": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_disp_1k.png",
+        "bytes": 1527163,
+        "sha256": "ff42aabd9538c79e6b433b4669c855f4101a7661faf2c2905cb011a1fd3c59ef"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_05/marble_cliff_05_diff_1k.jpg",
+        "bytes": 987798,
+        "sha256": "06d39eeb7243e5dd1aa8a5e2f4acb6e62fc3457ceb066bfa73743c977336baa4"
+      }
+    ],
+    "height_derived_sha256": "d7a81665a496a5eb76f139cf38401dffa144693fa51f2e355c3c54ea07039697",
+    "material_derived_sha256": "d4d104c412d27e775562aa101f95d0f70ed1b03cb2b2921276f2c41a8f818b09",
+    "shape_amplitude_inferred": true
+  },
+  "support_atlas": {
+    "sha256": "85d43e8954e70ddf02aa19c3657c0db26ec592c5fc07348e5203c6f31ca1ce94",
+    "size": [
+      121,
+      121
+    ],
+    "max_weight": 1.0,
+    "supported_m2_approx": 57920,
+    "strong_support_m2_approx": 47792
+  },
+  "region_radius_m": 240,
+  "camera_near_exclusion_m": 20
+}
