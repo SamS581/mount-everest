@@ -1,0 +1,18 @@
+{
+  "source_geometry_sha256": "d1b56a71a5fa5f4b53e38c191799d6b1643e71346f9aacbd8699918da2ec63a7",
+  "source_grid_m": 4.218337266791777,
+  "mask_dimensions": [
+    529,
+    465
+  ],
+  "mask_scene_approx_m": 8.436674533583554,
+  "estimated_fraction_mean_on_full_historic_support": 0.7869011406561401,
+  "valid_source_geometry_samples": 707513,
+  "source_material_assumption": "slope/concavity and roughness from 1984 measured elevation; actual historic snow deposition, reflectance and lithology unmeasured",
+  "texture_sources": [
+    "Poly Haven Snow 02 (2m)",
+    "Rock Ground (1.5m)",
+    "Marble Cliff 06 (8.1m)"
+  ],
+  "mask_sha256": "9cb54edf6a9eb148afc257bbef27f6bfb2facc9106a2f5cc213b965673ccd4ad"
+}
