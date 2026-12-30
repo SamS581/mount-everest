@@ -1,0 +1,60 @@
+{
+  "comparison_scope": "Actual change statistics, not photographic error; exact same eye positions and lighting.",
+  "comparisons": [
+    {
+      "view": 1,
+      "mean_abs_channel_change": 0.0,
+      "bottom_45percent_change": 0.0,
+      "pixel_fraction_gt_5": 0.0,
+      "byte_identical_pixels": true,
+      "raw_sha256": [
+        "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e",
+        "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e"
+      ]
+    },
+    {
+      "view": 2,
+      "mean_abs_channel_change": 2.479260185185185,
+      "bottom_45percent_change": 0.7486489273927392,
+      "pixel_fraction_gt_5": 0.15366944444444444,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "14e75313e3cf8b558308f6507c526f43d7aa26830b28cdbccada3ef35777cc5a",
+        "2fee8b844d38f39195a1ea73734a83a3ef18c93c744eec406076645e1664e797"
+      ]
+    },
+    {
+      "view": 3,
+      "mean_abs_channel_change": 2.4932203703703704,
+      "bottom_45percent_change": 0.7587417491749175,
+      "pixel_fraction_gt_5": 0.15218333333333334,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "e4a79ecc6752d51e940c2ac4e579c2e478bb28e6a970216baa4718f67584f9ac",
+        "6e00a98c4e8281c9c8b2dd86020227507d01ab985cf4c23815d381c0bb60e1a1"
+      ]
+    },
+    {
+      "view": 4,
+      "mean_abs_channel_change": 2.4557990740740743,
+      "bottom_45percent_change": 0.7056497524752475,
+      "pixel_fraction_gt_5": 0.154025,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "957f08b13b6080528c2e843a5a27844cfb4a41547a493fdeca03cd963b2aca4a",
+        "1c4018aa1136eb28c307428a9c9554e56d917d54dfc54ef088b162ef45204389"
+      ]
+    },
+    {
+      "view": 5,
+      "mean_abs_channel_change": 4.589208333333334,
+      "bottom_45percent_change": 0.937549504950495,
+      "pixel_fraction_gt_5": 0.32454444444444447,
+      "byte_identical_pixels": false,
+      "raw_sha256": [
+        "fb01644d6773a9e22771ec89b097556a3c605fbb76a896f72d940305239c73ec",
+        "ae631839588e01afba5a508428a7355494cf3471ab1359351ccece6cedb77efd"
+      ]
+    }
+  ]
+}
