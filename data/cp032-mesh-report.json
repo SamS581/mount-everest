@@ -1,0 +1,40 @@
+{
+  "selection": "candidate optional dated scene only",
+  "registered_vertical_offset_to_previous_scene_m": 7.658203125,
+  "offset_scope": "scene consistency fitted frozen stable training blocks; not EGM2008 datum conversion or physical source alteration",
+  "mesh_original_vertices": 1084118,
+  "vertices": 1226064,
+  "triangles": 2200570,
+  "original_changed_vertices": 86706,
+  "unchanged_original_vertices": 997386,
+  "new_vertices": 141946,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 63343,
+      "removed_faces": 44469,
+      "replacement_faces": 171155,
+      "exact_local_boundary_edges": 5521,
+      "positive_projected_min_double_area_m2": 17.791927337646484
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 78603,
+      "removed_faces": 56364,
+      "replacement_faces": 213570,
+      "exact_local_boundary_edges": 4788,
+      "positive_projected_min_double_area_m2": 35.58746337890625
+    }
+  ],
+  "source_near_full_weight_vertices": 136181,
+  "source_near_full_weight_registered_surface_MAE_m": 0.022602789103984833,
+  "same_vertices_previous_interpolation_MAE_m": 9.175309181213379,
+  "source_fit_only_not_independent_survey": true,
+  "scenic_eye_and_90m_support_exact": true,
+  "source_expected_error_max_m": 10,
+  "mesh_hashes": {
+    "vb": "32197e35a1d14317d96322cb55121f9cb010f51f75e9f1609d39fd3c0c6e70f5",
+    "idx": "731d7690c68689b74e8ff20c79d35797ae97ccb454dac4f7b03c91c2e04ceefa",
+    "color": "5c3e3f84369f2fcd9e23b1f6454c85da7432d980bd1c34100fd27e79b37b38f5"
+  }
+}
