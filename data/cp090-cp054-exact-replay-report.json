@@ -1,0 +1,27 @@
+{
+  "status": "exact_original_cp054_source_mask_replay",
+  "scope": "original native dated source geometry restored, no new source/terrain or render/current/access",
+  "buffers": {
+    "vb": {
+      "bytes": 90225664,
+      "sha256": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8"
+    },
+    "idx": {
+      "bytes": 64649448,
+      "sha256": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a"
+    },
+    "color": {
+      "bytes": 11278208,
+      "sha256": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+    }
+  },
+  "vertices": 2819552,
+  "triangles": 5387454,
+  "actual_report_sha256": "ac7baaa7f7c445a6325bcbc6284de3c10bcec23bf35ffa91d404ae801599c08d",
+  "prior_expected_report_sha256": "ac7baaa7f7c445a6325bcbc6284de3c10bcec23bf35ffa91d404ae801599c08d",
+  "report_byte_identical": true,
+  "exact_report_value_equality": true,
+  "elapsed_builder_s": 10.043749503000072,
+  "peak_child_rss_KiB": 819104,
+  "native_executed": false
+}

@@ -1,0 +1,62 @@
+{"transformation_only_original_mask_calculation": true, "removed_source_segment_sha256": "2e7b930abc2b8ac587c549db3b36b7e22353d6a55ecca3ab1903a25fb5c84172", "frozen_original_mask_sha256": "fa24e16b96a51de001b383a7282a5e33bb9afbaea776fd19837ce1000e1f6142", "transformed_outer_source_sha256": "76bc940f58c00fb5f9c8fd66895efac3f419b11548a7770e5904d96e7089df86", "execute_cpu": true}
+qualified actual 4m source cells 230392 scene cells 268951
+changed original terrain vertices 131993
+{'round': 1, 'split_shared_edges': 596, 'removed_faces': 897, 'replacement_faces': 2089, 'exact_local_boundary_edges': 1203, 'positive_projected_min_double_area_m2': 0.5561184883117676}
+{'round': 2, 'split_shared_edges': 655, 'removed_faces': 578, 'replacement_faces': 1888, 'exact_local_boundary_edges': 220, 'positive_projected_min_double_area_m2': 1.1106922626495361}
+{
+  "selection": "candidate optional dated scene only",
+  "registered_vertical_offset_to_previous_scene_m": 39.185546875,
+  "offset_scope": "2017 local independent relative alignment, plus prior HMA scene offset; no geoid correction or current claim",
+  "horizontal_source_sampling_offset_m": [
+    -4,
+    -4
+  ],
+  "mesh_original_vertices": 2818301,
+  "vertices": 2819552,
+  "triangles": 5387454,
+  "original_changed_vertices": 131993,
+  "unchanged_original_vertices": 2686083,
+  "new_vertices": 1251,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 596,
+      "removed_faces": 897,
+      "replacement_faces": 2089,
+      "exact_local_boundary_edges": 1203,
+      "positive_projected_min_double_area_m2": 0.5561184883117676
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 655,
+      "removed_faces": 578,
+      "replacement_faces": 1888,
+      "exact_local_boundary_edges": 220,
+      "positive_projected_min_double_area_m2": 1.1106922626495361
+    }
+  ],
+  "source_near_full_weight_vertices": 65496,
+  "source_near_full_weight_registered_surface_MAE_m": 0.00898082833737135,
+  "same_vertices_previous_interpolation_MAE_m": 3.1075234413146973,
+  "source_fit_only_not_independent_survey": true,
+  "unrelated_scenic_eye_and_90m_support_exact": true,
+  "target_scene_eyes_require_reanchor": true,
+  "geometry_only_original_scene_box": [
+    484400.0,
+    3094100.0,
+    486800.0,
+    3095900.0
+  ],
+  "control_strip_never_changed": true,
+  "source_expected_error_max_m_for_8m_independent_mask": 10,
+  "native_Pleiades_posting_m": 4,
+  "qualified_4m_native_source_cells": 230392,
+  "scene_source_cells": 268951,
+  "cross_sensor_smoothed_residual_limit_m": 18,
+  "mesh_hashes": {
+    "vb": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8",
+    "idx": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a",
+    "color": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+  }
+}
+CP054 FINAL TRIPLE EXACT; no render executed
