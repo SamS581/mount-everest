@@ -1,0 +1,42 @@
+{
+  "scope": "Inferred world-fixed generic scanned rock field on existing independently qualified bare terrain; no measured rock placement/lithology/access/current. Prospective projection upper proxy ignores occlusion, actual validation later; source H is distinct dated 2017 and optical three-date 2024.",
+  "placement_seed": 782607,
+  "grid_m": 1.85,
+  "max_extent_m": 1.3,
+  "eligible_positions": 2784,
+  "source_bare_native_cells": 157,
+  "three_date_bare_cells": 157,
+  "source_qualified_all_footprint_checks": true,
+  "minimum_camera_radius_model_m": 3,
+  "maximum_radius_model_m": 85,
+  "model_scope": "fixed 2017 coarse geometry unchanged and generic sub-grid inferred details only",
+  "projection_gate": "all four existing CP038 fixed/translated/turned source-proxy projected ellipse union >=1.5%, at least40 scans; upper bound only, actual occlusion to be verified; no post-hoc scaling",
+  "views": [
+    {
+      "view": 1,
+      "prospective_in_frame_scans": 613,
+      "projected_union_fraction_upper_proxy": 0.022933333333333333,
+      "median_apparent_long_extent_px": 2.3351464757643257
+    },
+    {
+      "view": 2,
+      "prospective_in_frame_scans": 594,
+      "projected_union_fraction_upper_proxy": 0.0211,
+      "median_apparent_long_extent_px": 2.3307241604897833
+    },
+    {
+      "view": 3,
+      "prospective_in_frame_scans": 632,
+      "projected_union_fraction_upper_proxy": 0.02388888888888889,
+      "median_apparent_long_extent_px": 2.3428459076011015
+    },
+    {
+      "view": 4,
+      "prospective_in_frame_scans": 1138,
+      "projected_union_fraction_upper_proxy": 0.05425555555555556,
+      "median_apparent_long_extent_px": 2.6127921431488232
+    }
+  ],
+  "gate": true,
+  "full_plan_sha256": "0b291799f613d895d814cef772cc236800ae3c44368bd6eec674f62776b1ec1c"
+}

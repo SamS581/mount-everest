@@ -1,0 +1,137 @@
+{
+  "source": "Contains modified Copernicus Sentinel data 2024, same exact prior public CP017 source URLs and dates; native SCL 20m. No exact local material or current state.",
+  "transferred_bytes": 226834,
+  "max": 3000000,
+  "ranges": [
+    {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/10/S2A_45RVM_20241028_0_L2A/SCL.tif",
+      "source_bytes": 1510096,
+      "ranges": [
+        {
+          "lo": 0,
+          "hi": 65535,
+          "sha256": "6722f5cb3715c36e6769276fcd39b17a6f0ecad84045e3718a9f4620d823867f"
+        },
+        {
+          "lo": 1485594,
+          "hi": 1496458,
+          "sha256": "d5fd450962bddea14d74d4127aca7c85302c7b7769839d1c12b77213da2baec6"
+        }
+      ],
+      "covers_crop": true,
+      "window": [
+        4253,
+        5120,
+        18,
+        18
+      ],
+      "native_grid": [
+        485020.0,
+        20.0,
+        0.0,
+        3097640.0,
+        0.0,
+        -20.0
+      ],
+      "classes": {
+        "5": 171,
+        "11": 153
+      }
+    },
+    {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241107_0_L2A/SCL.tif",
+      "source_bytes": 1214658,
+      "ranges": [
+        {
+          "lo": 0,
+          "hi": 65535,
+          "sha256": "7bf1bb38c6b0d311f69ce3f22944e09d009e3ffc744d54e5dcf46a5028fa2358"
+        },
+        {
+          "lo": 1194240,
+          "hi": 1203334,
+          "sha256": "7e4dc262c478f73c7d09d2e88aec95ddc42a802721670ba7b0e626b2835710b1"
+        }
+      ],
+      "covers_crop": true,
+      "window": [
+        4253,
+        5120,
+        18,
+        18
+      ],
+      "native_grid": [
+        485020.0,
+        20.0,
+        0.0,
+        3097640.0,
+        0.0,
+        -20.0
+      ],
+      "classes": {
+        "5": 157,
+        "11": 167
+      }
+    },
+    {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/11/S2A_45RVM_20241117_0_L2A/SCL.tif",
+      "source_bytes": 1342168,
+      "ranges": [
+        {
+          "lo": 0,
+          "hi": 65535,
+          "sha256": "655465c1991f3ca331a762f61aa147bd92e333df008d3360995693c0b8aa9d15"
+        },
+        {
+          "lo": 1317092,
+          "hi": 1327357,
+          "sha256": "f67fd925e8583006c54a99731c6bdec62638e3c2142065368e63d12dcf76c6b9"
+        }
+      ],
+      "covers_crop": true,
+      "window": [
+        4253,
+        5120,
+        18,
+        18
+      ],
+      "native_grid": [
+        485020.0,
+        20.0,
+        0.0,
+        3097640.0,
+        0.0,
+        -20.0
+      ],
+      "classes": {
+        "5": 243,
+        "11": 81
+      }
+    }
+  ],
+  "crop_native_grid": [
+    485020.0,
+    20.0,
+    0.0,
+    3097640.0,
+    0.0,
+    -20.0
+  ],
+  "three_date_snow_cells": 81,
+  "three_date_bare_cells": 157,
+  "total_cells": 324,
+  "crops": [
+    {
+      "path": "data/cp078-scl/2024-10-28-native-crop.tif",
+      "sha256": "fcacf2e0ab0755fdefc579b5f2d3e2cbc6c203b4b5b4312f7c20155c1697ea6b"
+    },
+    {
+      "path": "data/cp078-scl/2024-11-07-native-crop.tif",
+      "sha256": "034b4d00cd1f66fc2d5191558b6383abe27af98a6cc958882eae60cbbffea1e6"
+    },
+    {
+      "path": "data/cp078-scl/2024-11-17-native-crop.tif",
+      "sha256": "376e043bafa77705771b442660e7c78b3b691fc206c6bd7de54b6839eee78d56"
+    }
+  ]
+}

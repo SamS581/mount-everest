@@ -1,0 +1,225 @@
+{
+  "rock_07": {
+    "source": "https://polyhaven.com/a/rock_07",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "lods": {
+      "fine": {
+        "vertices": 1568,
+        "triangles": 3161,
+        "fields": {
+          "position": {
+            "sha256": "74e31215997bb2e6a87c243e2dec5b472e8890b39316d9a8a4a816e3ba60e126",
+            "bytes": 18816
+          },
+          "normal": {
+            "sha256": "c41154c85aa02c70fe8e7e0cbbf9dc25bb7bd971a2f471a4bc73ece07baf0fff",
+            "bytes": 18816
+          },
+          "color_ao": {
+            "sha256": "4f2caf0c7232cc4805a4d40c5130ab5bbd1c27c5f36671ae93ca1072b81cdcb3",
+            "bytes": 6272
+          },
+          "indices": {
+            "sha256": "616413e62a2eb2ee801fe4bed9b6fe8a38f3a437984358331cb5f6b97cc87cfc",
+            "bytes": 18966
+          }
+        }
+      },
+      "medium": {
+        "vertices": 530,
+        "triangles": 1081,
+        "fields": {
+          "position": {
+            "sha256": "e98dc07c2729deea8c9b5f1b6a1bb6688bfe9d82bd70e64bc35bf9cc213a02f2",
+            "bytes": 6360
+          },
+          "normal": {
+            "sha256": "352e3eb1fca31842622b1fc9aa446594a28ba377b51335d7322c3cb3e5f0f0ff",
+            "bytes": 6360
+          },
+          "color_ao": {
+            "sha256": "753a28ae9a3161b4ece2135f2cd9f00941a25e39e6264355c5b88a94d0aca094",
+            "bytes": 2120
+          },
+          "indices": {
+            "sha256": "438c2e1ad7bd33da94c22b025ee1296a07d3424187866de41450e4d2a8a4a6d0",
+            "bytes": 6486
+          }
+        }
+      },
+      "coarse": {
+        "vertices": 177,
+        "triangles": 356,
+        "fields": {
+          "position": {
+            "sha256": "204255989db330d8e938116f65c3c3afbb71539f4aa7cfe1bf90a1235547004c",
+            "bytes": 2124
+          },
+          "normal": {
+            "sha256": "57605c68c6b53ca354ebe77f3c8ff5bf6c9f87b67efba9f5703c4b2781867ac7",
+            "bytes": 2124
+          },
+          "color_ao": {
+            "sha256": "788fac17ec82b8f825c5b56bd00af97546d2ee0591a201673b271cd1be8208b8",
+            "bytes": 708
+          },
+          "indices": {
+            "sha256": "fe5381000c5b3f9f6eaf4a80380f3175130b9998b83b532be19af591f4fab780",
+            "bytes": 2136
+          }
+        }
+      }
+    }
+  },
+  "rock_09": {
+    "source": "https://polyhaven.com/a/rock_09",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "lods": {
+      "fine": {
+        "vertices": 1055,
+        "triangles": 2174,
+        "fields": {
+          "position": {
+            "sha256": "816475b4f775402d06c601a405f408af06ecfd36cd1c409e009b1056faf048a8",
+            "bytes": 12660
+          },
+          "normal": {
+            "sha256": "58d6844d957eae325ae9c4116a97143c4bd7cb46d398ab78f0d0db5fe090fa12",
+            "bytes": 12660
+          },
+          "color_ao": {
+            "sha256": "fdde56da5475f34d1d94bf6b23e7d0dfb8ae7846d7fb58d155b1d353c8729731",
+            "bytes": 4220
+          },
+          "indices": {
+            "sha256": "43286cccdb0ad2af961bb3c2a45f41f231a357b2bbfdedd61e4a0f62abc62691",
+            "bytes": 13044
+          }
+        }
+      },
+      "medium": {
+        "vertices": 337,
+        "triangles": 725,
+        "fields": {
+          "position": {
+            "sha256": "e213b7f922ab2b8a6fdd525323fb4032985458879afcf943638194899bf57ce2",
+            "bytes": 4044
+          },
+          "normal": {
+            "sha256": "a1365e15ef48ea5047ef102f0748df19e3d7e74fbacf779f1259411978e41487",
+            "bytes": 4044
+          },
+          "color_ao": {
+            "sha256": "d32d8bf448485896146b82ed3cb80f46fc5169d35751933b8f825fbfc55c3755",
+            "bytes": 1348
+          },
+          "indices": {
+            "sha256": "0c73acd4dcd91b8dd5dcb2f9e4df0773798072978ca2a6f2928a2a69ecdf3b39",
+            "bytes": 4350
+          }
+        }
+      },
+      "coarse": {
+        "vertices": 99,
+        "triangles": 208,
+        "fields": {
+          "position": {
+            "sha256": "c3efee8907af5fcd6ca6cc491abf00babefe82ebb6d64a088dc38cd9d302788f",
+            "bytes": 1188
+          },
+          "normal": {
+            "sha256": "2f642d352a7ea2f02bb2ae1eb2f93464185271f0f2756f817b1176189936b94f",
+            "bytes": 1188
+          },
+          "color_ao": {
+            "sha256": "3d99e26eacf9555d001274e4f52813175e4e651fa1c5f7f93578b17038bb0f5b",
+            "bytes": 396
+          },
+          "indices": {
+            "sha256": "8c2d14bf54e36d825e1504aec7da690a60295bf238b5adbc5e69fb423652cb02",
+            "bytes": 1248
+          }
+        }
+      }
+    }
+  },
+  "stone_01": {
+    "source": "https://polyhaven.com/a/stone_01",
+    "authors": {
+      "Dario Barresi": "Photography",
+      "Rico Cilliers": "photography, processing"
+    },
+    "lods": {
+      "fine": {
+        "vertices": 1590,
+        "triangles": 3281,
+        "fields": {
+          "position": {
+            "sha256": "7113b16ea98cc74b08237071e88436e51e36e8c61ebffa4e806308faf44431e3",
+            "bytes": 19080
+          },
+          "normal": {
+            "sha256": "a6529393b4f90a0ef8ce5f6aa373d35abf8e6f368dfcf72e760a0f3aa94efae3",
+            "bytes": 19080
+          },
+          "color_ao": {
+            "sha256": "c2cc7dde89e3ea7067cc68b840da70d62e35befe41d80112bb0ea8546f76d831",
+            "bytes": 6360
+          },
+          "indices": {
+            "sha256": "4639c4789734f21d6ef8944f2e355a7fcf34334d3a021ff5803b505d0d52bae4",
+            "bytes": 19686
+          }
+        }
+      },
+      "medium": {
+        "vertices": 515,
+        "triangles": 1072,
+        "fields": {
+          "position": {
+            "sha256": "226d04d3771e3f3c8170e21bd3e3aa63cb129d4f582e7bdbe272b473fbe7b5c6",
+            "bytes": 6180
+          },
+          "normal": {
+            "sha256": "65107fea7140ed4f7dc207a995dded9463754875c0a509b4f8a14b556a4a1656",
+            "bytes": 6180
+          },
+          "color_ao": {
+            "sha256": "f0e9b2085ec675788960c80162e94ed5ae626294bbdad7c44dda7153e81eec69",
+            "bytes": 2060
+          },
+          "indices": {
+            "sha256": "9a282fb66c8e853e3f7002866b948fea931e22d102894b6ee5aef4345b62c2d9",
+            "bytes": 6432
+          }
+        }
+      },
+      "coarse": {
+        "vertices": 170,
+        "triangles": 368,
+        "fields": {
+          "position": {
+            "sha256": "1b6af5c8ed0e1d3ffef0b32ba7733d8194147c3cae3f54b1285a1a291431429e",
+            "bytes": 2040
+          },
+          "normal": {
+            "sha256": "02d0073f38e452fd52fcfa14336c496287c1b21e02fe619bf1c90d5c9573f1ad",
+            "bytes": 2040
+          },
+          "color_ao": {
+            "sha256": "0618d233fa07de38199832ca3a9638cd7fed43b62f3f2e123ad172c33ac47bd5",
+            "bytes": 680
+          },
+          "indices": {
+            "sha256": "89581b8c874d4125df74120adbb4c6cad4e286e986d5dd4c91324c8d1bc18612",
+            "bytes": 2208
+          }
+        }
+      }
+    }
+  }
+}
