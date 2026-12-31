@@ -1,0 +1,7 @@
+# CP064 exact reproduced native directional test
+
+After the interrupted archival, recovered CP051 from the exact verified compact restart, all eleven archive members matched. Restored exact source code and four six-view world coordinate archives (5,325,436 bytes). Reran native directional map near ±22 km/3072 and far ±165 km/2048 with frozen generic 70°/8° sunlight, then the same independent held-ray test. Both PNGs are byte-identical to prior observed hashes. Metrics reproducible: 1330 support (723 lit,607 shadow), 100% support, 95.698% balanced, 4.979% false shadow,96.376% recall. Near 1241:96.496% balanced; far 89:79.203% balanced,70% recall,11.594% false shadow (lower reliability). This is numerical agreement with exact prior modeled geometry only, not real survey or weather.
+
+Both actual depth PNGs, reports, full held validation and source restore evidence are preserved in a lossless archive. All six data members checked after extraction; byte length 8,198,334, SHA256 f184140484d9830fa3cce5f65fe3989103e8b91ffc4ac9c73c9476c141879503, MD5 4e28ba4ae1ed0bbc287bb02bd027abb8. Owner-only private storage metadata matched exact byte length and hash and no sharing. Individual raw hashes and earlier observed parity in data/cp064-raw-depth-proof-manifest.json. The private identifier remains in authorized private handoff only.
+
+No landscape lighting image has yet been rendered. Existing noon/modern/historic/dated selected scenes remain unchanged. Finite terrain, generic atmospheric assumptions, no present/historic conditions or real access/ascent claim.
