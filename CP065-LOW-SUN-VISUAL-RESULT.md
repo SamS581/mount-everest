@@ -1,0 +1,5 @@
+# CP065 actual low-sun diagnostic
+
+The prior noon and generic low-sun scenario were rendered on byte-identical CP051 terrain at six frozen eye-height poses, including translated comparisons, all actual native GLES checks passed. Terrain visibility and coherent warm/dark separation are genuine, but the very dark angular foreground and speckled ridges reduce realism. The analytic single-scatter approximation lacks multiple scattering and reflected snow/terrain fill. No arbitrary brightness tuning or further variant. The experiment is rejected visually, and previous selected scene remains unchanged.
+
+[Actual matched native comparison](https://github.com/SamS581/mount-everest/blob/97ceb50cd3273ed35e2cdc59f735b95e7cfa8fd0/proof/CP065-matched-actuals.jpg) and [full evidence/checksum record](https://github.com/SamS581/mount-everest/commit/97ceb50cd3273ed35e2cdc59f735b95e7cfa8fd0). Raw baseline and candidate privately verified. Lighting generic, not actual weather/date/conditions; no photo accuracy or browser/runtime claim. No actual route, climb, access or safety guidance.
