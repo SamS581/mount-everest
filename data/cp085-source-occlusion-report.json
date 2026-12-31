@@ -1,0 +1,25 @@
+{
+  "scope": "Original CP038 retained source-qualified ancestor shade samples compared with positive native CP054 2017 source local blocker proxy. Not actual final CP054 visible shade; no known blocker not classified as lit; no reference weather/current conditions/access.",
+  "gate": "at least10% of original full-confidence source-supported receiver samples with positive source occlusion, inherited shade>.8 & direct geometric cosine>.1, then separate actual archived fixed+translated visibility; no shading or geometry candidate if fail",
+  "source_receiver_qualified": 1408,
+  "known_local_blockers": 18,
+  "original_shade_above_0_8": 1134,
+  "positive_source_incidence": 1358,
+  "proven_source_proxy_mismatch": 1,
+  "mismatch_fraction": 0.0007102272727272727,
+  "blocker_first_two_ray_samples_distance_quantiles_m": [
+    12.0,
+    362.0,
+    444.0,
+    444.0
+  ],
+  "mismatch_blocker_excess_quantiles_m": [
+    13.974219744558269,
+    13.974219744558269,
+    13.974219744558269,
+    13.974219744558269
+  ],
+  "pass_proxy_gate": false,
+  "elapsed_s": 1.3329538950001734,
+  "peak_rss_kib": 172880
+}
