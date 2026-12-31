@@ -1,0 +1,47 @@
+{
+  "scope": "Exact actual same-pose pixel adjacency only, not site class accuracy or ground access. Class-confirmed bare outside original eligibility can be limited by screen footprint/distance, separate from class support. Unknown outside remains unknown.",
+  "rows": [
+    {
+      "view": 1,
+      "edge_pixels": 623,
+      "edge_bare": 623,
+      "edge_snow": 0,
+      "edge_unknown": 0,
+      "edge4_pixels": 2115,
+      "edge4_bare_fraction": 1.0,
+      "whole_frame_bare_but_not_close": 0.039608333333333336,
+      "outside_bare_near_eligible_pixels": 8869,
+      "inside_eligible_luma_prior": 134.99761189323462,
+      "inside_eligible_luma_candidate": 87.03209679095588,
+      "eligible_mean_delta": 49.50680168648027
+    },
+    {
+      "view": 2,
+      "edge_pixels": 698,
+      "edge_bare": 698,
+      "edge_snow": 0,
+      "edge_unknown": 0,
+      "edge4_pixels": 2250,
+      "edge4_bare_fraction": 1.0,
+      "whole_frame_bare_but_not_close": 0.04096944444444445,
+      "outside_bare_near_eligible_pixels": 9274,
+      "inside_eligible_luma_prior": 137.69898954108857,
+      "inside_eligible_luma_candidate": 88.27075999898359,
+      "eligible_mean_delta": 50.921947790144166
+    },
+    {
+      "view": 3,
+      "edge_pixels": 727,
+      "edge_bare": 727,
+      "edge_snow": 0,
+      "edge_unknown": 0,
+      "edge4_pixels": 2391,
+      "edge4_bare_fraction": 1.0,
+      "whole_frame_bare_but_not_close": 0.038455555555555555,
+      "outside_bare_near_eligible_pixels": 9146,
+      "inside_eligible_luma_prior": 131.0324190034507,
+      "inside_eligible_luma_candidate": 84.29284053253714,
+      "eligible_mean_delta": 48.33695944788428
+    }
+  ]
+}
