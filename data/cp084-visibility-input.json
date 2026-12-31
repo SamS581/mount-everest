@@ -1,0 +1,437 @@
+{
+  "source_report": {
+    "scope": "Actual source-visible rank complementary fixed cardinal boxes, native 8m dated author adjusted 2002–16 HMA source. Relative cross-source consistency only, no current/summit/access.",
+    "source_license": "CC BY 4.0 https://doi.org/10.5281/zenodo.24483836",
+    "selection": "One accepted nonoverlapping box per dominant sector, at most first three ranked candidates per sector, source class1 quality and same-location common bandwidth correlation>.97, median abs<40m, p90<140m, >=90% raw discrepancies <=140m, >=80% unprotected qualified. No rendered image RGB used.",
+    "candidate_attempts": [
+      {
+        "score": 220793.99853515625,
+        "center_utm": [
+          490800,
+          3099600
+        ],
+        "pixel_counts": [
+          11934,
+          0,
+          0,
+          0
+        ],
+        "median_abs_difference": [
+          24.361572265625,
+          0,
+          0,
+          0
+        ],
+        "sector": 1,
+        "qualification": {
+          "status": "qualified",
+          "crop_geotransform": [
+            489600,
+            8,
+            0,
+            3100800,
+            0,
+            -8
+          ],
+          "qualified_source_cells": 85538,
+          "unprotected_qualified_cells": 85538,
+          "unprotected_qualified_fraction": 0.9504222222222222,
+          "actual_old_mesh_supported_native_cells": 85538,
+          "relative_common_bandwidth": {
+            "count": 70955,
+            "correlation": 0.9989847918756037,
+            "median_m": 2.495078677447964,
+            "MAE_m": 14.283999290901626,
+            "p90_abs_m": 35.665636428901415,
+            "p95_abs_m": 45.6496212549152
+          },
+          "native_abs_diff_quantiles_m": [
+            4.630752801448807,
+            10.599684092177085,
+            46.29138057766033,
+            61.26064606135093,
+            110.01438025743849
+          ],
+          "raw_eligible_abs_difference_at_most_140m_fraction": 0.9943767682199725,
+          "scene_fixed_offset_m": 7.658203125,
+          "source_expected_error_max_m": 10,
+          "source_crop_checksums": {
+            "dem": "fbcf62c468bcbc27a7e329bdc8bd27b6c4fa5c3d400fe796780b3fe8c4e44bd4",
+            "aux": "28f4c2dd5a7c92908bcdf3c13e60ffdcadd5efc9bc8525305f9a4d7bcc928e3b"
+          }
+        }
+      },
+      {
+        "score": 388594.17626953125,
+        "center_utm": [
+          498000,
+          3092400
+        ],
+        "pixel_counts": [
+          0,
+          17071,
+          0,
+          0
+        ],
+        "median_abs_difference": [
+          0,
+          24.3388671875,
+          0,
+          0
+        ],
+        "sector": 2,
+        "qualification": {
+          "status": "qualified",
+          "crop_geotransform": [
+            496800,
+            8,
+            0,
+            3093600,
+            0,
+            -8
+          ],
+          "qualified_source_cells": 79667,
+          "unprotected_qualified_cells": 79667,
+          "unprotected_qualified_fraction": 0.8851888888888889,
+          "actual_old_mesh_supported_native_cells": 79667,
+          "relative_common_bandwidth": {
+            "count": 58421,
+            "correlation": 0.9962767293107301,
+            "median_m": 7.887163966241133,
+            "MAE_m": 25.6759867497797,
+            "p90_abs_m": 60.171363105455384,
+            "p95_abs_m": 99.05107604216391
+          },
+          "native_abs_diff_quantiles_m": [
+            8.991953524581277,
+            18.403421637993233,
+            86.68558813290439,
+            119.65127976791217,
+            191.0797572849496
+          ],
+          "raw_eligible_abs_difference_at_most_140m_fraction": 0.9683683331868904,
+          "scene_fixed_offset_m": 7.658203125,
+          "source_expected_error_max_m": 10,
+          "source_crop_checksums": {
+            "dem": "d6d7a3b0178e078ebb48625d99031986fb616a3deb2b2c64cea3f451885a2f9b",
+            "aux": "b74ee86b6ac3a409b73687f864c9d4e77deb6046c47c0a93e68e3cb3b8fe76ad"
+          }
+        }
+      },
+      {
+        "score": 126290.62353515625,
+        "center_utm": [
+          490800,
+          3092400
+        ],
+        "pixel_counts": [
+          0,
+          0,
+          11361,
+          0
+        ],
+        "median_abs_difference": [
+          0,
+          0,
+          11.89599609375,
+          0
+        ],
+        "sector": 3,
+        "qualification": {
+          "status": "qualified",
+          "crop_geotransform": [
+            489600,
+            8,
+            0,
+            3093600,
+            0,
+            -8
+          ],
+          "qualified_source_cells": 76096,
+          "unprotected_qualified_cells": 57179,
+          "unprotected_qualified_fraction": 0.8470962962962963,
+          "actual_old_mesh_supported_native_cells": 57179,
+          "relative_common_bandwidth": {
+            "count": 34609,
+            "correlation": 0.9957187766103269,
+            "median_m": 13.474646791383748,
+            "MAE_m": 32.54504338916832,
+            "p90_abs_m": 64.43050023291762,
+            "p95_abs_m": 104.84847762301388
+          },
+          "native_abs_diff_quantiles_m": [
+            11.186612385653916,
+            28.293263301462503,
+            80.93378368254672,
+            124.6448440360107,
+            310.158315918525
+          ],
+          "raw_eligible_abs_difference_at_most_140m_fraction": 0.9578866367022858,
+          "scene_fixed_offset_m": 7.658203125,
+          "source_expected_error_max_m": 10,
+          "source_crop_checksums": {
+            "dem": "77c46d735c8846e0c92dadbb8e232be6afbe343da56450ae4e0a18f22b7310a8",
+            "aux": "400f47429cd43a0c47c6394cc1f9900789a8ec7aa4c37fbcab409e64aa76d0c1"
+          }
+        }
+      }
+    ],
+    "selected": [
+      {
+        "score": 220793.99853515625,
+        "center_utm": [
+          490800,
+          3099600
+        ],
+        "pixel_counts": [
+          11934,
+          0,
+          0,
+          0
+        ],
+        "median_abs_difference": [
+          24.361572265625,
+          0,
+          0,
+          0
+        ],
+        "sector": 1,
+        "qualification": {
+          "status": "qualified",
+          "crop_geotransform": [
+            489600,
+            8,
+            0,
+            3100800,
+            0,
+            -8
+          ],
+          "qualified_source_cells": 85538,
+          "unprotected_qualified_cells": 85538,
+          "unprotected_qualified_fraction": 0.9504222222222222,
+          "actual_old_mesh_supported_native_cells": 85538,
+          "relative_common_bandwidth": {
+            "count": 70955,
+            "correlation": 0.9989847918756037,
+            "median_m": 2.495078677447964,
+            "MAE_m": 14.283999290901626,
+            "p90_abs_m": 35.665636428901415,
+            "p95_abs_m": 45.6496212549152
+          },
+          "native_abs_diff_quantiles_m": [
+            4.630752801448807,
+            10.599684092177085,
+            46.29138057766033,
+            61.26064606135093,
+            110.01438025743849
+          ],
+          "raw_eligible_abs_difference_at_most_140m_fraction": 0.9943767682199725,
+          "scene_fixed_offset_m": 7.658203125,
+          "source_expected_error_max_m": 10,
+          "source_crop_checksums": {
+            "dem": "fbcf62c468bcbc27a7e329bdc8bd27b6c4fa5c3d400fe796780b3fe8c4e44bd4",
+            "aux": "28f4c2dd5a7c92908bcdf3c13e60ffdcadd5efc9bc8525305f9a4d7bcc928e3b"
+          }
+        },
+        "tag": "sector1"
+      },
+      {
+        "score": 388594.17626953125,
+        "center_utm": [
+          498000,
+          3092400
+        ],
+        "pixel_counts": [
+          0,
+          17071,
+          0,
+          0
+        ],
+        "median_abs_difference": [
+          0,
+          24.3388671875,
+          0,
+          0
+        ],
+        "sector": 2,
+        "qualification": {
+          "status": "qualified",
+          "crop_geotransform": [
+            496800,
+            8,
+            0,
+            3093600,
+            0,
+            -8
+          ],
+          "qualified_source_cells": 79667,
+          "unprotected_qualified_cells": 79667,
+          "unprotected_qualified_fraction": 0.8851888888888889,
+          "actual_old_mesh_supported_native_cells": 79667,
+          "relative_common_bandwidth": {
+            "count": 58421,
+            "correlation": 0.9962767293107301,
+            "median_m": 7.887163966241133,
+            "MAE_m": 25.6759867497797,
+            "p90_abs_m": 60.171363105455384,
+            "p95_abs_m": 99.05107604216391
+          },
+          "native_abs_diff_quantiles_m": [
+            8.991953524581277,
+            18.403421637993233,
+            86.68558813290439,
+            119.65127976791217,
+            191.0797572849496
+          ],
+          "raw_eligible_abs_difference_at_most_140m_fraction": 0.9683683331868904,
+          "scene_fixed_offset_m": 7.658203125,
+          "source_expected_error_max_m": 10,
+          "source_crop_checksums": {
+            "dem": "d6d7a3b0178e078ebb48625d99031986fb616a3deb2b2c64cea3f451885a2f9b",
+            "aux": "b74ee86b6ac3a409b73687f864c9d4e77deb6046c47c0a93e68e3cb3b8fe76ad"
+          }
+        },
+        "tag": "sector2"
+      },
+      {
+        "score": 126290.62353515625,
+        "center_utm": [
+          490800,
+          3092400
+        ],
+        "pixel_counts": [
+          0,
+          0,
+          11361,
+          0
+        ],
+        "median_abs_difference": [
+          0,
+          0,
+          11.89599609375,
+          0
+        ],
+        "sector": 3,
+        "qualification": {
+          "status": "qualified",
+          "crop_geotransform": [
+            489600,
+            8,
+            0,
+            3093600,
+            0,
+            -8
+          ],
+          "qualified_source_cells": 76096,
+          "unprotected_qualified_cells": 57179,
+          "unprotected_qualified_fraction": 0.8470962962962963,
+          "actual_old_mesh_supported_native_cells": 57179,
+          "relative_common_bandwidth": {
+            "count": 34609,
+            "correlation": 0.9957187766103269,
+            "median_m": 13.474646791383748,
+            "MAE_m": 32.54504338916832,
+            "p90_abs_m": 64.43050023291762,
+            "p95_abs_m": 104.84847762301388
+          },
+          "native_abs_diff_quantiles_m": [
+            11.186612385653916,
+            28.293263301462503,
+            80.93378368254672,
+            124.6448440360107,
+            310.158315918525
+          ],
+          "raw_eligible_abs_difference_at_most_140m_fraction": 0.9578866367022858,
+          "scene_fixed_offset_m": 7.658203125,
+          "source_expected_error_max_m": 10,
+          "source_crop_checksums": {
+            "dem": "77c46d735c8846e0c92dadbb8e232be6afbe343da56450ae4e0a18f22b7310a8",
+            "aux": "400f47429cd43a0c47c6394cc1f9900789a8ec7aa4c37fbcab409e64aa76d0c1"
+          }
+        },
+        "tag": "sector3"
+      }
+    ]
+  },
+  "archive_manifest": [
+    {
+      "path": "cp051-coordinate-raw-01.zip",
+      "sha256": "900b4a71f27192e645df421401e4077f78c02a59c1c078c7dce36a5106d5f670",
+      "files": [
+        "egl-cp051-peak-world-x-view-1.png",
+        "egl-cp051-peak-world-x-view-2.png",
+        "egl-cp051-peak-world-x-view-3.png",
+        "egl-cp051-peak-world-x-view-4.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-02.zip",
+      "sha256": "896a9d44759aff9349d95c90a38385e7ecef9c9e05f9b145dc1088022f273de4",
+      "files": [
+        "egl-cp051-peak-world-x-view-5.png",
+        "egl-cp051-peak-world-x-view-6.png",
+        "egl-cp051-peak-world-y-view-1.png",
+        "egl-cp051-peak-world-y-view-2.png",
+        "egl-cp051-peak-world-y-view-3.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-03.zip",
+      "sha256": "17d20927008aee25fbbef8a6c3ab1a8978b60482285ed1f805a67a81ea2af2ca",
+      "files": [
+        "egl-cp051-peak-world-y-view-4.png",
+        "egl-cp051-peak-world-y-view-5.png",
+        "egl-cp051-peak-world-y-view-6.png",
+        "egl-cp051-peak-world-z-view-1.png",
+        "egl-cp051-peak-world-z-view-2.png"
+      ]
+    },
+    {
+      "path": "cp051-coordinate-raw-04.zip",
+      "sha256": "5c006a791d830d04734d4de828d1e0a16bfbd4804a9e11dced75eaae3c2d25d2",
+      "files": [
+        "egl-cp051-peak-world-z-view-3.png",
+        "egl-cp051-peak-world-z-view-4.png",
+        "egl-cp051-peak-world-z-view-5.png",
+        "egl-cp051-peak-world-z-view-6.png"
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "x": 113.89511108398438,
+      "z": 755.0823974609375,
+      "eye": 3811.243505859375,
+      "yaw": 0,
+      "pitch": -0.18,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 0
+    },
+    {
+      "x": 115.89511108398438,
+      "z": 755.0823974609375,
+      "eye": 3810.717296112674,
+      "yaw": 0,
+      "pitch": -0.18,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 2
+    }
+  ],
+  "grid": {
+    "crs": "EPSG:3857",
+    "bounds": [
+      9656748.405436028,
+      3228700.074765846,
+      9695884.163918037,
+      3267835.8332478553
+    ],
+    "size": 512
+  },
+  "lod": {
+    "step_m": 33.74669813433422,
+    "origin_px": 511
+  },
+  "prior_offset": 7.658203125
+}

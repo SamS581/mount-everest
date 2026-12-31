@@ -1,0 +1,148 @@
+{
+  "kind": "dem",
+  "total_bytes": 1719898,
+  "range_records": [
+    {
+      "label": "zip-local-header",
+      "offset": 3856217849,
+      "bytes": 30,
+      "sha256": "00dbbf59a5faf7d337620f13e75c9c0cd7745ff5014a13392aabb839f6f6c9a2",
+      "content_range": "bytes 3856217849-3856217878/4387850510"
+    },
+    {
+      "label": "zip-name",
+      "offset": 3856217879,
+      "bytes": 18,
+      "sha256": "27c2c5dd6d788349fa5302a06a33d7571859a02c0d428b7a2a026465944f94f2",
+      "content_range": "bytes 3856217879-3856217896/4387850510"
+    },
+    {
+      "label": "tiff-header",
+      "offset": 3856217897,
+      "bytes": 8,
+      "sha256": "759fcd6f5906166396d3eafa913581d7b04e19d0f58acba35de203377842b889",
+      "content_range": "bytes 3856217897-3856217904/4387850510"
+    },
+    {
+      "label": "ifd-count",
+      "offset": 3856218089,
+      "bytes": 2,
+      "sha256": "38ac7bda3d1c2bebaee514c7bf472ec10c12ee6bd464d5e75ea8b09ff9425fcb",
+      "content_range": "bytes 3856218089-3856218090/4387850510"
+    },
+    {
+      "label": "ifd",
+      "offset": 3856218091,
+      "bytes": 232,
+      "sha256": "454020509a52031a31f1762de55aebde9b62c4a9f66d306ce229811816c0244e",
+      "content_range": "bytes 3856218091-3856218322/4387850510"
+    },
+    {
+      "label": "tag-324",
+      "offset": 3856219249,
+      "bytes": 144,
+      "sha256": "e4787f9188c0cc251a3d4f7dafc321913db2536ee859def9ee1d1a6b30082958",
+      "content_range": "bytes 3856219249-3856219392/4387850510"
+    },
+    {
+      "label": "tag-325",
+      "offset": 3856219393,
+      "bytes": 144,
+      "sha256": "0ff9dea6e2134a4ef2da378d12bd13dfb7fadccc87b02d1ec70ece80792bead5",
+      "content_range": "bytes 3856219393-3856219536/4387850510"
+    },
+    {
+      "label": "tag-33550",
+      "offset": 3856218501,
+      "bytes": 24,
+      "sha256": "5617234d7ba8c45080b39c75d033277e8c47cfd5bccc5f6c823ad889d9885262",
+      "content_range": "bytes 3856218501-3856218524/4387850510"
+    },
+    {
+      "label": "tag-33922",
+      "offset": 3856218525,
+      "bytes": 48,
+      "sha256": "cacf5195682c83540487adbade96a173776691c28a3476586d8dc8fec6242079",
+      "content_range": "bytes 3856218525-3856218572/4387850510"
+    },
+    {
+      "label": "tag-34735",
+      "offset": 3856218573,
+      "bytes": 64,
+      "sha256": "85dc02b441456fd46aed6716123a70174aad25158b3f0182a0d837bc07acc65f",
+      "content_range": "bytes 3856218573-3856218636/4387850510"
+    },
+    {
+      "label": "tag-34737",
+      "offset": 3856218637,
+      "bytes": 30,
+      "sha256": "7e4c89ae29808fdd05cac6c9764aa6b95b900bd25d9e78698d415f5b1e67f9a5",
+      "content_range": "bytes 3856218637-3856218666/4387850510"
+    },
+    {
+      "label": "tag-42112",
+      "offset": 3856218331,
+      "bytes": 169,
+      "sha256": "a6d9ece7572619226f585f46b8cacf619df09f2304dbbb9d78bd3e44ab8d0c1f",
+      "content_range": "bytes 3856218331-3856218499/4387850510"
+    },
+    {
+      "label": "tag-50674",
+      "offset": 3856218323,
+      "bytes": 8,
+      "sha256": "8ad041705ad57138eb90bb9b7dab49557cd5bd9fcb3bb4086dcf3db05fd87cb6",
+      "content_range": "bytes 3856218323-3856218330/4387850510"
+    },
+    {
+      "label": "tile-0",
+      "offset": 3868284585,
+      "bytes": 314590,
+      "sha256": "37b1b1b2cec32334f5b94cff667e49f689022256ec598ababfa80400bee6518d",
+      "content_range": "bytes 3868284585-3868599174/4387850510"
+    },
+    {
+      "label": "tile-1",
+      "offset": 3868599183,
+      "bytes": 297490,
+      "sha256": "8bfdd39abb51df207636f1fb6f3e1d42485ed3043757fd904ee0dc3e3235f4ed",
+      "content_range": "bytes 3868599183-3868896672/4387850510"
+    },
+    {
+      "label": "tile-2",
+      "offset": 3868896681,
+      "bytes": 284701,
+      "sha256": "ea80eb5892bffe35db66c2e860198c5afba63df1f4e7bd1650f17c7f3fd26d28",
+      "content_range": "bytes 3868896681-3869181381/4387850510"
+    },
+    {
+      "label": "tile-3",
+      "offset": 3869978371,
+      "bytes": 261767,
+      "sha256": "d4c2f200b5e3db62893f5b25b46b73ad8c9f0b08c6e63a6ed3a901b1f22ed92f",
+      "content_range": "bytes 3869978371-3870240137/4387850510"
+    },
+    {
+      "label": "tile-4",
+      "offset": 3870240146,
+      "bytes": 270315,
+      "sha256": "0aa89d554373695d77ff0e3a38269de8940b103f7385d9fc725bc5aa212af51b",
+      "content_range": "bytes 3870240146-3870510460/4387850510"
+    },
+    {
+      "label": "tile-5",
+      "offset": 3870510469,
+      "bytes": 290114,
+      "sha256": "034af19318bbd144c7a452471ca13aba19696b1d7d14f71ec509fb2cef74b9c3",
+      "content_range": "bytes 3870510469-3870800582/4387850510"
+    }
+  ],
+  "roi_sha256": "f28f0240ad24365eeccc5519d9fcc0b5215639fa4ec26066e91a89f854ad23d2",
+  "source_native_window": [
+    900,
+    2100,
+    750,
+    600
+  ],
+  "full_member_hash_not_reverified": true,
+  "derived_sparse_tiff_not_original_member": true
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "Prior geometry actual coordinate reprojection only, not final CP051 updated view, no real access or current conditions",
+  "source_native_cells": 450000,
+  "unprotected_native_valid_cells": 311492,
+  "unprotected_valid_fraction": 0.9734125,
+  "connected_components": 237,
+  "largest_connected_native_cells": 310923,
+  "views": [
+    {
+      "prior_actual_view": 1,
+      "whole_frame_pixels": 360000,
+      "source_qualified_total": 19726,
+      "largest_connected_source_region_pixels": 19695,
+      "conservative_interior_pixels": 14615,
+      "reprojection_p95_px": 0.004597556294872416,
+      "relative_height_residual_quantiles_m": [
+        7.1943359375,
+        12.0751953125,
+        36.00966796875,
+        72.08999023437501
+      ],
+      "passes_36000": false
+    },
+    {
+      "prior_actual_view": 5,
+      "whole_frame_pixels": 360000,
+      "source_qualified_total": 19538,
+      "largest_connected_source_region_pixels": 19508,
+      "conservative_interior_pixels": 14578,
+      "reprojection_p95_px": 0.00458107266042732,
+      "relative_height_residual_quantiles_m": [
+        7.13427734375,
+        11.9716796875,
+        36.008691406249994,
+        71.92938964843752
+      ],
+      "passes_36000": false
+    }
+  ],
+  "passes_visibility_gate": false,
+  "whole_crop_model_relative_consistency_not_tested": true
+}
