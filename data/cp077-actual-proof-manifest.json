@@ -1,0 +1,89 @@
+{
+  "files": [
+    {
+      "path": "egl-cp077-candidate-report.json",
+      "bytes": 1338,
+      "sha256": "76ab088f867b4a4d1a63ae83fc5dd9f88eedc0fb701a58e878c26164eed6b5c1"
+    },
+    {
+      "path": "egl-cp076-baseline-view-1.png",
+      "bytes": 346824,
+      "sha256": "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e"
+    },
+    {
+      "path": "egl-cp076-mask-view-1.png",
+      "bytes": 1401,
+      "sha256": "df2852088b6681d232a6f821a368952ada5d4dacd31bcb014f180f18e86212d4"
+    },
+    {
+      "path": "egl-cp077-candidate-view-1.png",
+      "bytes": 346697,
+      "sha256": "6f6631cf84c877c9a1a41155746951ea31746d0a3002e48b68b05a97da82c942"
+    },
+    {
+      "path": "egl-cp076-baseline-view-2.png",
+      "bytes": 382969,
+      "sha256": "a6aeb45ff9af0d40cf53074d5504f365530c2664e336d151b7af79618302d5b8"
+    },
+    {
+      "path": "egl-cp076-mask-view-2.png",
+      "bytes": 2210,
+      "sha256": "7c7265ff1b4de796bce6663578746d60c5ef704805c487a3f7ca63f92d432907"
+    },
+    {
+      "path": "egl-cp077-candidate-view-2.png",
+      "bytes": 377978,
+      "sha256": "995539e24f3a0d8466ef14388398d263d6144eb77be742b0406eb9e2ea5a488d"
+    },
+    {
+      "path": "egl-cp076-baseline-view-3.png",
+      "bytes": 384416,
+      "sha256": "572c981704584122214767895043370ec6e21953ef08b3c63deae1fbf6b4c5d3"
+    },
+    {
+      "path": "egl-cp076-mask-view-3.png",
+      "bytes": 2208,
+      "sha256": "e06f0e1efc06d6f75b2eea681c7d383083a1cd7fb040f1a910d18aa4d252a39e"
+    },
+    {
+      "path": "egl-cp077-candidate-view-3.png",
+      "bytes": 378338,
+      "sha256": "a293d902e99f15a187f5c65035c022a835b4d42e45da8f6fce0ae57864561c10"
+    },
+    {
+      "path": "egl-cp076-baseline-view-4.png",
+      "bytes": 381079,
+      "sha256": "2b288346761e51f1fb7dbdb7f0a7efd87afb8ca8bd7381e73f92eff6ac787043"
+    },
+    {
+      "path": "egl-cp076-mask-view-4.png",
+      "bytes": 2207,
+      "sha256": "f4c9881382b645329b7c61db595309bb263c090fdcaadcf32ed9a7a658bdad7f"
+    },
+    {
+      "path": "egl-cp077-candidate-view-4.png",
+      "bytes": 377654,
+      "sha256": "57d2cb81d7263e710044277548fa10f4ef8773f7c38764e45b2ff021c9c73a57"
+    },
+    {
+      "path": "egl-cp076-baseline-view-5.png",
+      "bytes": 329786,
+      "sha256": "719ca421bcc634b98b38d989585b42950d4643fe0dbfbb591d30b55a9d61f321"
+    },
+    {
+      "path": "egl-cp076-mask-view-5.png",
+      "bytes": 2117,
+      "sha256": "3424b7dfaadbfd381174dfb2119599e14766354fb2ab350187af1649b45f07a7"
+    },
+    {
+      "path": "egl-cp077-candidate-view-5.png",
+      "bytes": 325443,
+      "sha256": "b9980a0846b6dc6fa9da9596139c1e2d613cee73d9e0cd7b2d3a855c52669725"
+    },
+    {
+      "path": "data/cp077-material-validation.json",
+      "bytes": 2901,
+      "sha256": "9cc2181d3e1f2eaa8c6789625d09276074a53181486ad36eca080f4295b5fc41"
+    }
+  ]
+}

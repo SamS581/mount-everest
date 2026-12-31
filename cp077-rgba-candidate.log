@@ -1,0 +1,143 @@
+OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1 llvmpipe (LLVM 19.1.7, 256 bits)
+CP077 preupload GL error 0x0
+CP077 map 17 0x0
+CP077 map 18 0x0
+CP077 map 19 0x0
+CP077 map 20 0x0
+CP077 map 21 0x0
+CP077 before draw 0x0
+CP077 after draw 0x0
+CP077 after read 0x0
+CP077 before draw 0x0
+CP077 after draw 0x0
+CP077 after read 0x0
+CP077 before draw 0x0
+CP077 after draw 0x0
+CP077 after read 0x0
+CP077 before draw 0x0
+CP077 after draw 0x0
+CP077 after read 0x0
+CP077 before draw 0x0
+CP077 after draw 0x0
+CP077 after read 0x0
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "OpenGLES": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shaderCompilation": "both programs compile and link",
+  "triangles": 3213288,
+  "actualRenders": [
+    {
+      "view": 1,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 54.24924866786936,
+      "glError": 0,
+      "horizontalTranslation_m": 0
+    },
+    {
+      "view": 2,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 56.92222266323877,
+      "glError": 0,
+      "horizontalTranslation_m": 0.0
+    },
+    {
+      "view": 3,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 56.88581457411774,
+      "glError": 0,
+      "horizontalTranslation_m": -2.0
+    },
+    {
+      "view": 4,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 56.94186330951779,
+      "glError": 0,
+      "horizontalTranslation_m": 2.0
+    },
+    {
+      "view": 5,
+      "cameraHeight_m": 1.65,
+      "width": 800,
+      "height": 450,
+      "stdRGB": 61.45138628618018,
+      "glError": 0,
+      "horizontalTranslation_m": 0.0
+    }
+  ],
+  "scope": "Native EGL GLES3 using byte-exact JS mesh, packed material textures and browser GLSL. Not browser interaction or hardware performance verification."
+}
+{
+  "scope": "Exact fixed five native views, unchanged CP076 shader and frozen actual source mask. Shared sibling support explicitly allowed only existing 1169 pixels; no widening, measured site appearance or current condition.",
+  "rows": [
+    {
+      "view": 1,
+      "prior_sha256": "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e",
+      "candidate_sha256": "6f6631cf84c877c9a1a41155746951ea31746d0a3002e48b68b05a97da82c942",
+      "mask_sha256": "df2852088b6681d232a6f821a368952ada5d4dacd31bcb014f180f18e86212d4",
+      "eligible_pixels": 1169,
+      "changed_pixels": 994,
+      "outside_changed_pixels": 0,
+      "outside_max_channel": 0,
+      "within_mean_abs_rgb": 1.3912175648702594,
+      "same_geometry_camera_source": true
+    },
+    {
+      "view": 2,
+      "prior_sha256": "a6aeb45ff9af0d40cf53074d5504f365530c2664e336d151b7af79618302d5b8",
+      "candidate_sha256": "995539e24f3a0d8466ef14388398d263d6144eb77be742b0406eb9e2ea5a488d",
+      "mask_sha256": "7c7265ff1b4de796bce6663578746d60c5ef704805c487a3f7ca63f92d432907",
+      "eligible_pixels": 109759,
+      "changed_pixels": 108870,
+      "outside_changed_pixels": 0,
+      "outside_max_channel": 0,
+      "within_mean_abs_rgb": 4.437485764265345,
+      "same_geometry_camera_source": true
+    },
+    {
+      "view": 3,
+      "prior_sha256": "572c981704584122214767895043370ec6e21953ef08b3c63deae1fbf6b4c5d3",
+      "candidate_sha256": "a293d902e99f15a187f5c65035c022a835b4d42e45da8f6fce0ae57864561c10",
+      "mask_sha256": "e06f0e1efc06d6f75b2eea681c7d383083a1cd7fb040f1a910d18aa4d252a39e",
+      "eligible_pixels": 109486,
+      "changed_pixels": 108723,
+      "outside_changed_pixels": 0,
+      "outside_max_channel": 0,
+      "within_mean_abs_rgb": 5.046870528347612,
+      "same_geometry_camera_source": true
+    },
+    {
+      "view": 4,
+      "prior_sha256": "2b288346761e51f1fb7dbdb7f0a7efd87afb8ca8bd7381e73f92eff6ac787043",
+      "candidate_sha256": "57d2cb81d7263e710044277548fa10f4ef8773f7c38764e45b2ff021c9c73a57",
+      "mask_sha256": "f4c9881382b645329b7c61db595309bb263c090fdcaadcf32ed9a7a658bdad7f",
+      "eligible_pixels": 110075,
+      "changed_pixels": 109118,
+      "outside_changed_pixels": 0,
+      "outside_max_channel": 0,
+      "within_mean_abs_rgb": 4.196196532667121,
+      "same_geometry_camera_source": true
+    },
+    {
+      "view": 5,
+      "prior_sha256": "719ca421bcc634b98b38d989585b42950d4643fe0dbfbb591d30b55a9d61f321",
+      "candidate_sha256": "b9980a0846b6dc6fa9da9596139c1e2d613cee73d9e0cd7b2d3a855c52669725",
+      "mask_sha256": "3424b7dfaadbfd381174dfb2119599e14766354fb2ab350187af1649b45f07a7",
+      "eligible_pixels": 171845,
+      "changed_pixels": 169878,
+      "outside_changed_pixels": 0,
+      "outside_max_channel": 0,
+      "within_mean_abs_rgb": 5.376381816947443,
+      "same_geometry_camera_source": true
+    }
+  ],
+  "exact_outside_all_five": true
+}
+{"bytes": 3643211, "sha256": "621dcb2c7508df68b198ef990b7ddb81bb1bc4c281799e5ce60b24615ca6042a", "md5": "d3073b6d1c93ff690f618b1c405b213b"}
