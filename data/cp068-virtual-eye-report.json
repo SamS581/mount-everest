@@ -1,0 +1,55 @@
+{
+  "scope": "Exact actual native mesh render-only fictional eye 1.65m above each model, source-derived virtual comparison positions, not usable real-world route or safe body access.",
+  "views": [
+    {
+      "x": -7309.589416082845,
+      "z": 1037.1535527374908,
+      "eye": 251.7134967358371,
+      "yaw": 2.356194490192345,
+      "pitch": -0.18,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 0.0,
+      "prior_eye": 254.20386186826502,
+      "old_absolute_valid_new_clearance_m": 4.140365132427917,
+      "new_absolute_valid_old_clearance_m": -0.8403651324279053,
+      "vertical_eye_shift_m": -2.490365132427911,
+      "source_grid_translation_m": 0.0
+    },
+    {
+      "x": -7307.590267854794,
+      "z": 1037.1510724333457,
+      "eye": 253.0920343393994,
+      "yaw": 2.356194490192345,
+      "pitch": -0.18,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": 1.9991497666829794,
+      "prior_eye": 255.17876701089577,
+      "old_absolute_valid_new_clearance_m": 3.7367326714963838,
+      "new_absolute_valid_old_clearance_m": -0.4367326714963724,
+      "vertical_eye_shift_m": -2.086732671496378,
+      "source_grid_translation_m": 2.0
+    },
+    {
+      "x": -7311.588564310894,
+      "z": 1037.1560333775633,
+      "eye": 250.05592430009398,
+      "yaw": 2.356194490192345,
+      "pitch": -0.18,
+      "vfov": 50,
+      "roll": 0,
+      "translated_m": -1.9991497670979668,
+      "prior_eye": 253.12781571856834,
+      "old_absolute_valid_new_clearance_m": 4.721891418474371,
+      "new_absolute_valid_old_clearance_m": -1.4218914184743596,
+      "vertical_eye_shift_m": -3.0718914184743653,
+      "source_grid_translation_m": -2.0
+    }
+  ],
+  "exact_old_eye_clearance_m": 1.65,
+  "exact_new_eye_clearance_m": 1.65,
+  "source_ray_gate": true,
+  "camera_translation_scope": "projected virtual source-grid \u00b12m, report actual model-space distance",
+  "same_absolute_eye_old_to_new_valid": true
+}
