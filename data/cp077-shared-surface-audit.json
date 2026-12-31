@@ -1,0 +1,20 @@
+{
+  "scope": "Independent actual fixed camera ray vs same world-fixed physical material patch bounding volume, actual prior mask supplies exact visibility. Bounding test not terrain depth, independent photo accuracy, actual site or route.",
+  "sibling_mask_pixels": 1169,
+  "source_mask_sha256": "df2852088b6681d232a6f821a368952ada5d4dacd31bcb014f180f18e86212d4",
+  "patch_native_vertex_count": 249259,
+  "patch_model_y_range_m": [
+    1005.7921142578125,
+    1041.77001953125
+  ],
+  "positive_rays_intersect_shared_patch_bound": 1169,
+  "all_shared_volume": true,
+  "projected_bbox_px": [
+    340,
+    369,
+    488,
+    403
+  ],
+  "separation_model_horizontal_m": 559.1333311960112,
+  "gate": true
+}
