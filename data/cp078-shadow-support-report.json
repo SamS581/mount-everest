@@ -1,0 +1,21 @@
+{
+  "scope": "Exact source-bare bounded actual solar occlusion of illustrative scans under original generic sun; no measured local shade/current conditions/access.",
+  "candidate_shade_gate": true,
+  "minimum_actual_occluded_receivers": 100,
+  "eligible_receivers": 38143,
+  "tested_scan_receiver_rays": 2648,
+  "unique_actual_scan_occlusions": 1539,
+  "qualified_vertex_occlusions": 1067,
+  "coarse_hit_rejections": 472,
+  "scan_hit_groups": 401,
+  "source_entire_incident_triangle_support": true,
+  "positive_ray_bias_m": 0.01,
+  "max_incident_edge_relative_to_actual_footprint_radius": 2,
+  "exact_macro_positions_normals": true,
+  "candidate_vb_sha256": "aba646c6af73ba50b9e0c4c2e04485a8b63d9aacf092d6881d3ab97fe5332219",
+  "diagnostic_vb_sha256": "c3eaaac3c1b80fb39df7d53fc0a94d4896b8768fead14382d5666db16571db21",
+  "unchanged_idx_sha256": "5932eace6325563ad92fee638117a23a0d4a80ffb288485192e9f4e8f2f30156",
+  "unchanged_color_sha256": "546c5767ffb69a1ba7b3cf67db96e4f2c84cb0f60ddb90a33877bf2730357b7e",
+  "elapsed_s": 2.9010680650001177,
+  "peak_rss_KiB": 522632
+}

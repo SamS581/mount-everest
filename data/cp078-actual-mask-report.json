@@ -1,0 +1,42 @@
+{
+  "gate": false,
+  "minimum_scoped_scan_fraction": 0.01,
+  "prior_raw_sha_all_five_exact": true,
+  "views": [
+    {
+      "view": 1,
+      "scan_fraction": 0.0,
+      "shadow_fraction": 0.0,
+      "union_fraction": 0.0,
+      "sha256": "35321f5333f67e1f7321f8db579be96f98d609efa0bb3a424899c8cb7b0c6c42"
+    },
+    {
+      "view": 2,
+      "scan_fraction": 0.006986111111111111,
+      "shadow_fraction": 0.001175,
+      "union_fraction": 0.00816111111111111,
+      "sha256": "0ce057206552835acfc9e4b4e0ec158fdf7cfcb2f114bf34cfe7506e97984852"
+    },
+    {
+      "view": 3,
+      "scan_fraction": 0.006986111111111111,
+      "shadow_fraction": 0.00135,
+      "union_fraction": 0.008336111111111112,
+      "sha256": "d91d97ea31c2c6c9efab9bbd8bc3d7d3c16d9ed229696b519d88f220dc849332"
+    },
+    {
+      "view": 4,
+      "scan_fraction": 0.006477777777777778,
+      "shadow_fraction": 0.0009083333333333334,
+      "union_fraction": 0.0073861111111111115,
+      "sha256": "4bc198d4980464d428887d9af8a53c8cd9c1163bd3775388982e7c17a8c4d64d"
+    },
+    {
+      "view": 5,
+      "scan_fraction": 0.012722222222222222,
+      "shadow_fraction": 0.0025083333333333333,
+      "union_fraction": 0.015230555555555556,
+      "sha256": "c6d9b71410fa82c3d1d2e4ac866a682e4c11effed71b23fa5f1bd784fd7028eb"
+    }
+  ]
+}

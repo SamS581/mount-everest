@@ -19,7 +19,7 @@ src=src.replace('void main(){\n  vec3 N=normalize(nrm);','void main(){color=vec4
  # Two nested Python source levels: use repr twice for the actual
  # inserted renderer text, preserving escapes and original GLSL newlines.
  # Never run any preflight render; compile wrappers only for syntax.
- nested="s=s.replace("+repr(target)+","+repr(add+target)+")\n"
+ nested="s=s.replace("+repr(target)+","+repr(add+target)+")\n"+ "s=s.replace('assert context_mask or np.std(rgb)>10','assert np.all((rgb==0)|(rgb==255)) and np.all(rgb[:,:,2]==0)')\n"
  sentinel="'''+s[i:]"
  assert base.count(sentinel)==1
  base=base.replace(sentinel,nested.replace('\\','\\\\')+sentinel)
