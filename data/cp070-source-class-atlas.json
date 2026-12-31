@@ -1,0 +1,40 @@
+{
+  "scope": "World-fixed derived qualification masks only. Native March2017 4m geometry locally registered to earlier 8m source, separate three-date autumn2024 Sentinel SCL bare/snow 20m; not current material/precise lithology or real access/routes.",
+  "source_mask_sha256": [
+    "db7ff3acc8da6a891a6c8a9b2e85828ccf137df56d3dad52e4ab751340fd6aa4",
+    "e6da59ced15f1f18f36e5066014f0c007245074c124e52da167f1e7053684d3e"
+  ],
+  "world_origin_model_m": [
+    -8692.0,
+    -304.0
+  ],
+  "grid_step_model_m": 4,
+  "width": 753,
+  "height": 706,
+  "atlas_sha256": "330a6049b464ae57514e7224da9741312e7f36e8615a314a20568fc694aa4489",
+  "channel_pixels": [
+    3001,
+    38821,
+    70458
+  ],
+  "jittered_class_holdout": [
+    {
+      "channel": "bare",
+      "samples": 3001,
+      "class_recall": 0.9933355548150616
+    },
+    {
+      "channel": "snow",
+      "samples": 4000,
+      "class_recall": 0.99225
+    },
+    {
+      "channel": "qualified_native",
+      "samples": 4000,
+      "class_recall": 0.994
+    }
+  ],
+  "gate": true,
+  "elapsed_s": 0.34926681000001736,
+  "peak_rss_KiB": 97440
+}
