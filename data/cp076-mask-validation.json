@@ -1,0 +1,37 @@
+{
+  "scope": "Actual exact native source-scoped fixed five-view proof; color changes not accuracy or photographic ground truth; no browser/current/site access claim.",
+  "mode": "mask",
+  "rows": [
+    {
+      "view": 1,
+      "sha256": "df2852088b6681d232a6f821a368952ada5d4dacd31bcb014f180f18e86212d4",
+      "eligible_fraction": 0.003247222222222222,
+      "eligible_pixels": 1169
+    },
+    {
+      "view": 2,
+      "sha256": "7c7265ff1b4de796bce6663578746d60c5ef704805c487a3f7ca63f92d432907",
+      "eligible_fraction": 0.30488611111111114,
+      "eligible_pixels": 109759
+    },
+    {
+      "view": 3,
+      "sha256": "e06f0e1efc06d6f75b2eea681c7d383083a1cd7fb040f1a910d18aa4d252a39e",
+      "eligible_fraction": 0.3041277777777778,
+      "eligible_pixels": 109486
+    },
+    {
+      "view": 4,
+      "sha256": "f4c9881382b645329b7c61db595309bb263c090fdcaadcf32ed9a7a658bdad7f",
+      "eligible_fraction": 0.3057638888888889,
+      "eligible_pixels": 110075
+    },
+    {
+      "view": 5,
+      "sha256": "3424b7dfaadbfd381174dfb2119599e14766354fb2ab350187af1649b45f07a7",
+      "eligible_fraction": 0.4773472222222222,
+      "eligible_pixels": 171845
+    }
+  ],
+  "gate": false
+}

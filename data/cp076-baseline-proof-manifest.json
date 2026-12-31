@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "egl-cp076-baseline-report.json",
+      "bytes": 1339,
+      "sha256": "417869e9cfe48b0294768e9526e05c864cce045a972aca0805793593c325c0e2"
+    },
+    {
+      "path": "egl-cp076-baseline-view-1.png",
+      "bytes": 346824,
+      "sha256": "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e"
+    },
+    {
+      "path": "egl-cp076-baseline-view-2.png",
+      "bytes": 382969,
+      "sha256": "a6aeb45ff9af0d40cf53074d5504f365530c2664e336d151b7af79618302d5b8"
+    },
+    {
+      "path": "egl-cp076-baseline-view-3.png",
+      "bytes": 384416,
+      "sha256": "572c981704584122214767895043370ec6e21953ef08b3c63deae1fbf6b4c5d3"
+    },
+    {
+      "path": "egl-cp076-baseline-view-4.png",
+      "bytes": 381079,
+      "sha256": "2b288346761e51f1fb7dbdb7f0a7efd87afb8ca8bd7381e73f92eff6ac787043"
+    },
+    {
+      "path": "egl-cp076-baseline-view-5.png",
+      "bytes": 329786,
+      "sha256": "719ca421bcc634b98b38d989585b42950d4643fe0dbfbb591d30b55a9d61f321"
+    },
+    {
+      "path": "data/cp076-baseline-validation.json",
+      "bytes": 1417,
+      "sha256": "e685e64386e3a72b2e52af6e52e5fdffc8f070e4fb65d674e1b26054799e0af7"
+    }
+  ]
+}

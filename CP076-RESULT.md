@@ -1,0 +1,3 @@
+# CP076 rejected source-material trial
+
+The five actual baseline renders exactly reproduce prior CP037 raw hashes, no geometry or light changes, native GL0. Four scoped actual masks qualify 30.41–30.58% and 47.73% turned. The prior sibling unexpectedly sees 1,169 covered pixels (0.3247% whole frame). Frozen sibling-zero gate fails, so CP076 candidate NOT run. Actual source mask uses world-fixed geometry positions, not image paste. Exact raw baseline and mask manifests retained; private archive hashes fc3b4c1cacaa5fff3470f55749f0bb52cb438ef83e8e17e76e882c7dbe91bc16 and 06535e145c1e64ae76b9ada818a8d2c64357450d4fc95ea41e62ffbe8d81d0f4. No selected native/portable/runtime changes. No site current conditions or navigation/route.
