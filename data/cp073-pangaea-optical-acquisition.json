@@ -1,0 +1,223 @@
+{
+  "source": "https://doi.org/10.1594/PANGAEA.935028",
+  "licence": "CC BY 4.0",
+  "archive_url": "https://download.pangaea.de/dataset/935028/files/BRF_dataset.zip",
+  "archive_full_size": 114378843,
+  "range_bytes_received": 202903,
+  "prefix_range": [
+    114175940,
+    114247770
+  ],
+  "prefix_sha256": "2e554703263902721215571854ccb8cad1a1afdbca8000cd409f3a23c9a1b8fe",
+  "tail_range": [
+    114247771,
+    114378842
+  ],
+  "tail_sha256": "fbfc2288341f1ad0d0291b78f15fb80c2acea6f24b04ff282a40af1385819011",
+  "files": [
+    {
+      "name": "BRF_dataset/optical measurements/2012_run6a",
+      "bytes": 21632,
+      "sha256": "71c909bf6cbbd3bf22be0bc76a11090898b3d5255ae650d939b1be87fc393c79",
+      "central_crc32": "a9584173",
+      "compressed_bytes": 5954
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run5a_ech2a",
+      "bytes": 2140,
+      "sha256": "08d1aa41c1b6ac2967a3044636e21f81db13b218b90c59daa02ed4cbe716f173",
+      "central_crc32": "8cfde82e",
+      "compressed_bytes": 598
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2012_run5a",
+      "bytes": 2141,
+      "sha256": "9b9775688425e5838d0246e0d23c0b936a4d46a534cffe94c9e41d796dcb46bf",
+      "central_crc32": "8f0d9830",
+      "compressed_bytes": 591
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run2a",
+      "bytes": 158085,
+      "sha256": "7c23531c19653199767383f6de1bdf47c709d4f0a4c9bcf5d893e21fee6e924a",
+      "central_crc32": "8195131c",
+      "compressed_bytes": 40085
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run4a",
+      "bytes": 223,
+      "sha256": "4faa014f337aa8d58402646778da722511b24d07ccf1d1a48f06d0717704d46f",
+      "central_crc32": "681b8aa5",
+      "compressed_bytes": 162
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run5a",
+      "bytes": 1055,
+      "sha256": "df293f8f283427cf4e54b95447693b34932febffa675f4650dc191c451985022",
+      "central_crc32": "ef593963",
+      "compressed_bytes": 313
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2012_run1",
+      "bytes": 728,
+      "sha256": "edcbf4d4ec798baae226b24ce82d1bda8a00352473103b4de101f87e3819c7e0",
+      "central_crc32": "c199a2c1",
+      "compressed_bytes": 212
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run3a_ech2a",
+      "bytes": 2744,
+      "sha256": "44d6d6363335aafb1784880130613e73f14dd04117c05aa04ddf87302d4ed1a7",
+      "central_crc32": "4e7af31d",
+      "compressed_bytes": 717
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run2a_ech2_2013",
+      "bytes": 2277,
+      "sha256": "bf7958bb15ec17ce4925358714b5aca163bfa66be84e66f633c5c1cff4d17c33",
+      "central_crc32": "33404817",
+      "compressed_bytes": 869
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run7b_ech2a",
+      "bytes": 3206,
+      "sha256": "921a842bbfe251980049da8a2d8d242ebfada1eb5d06e42e7168931e848da80e",
+      "central_crc32": "7c955acb",
+      "compressed_bytes": 916
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run1",
+      "bytes": 1340,
+      "sha256": "3c8c385f6021e44cc401352a03bc7c864467f623fc5ae1ff73bd35c2c604f947",
+      "central_crc32": "a635ea64",
+      "compressed_bytes": 362
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2012_run2a",
+      "bytes": 59204,
+      "sha256": "3628cbd9267c0b7951f2d93d0a03be5ed29ea9f22d95e5b24457ae1f42b7b753",
+      "central_crc32": "4d1117dd",
+      "compressed_bytes": 15330
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2012_run3a",
+      "bytes": 20712,
+      "sha256": "42050c98f398f5f1b8eedaecf1edeff4f1b42aef5aba27630007ee99eeed611e",
+      "central_crc32": "4c6480ca",
+      "compressed_bytes": 5843
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run8a_ech2a",
+      "bytes": 2746,
+      "sha256": "a6fa3ad83dee1a9ff53f615b5901681798aace3ca79191b4c8ddbf233ceb836d",
+      "central_crc32": "3f68091b",
+      "compressed_bytes": 723
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run4a_ech2a",
+      "bytes": 38357,
+      "sha256": "959ec1dfd14bab6ea4690c87b8f7b6694142db6d5b043bdd3f3bbfcfe77fa728",
+      "central_crc32": "bf41083a",
+      "compressed_bytes": 11123
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run5a_2013",
+      "bytes": 202,
+      "sha256": "3e1f88adff8941161f590811c4ff3671d0477454da789782d80eee2645b5e4e6",
+      "central_crc32": "8a570958",
+      "compressed_bytes": 151
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run4a",
+      "bytes": 1054,
+      "sha256": "32253f7a677d2c2ecfecb627a3a8dffc17ac0e1b675b118016bc8bd57b591424",
+      "central_crc32": "502b88df",
+      "compressed_bytes": 321
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run2a",
+      "bytes": 980,
+      "sha256": "61ebd623547844c2036a4d75dce1098d159413e70965682a5b8ed0625a5ee2f4",
+      "central_crc32": "70cf90f2",
+      "compressed_bytes": 437
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run6a_ech2a",
+      "bytes": 20580,
+      "sha256": "e835fa65c11bacbcb0e363aa59e7f64382da41a76a1a10ef37cc4f95be5bce3b",
+      "central_crc32": "2414339f",
+      "compressed_bytes": 5684
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run6a",
+      "bytes": 547,
+      "sha256": "5c0cdcfd8abdc1dcc5f94bb12a36be9cf79afd5232c0f46a3aada33c2e734b8f",
+      "central_crc32": "c3330b27",
+      "compressed_bytes": 281
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run2a_2013",
+      "bytes": 2276,
+      "sha256": "443c729bcb212cfe33d43375607d97a3022ee5e3a991e0e5e7dfa6d2bd4668d9",
+      "central_crc32": "66a9ed90",
+      "compressed_bytes": 869
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run2a_ech2a",
+      "bytes": 324060,
+      "sha256": "6af4ddb54c07e78df1e98c5268eb196c098b4400b5415037ed02a19fcba65cbe",
+      "central_crc32": "3e8ddfc3",
+      "compressed_bytes": 83085
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run3a",
+      "bytes": 19800,
+      "sha256": "971a1e1c898ad193c3a731c852bca6957d553fcded6a30b71f97cdee5402d387",
+      "central_crc32": "88c19df1",
+      "compressed_bytes": 5558
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run5a",
+      "bytes": 223,
+      "sha256": "fff7d6da2efafb940ad5e4c8004ca8f1eb93bb824f7bf3255d3e24ef9d089cb0",
+      "central_crc32": "c978881b",
+      "compressed_bytes": 161
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run1_apM",
+      "bytes": 1342,
+      "sha256": "5e77ab71f237da63a0b8bb8084e07139252a7309f5cbce06ef1406d4f0139685",
+      "central_crc32": "5ec6cc98",
+      "compressed_bytes": 365
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2013_run1_ech2",
+      "bytes": 2748,
+      "sha256": "8b4acdb7327595637193c0ea939d543d9b5426156704c1cdaff27018fa4c9718",
+      "central_crc32": "5fb1b4fb",
+      "compressed_bytes": 728
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2012_run4a",
+      "bytes": 2135,
+      "sha256": "8662349321050b77a76c51e6126366283c3d3da3bc21654afef55606bbe2f02e",
+      "central_crc32": "11d4f756",
+      "compressed_bytes": 585
+    },
+    {
+      "name": "BRF_dataset/optical measurements/2012_run7a",
+      "bytes": 725,
+      "sha256": "9a01ce8e5776546058ccda0026114549857e254f0b80ce19e5d56094707a17c9",
+      "central_crc32": "c6fbb931",
+      "compressed_bytes": 215
+    },
+    {
+      "name": "BRF_dataset/optical measurements/alb_spec_run4a_2013",
+      "bytes": 202,
+      "sha256": "b03e41077930190bc07770a523358dad9863c06d35af35c69beb2988c544270c",
+      "central_crc32": "da4b6538",
+      "compressed_bytes": 152
+    }
+  ],
+  "scope": "Exact selected optical measurement member CRC and size verification; full archive not downloaded or integrity claimed."
+}

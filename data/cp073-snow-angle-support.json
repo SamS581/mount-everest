@@ -1,0 +1,56 @@
+{
+  "scope": "Approximate source-heightfield angular viability screen. Uses existing generic sun vector in source local coordinate orientation, not actual renderer or real snow BRF. \u00b12.5deg angle tolerance only diagnostic, not a render support claim; measured grid incidence 30deg. No real access/current condition.",
+  "rows": [
+    {
+      "translation_model_m": 0.0,
+      "source_snow_rays": 1143,
+      "incidence_percentile_deg": [
+        46.55640991513128,
+        58.69672102106893,
+        84.30581012020484
+      ],
+      "view_percentile_deg": [
+        51.68533557750232,
+        73.43851824681222,
+        84.02929250074227
+      ],
+      "direct_or_recip_near_grid_snow_fraction": 0.0,
+      "whole_frame_near_grid_fraction": 0.0,
+      "source_exact_grid_only_no_extrapolation": true
+    },
+    {
+      "translation_model_m": 2.0,
+      "source_snow_rays": 1214,
+      "incidence_percentile_deg": [
+        46.5785521256778,
+        57.996935183247565,
+        83.87295880515518
+      ],
+      "view_percentile_deg": [
+        51.659272822072296,
+        73.41704332832416,
+        84.68932417695223
+      ],
+      "direct_or_recip_near_grid_snow_fraction": 0.0,
+      "whole_frame_near_grid_fraction": 0.0,
+      "source_exact_grid_only_no_extrapolation": true
+    },
+    {
+      "translation_model_m": -2.0,
+      "source_snow_rays": 1114,
+      "incidence_percentile_deg": [
+        47.68710404978377,
+        59.048392200265674,
+        84.12793359619093
+      ],
+      "view_percentile_deg": [
+        51.97884953116822,
+        73.07139144986508,
+        83.92952590968554
+      ],
+      "direct_or_recip_near_grid_snow_fraction": 0.0,
+      "whole_frame_near_grid_fraction": 0.0,
+      "source_exact_grid_only_no_extrapolation": true
+    }
+  ]
+}
