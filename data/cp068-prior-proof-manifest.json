@@ -1,0 +1,26 @@
+{
+  "scope": "Actual fictional native scenic view, dated source, not browser/current conditions or real access; prior and fixed use same absolute eye; candidate is reanchored.",
+  "mode": "prior",
+  "files": [
+    {
+      "path": "egl-cp068-prior-view-1.png",
+      "bytes": 504409,
+      "sha256": "041de7ae711e5f3a3307258ca614abc06bb36489ce72c749f63b7de59ee67213"
+    },
+    {
+      "path": "egl-cp068-prior-view-2.png",
+      "bytes": 521412,
+      "sha256": "1f8ce1d200738e59cd04d1656546ca2a69e0dc5e2fa5afe30142e866b9709012"
+    },
+    {
+      "path": "egl-cp068-prior-view-3.png",
+      "bytes": 490332,
+      "sha256": "39830f020e6f108190c6fc2a1aa1d2724c8441e4af2d4491d6062cdc11e2335c"
+    },
+    {
+      "path": "egl-cp068-prior-report.json",
+      "bytes": 984,
+      "sha256": "b13bd1c683c600e53b2528191466a88ba3bc407cef7a677afbb7c2a2824edd1a"
+    }
+  ]
+}
