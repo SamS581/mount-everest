@@ -1,0 +1,12 @@
+OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1 llvmpipe (LLVM 19.1.7, 256 bits)
+CP077 preupload GL error 0x0
+CP077 map 17 0x0
+CP077 map 18 0x502
+Traceback (most recent call last):
+  File "/workspace/scratch/50e4f3f81e77/everest-experience-cp064/render_cp077_gl_diagnostic.py", line 16, in <module>
+    exec(compile(s,'<CP077 diagnostic exact frozen candidate>', 'exec'),{'__file__':str(p/'render_cp076_snow_material.py')})
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CP077 diagnostic exact frozen candidate>", line 36, in <module>
+  File "<CP076 native exact snow material>", line 38, in <module>
+  File "<CP022 native EGL>", line 137, in <module>
+AssertionError
