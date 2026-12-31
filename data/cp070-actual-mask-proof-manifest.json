@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "egl-cp070-source-mask-view-1.png",
+      "bytes": 5667,
+      "sha256": "9d737193a33a872efefe77964a4a29dc38bf250dcbccc5dc87ff38fe6edd225e"
+    },
+    {
+      "path": "egl-cp070-source-mask-view-2.png",
+      "bytes": 5682,
+      "sha256": "0426d720c84991061e767611e626027f8a725f05842002f95e867012effecd79"
+    },
+    {
+      "path": "egl-cp070-source-mask-view-3.png",
+      "bytes": 5593,
+      "sha256": "a36c571726047c84d132780c35c6abfdd9eae99b1c2c9b92faf43b34aa5be0de"
+    },
+    {
+      "path": "egl-cp070-source-mask-report.json",
+      "bytes": 987,
+      "sha256": "5b979812405e246611a62ae0bd5f653d822095bf75b6dee59d4061f3df679fdf"
+    },
+    {
+      "path": "data/cp070-actual-mask-validation.json",
+      "bytes": 941,
+      "sha256": "f35f71d2ab53cea80268389ea87ac004f2710f4bf6d9e54eb9bd191a214dcbb2"
+    }
+  ]
+}

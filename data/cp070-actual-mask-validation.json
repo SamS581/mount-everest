@@ -1,0 +1,30 @@
+{
+  "scope": "Actual native diagnostic masked frame support only; separately dated class source, not material or survey accuracy, no geometry changes.",
+  "views": [
+    {
+      "view": 1,
+      "qualified_bare": 0.25878055555555557,
+      "qualified_snow": 0.14091666666666666,
+      "eligible_close_bare": 0.2191722222222222,
+      "total_supported_class": 0.3996972222222222,
+      "pass_material_gate": true
+    },
+    {
+      "view": 2,
+      "qualified_bare": 0.2596027777777778,
+      "qualified_snow": 0.14450277777777779,
+      "eligible_close_bare": 0.21863333333333335,
+      "total_supported_class": 0.40410555555555555,
+      "pass_material_gate": true
+    },
+    {
+      "view": 3,
+      "qualified_bare": 0.2654611111111111,
+      "qualified_snow": 0.1359138888888889,
+      "eligible_close_bare": 0.22700555555555554,
+      "total_supported_class": 0.401375,
+      "pass_material_gate": true
+    }
+  ],
+  "passes_all": true
+}
