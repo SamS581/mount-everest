@@ -1,0 +1,7 @@
+/usr/lib/python3/dist-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/workspace/scratch/50e4f3f81e77/everest-experience-cp064/audit_cp080_native_snow.py", line 53, in <module>
+    ok=qualified(x,z);rr=rr[ok];cc=cc[ok];x=x[ok];z=z[ok];assert len(x)>100
+                                                                 ^^^^^^^^^^
+AssertionError

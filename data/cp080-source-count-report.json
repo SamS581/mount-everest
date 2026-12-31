@@ -1,0 +1,25 @@
+{
+  "scope": "Same exact frozen CP080 source-only visible snow and source anchor count, no previous mesh load or geometry update.",
+  "views": [
+    {
+      "view": 2,
+      "qualified_snow_first_hit_pixels": 2,
+      "fraction": 0.0005555555555555556
+    },
+    {
+      "view": 3,
+      "qualified_snow_first_hit_pixels": 3,
+      "fraction": 0.0008333333333333334
+    },
+    {
+      "view": 4,
+      "qualified_snow_first_hit_pixels": 1,
+      "fraction": 0.0002777777777777778
+    }
+  ],
+  "native_qualified_visible_anchor_count": 11,
+  "strict_anchor_count_required": 101,
+  "gate": false,
+  "elapsed_s": 1.2957635300001584,
+  "peak_rss_KiB": 147176
+}
