@@ -1,0 +1,221 @@
+{
+  "scope": "Static profile identity and proposed atomic native scenery-cell activation contract only; no integrated renderer, actual load or movement verification, current conditions or real-world route/access.",
+  "axes": "local meters approx, y up; same original scene reference with empirical source-specific offsets; not common surveyed absolute vertical datum",
+  "pixel_dimensions": [
+    800,
+    450
+  ],
+  "vertical_fov_degrees": 50,
+  "roll_degrees": 0,
+  "virtual_eye_clearance_m": 1.65,
+  "measured_historic_pose_discontinuity": {
+    "horizontal_m": 1836.8633761364895,
+    "vertical_model_m": 97.3974804123254,
+    "yaw_delta_deg": 107.24836044892314,
+    "forward_vector_delta_deg": 107.10415534659597,
+    "eye_clearance_m": 1.65,
+    "cp079": {
+      "vertex": 66963232,
+      "index": 47203728,
+      "color": 8370404,
+      "total": 122537364
+    },
+    "cp054": {
+      "vertex": 90225664,
+      "index": 64649448,
+      "color": 11278208,
+      "total": 166153320
+    },
+    "double_buffer_geometry_bytes": 288690684
+  },
+  "common_immutable_source_blob_count": 14,
+  "common_immutable_source_serialized_bytes": 26034766,
+  "common_immutable_source_blob_inventory": {
+    "data/lod-report.json": {
+      "sha": "4d3d0fe81dc34a00cfba46ab35e0d0f1f824c57c",
+      "bytes": 5162
+    },
+    "data/satellite-acquisition.json": {
+      "sha": "7c7c6a6129653030c52a1114a04c1d5479f56039",
+      "bytes": 39782
+    },
+    "data/materials.json": {
+      "sha": "ff6d406aafe7d92b51582781c882ac4552696a78",
+      "bytes": 524729
+    },
+    "data/satellite-appearance.json": {
+      "sha": "9d8983e871fb8233cd750ac85c3204a3623d0b65",
+      "bytes": 1311117
+    },
+    "data/local-snow.json": {
+      "sha": "633f4efbf881ec20b932fbab1416ce7ba2fa60ef",
+      "bytes": 262313
+    },
+    "data/mountain-material.json": {
+      "sha": "63e89fe94740c97d748484643acff0595e61c9b0",
+      "bytes": 2097625
+    },
+    "data/cliff-material.json": {
+      "sha": "ee3793a77cf461e7b67210e1852bd904aab37098",
+      "bytes": 1048749
+    },
+    "data/grit-material.json": {
+      "sha": "0cb04145f3ca87cbcb357feeb73aab90d967a5db",
+      "bytes": 8738764
+    },
+    "data/glacier-context-material.json": {
+      "sha": "562cd159b7dfa4cb29988901f7759a02867ffcee",
+      "bytes": 1048688
+    },
+    "data/cp038-transition-mask.json": {
+      "sha": "e7290c242c55682aa54c1bc0709673f4227dd66e",
+      "bytes": 3644
+    },
+    "data/cp022-sky-hdr.json": {
+      "sha": "50a7588b896c070d2639fa1f82ecb79182754698",
+      "bytes": 2101470
+    },
+    "data/west-vista-material.json": {
+      "sha": "1318d53f7aa86479374a2d23b80841d17ede7bd5",
+      "bytes": 3146222
+    },
+    "data/west-spectral-material.json": {
+      "sha": "de0cdcf9d718318f2a636fb3854fe26d29525204",
+      "bytes": 3146328
+    },
+    "data/west-native-contrast.json": {
+      "sha": "b27eb23030bb6f9e053b3a1933c02b6f0d0c9429",
+      "bytes": 2560173
+    }
+  },
+  "common_generation_recipes": {
+    "render_egl.py": {
+      "sha": "2a05d2ad90b603fd4813816e075e0a3f23c3d2ea",
+      "bytes": 13201
+    },
+    "render_cp022_egl.py": {
+      "sha": "5a0c701d4807efb899fdcd84f3ebe00bcb4f5a43",
+      "bytes": 1019
+    },
+    "spectral_atlas.py": {
+      "sha": "cb8a440047f9b73b6fbce264c2f3d68388d55dd4",
+      "bytes": 1778
+    },
+    "test-lod.cjs": {
+      "sha": "d610957bb3c3ee480427f72b1989a75122bd824d",
+      "bytes": 18580
+    },
+    "everest-cp019.html.gz.part-00": {
+      "sha": "31ce4d1443e43ac17f7dca018df38eed55adf24c",
+      "bytes": 6500000
+    },
+    "everest-cp019.html.gz.part-01": {
+      "sha": "2914dc8ede4b20e7489ecfbc5640b5a1eedf2fe0",
+      "bytes": 6500000
+    },
+    "everest-cp019.html.gz.part-02": {
+      "sha": "7a8f49fd5f985d055fd90db45b428033c5483ec2",
+      "bytes": 911117
+    }
+  },
+  "metadata_refs": [
+    "c748ba5405680205d869675dff1aa16d6111158f",
+    "10c2eab74a2676451131321b58224815abe4998e"
+  ],
+  "profiles": {
+    "CP079": {
+      "snapshot": "c748ba5405680205d869675dff1aa16d6111158f",
+      "selected_output_doc": "CP079-OPTIONAL-RELIEF-STUDY.md",
+      "geometry_counts": [
+        2092601,
+        3933644
+      ],
+      "mesh_hashes": {
+        "vb": "c05461b54e19f48c8867d9ce0bb3ba5150b6f0fb8710a381b9e565bc893d2e66",
+        "idx": "b2f37227080da8f8a72ae616b23bc2451e054597b9dadc175695ce93f018b8ab",
+        "color": "e8eb268b7efb1474ccc25d5ee399bb2797c6c5a14e92c8901f4009d615f47d44"
+      },
+      "template": {
+        "path": "cp038-transition-template.html",
+        "sha": "ae824e0fcdeeb72c3ef105af3b97807437146d34",
+        "bytes": 43081
+      },
+      "wrapper": {
+        "path": "render_cp079_scree.py",
+        "sha": "1b51d0ac1708502a9fa699a98032ba937c6ae03c",
+        "bytes": 2955
+      },
+      "camera_report": {
+        "path": "data/cp038-mixed-surface-report.json",
+        "sha": "a4092b5b8dfad5f61f10d05d26dc2ba7082f87a6",
+        "bytes": 23124,
+        "field": "views",
+        "example_index": 0
+      },
+      "native_context": "Original CP038 local mesh + CP079 exact delta, existing modeled broad exterior only",
+      "clip_distance_m": 42000,
+      "verified_prior_actual_png_pairs": 5,
+      "geometry_bytes": {
+        "vertex": 66963232,
+        "index": 47203728,
+        "color": 8370404,
+        "total": 122537364
+      }
+    },
+    "CP054": {
+      "snapshot": "10c2eab74a2676451131321b58224815abe4998e",
+      "selected_output_doc": "CP054_NATIVE_2017_MORAINE_GEOMETRY.md",
+      "geometry_counts": [
+        2819552,
+        5387454
+      ],
+      "mesh_hashes": {
+        "vb": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8",
+        "idx": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a",
+        "color": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+      },
+      "template": {
+        "path": "cp044-historic-debris-template.html",
+        "sha": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2",
+        "bytes": 46280
+      },
+      "wrapper": {
+        "path": "render_cp054_pleiades_near.py",
+        "sha": "72d85c5558fec08013959da1649fabb0fd30ebeb",
+        "bytes": 1551
+      },
+      "camera_report": {
+        "path": "data/cp054-eye-report.json",
+        "sha": "10bd0532a9cfc5a52dd45e0b5ca5c210c6bdb3a8",
+        "bytes": 14470,
+        "field": "views",
+        "example_index": 0
+      },
+      "native_context": "Exact CP054 local geometry and existing CP041 original 300km curved broad context plus CP044 different material; no new far context cross-profile",
+      "clip_distance_m": 260000,
+      "verified_prior_actual_png_pairs": 12,
+      "geometry_bytes": {
+        "vertex": 90225664,
+        "index": 64649448,
+        "color": 11278208,
+        "total": 166153320
+      }
+    }
+  },
+  "activation_contract": {
+    "verification_required": [
+      "profile id",
+      "whole geometry SHA256 triple",
+      "exact shader template blob",
+      "exact profile wrapper blob",
+      "immutable source blob inventory",
+      "exact camera report blob",
+      "generated context independently verified",
+      "actual native baseline frame parity separately verified"
+    ],
+    "no_crossfade_or_mixed_geometry": true,
+    "previous_profile_retained_on_failure": true,
+    "actual_runtime_integration": false,
+    "generated_asset_note": "Current CP079 reconstruction local shadow raster 2097152 bytes SHA256 600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8 and egl-camera.json SHA256 b758b00c6fffdb4694904a74f399a76afef5d09c68f35ef177f8bfbcceb6726c. CP054 historical generated context still requires independent exact restore/parity; do not assume shared mutable runtime state."
+  }
+}

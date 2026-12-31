@@ -1,0 +1,29 @@
+{
+  "static_profile_count": 2,
+  "archived_pose_basis_checks": 10,
+  "static_cross_profile_mismatch_rejections": 11,
+  "simulated_exact_descriptor_activation_and_return": true,
+  "actual_bytes_loaded_or_rendered": false,
+  "new_runtime_verified": false,
+  "no_continuous_transition_claim": true,
+  "model_pose_discontinuity": {
+    "horizontal_m": 1836.8633761364895,
+    "vertical_model_m": 97.3974804123254,
+    "yaw_delta_deg": 107.24836044892314,
+    "forward_vector_delta_deg": 107.10415534659597,
+    "eye_clearance_m": 1.65,
+    "cp079": {
+      "vertex": 66963232,
+      "index": 47203728,
+      "color": 8370404,
+      "total": 122537364
+    },
+    "cp054": {
+      "vertex": 90225664,
+      "index": 64649448,
+      "color": 11278208,
+      "total": 166153320
+    },
+    "double_buffer_geometry_bytes": 288690684
+  }
+}

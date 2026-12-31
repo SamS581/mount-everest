@@ -1,0 +1,254 @@
+[
+  {
+    "ref": "c748ba5405680205d869675dff1aa16d6111158f",
+    "response_bytes": 397133,
+    "files": {
+      "data/lod-report.json": {
+        "sha": "4d3d0fe81dc34a00cfba46ab35e0d0f1f824c57c",
+        "bytes": 5162
+      },
+      "data/satellite-acquisition.json": {
+        "sha": "7c7c6a6129653030c52a1114a04c1d5479f56039",
+        "bytes": 39782
+      },
+      "data/materials.json": {
+        "sha": "ff6d406aafe7d92b51582781c882ac4552696a78",
+        "bytes": 524729
+      },
+      "data/satellite-appearance.json": {
+        "sha": "9d8983e871fb8233cd750ac85c3204a3623d0b65",
+        "bytes": 1311117
+      },
+      "data/local-snow.json": {
+        "sha": "633f4efbf881ec20b932fbab1416ce7ba2fa60ef",
+        "bytes": 262313
+      },
+      "data/mountain-material.json": {
+        "sha": "63e89fe94740c97d748484643acff0595e61c9b0",
+        "bytes": 2097625
+      },
+      "data/cliff-material.json": {
+        "sha": "ee3793a77cf461e7b67210e1852bd904aab37098",
+        "bytes": 1048749
+      },
+      "data/grit-material.json": {
+        "sha": "0cb04145f3ca87cbcb357feeb73aab90d967a5db",
+        "bytes": 8738764
+      },
+      "data/glacier-context-material.json": {
+        "sha": "562cd159b7dfa4cb29988901f7759a02867ffcee",
+        "bytes": 1048688
+      },
+      "data/cp038-transition-mask.json": {
+        "sha": "e7290c242c55682aa54c1bc0709673f4227dd66e",
+        "bytes": 3644
+      },
+      "data/cp022-sky-hdr.json": {
+        "sha": "50a7588b896c070d2639fa1f82ecb79182754698",
+        "bytes": 2101470
+      },
+      "data/west-vista-material.json": {
+        "sha": "1318d53f7aa86479374a2d23b80841d17ede7bd5",
+        "bytes": 3146222
+      },
+      "data/west-spectral-material.json": {
+        "sha": "de0cdcf9d718318f2a636fb3854fe26d29525204",
+        "bytes": 3146328
+      },
+      "data/west-native-contrast.json": {
+        "sha": "b27eb23030bb6f9e053b3a1933c02b6f0d0c9429",
+        "bytes": 2560173
+      },
+      "render_egl.py": {
+        "sha": "2a05d2ad90b603fd4813816e075e0a3f23c3d2ea",
+        "bytes": 13201
+      },
+      "render_cp022_egl.py": {
+        "sha": "5a0c701d4807efb899fdcd84f3ebe00bcb4f5a43",
+        "bytes": 1019
+      },
+      "spectral_atlas.py": {
+        "sha": "cb8a440047f9b73b6fbce264c2f3d68388d55dd4",
+        "bytes": 1778
+      },
+      "cp038-transition-template.html": {
+        "sha": "ae824e0fcdeeb72c3ef105af3b97807437146d34",
+        "bytes": 43081
+      },
+      "cp044-historic-debris-template.html": {
+        "sha": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2",
+        "bytes": 46280
+      },
+      "render_cp038_mixed_candidate.py": {
+        "sha": "3432a2fb50fb5c0dfe8479ff96c78d1fa5a84914",
+        "bytes": 2066
+      },
+      "render_cp054_pleiades_near.py": {
+        "sha": "72d85c5558fec08013959da1649fabb0fd30ebeb",
+        "bytes": 1551
+      },
+      "render_cp042_qa.py": {
+        "sha": "1f703e397e3aa8d457152102fc5d61a03a9b924b",
+        "bytes": 2615
+      },
+      "render_cp079_scree.py": {
+        "sha": "1b51d0ac1708502a9fa699a98032ba937c6ae03c",
+        "bytes": 2955
+      },
+      "data/cp038-mixed-surface-report.json": {
+        "sha": "a4092b5b8dfad5f61f10d05d26dc2ba7082f87a6",
+        "bytes": 23124
+      },
+      "data/cp054-eye-report.json": {
+        "sha": "10bd0532a9cfc5a52dd45e0b5ca5c210c6bdb3a8",
+        "bytes": 14470
+      },
+      "data/cp054-mesh-report.json": {
+        "sha": "5f1180877d4e9a86b189740041f256cc5aafc2c0",
+        "bytes": 1949
+      },
+      "data/cp079-candidate-validation.json": {
+        "sha": "03ed279bae65e8a6ecb833220ddbce0dc792e977",
+        "bytes": 2706
+      },
+      "test-lod.cjs": {
+        "sha": "d610957bb3c3ee480427f72b1989a75122bd824d",
+        "bytes": 18580
+      },
+      "everest-cp019.html.gz.part-00": {
+        "sha": "31ce4d1443e43ac17f7dca018df38eed55adf24c",
+        "bytes": 6500000
+      },
+      "everest-cp019.html.gz.part-01": {
+        "sha": "2914dc8ede4b20e7489ecfbc5640b5a1eedf2fe0",
+        "bytes": 6500000
+      },
+      "everest-cp019.html.gz.part-02": {
+        "sha": "7a8f49fd5f985d055fd90db45b428033c5483ec2",
+        "bytes": 911117
+      }
+    }
+  },
+  {
+    "ref": "10c2eab74a2676451131321b58224815abe4998e",
+    "response_bytes": 353829,
+    "files": {
+      "data/lod-report.json": {
+        "sha": "4d3d0fe81dc34a00cfba46ab35e0d0f1f824c57c",
+        "bytes": 5162
+      },
+      "data/satellite-acquisition.json": {
+        "sha": "7c7c6a6129653030c52a1114a04c1d5479f56039",
+        "bytes": 39782
+      },
+      "data/materials.json": {
+        "sha": "ff6d406aafe7d92b51582781c882ac4552696a78",
+        "bytes": 524729
+      },
+      "data/satellite-appearance.json": {
+        "sha": "9d8983e871fb8233cd750ac85c3204a3623d0b65",
+        "bytes": 1311117
+      },
+      "data/local-snow.json": {
+        "sha": "633f4efbf881ec20b932fbab1416ce7ba2fa60ef",
+        "bytes": 262313
+      },
+      "data/mountain-material.json": {
+        "sha": "63e89fe94740c97d748484643acff0595e61c9b0",
+        "bytes": 2097625
+      },
+      "data/cliff-material.json": {
+        "sha": "ee3793a77cf461e7b67210e1852bd904aab37098",
+        "bytes": 1048749
+      },
+      "data/grit-material.json": {
+        "sha": "0cb04145f3ca87cbcb357feeb73aab90d967a5db",
+        "bytes": 8738764
+      },
+      "data/glacier-context-material.json": {
+        "sha": "562cd159b7dfa4cb29988901f7759a02867ffcee",
+        "bytes": 1048688
+      },
+      "data/cp038-transition-mask.json": {
+        "sha": "e7290c242c55682aa54c1bc0709673f4227dd66e",
+        "bytes": 3644
+      },
+      "data/cp022-sky-hdr.json": {
+        "sha": "50a7588b896c070d2639fa1f82ecb79182754698",
+        "bytes": 2101470
+      },
+      "data/west-vista-material.json": {
+        "sha": "1318d53f7aa86479374a2d23b80841d17ede7bd5",
+        "bytes": 3146222
+      },
+      "data/west-spectral-material.json": {
+        "sha": "de0cdcf9d718318f2a636fb3854fe26d29525204",
+        "bytes": 3146328
+      },
+      "data/west-native-contrast.json": {
+        "sha": "b27eb23030bb6f9e053b3a1933c02b6f0d0c9429",
+        "bytes": 2560173
+      },
+      "render_egl.py": {
+        "sha": "2a05d2ad90b603fd4813816e075e0a3f23c3d2ea",
+        "bytes": 13201
+      },
+      "render_cp022_egl.py": {
+        "sha": "5a0c701d4807efb899fdcd84f3ebe00bcb4f5a43",
+        "bytes": 1019
+      },
+      "spectral_atlas.py": {
+        "sha": "cb8a440047f9b73b6fbce264c2f3d68388d55dd4",
+        "bytes": 1778
+      },
+      "cp038-transition-template.html": {
+        "sha": "ae824e0fcdeeb72c3ef105af3b97807437146d34",
+        "bytes": 43081
+      },
+      "cp044-historic-debris-template.html": {
+        "sha": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2",
+        "bytes": 46280
+      },
+      "render_cp038_mixed_candidate.py": {
+        "sha": "3432a2fb50fb5c0dfe8479ff96c78d1fa5a84914",
+        "bytes": 2066
+      },
+      "render_cp054_pleiades_near.py": {
+        "sha": "72d85c5558fec08013959da1649fabb0fd30ebeb",
+        "bytes": 1551
+      },
+      "render_cp042_qa.py": {
+        "sha": "1f703e397e3aa8d457152102fc5d61a03a9b924b",
+        "bytes": 2615
+      },
+      "data/cp038-mixed-surface-report.json": {
+        "sha": "a4092b5b8dfad5f61f10d05d26dc2ba7082f87a6",
+        "bytes": 23124
+      },
+      "data/cp054-eye-report.json": {
+        "sha": "10bd0532a9cfc5a52dd45e0b5ca5c210c6bdb3a8",
+        "bytes": 14470
+      },
+      "data/cp054-mesh-report.json": {
+        "sha": "5f1180877d4e9a86b189740041f256cc5aafc2c0",
+        "bytes": 1949
+      },
+      "test-lod.cjs": {
+        "sha": "d610957bb3c3ee480427f72b1989a75122bd824d",
+        "bytes": 18580
+      },
+      "everest-cp019.html.gz.part-00": {
+        "sha": "31ce4d1443e43ac17f7dca018df38eed55adf24c",
+        "bytes": 6500000
+      },
+      "everest-cp019.html.gz.part-01": {
+        "sha": "2914dc8ede4b20e7489ecfbc5640b5a1eedf2fe0",
+        "bytes": 6500000
+      },
+      "everest-cp019.html.gz.part-02": {
+        "sha": "7a8f49fd5f985d055fd90db45b428033c5483ec2",
+        "bytes": 911117
+      }
+    }
+  }
+]
