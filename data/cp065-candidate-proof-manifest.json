@@ -1,0 +1,40 @@
+{
+  "scope": "Actual generic low-sun native candidate matched views, unchanged CP051 terrain; not browser/current conditions.",
+  "files": [
+    {
+      "path": "egl-cp065-candidate-view-1.png",
+      "bytes": 292614,
+      "sha256": "4b346ff02c463dda2553777a11ba9661d236293ad95e2a0bfe8772390ef91f45"
+    },
+    {
+      "path": "egl-cp065-candidate-view-2.png",
+      "bytes": 333478,
+      "sha256": "51be969d837322c811b263b1b2d2f1361f7adbb5b2abad6e9c22c117ec0488fa"
+    },
+    {
+      "path": "egl-cp065-candidate-view-3.png",
+      "bytes": 312785,
+      "sha256": "50957fbc7e113ab6e1794b09bbbd04d18ee0712a64f557631aa5d792e25198c4"
+    },
+    {
+      "path": "egl-cp065-candidate-view-4.png",
+      "bytes": 319474,
+      "sha256": "c6711baa7188357301a2e974edd4d00c934bb008988e6dfea9efe903dfb37d8f"
+    },
+    {
+      "path": "egl-cp065-candidate-view-5.png",
+      "bytes": 292865,
+      "sha256": "643cd2a8ca169c528e74198f9a8a12e010ad29c026e406d8421275ad7b67eda8"
+    },
+    {
+      "path": "egl-cp065-candidate-view-6.png",
+      "bytes": 263190,
+      "sha256": "b4b3681cd1fdd40833efa2344e8c7939a401ffefefaac0a3acde6e729aa1f5d0"
+    },
+    {
+      "path": "egl-cp065-candidate-report.json",
+      "bytes": 1522,
+      "sha256": "2cba35802da8f98a6f56fc66aa8a61adb1141dd9f444dc21ac6ec5aefa97ca98"
+    }
+  ]
+}
