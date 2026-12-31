@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everest | regional terrain pilot</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111d30;color:white;font-family:system-ui,-apple-system,sans-serif}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#subtitle{position:absolute;left:0;right:0;top:max(16px,env(safe-area-inset-top));text-align:center;pointer-events:none;text-shadow:0 2px 10px black;font-size:clamp(12px,2vw,15px);letter-spacing:.1em;transition:opacity 1.3s}#hint{position:absolute;left:12px;right:12px;bottom:48px;text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 7px #111;font-size:13px;transition:opacity 1.3s}#credits{position:absolute;right:10px;bottom:10px;background:rgba(20,35,52,.43);padding:5px 10px;border:1px solid #c3d7eb66;border-radius:7px;backdrop-filter:blur(6px);font:12px system-ui;color:#fff}#credits summary{cursor:pointer}#credits p{max-width:min(460px,78vw);line-height:1.55}#credits a{color:#d5e9ff}#views{position:absolute;left:10px;bottom:10px;display:flex;gap:5px}button{font:12px system-ui;color:white;border:1px solid #dbe6ed77;border-radius:50%;width:32px;height:32px;background:#12253d7a;cursor:pointer}button:focus-visible{outline:2px solid white}#error{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%;background:#17283a}
+</style></head><body>
+<canvas id="view" aria-label="Interactive source-elevation Everest landscape"></canvas>
+<div id="subtitle">EVEREST · REGIONAL TERRAIN PREVIEW</div>
+<div id="hint">Drag to look · WASD to move · 1–5 viewpoints</div>
+<div id="views" aria-label="Scenic viewpoints"><button data-v="0" aria-label="View one">1</button><button data-v="1" aria-label="View two">2</button><button data-v="2" aria-label="View three">3</button><button data-v="3" aria-label="Everest and Nuptse scenic vista">4</button><button data-v="4" aria-label="Glacial moraine scenic view">5</button></div>
+<details id="credits"><summary>About this scene</summary><p>Experimental visual reconstruction. Broad terrain uses public <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>; SRTM and GMTED2010 terrain data courtesy of USGS, NOAA ETOPO1. Near surfaces use <a href="https://polyhaven.com">Poly Haven</a> CC0 photoscanned snow and rock materials placed by inference; not Everest-specific material measurements. Terrain has a native central patch, source-sampled outer ring and stitched borders. The three bounded nearfield snow relief patches and rock shapes are modeled, not surveyed. Contains modified Copernicus Sentinel data 2024. Source: Sentinel-2 L2A COGs, Element 84 Earth Search. The November 7 satellite classifier guides snow distribution and bounded broad reflectance tint. A fine local source observation has unknown/shadowed immediate scenery; fine snow relief and stone shapes are modeled, not measured. Nearfield details and sky are not current conditions. Scenic camera placements are virtual and not a climbing itinerary. The fourth view is a fictional landmark composition informed by a 2009 CC BY 4.0 scenic photograph by Vyacheslav Argenberg, not embedded in the scene; source location is approximate. No navigation or expedition guidance. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Licence</a>. This is a non-endorsed visual reconstruction. Generic CC0 Marble Cliff 06 by Amal Kumar (Poly Haven), 8.1m physical scale, is not Everest-specific rock. The fifth view uses Rock Ground by Rob Tuytel (Poly Haven CC0), 1.5m source scan width; local pebbles and displacement amplitude modeled, not surveyed. The historic glacier context uses RGI Consortium (2023), Randolph Glacier Inventory v7.0, CC BY 4.0 <a href="https://doi.org/10.5067/F6JMOVY5NAVZ">source</a>, and Scherler, Wulf and Gorelick (2018), Supraglacial Debris Cover, CC BY 3.0 <a href="https://doi.org/10.5880/GFZ.3.3.2018.005">source</a>. Historical geographic estimates, not present conditions.</p><p>Generic reconstructed rock scans: <a href="https://polyhaven.com/a/rock_07">Rock 07</a> and <a href="https://polyhaven.com/a/rock_09">Rock 09</a> by Jenelle van Heerden, <a href="https://polyhaven.com/a/stone_01">Stone 01</a> by Dario Barresi and Rico Cilliers (Poly Haven, CC0). Actual source shapes and texture samples are simplified, scaled and visually placed in the fictional moraine; not specific Everest lithology, surveyed rock positions or safe footholds.</p><p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Elevation attribution</a> · <a href="https://science.nasa.gov/earth/earth-observatory/close-up-of-mount-everest-149632/">NASA visual reference</a> (not reproduced).</p></details>
+<div id="error" hidden></div>
+<script id="terrain-data" type="application/json">TERRAIN_JSON_PLACEHOLDER</script>
+<script id="material-data" type="application/json">MATERIAL_JSON_PLACEHOLDER</script>
+<script>
+MESH_LOD_PLACEHOLDER
+'use strict';
+const byId=id=>document.getElementById(id),canvas=byId('view');
+let onError=e=>{const x=byId('error');x.hidden=false;x.style.display='grid';x.textContent='This regional terrain preview needs WebGL 2. '+String(e);};
+try {
+byId('error').style.display='none';
+const dem=JSON.parse(byId('terrain-data').textContent),materials=JSON.parse(byId('material-data').textContent),mesh=buildTerrainLOD(dem),eyeHeight=1.65;
+const {vb,idx,sample,lo,hi,peak,oldWorld}=mesh,step=mesh.step;
+const norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const sun=norm(dem.sun_east_up_south);
+const G=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+if(!G)throw Error('WebGL 2 unavailable');
+function prog(vs,fs){const sh=(ty,src)=>{let s=G.createShader(ty);G.shaderSource(s,src);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};let p=G.createProgram();G.attachShader(p,sh(G.VERTEX_SHADER,vs));G.attachShader(p,sh(G.FRAGMENT_SHADER,fs));G.linkProgram(p);if(!G.getProgramParameter(p,G.LINK_STATUS))throw Error(G.getProgramInfoLog(p));return p}
+const header='#version 300 es\nprecision highp float;\n';
+const sky=prog(header+`
+out vec2 q;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));q=p*2.0-1.0;gl_Position=vec4(q,1.0,1.0);}
+`,header+`
+in vec2 q;out vec4 color;void main(){color=vec4(0.,0.,0.,1.);}
+`);
+const terrain=prog(header+`
+layout(location=0)in vec3 P;layout(location=1)in vec3 N;layout(location=2)in float shaded;layout(location=3)in float surfaceKind;layout(location=4)in vec4 sourceRockColor;
+out vec3 p,nrm;out float shade;out float d;out float kind;out vec4 scannedRock;out float cp041ViewDepth;
+uniform vec3 E,F,R,U;uniform float A,T;
+void main(){p=P;nrm=N;shade=shaded;kind=surfaceKind;scannedRock=sourceRockColor;vec3 k=P-E;float z=dot(k,F);cp041ViewDepth=z;d=length(k);
+float near=.25,far=260000.;gl_Position=vec4(dot(k,R)/(A*T),dot(k,U)/T,((far+near)/(far-near))*z-2.*far*near/(far-near),z);}
+`,header+`
+in vec3 p;in float d,kind,cp041ViewDepth;out vec4 color;
+uniform sampler2D CP070Class;
+void main(){
+ vec2 uv=(p.xz-vec2(-8692.00000000,-304.00000000))/vec2(3012.00000000,2824.00000000);
+ float footprint=max(length(dFdx(p)),length(dFdy(p)));
+ vec3 cls=vec3(0.);
+ if(kind<.1&&all(greaterThanEqual(uv,vec2(0.)))&&all(lessThan(uv,vec2(1.))))cls=texture(CP070Class,uv).rgb;
+ float bare=step(.5,cls.r),snow=step(.5,cls.g),native=step(.5,cls.b);
+ // Red/green source class only. Blue direct source-supported close bare
+ // with <=12cm modeled pixel footprint and <100m distance for scan detail.
+ float eligible=bare*step(footprint,.12)*step(d,100.)*native;
+ gl_FragDepth=log2(1.+max(.0,cp041ViewDepth))/log2(260001.);
+ color=vec4(bare*native,snow*native,eligible,1.);
+}
+`);
+const vao=G.createVertexArray();G.bindVertexArray(vao);
+const b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,b);G.bufferData(G.ARRAY_BUFFER,vb,G.STATIC_DRAW);for(const [i,size,offset] of [[0,3,0],[1,3,12],[2,1,24],[3,1,28]]){G.enableVertexAttribArray(i);G.vertexAttribPointer(i,size,G.FLOAT,false,32,offset)}
+const sb=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,sb);G.bufferData(G.ARRAY_BUFFER,mesh.scanColors,G.STATIC_DRAW);G.enableVertexAttribArray(4);G.vertexAttribPointer(4,4,G.UNSIGNED_BYTE,true,4,0);
+const ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,idx,G.STATIC_DRAW);
+function uploadTexture(mat,unit,wrap=G.REPEAT){let tex=G.createTexture(),pixels=Uint8Array.from(atob(mat.b64),c=>c.charCodeAt(0));if(pixels.length!==mat.width*mat.height*3)throw Error('Invalid packed material');
+ G.activeTexture(G.TEXTURE0+unit);G.bindTexture(G.TEXTURE_2D,tex);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RGB8,mat.width,mat.height,0,G.RGB,G.UNSIGNED_BYTE,pixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,wrap);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,wrap);G.generateMipmap(G.TEXTURE_2D);return tex}
+uploadTexture(materials.snow_02,0);uploadTexture(materials.rocks_ground_01,1);uploadTexture(materials.satellite.mask,3,G.CLAMP_TO_EDGE);uploadTexture(materials.satellite.tint,4,G.CLAMP_TO_EDGE);uploadTexture(materials.localSnow,5,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.mask,6,G.CLAMP_TO_EDGE);uploadTexture(materials.mountainMaterial.tint,7,G.CLAMP_TO_EDGE);uploadTexture(materials.cliff,8);uploadTexture(materials.westVista.mask,9,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.tint,10,G.CLAMP_TO_EDGE);uploadTexture(materials.westVista.shadow,11,G.CLAMP_TO_EDGE);uploadTexture(materials.grit.color,12);uploadTexture(materials.grit.normal,13);uploadTexture(materials.grit.aux,14);uploadTexture(materials.glacierContext,15,G.CLAMP_TO_EDGE);uploadTexture(materials.hdrSky,16,G.REPEAT);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+const contact=G.createTexture();G.activeTexture(G.TEXTURE0+2);G.bindTexture(G.TEXTURE_2D,contact);G.pixelStorei(G.UNPACK_ALIGNMENT,1);G.texImage2D(G.TEXTURE_2D,0,G.RG8,mesh.shadowN,mesh.shadowN*4,0,G.RG,G.UNSIGNED_BYTE,mesh.shadowPixels);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+const uniforms=(pr,names)=>Object.fromEntries(names.map(x=>[x,G.getUniformLocation(pr,x)])),su=uniforms(sky,['F','R','U','S','A','T','VistaMode','HdrSky']),tu=uniforms(terrain,['E','F','R','U','S','A','T','SnowTex','RockTex','ContactTex','SatelliteMask','SatelliteTint','LocalSnow','MountainMask','MountainTint','CliffTex','CliffMedian','WestMask','WestTint','WestShadow','GritColor','GritNormal','GritAux','GlacierContext','VistaMode','GlacierMode','MountainStrength','SourceStrength','MatMedian','Patch0','Patch1','Patch2','Patch3','PatchRadius']);
+// Pin CP001 camera positions and target exactly for matched images. These are
+// fictional scenic render checks and are not surveyed climbable locations.
+const points=[[178,174],[44,134],[100,56]].map(oldWorld),target=oldWorld([137,130]),vista=dem.scenicVista;points.push([vista.x_m,vista.z_m],[(dem.moraine.virtual_grid_col-dem.origin_px)*step,(dem.moraine.virtual_grid_row-dem.origin_px)*step]);
+let viewIndex=0,x,z,yaw,pitch,center,frames=0,eye=0,drag=false,last=[0,0],keys=new Set();
+function select(i){viewIndex=i;center=points[i];[x,z]=center;let v=[target[0]-x,target[1]-z];if(i===3){yaw=vista.yaw_rad;pitch=vista.pitch_rad;}else if(i===4){yaw=.94;pitch=.12;}else{yaw=Math.atan2(v[0],-v[1]);pitch=Math.atan2(mesh.referenceTargetY-sample(x,z),Math.hypot(...v))*.76;}eye=sample(x,z)+eyeHeight;draw();}
+function draw(){const w=Math.min(1440,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.5))),hpx=Math.min(1000,Math.round(canvas.clientHeight*Math.min(devicePixelRatio,1.5)));if(canvas.width!==w||canvas.height!==hpx){canvas.width=w;canvas.height=hpx}
+ let F=norm([Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)]),R=norm(cross(F,[0,1,0])),U=cross(R,F),T=Math.tan(Math.PI*(viewIndex===3?vista.photo_vfov_deg:50)/360),A=w/hpx;eye=sample(x,z)+eyeHeight;
+ G.viewport(0,0,w,hpx);G.clearColor(.1,.2,.3,1);G.clear(G.COLOR_BUFFER_BIT|G.DEPTH_BUFFER_BIT);
+ G.disable(G.DEPTH_TEST);G.useProgram(sky);
+ const light=viewIndex===3?materials.westVista.sun_east_up_south:sun;G.uniform1i(su.HdrSky,16);G.uniform1f(su.VistaMode,viewIndex===3?1:0);for(let [a,v]of Object.entries({F,R,U,S:light}))G.uniform3fv(su[a],v);G.uniform1f(su.A,A);G.uniform1f(su.T,T);G.drawArrays(G.TRIANGLES,0,3);
+ G.enable(G.DEPTH_TEST);G.useProgram(terrain);G.bindVertexArray(vao);
+ for(let [a,v]of Object.entries({E:[x,eye,z],F,R,U,S:light}))G.uniform3fv(tu[a],v);G.uniform1f(tu.A,A);G.uniform1f(tu.T,T);G.uniform1i(tu.SnowTex,0);G.uniform1i(tu.RockTex,1);G.uniform1i(tu.ContactTex,2);G.uniform1i(tu.SatelliteMask,3);G.uniform1i(tu.SatelliteTint,4);G.uniform1i(tu.LocalSnow,5);G.uniform1i(tu.MountainMask,6);G.uniform1i(tu.MountainTint,7);G.uniform1i(tu.CliffTex,8);G.uniform1i(tu.WestMask,9);G.uniform1i(tu.WestTint,10);G.uniform1i(tu.WestShadow,11);G.uniform1i(tu.GritColor,12);G.uniform1i(tu.GritNormal,13);G.uniform1i(tu.GritAux,14);G.uniform1i(tu.GlacierContext,15);G.uniform1f(tu.VistaMode,viewIndex===3?1:0);G.uniform1f(tu.GlacierMode,viewIndex===4?1:0);G.uniform1f(tu.CliffMedian,materials.cliff.median_luminance);G.uniform1f(tu.MountainStrength,1);G.uniform1f(tu.SourceStrength,1);for(let i=0;i<4;i++)G.uniform2f(tu["Patch"+i],mesh.patches[i].cx,mesh.patches[i].cz);G.uniform1f(tu.PatchRadius,step);G.uniform2f(tu.MatMedian,materials.snow_02.median_luminance,materials.rocks_ground_01.median_luminance);G.drawElements(G.TRIANGLES,idx.length,G.UNSIGNED_INT,0);frames++;
+}
+const hint=byId('hint'),title=byId('subtitle'),fade=()=>{hint.style.opacity='0';title.style.opacity='0'};
+canvas.addEventListener('pointerdown',e=>{drag=true;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);fade()});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-last[0])*.004;pitch=clamp(pitch+(e.clientY-last[1])*.0035,-1.1,1.1);last=[e.clientX,e.clientY];draw()});
+for(let type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=false});
+addEventListener('keydown',e=>{if(/^[12345]$/.test(e.key)){select(Number(e.key)-1);fade();return}if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();keys.add(e.key.toLowerCase());fade()}if(e.key==='Escape')keys.clear();});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+for(const q of document.querySelectorAll('[data-v]'))q.onclick=()=>{select(+q.dataset.v);fade()};
+let t0=performance.now();function update(t){let dt=Math.min(.07,(t-t0)/1000);t0=t;let changed=false;
+ const f=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),r=(keys.has('d')?1:0)-(keys.has('a')?1:0);
+ if(keys.has('arrowleft')){yaw-=dt;changed=true}if(keys.has('arrowright')){yaw+=dt;changed=true}
+ if(f||r){let speed=1.4*dt/(Math.hypot(f,r)||1),nx=x+(Math.sin(yaw)*f+Math.cos(yaw)*r)*speed,nz=z+(-Math.cos(yaw)*f+Math.sin(yaw)*r)*speed;
+  if(Math.hypot(nx-center[0],nz-center[1])<90&&Math.abs(mesh.movementSample(nx,nz)-mesh.movementSample(x,z))<speed*.7){x=nx;z=nz;changed=true;}}
+ if(changed)draw();requestAnimationFrame(update);}
+addEventListener('resize',draw);select(3);setTimeout(fade,6500);requestAnimationFrame(update);
+// Read-only diagnostics exposed for automated geometry/interaction QA.
+window.everestQA={state:()=>({vertices:mesh.vertexCount,triangles:mesh.triangleCount,elevationRange:[lo+5000,hi+5000],central_step_m:step,extent_m:mesh.extent,cameraHeight_m:eye-sample(x,z),position:[x,z],yaw,pitch,viewIndex,frames,glError:G.getError()})};
+} catch(e){onError(e);}
+</script>
+</body></html>
