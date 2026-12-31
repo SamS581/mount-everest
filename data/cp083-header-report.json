@@ -1,0 +1,411 @@
+[
+  {
+    "kind": "dem",
+    "header_transfer_bytes": 714,
+    "member_sha_prior_verified_only": true,
+    "zip_method": 0,
+    "member_data_offset": 3856217897,
+    "member_bytes": 15037719,
+    "tiff_tags": {
+      "256": [
+        3000
+      ],
+      "257": [
+        3000
+      ],
+      "258": [
+        32
+      ],
+      "259": [
+        34887
+      ],
+      "277": [
+        1
+      ],
+      "284": [
+        1
+      ],
+      "322": [
+        512
+      ],
+      "323": [
+        512
+      ],
+      "33550": [
+        8,
+        8,
+        0
+      ],
+      "33922": [
+        0,
+        0,
+        0,
+        480000,
+        3120000,
+        0
+      ],
+      "34735": [
+        1,
+        1,
+        0,
+        7,
+        1024,
+        0,
+        1,
+        1,
+        1025,
+        0,
+        1,
+        1,
+        1026,
+        34737,
+        22,
+        0,
+        2049,
+        34737,
+        7,
+        22,
+        2054,
+        0,
+        1,
+        9102,
+        3072,
+        0,
+        1,
+        32645,
+        3076,
+        0,
+        1,
+        9001
+      ]
+    },
+    "roi_world_bounds": [
+      487200,
+      3098400,
+      493200,
+      3103200
+    ],
+    "roi_pixel_window": [
+      900,
+      2100,
+      750,
+      600
+    ],
+    "roi_tile_count": 6,
+    "roi_tile_payload_bytes": 1718977,
+    "roi_tile_ranges": [
+      [
+        3868284585,
+        314590
+      ],
+      [
+        3868599183,
+        297490
+      ],
+      [
+        3868896681,
+        284701
+      ],
+      [
+        3869978371,
+        261767
+      ],
+      [
+        3870240146,
+        270315
+      ],
+      [
+        3870510469,
+        290114
+      ]
+    ],
+    "records": [
+      {
+        "name": "zip-local-header",
+        "offset": 3856217849,
+        "bytes": 30,
+        "sha256": "00dbbf59a5faf7d337620f13e75c9c0cd7745ff5014a13392aabb839f6f6c9a2",
+        "status": 206,
+        "content_range": "bytes 3856217849-3856217878/4387850510"
+      },
+      {
+        "name": "zip-name",
+        "offset": 3856217879,
+        "bytes": 18,
+        "sha256": "27c2c5dd6d788349fa5302a06a33d7571859a02c0d428b7a2a026465944f94f2",
+        "status": 206,
+        "content_range": "bytes 3856217879-3856217896/4387850510"
+      },
+      {
+        "name": "tiff-header",
+        "offset": 3856217897,
+        "bytes": 8,
+        "sha256": "759fcd6f5906166396d3eafa913581d7b04e19d0f58acba35de203377842b889",
+        "status": 206,
+        "content_range": "bytes 3856217897-3856217904/4387850510"
+      },
+      {
+        "name": "ifd-count",
+        "offset": 3856218089,
+        "bytes": 2,
+        "sha256": "38ac7bda3d1c2bebaee514c7bf472ec10c12ee6bd464d5e75ea8b09ff9425fcb",
+        "status": 206,
+        "content_range": "bytes 3856218089-3856218090/4387850510"
+      },
+      {
+        "name": "ifd",
+        "offset": 3856218091,
+        "bytes": 232,
+        "sha256": "454020509a52031a31f1762de55aebde9b62c4a9f66d306ce229811816c0244e",
+        "status": 206,
+        "content_range": "bytes 3856218091-3856218322/4387850510"
+      },
+      {
+        "name": "tag-324",
+        "offset": 3856219249,
+        "bytes": 144,
+        "sha256": "e4787f9188c0cc251a3d4f7dafc321913db2536ee859def9ee1d1a6b30082958",
+        "status": 206,
+        "content_range": "bytes 3856219249-3856219392/4387850510"
+      },
+      {
+        "name": "tag-325",
+        "offset": 3856219393,
+        "bytes": 144,
+        "sha256": "0ff9dea6e2134a4ef2da378d12bd13dfb7fadccc87b02d1ec70ece80792bead5",
+        "status": 206,
+        "content_range": "bytes 3856219393-3856219536/4387850510"
+      },
+      {
+        "name": "tag-33550",
+        "offset": 3856218501,
+        "bytes": 24,
+        "sha256": "5617234d7ba8c45080b39c75d033277e8c47cfd5bccc5f6c823ad889d9885262",
+        "status": 206,
+        "content_range": "bytes 3856218501-3856218524/4387850510"
+      },
+      {
+        "name": "tag-33922",
+        "offset": 3856218525,
+        "bytes": 48,
+        "sha256": "cacf5195682c83540487adbade96a173776691c28a3476586d8dc8fec6242079",
+        "status": 206,
+        "content_range": "bytes 3856218525-3856218572/4387850510"
+      },
+      {
+        "name": "tag-34735",
+        "offset": 3856218573,
+        "bytes": 64,
+        "sha256": "85dc02b441456fd46aed6716123a70174aad25158b3f0182a0d837bc07acc65f",
+        "status": 206,
+        "content_range": "bytes 3856218573-3856218636/4387850510"
+      }
+    ],
+    "scope": "TIFF metadata only; no pixel tiles read, prior full-member CRC from previous checkpoint not rechecked here."
+  },
+  {
+    "kind": "aux",
+    "header_transfer_bytes": 726,
+    "member_sha_prior_verified_only": true,
+    "zip_method": 0,
+    "member_data_offset": 2629406972,
+    "member_bytes": 8992603,
+    "tiff_tags": {
+      "256": [
+        3000
+      ],
+      "257": [
+        3000
+      ],
+      "258": [
+        8,
+        8
+      ],
+      "259": [
+        8
+      ],
+      "277": [
+        2
+      ],
+      "284": [
+        1
+      ],
+      "322": [
+        512
+      ],
+      "323": [
+        512
+      ],
+      "33550": [
+        8,
+        8,
+        0
+      ],
+      "33922": [
+        0,
+        0,
+        0,
+        480000,
+        3120000,
+        0
+      ],
+      "34735": [
+        1,
+        1,
+        0,
+        7,
+        1024,
+        0,
+        1,
+        1,
+        1025,
+        0,
+        1,
+        1,
+        1026,
+        34737,
+        22,
+        0,
+        2049,
+        34737,
+        7,
+        22,
+        2054,
+        0,
+        1,
+        9102,
+        3072,
+        0,
+        1,
+        32645,
+        3076,
+        0,
+        1,
+        9001
+      ]
+    },
+    "roi_world_bounds": [
+      487200,
+      3098400,
+      493200,
+      3103200
+    ],
+    "roi_pixel_window": [
+      900,
+      2100,
+      750,
+      600
+    ],
+    "roi_tile_count": 6,
+    "roi_tile_payload_bytes": 1271480,
+    "roi_tile_ranges": [
+      [
+        2636169467,
+        243264
+      ],
+      [
+        2636412739,
+        225987
+      ],
+      [
+        2636638734,
+        196207
+      ],
+      [
+        2637442331,
+        213149
+      ],
+      [
+        2637655488,
+        186140
+      ],
+      [
+        2637841636,
+        206733
+      ]
+    ],
+    "records": [
+      {
+        "name": "zip-local-header",
+        "offset": 2629406924,
+        "bytes": 30,
+        "sha256": "7c87595542aa05484521a4598d74e498c6f09da010d66589b94c4eb5555a4ce2",
+        "status": 206,
+        "content_range": "bytes 2629406924-2629406953/3006843207"
+      },
+      {
+        "name": "zip-name",
+        "offset": 2629406954,
+        "bytes": 18,
+        "sha256": "6cca91572174a4471fe7d77420909ce96928580bd09b726f37c52f3e99d722fe",
+        "status": 206,
+        "content_range": "bytes 2629406954-2629406971/3006843207"
+      },
+      {
+        "name": "tiff-header",
+        "offset": 2629406972,
+        "bytes": 8,
+        "sha256": "759fcd6f5906166396d3eafa913581d7b04e19d0f58acba35de203377842b889",
+        "status": 206,
+        "content_range": "bytes 2629406972-2629406979/3006843207"
+      },
+      {
+        "name": "ifd-count",
+        "offset": 2629407164,
+        "bytes": 2,
+        "sha256": "5aeca385d8b781825b07bbec7c858b7170426c88088935850bc13dd6402368a5",
+        "status": 206,
+        "content_range": "bytes 2629407164-2629407165/3006843207"
+      },
+      {
+        "name": "ifd",
+        "offset": 2629407166,
+        "bytes": 244,
+        "sha256": "7c71cb1fc7780c54cef98e63ab4452881967540345a69d698a1453fac14565e6",
+        "status": 206,
+        "content_range": "bytes 2629407166-2629407409/3006843207"
+      },
+      {
+        "name": "tag-324",
+        "offset": 2629408276,
+        "bytes": 144,
+        "sha256": "82866601ba0050b1c0ac943dde5be141882d57717c86b0f54e840790070c4765",
+        "status": 206,
+        "content_range": "bytes 2629408276-2629408419/3006843207"
+      },
+      {
+        "name": "tag-325",
+        "offset": 2629408420,
+        "bytes": 144,
+        "sha256": "805bfc072b4c9681d964314574f00cf3d9ab7ed31d0b3322dd731a5d856071f7",
+        "status": 206,
+        "content_range": "bytes 2629408420-2629408563/3006843207"
+      },
+      {
+        "name": "tag-33550",
+        "offset": 2629407516,
+        "bytes": 24,
+        "sha256": "5617234d7ba8c45080b39c75d033277e8c47cfd5bccc5f6c823ad889d9885262",
+        "status": 206,
+        "content_range": "bytes 2629407516-2629407539/3006843207"
+      },
+      {
+        "name": "tag-33922",
+        "offset": 2629407540,
+        "bytes": 48,
+        "sha256": "cacf5195682c83540487adbade96a173776691c28a3476586d8dc8fec6242079",
+        "status": 206,
+        "content_range": "bytes 2629407540-2629407587/3006843207"
+      },
+      {
+        "name": "tag-34735",
+        "offset": 2629407588,
+        "bytes": 64,
+        "sha256": "85dc02b441456fd46aed6716123a70174aad25158b3f0182a0d837bc07acc65f",
+        "status": 206,
+        "content_range": "bytes 2629407588-2629407651/3006843207"
+      }
+    ],
+    "scope": "TIFF metadata only; no pixel tiles read, prior full-member CRC from previous checkpoint not rechecked here."
+  }
+]

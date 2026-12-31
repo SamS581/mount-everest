@@ -1,0 +1,10 @@
+# CP083 — exact native COG header feasibility (no terrain candidate)
+
+Follow-up to CP082, not a scene update. The official open [NepalDTM v2.1](https://doi.org/10.5281/zenodo.24483836) DEM/AUX archives from author-adjusted 2002–16 stereo data are CC BY 4.0. Prior CP032 full-member extraction verified exact original members and ZIP CRC. The author declares EGM2008; earlier +7.658203125 m model-local registration is not a datum transformation. Here we verified source metadata via direct public range requests, no credentials, no mirror, no full archive or pixel data retrieval.
+
+Both stored northern TIFF members are native 3,000², 8 m cells, EPSG32645, same geotransform and 512² tile size. The native DEM is Float32 LERC (compression 34887), source confidence AUX is two 8-bit Deflate samples. The header/IFD/critical tags total **1,440 bytes** in exact HTTP206 ranges (714 DEM + 726 AUX), not the full asset. An earlier local-header check confirmed the same DEM member CRC/size; the first combined script stopped on an escaped byte-literal comparison (no source gate change), then the corrected metadata script completed. No raster tiles read and no new full-member checksum claim.
+
+A frozen prospective broad northern landform source ROI around previous north alternatives is 6.0 × 4.8 km (750 × 600 native cells). Tile table metadata identifies six DEM tiles (1,718,977 B) and six AUX tiles (1,271,480 B), **2,990,457 B combined**. This is byte-range *feasibility*, not source-qualified terrain, and does not imply actual geometry coverage or current conditions. The original CP051 translated coordinate view inventory remains pre-selection, so any future screen against old actual coordinates is only a prior-geometry qualification. Actual selected-model fixed+translated and whole-crop source gates remain necessary. No terrain, render, default or portable change. No current/site access or ascent guidance.
+
+- [Exact metadata ranges and hashes](data/cp083-header-report.json)
+- [Reproducible metadata-only probe](prepare_cp083_header_probe.py)
