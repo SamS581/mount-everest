@@ -1,0 +1,206 @@
+{
+  "scope": "Approximate source-grid screen, not actual depth/native renderer; exact March2017 4m terrain and separately observed 2024 persistent SCL snow class. Native local relief residual is source-minus-smoothed retention, not independent height accuracy, snow depth, actual microstructure, current conditions, real route/access.",
+  "rows": [
+    {
+      "translation_model_m": 0.0,
+      "samples": 8160,
+      "source_snow_fraction": 0.1400735294117647,
+      "bins": [
+        {
+          "range_m": [
+            0,
+            50
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        },
+        {
+          "range_m": [
+            50,
+            150
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        },
+        {
+          "range_m": [
+            150,
+            350
+          ],
+          "rays": 27,
+          "frame_fraction": 0.0033088235294117647,
+          "native_slope_median_deg": 11.107836723327637,
+          "native_scale_relief_median_m": 0.3398455616128181,
+          "native_scale_relief_p95_m": 1.1098073130766548,
+          "vertical_screen_footprint_approx_m": 0.6507582429363092
+        },
+        {
+          "range_m": [
+            350,
+            750
+          ],
+          "rays": 630,
+          "frame_fraction": 0.07720588235294118,
+          "native_slope_median_deg": 10.296310424804688,
+          "native_scale_relief_median_m": 0.2940820548772896,
+          "native_scale_relief_p95_m": 0.8694344186426546,
+          "vertical_screen_footprint_approx_m": 0.9657749720010194
+        },
+        {
+          "range_m": [
+            750,
+            1500
+          ],
+          "rays": 486,
+          "frame_fraction": 0.05955882352941176,
+          "native_slope_median_deg": 34.41706848144531,
+          "native_scale_relief_median_m": 0.26186582324619095,
+          "native_scale_relief_p95_m": 1.087846680777922,
+          "vertical_screen_footprint_approx_m": 1.9771444705771941
+        },
+        {
+          "range_m": [
+            1500,
+            2500
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "translation_model_m": 2.0,
+      "samples": 8160,
+      "source_snow_fraction": 0.14877450980392157,
+      "bins": [
+        {
+          "range_m": [
+            0,
+            50
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        },
+        {
+          "range_m": [
+            50,
+            150
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        },
+        {
+          "range_m": [
+            150,
+            350
+          ],
+          "rays": 30,
+          "frame_fraction": 0.003676470588235294,
+          "native_slope_median_deg": 11.123680114746094,
+          "native_scale_relief_median_m": 0.4270846424712681,
+          "native_scale_relief_p95_m": 1.3449920094075953,
+          "vertical_screen_footprint_approx_m": 0.6424683290135537
+        },
+        {
+          "range_m": [
+            350,
+            750
+          ],
+          "rays": 700,
+          "frame_fraction": 0.0857843137254902,
+          "native_slope_median_deg": 10.190742492675781,
+          "native_scale_relief_median_m": 0.2885644025412759,
+          "native_scale_relief_p95_m": 0.9883963449770614,
+          "vertical_screen_footprint_approx_m": 0.9740648859237749
+        },
+        {
+          "range_m": [
+            750,
+            1500
+          ],
+          "rays": 484,
+          "frame_fraction": 0.059313725490196076,
+          "native_slope_median_deg": 34.25834655761719,
+          "native_scale_relief_median_m": 0.27734909102790484,
+          "native_scale_relief_p95_m": 1.1301499689146768,
+          "vertical_screen_footprint_approx_m": 1.9771444705771941
+        },
+        {
+          "range_m": [
+            1500,
+            2500
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "translation_model_m": -2.0,
+      "samples": 8160,
+      "source_snow_fraction": 0.13651960784313724,
+      "bins": [
+        {
+          "range_m": [
+            0,
+            50
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        },
+        {
+          "range_m": [
+            50,
+            150
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        },
+        {
+          "range_m": [
+            150,
+            350
+          ],
+          "rays": 28,
+          "frame_fraction": 0.003431372549019608,
+          "native_slope_median_deg": 10.11917495727539,
+          "native_scale_relief_median_m": 0.6556970173166967,
+          "native_scale_relief_p95_m": 1.3568412835660308,
+          "vertical_screen_footprint_approx_m": 0.6424683290135537
+        },
+        {
+          "range_m": [
+            350,
+            750
+          ],
+          "rays": 603,
+          "frame_fraction": 0.07389705882352941,
+          "native_slope_median_deg": 10.391599655151367,
+          "native_scale_relief_median_m": 0.29956185643714156,
+          "native_scale_relief_p95_m": 0.9091988018827851,
+          "vertical_screen_footprint_approx_m": 0.9574850580782639
+        },
+        {
+          "range_m": [
+            750,
+            1500
+          ],
+          "rays": 483,
+          "frame_fraction": 0.05919117647058823,
+          "native_slope_median_deg": 34.1756477355957,
+          "native_scale_relief_median_m": 0.26956768868270153,
+          "native_scale_relief_p95_m": 1.174431685495313,
+          "vertical_screen_footprint_approx_m": 1.9771444705771941
+        },
+        {
+          "range_m": [
+            1500,
+            2500
+          ],
+          "rays": 0,
+          "frame_fraction": 0.0
+        }
+      ]
+    }
+  ]
+}
