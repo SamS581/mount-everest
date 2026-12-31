@@ -1,0 +1,5 @@
+# CP064 generic low-sun directional visibility
+
+The actual native near/far directional depth maps and independent held-ray validation were reproduced twice, with byte-identical PNGs, using exact CP051 dated terrain. Combined 1330 supported direct-facing held rays: 95.698% balanced accuracy, 4.979% false-shadow rate and 96.376% recall against independent triangle intersections. Near result 96.496% balanced; coarse far 79.203% (less reliable). These metrics measure numerical agreement with prior modeled geometry, not surveyed/photo accuracy. The six raw evidence files were verified and privately preserved with exact hashes. Full source recipe, manifest, verification and limitations: [experimental checkpoint e7f1b20](https://github.com/SamS581/mount-everest/commit/e7f1b20f51863a50c4539eb1bb1a9c6ec0fee746).
+
+The generic solar position and analytic atmosphere are fictional lighting conditions, not historical or current weather. No new landscape lighting render or selected/default/runtime change. All prior modern, optional dated and historical packages remain unchanged. No real ascent, access or route guidance.
