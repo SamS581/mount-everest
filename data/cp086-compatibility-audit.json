@@ -1,0 +1,109 @@
+{
+  "scope": "Exact affected CP079 geometry local bounds and source-mask applicability under later CP044 shader. Static feasibility, no actual merged geometry or render, no real-world route/current conditions.",
+  "cp038": {
+    "vertices": 2010322,
+    "triangles": 3769086,
+    "hashes": {
+      "vb": "5d6f1918fa307a971cbe8a6015cc954aacc900bb543acb2c25e13a6165ae7884",
+      "idx": "04ebf5009cd595748e2cfac6391037bf1216caa817674ef75976aea1bbb41a11",
+      "color": "9b2019a77039c9d92b857660fbd016df8939accc6e3253c8d799b8ca2c259384"
+    }
+  },
+  "cp079": {
+    "old_local_faces": 15226,
+    "new_local_faces": 179784,
+    "old_local_vertex_count": 7799,
+    "new_local_vertex_count": 90078,
+    "old_affected_ordered_triangle_sha256": "628319cfe474c1b3f25725f45111a067eb3f9f69075bc71964fa61c87de4af1e",
+    "local_model_bbox": [
+      -7412.6728515625,
+      -853.42236328125,
+      -7331.9970703125,
+      -766.6827392578125
+    ],
+    "distance_to_cp054_source_bbox_min_m": 1471.01,
+    "distance_to_cp043_source_bbox_min_m": 1467.01,
+    "distance_to_cp045_source_bbox_min_m": 987.01,
+    "distance_to_cp047_source_bbox_min_m": 2171.01,
+    "distance_to_cp040_source_bbox_min_m": 6112.63,
+    "distance_inside_cp041_far_ring_m": 9798.1435546875
+  },
+  "lineage": [
+    [
+      "CP038",
+      2010322,
+      3769086
+    ],
+    [
+      "CP040",
+      2289256,
+      4326954
+    ],
+    [
+      "CP041",
+      2520332,
+      4789014
+    ],
+    [
+      "CP043",
+      2706745,
+      5161840
+    ],
+    [
+      "CP045 harmonic",
+      2757339,
+      5263028
+    ],
+    [
+      "CP047",
+      2818301,
+      5384952
+    ],
+    [
+      "CP054",
+      2819552,
+      5387454
+    ]
+  ],
+  "cp054": {
+    "vb": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8",
+    "idx": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a",
+    "color": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+  },
+  "material": {
+    "packed_map_sha256": "b6312d4e47ad81f5a83cdccd35ceaff432582a2614dc8786d72e8f27c5cf09f5",
+    "old": {
+      "vertices": 7799,
+      "cp044_debris_active_vertices": 7799,
+      "g_quantiles": [
+        0.0005446398100797303,
+        0.3965268671038958,
+        0.9461936798429498,
+        0.999334237157794,
+        1
+      ]
+    },
+    "new": {
+      "vertices": 90078,
+      "cp044_debris_active_vertices": 90078,
+      "g_quantiles": [
+        0.0005446398100797303,
+        0.1226887926519583,
+        0.8524651730409016,
+        0.9992331235991332,
+        1
+      ]
+    },
+    "radial_range_m": [
+      1736.9772944461854,
+      1831.19918532588
+    ],
+    "edge_margin_min": 0.29726566333799154,
+    "terrain_kind_all_zero": true,
+    "shader_cp038_blob": "ae824e0fcdeeb72c3ef105af3b97807437146d34",
+    "shader_cp044_blob": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2",
+    "unified_shader_compatibility": false
+  },
+  "actual_merged_mesh_or_renderer_run": false,
+  "selected": false
+}
