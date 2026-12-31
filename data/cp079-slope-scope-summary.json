@@ -1,0 +1,48 @@
+{
+  "scope": "Source-only approximate first ray hits/one generic 90m analog square, same exact virtual camera directions, not geometric mesh or RGB. Native source class and local vertical anchor proxy, no actual access/current conditions.",
+  "resolution": [
+    80,
+    45
+  ],
+  "max_ray_distance_m": 220.5,
+  "source_only_full_native_ray_required": true,
+  "prior_scope_rows": [
+    {
+      "view": 2,
+      "native_first_hit_pixels": 2277,
+      "confirmed_bare_first_hit_pixels": 976,
+      "confirmed_bare_fraction": 0.27111111111111114
+    },
+    {
+      "view": 3,
+      "native_first_hit_pixels": 2271,
+      "confirmed_bare_first_hit_pixels": 987,
+      "confirmed_bare_fraction": 0.27416666666666667
+    },
+    {
+      "view": 4,
+      "native_first_hit_pixels": 2291,
+      "confirmed_bare_first_hit_pixels": 953,
+      "confirmed_bare_fraction": 0.26472222222222225
+    },
+    {
+      "view": 5,
+      "native_first_hit_pixels": 3233,
+      "confirmed_bare_first_hit_pixels": 1795,
+      "confirmed_bare_fraction": 0.4986111111111111
+    }
+  ],
+  "analog_width_m": 90,
+  "exact_native4m_lower_anchor": true,
+  "perimeter_fade_m": 4,
+  "coverage_gate_minimum_fraction_each_forward_and_translated": 0.1,
+  "preflight_fractions": [
+    0.22027777777777777,
+    0.22138888888888889,
+    0.21611111111111111,
+    0.19361111111111112
+  ],
+  "gate": true,
+  "candidates": 3584,
+  "private_plan_sha256": "8237361d8c7e8335b4b5801364ef955ba820e49cd8d573625558f35396d1b3bc"
+}

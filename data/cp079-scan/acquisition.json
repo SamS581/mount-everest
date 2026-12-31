@@ -1,0 +1,24 @@
+{
+  "source": "https://polyhaven.com/a/rocky_terrain_03",
+  "author": "Amal Kumar",
+  "license": "CC0",
+  "license_url": "https://polyhaven.com/license",
+  "physical_width_m": 90,
+  "files": [
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocky_terrain_03/rocky_terrain_03_disp_1k.png",
+      "file": "data/cp079-scan/rocky_terrain_03_disp_1k.png",
+      "bytes": 1644420,
+      "sha256": "a02cb5fef002c519a93f4f2dbe9bcd0dbd0e9d5050e703a5b8ccffca099fb350",
+      "md5": "5300510f83be4af1e44c40f28024a7b6"
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain_03/rocky_terrain_03_nor_gl_1k.jpg",
+      "file": "data/cp079-scan/rocky_terrain_03_nor_gl_1k.jpg",
+      "bytes": 1229865,
+      "sha256": "3978e3a3ec0dbe0703f9a339b58e881ff010e67dbe18e480937db28327155337",
+      "md5": "e85ef1afcddb9ae5efdba0958fa2a8d3"
+    }
+  ],
+  "source_scope": "generic aerial surface, no local geology/conditions or actual climb claim"
+}
