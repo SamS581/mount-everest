@@ -1,0 +1,48 @@
+{
+  "gate": true,
+  "minimum_fraction_each_three_forward_old_and_new": 0.1,
+  "prior_all_5_sha_exact": true,
+  "scope": "Actual depth-tested affected faces, red mask not physical RGB. No camera changes or source enlargement.",
+  "views": [
+    {
+      "old_sha256": "35321f5333f67e1f7321f8db579be96f98d609efa0bb3a424899c8cb7b0c6c42",
+      "old_fraction": 0.0,
+      "new_sha256": "35321f5333f67e1f7321f8db579be96f98d609efa0bb3a424899c8cb7b0c6c42",
+      "new_fraction": 0.0,
+      "union_fraction": 0.0,
+      "view": 1
+    },
+    {
+      "old_sha256": "3e1df9954c4be7ecbbe05555da424c2a950dead09cb98b5067e99e02c152daa3",
+      "old_fraction": 0.21908055555555556,
+      "new_sha256": "7c0c05ebd117404a7fe18df3ed5364fb76900d2ab5ca5dcac5a814e342c7ae41",
+      "new_fraction": 0.21920555555555554,
+      "union_fraction": 0.21921666666666667,
+      "view": 2
+    },
+    {
+      "old_sha256": "dc2716531877bf473caa650fbc4a42c362129ee8fb64854ce6e4c97fafda389a",
+      "old_fraction": 0.21918055555555555,
+      "new_sha256": "b4f433a8f2487af7cd2af5e0dfd2374825bb3cb301054c9f9805c274df8967ce",
+      "new_fraction": 0.21930555555555556,
+      "union_fraction": 0.21930555555555556,
+      "view": 3
+    },
+    {
+      "old_sha256": "92e0095db353f02db339ff40e727f7b6c5531571dd5907bd198b18cb787eb5af",
+      "old_fraction": 0.21493055555555557,
+      "new_sha256": "6669685dec55ac723c2521d3d816cb093aec024ae4dcf10de7b761ae173d7800",
+      "new_fraction": 0.2150638888888889,
+      "union_fraction": 0.21507777777777778,
+      "view": 4
+    },
+    {
+      "old_sha256": "0095c0a4b0db12011385b5967406339bbf76d934cb6ea52eb20ff60818abd310",
+      "old_fraction": 0.1993138888888889,
+      "new_sha256": "aec3c7cea6daf5cc68d19f4b73f93f52b10cc69cf8769501ba931f62bc695877",
+      "new_fraction": 0.1994,
+      "union_fraction": 0.1994027777777778,
+      "view": 5
+    }
+  ]
+}
