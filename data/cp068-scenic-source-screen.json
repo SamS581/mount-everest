@@ -1,0 +1,212 @@
+{
+  "scope": "Separate fictional scenic source screen, March2017 native 4m surface, earlier independent 8m registration, three autumn2024 20m optical classes; no present conditions or precise material placement, access, route, safety or climbing claim.",
+  "source_SHA256": "6e43da908e06fcd158809c9651f81958a6fdbde98d91981d437b635bc3817beb",
+  "registered_held_MAE_m": 0.7828717827796936,
+  "native_margin_m": 65,
+  "optical_margin_m": 20,
+  "qualification": "Connected area\u226510000m\u00b2, both projected bounding extents\u226580m, measured source 5\u201395% relief\u22658m; class not actual current or material depth. Scene candidate only if source support and later fictional visual tests qualify.",
+  "classes": {
+    "persistent_bare": {
+      "first_two_cells": 433,
+      "third_confirmed": 430,
+      "third_agreement": 0.9930715935334873,
+      "full_native_intersection_cells": 3001,
+      "component_count": 4,
+      "largest": [
+        {
+          "component_label": 1,
+          "cells": 2902,
+          "area_m2": 46432,
+          "bounding_extent_m": [
+            340,
+            268
+          ],
+          "native_relative_height_relief_5_95_m": 189.31977539062518,
+          "median_height_source_m": 5244.611328125,
+          "highest_distance_to_class_boundary_m": 72.11102550927978,
+          "qualifies": true
+        },
+        {
+          "component_label": 2,
+          "cells": 95,
+          "area_m2": 1520,
+          "bounding_extent_m": [
+            36,
+            80
+          ],
+          "native_relative_height_relief_5_95_m": 14.557812500000182,
+          "median_height_source_m": 5141.0712890625,
+          "highest_distance_to_class_boundary_m": 16.0,
+          "qualifies": false
+        },
+        {
+          "component_label": 4,
+          "cells": 3,
+          "area_m2": 48,
+          "bounding_extent_m": [
+            12,
+            4
+          ],
+          "native_relative_height_relief_5_95_m": 1.80615234375,
+          "median_height_source_m": 5120.9345703125,
+          "highest_distance_to_class_boundary_m": 4.0,
+          "qualifies": false
+        },
+        {
+          "component_label": 3,
+          "cells": 1,
+          "area_m2": 16,
+          "bounding_extent_m": [
+            4,
+            4
+          ],
+          "native_relative_height_relief_5_95_m": 0.0,
+          "median_height_source_m": 5123.119140625,
+          "highest_distance_to_class_boundary_m": 4.0,
+          "qualifies": false
+        }
+      ]
+    },
+    "persistent_snow": {
+      "first_two_cells": 6042,
+      "third_confirmed": 4171,
+      "third_agreement": 0.6903343263819928,
+      "full_native_intersection_cells": 38742,
+      "component_count": 16,
+      "largest": [
+        {
+          "component_label": 9,
+          "cells": 28575,
+          "area_m2": 457200,
+          "bounding_extent_m": [
+            1184,
+            980
+          ],
+          "native_relative_height_relief_5_95_m": 135.08203125,
+          "median_height_source_m": 5171.1904296875,
+          "highest_distance_to_class_boundary_m": 212.60291625469299,
+          "qualifies": true
+        },
+        {
+          "component_label": 11,
+          "cells": 4000,
+          "area_m2": 64000,
+          "bounding_extent_m": [
+            672,
+            320
+          ],
+          "native_relative_height_relief_5_95_m": 213.352294921875,
+          "median_height_source_m": 5477.0478515625,
+          "highest_distance_to_class_boundary_m": 59.464274989274024,
+          "qualifies": true
+        },
+        {
+          "component_label": 15,
+          "cells": 1434,
+          "area_m2": 22944,
+          "bounding_extent_m": [
+            268,
+            192
+          ],
+          "native_relative_height_relief_5_95_m": 41.650244140625546,
+          "median_height_source_m": 5930.8427734375,
+          "highest_distance_to_class_boundary_m": 53.81449618829484,
+          "qualifies": true
+        },
+        {
+          "component_label": 5,
+          "cells": 1316,
+          "area_m2": 21056,
+          "bounding_extent_m": [
+            312,
+            360
+          ],
+          "native_relative_height_relief_5_95_m": 15.38525390625,
+          "median_height_source_m": 5124.37451171875,
+          "highest_distance_to_class_boundary_m": 34.17601498127012,
+          "qualifies": true
+        },
+        {
+          "component_label": 16,
+          "cells": 863,
+          "area_m2": 13808,
+          "bounding_extent_m": [
+            200,
+            136
+          ],
+          "native_relative_height_relief_5_95_m": 79.73271484375073,
+          "median_height_source_m": 5564.2177734375,
+          "highest_distance_to_class_boundary_m": 40.0,
+          "qualifies": true
+        },
+        {
+          "component_label": 3,
+          "cells": 827,
+          "area_m2": 13232,
+          "bounding_extent_m": [
+            160,
+            128
+          ],
+          "native_relative_height_relief_5_95_m": 90.87714843749927,
+          "median_height_source_m": 5614.5986328125,
+          "highest_distance_to_class_boundary_m": 48.0,
+          "qualifies": true
+        },
+        {
+          "component_label": 1,
+          "cells": 640,
+          "area_m2": 10240,
+          "bounding_extent_m": [
+            268,
+            52
+          ],
+          "native_relative_height_relief_5_95_m": 37.190820312500364,
+          "median_height_source_m": 5144.82958984375,
+          "highest_distance_to_class_boundary_m": 28.0,
+          "qualifies": false
+        },
+        {
+          "component_label": 4,
+          "cells": 366,
+          "area_m2": 5856,
+          "bounding_extent_m": [
+            284,
+            32
+          ],
+          "native_relative_height_relief_5_95_m": 150.365234375,
+          "median_height_source_m": 5925.79833984375,
+          "highest_distance_to_class_boundary_m": 16.0,
+          "qualifies": false
+        },
+        {
+          "component_label": 2,
+          "cells": 310,
+          "area_m2": 4960,
+          "bounding_extent_m": [
+            180,
+            32
+          ],
+          "native_relative_height_relief_5_95_m": 37.09716796875,
+          "median_height_source_m": 5403.7314453125,
+          "highest_distance_to_class_boundary_m": 16.0,
+          "qualifies": false
+        },
+        {
+          "component_label": 12,
+          "cells": 293,
+          "area_m2": 4688,
+          "bounding_extent_m": [
+            112,
+            72
+          ],
+          "native_relative_height_relief_5_95_m": 14.7421875,
+          "median_height_source_m": 5111.1669921875,
+          "highest_distance_to_class_boundary_m": 24.0,
+          "qualifies": false
+        }
+      ]
+    }
+  },
+  "elapsed_s": 0.6949174940000375,
+  "peak_rss_KiB": 123784
+}
