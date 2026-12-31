@@ -1,0 +1,5 @@
+# CP070: dated bare-surface material diagnostic
+
+[Experiment and actual matched render proof](https://github.com/SamS581/mount-everest/tree/c7f0f8cd06d35c9139d333c6ea91e67cbc7520f0) · [actual comparison](https://github.com/SamS581/mount-everest/blob/c7f0f8cd06d35c9139d333c6ea91e67cbc7520f0/proof/CP070-matched-actuals.jpg)
+
+The native three-view source-mask gate found 21.86–22.70% eligible close bare terrain and 39.97–40.41% total qualified bare/snow on the same dated geometry model. A single physically oriented 1.5 m generic CC0 scanned grit response leaves every outside-mask pixel exact and improves authentic granular variation inside the intended region. But the conspicuous pale-to-dark boundary and still-planar slope make the result unsuitable for scenic selection. No runtime, geometric, portable or previous selected-scene changes. Separate dates for 2017 terrain and autumn 2024 optical class; no claim site lithology/current conditions or photographic accuracy. No real-world access or navigation use. All actual native shader and GL tests pass, browser unverified.
