@@ -1,0 +1,13 @@
+{
+  "actual_reference_png_sha256": {
+    "egl-cp054-reanchored-view-1.png": "65141e23685a948935fadd99d3c89d5f3e5e732319d855719efec817d0ccc5a5",
+    "egl-cp054-reanchored-view-2.png": "837abe2fd80d7a0db5f921c157b6f8b33043e7cecc79a54b86fd305645816a2d",
+    "egl-cp054-reanchored-view-3.png": "83a8c8b11e00eac235004a847ea7f2c1fdc1a21f71084895e692fb694c83e163",
+    "egl-cp054-reanchored-view-4.png": "7d8528db9ab54fbd33a5ffc9b50db402c95bf6d3fc6b361c1e32ca4e0368bcbd",
+    "egl-cp054-reanchored-view-5.png": "779174ad4f02cd3cf2a135c3b0266bd77df4af2849781a7e2ebfe8d61bac96cc",
+    "egl-cp054-reanchored-view-6.png": "40bcd85ea93a6be9b475547fc6642efb0882820a88d13fac261b053570fbb215"
+  },
+  "profile": "CP054",
+  "scope": "Native reference parity activation only, not interactive runtime.",
+  "stage": "CP054-if3neln4"
+}
