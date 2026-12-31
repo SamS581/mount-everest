@@ -1,0 +1,3 @@
+# CP077 attempt 1: native GL gate failure
+
+The frozen same-source-surface candidate entered GLES 3.2 Mesa 25.0.7 llvmpipe and compiled the programs, but stopped before the first actual output on the existing post-read GL assertion (expanded CP022 native EGL line 165). No candidate raw image, no visual claim, no selection. The initial generic error was not localized, so no speculative material change. Exact CP076 baseline and mask retained, source shader and thresholds unchanged. A separate fatal, stage-specific GL diagnostic wrapper (static syntax preflight only) is prepared to isolate preupload/map-unit/before-draw/after-draw/read failure without concealing any nonzero GL error.
