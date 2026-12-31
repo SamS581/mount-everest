@@ -1,0 +1,17 @@
+{
+  "profile": "CP079",
+  "stage": "CP079-tlxp_qv9",
+  "fresh_actual_frames": {
+    "egl-cp079-candidate-view-1.png": "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e",
+    "egl-cp079-candidate-view-2.png": "a36567c4cca9d3d3aeb6c2bc5b89630ed8f3bb479633fffc71c8a3ba490794ca",
+    "egl-cp079-candidate-view-3.png": "dd2c3625c03c9e97d6db21e5036e815c8e77dc044962529721dfc93ed89bf1a4",
+    "egl-cp079-candidate-view-4.png": "dafa6911d4268a5c89fd98cdc7380589da2984c058398cf49759f17cb87e5e13",
+    "egl-cp079-candidate-view-5.png": "670295e49177551df3b0f54047a39c327066d0832965557ce37157161cdd4b0d"
+  },
+  "active_descriptor_sha256": "a7e1db010216c71496008ff032c19370e5abf5cb2a0d9b6331e5483051995f71",
+  "archive_bytes": 1826749,
+  "archive_sha256": "80188be050f022bb7639ee34aef71d9feb0f84b257ed1225fc5d460988b6a50f",
+  "archive_md5": "0498ed8fad589b1f88dbd0c1deeebc0b",
+  "actual_native_reference_parity": true,
+  "interactive_runtime_claim": false
+}

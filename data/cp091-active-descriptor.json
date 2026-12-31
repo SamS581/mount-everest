@@ -1,0 +1,12 @@
+{
+  "actual_reference_png_sha256": {
+    "egl-cp079-candidate-view-1.png": "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e",
+    "egl-cp079-candidate-view-2.png": "a36567c4cca9d3d3aeb6c2bc5b89630ed8f3bb479633fffc71c8a3ba490794ca",
+    "egl-cp079-candidate-view-3.png": "dd2c3625c03c9e97d6db21e5036e815c8e77dc044962529721dfc93ed89bf1a4",
+    "egl-cp079-candidate-view-4.png": "dafa6911d4268a5c89fd98cdc7380589da2984c058398cf49759f17cb87e5e13",
+    "egl-cp079-candidate-view-5.png": "670295e49177551df3b0f54047a39c327066d0832965557ce37157161cdd4b0d"
+  },
+  "profile": "CP079",
+  "scope": "Native reference parity activation only, not interactive runtime.",
+  "stage": "CP079-tlxp_qv9"
+}
