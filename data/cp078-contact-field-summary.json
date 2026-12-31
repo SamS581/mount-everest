@@ -1,0 +1,35 @@
+{
+  "scope": "Exact original CP038 macro geometry/old assets preserved; generic CC0 scans inferred physically grounded sub-grid placements only, not measured actual terrain rocks/access/current. No shadow change or native rendering yet.",
+  "planned": 2694,
+  "accepted": 2024,
+  "rejected": {
+    "insufficient-burial-or-exposure": 18,
+    "tilted-footprint-exceeds-frozen": 619,
+    "too-steep-visual-contact": 33
+  },
+  "new_vertices": 391949,
+  "new_triangles": 817118,
+  "previous_vertices": 2010322,
+  "previous_triangles": 3769086,
+  "all_source_actual_vertices_qualified": true,
+  "all_actual_contact_checks": true,
+  "exact_original_prefix": {
+    "vb": {
+      "bytes": 76872672,
+      "sha256": "0206df93b5a68997f507a44db3e455dd6646cb4fbf2bdcac8715d81b49e94121",
+      "exact_original_prefix": true
+    },
+    "idx": {
+      "bytes": 55034448,
+      "sha256": "5932eace6325563ad92fee638117a23a0d4a80ffb288485192e9f4e8f2f30156",
+      "exact_original_prefix": true
+    },
+    "color": {
+      "bytes": 9609084,
+      "sha256": "546c5767ffb69a1ba7b3cf67db96e4f2c84cb0f60ddb90a33877bf2730357b7e",
+      "exact_original_prefix": true
+    }
+  },
+  "elapsed_s": 7.959515528999873,
+  "peak_rss_KiB": 402884
+}

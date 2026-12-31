@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/50e4f3f81e77/everest-experience-cp064/build_cp078_contact_field.py", line 10, in <module>
+    old=json.load(open(d/'expected-mesh/cp038-mixed-surface-report.json'));views=old['views'];C=np.array([views[0]['x'],views[0]['z']])
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/expected-mesh/cp038-mixed-surface-report.json'

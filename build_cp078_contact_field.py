@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 from scipy.ndimage import map_coordinates,distance_transform_edt
 p=Path('.');d=p/'data';start=time.monotonic()
 plan=json.load(open(d/'cp078-stochastic-rock-field-plan.json'));assert plan['gate'] and plan['strict_footprint_separation']
-old=json.load(open(d/'expected-mesh/cp038-mixed-surface-report.json'));views=old['views'];C=np.array([views[0]['x'],views[0]['z']])
+old=json.load(open(p/'expected-mesh/cp038-mixed-surface-report.json'));views=old['views'];C=np.array([views[0]['x'],views[0]['z']])
 def sha(f):return hashlib.file_digest(f.open('rb'),'sha256').hexdigest()
 for k in ('vb','idx','color'):assert sha(p/f'cp038-mixed-{k}.bin')==old['hashes'][k]
 VV=np.memmap(p/'cp038-mixed-vb.bin','<f4','r').reshape(-1,8);FF=np.memmap(p/'cp038-mixed-idx.bin','<u4','r').reshape(-1,3);CC=np.memmap(p/'cp038-mixed-color.bin',np.uint8,'r').reshape(-1,4);nn=len(VV)
