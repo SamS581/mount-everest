@@ -1,0 +1,22 @@
+{
+  "replay_static": {
+    "syntax_checked": true,
+    "removed_source_segment_sha256": "2e7b930abc2b8ac587c549db3b36b7e22353d6a55ecca3ab1903a25fb5c84172",
+    "transformed_outer_source_sha256": "76bc940f58c00fb5f9c8fd66895efac3f419b11548a7770e5904d96e7089df86",
+    "actual_build_executed": false
+  },
+  "expanded_static": {
+    "fully_expanded_builder_sha256": "9de8dce1e63d65a3ab122e205a28537736272b41c48753125a8f8d12d008f805",
+    "syntax_and_substitutions_checked": true,
+    "actual_build_executed": false
+  },
+  "fixture": {
+    "scope": "Toy filesystem fixture only, simulated outputs, no native process",
+    "fixture_rejections_keeping_previous_active_exact": 5,
+    "fixture_initial_activate_switch_return": true,
+    "fixture_prior_stage_files_exact": true,
+    "fixture_source_unchanged": true,
+    "native_render_executed": false
+  },
+  "actual_mesh_or_native_run": false
+}

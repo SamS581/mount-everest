@@ -1,0 +1,283 @@
+{
+  "scope": "Native isolated still/reference-parity loader preparation only. Not integrated realtime/interactive browser experience or real-world route/current condition.",
+  "common_verified_local_reconstructed_inputs": {
+    "data/lod-report.json": {
+      "bytes": 5162,
+      "sha256": "2951adcf764ae7becd5a3c5e209417c7b14c27ba71d75c8a1c3614c694830ff0"
+    },
+    "data/materials.json": {
+      "bytes": 524728,
+      "sha256": "80f037f782700075a7e51f54630944e9e083e3fe3ab27cb1cd175e0f36056a47"
+    },
+    "data/satellite-appearance.json": {
+      "bytes": 1311116,
+      "sha256": "3aa1244cffebbc8a532dfd2561e2a132a75c5a84992912ffcdc60d97d37c572a"
+    },
+    "data/local-snow.json": {
+      "bytes": 262312,
+      "sha256": "7bf3958a363f2bb97db5e2cb75f3939f7fbbf5ce4f162e2cea9a2ed3e33509bc"
+    },
+    "data/mountain-material.json": {
+      "bytes": 2097624,
+      "sha256": "9ff8ceacd8352a48f7ff190924c8c9aff52eb519597021f1f1e21f6a1767d56e"
+    },
+    "data/cliff-material.json": {
+      "bytes": 1048748,
+      "sha256": "e350aa9a2283b1e9ce3ffd708af735ddda06ba648cf596d7ea2257fe563bb3e6"
+    },
+    "data/grit-material.json": {
+      "bytes": 8738723,
+      "sha256": "af5556555959abc46ce86d80148981d1fe3e00389ea9d3a1b55b4ec2581db206"
+    },
+    "data/glacier-context-material.json": {
+      "bytes": 1048687,
+      "sha256": "0195ee6fa0b526bfb75664c2eb9ecb232b93da97ca602896a5569b453d4f8f70"
+    },
+    "data/cp038-transition-mask.json": {
+      "bytes": 3644,
+      "sha256": "9863d27e0c6aea3bc039cc3fc5821832d72ea98ce8a07be0f5d539089dc915ef"
+    },
+    "data/cp022-sky-hdr.json": {
+      "bytes": 2101470,
+      "sha256": "93ca132cd6cde4c8b3dc883d7bb7d1091fd694387f9494d604fb5e2107bde0a8"
+    },
+    "data/cp064-embedded-west-atlas.json": {
+      "bytes": 10486379,
+      "sha256": "edcba1050a2d2f0f9ccd5b36dad8e52faf9c0c06220001259a19cf2d30ff0b4f"
+    },
+    "render_egl.py": {
+      "bytes": 13201,
+      "sha256": "856b00224a090549bd7f54da5aa3cf19c31d186e6a1eb048c4a74d76b0a1f4cd"
+    },
+    "render_cp022_egl.py": {
+      "bytes": 1019,
+      "sha256": "b92e2bb9c45c426466851ad6b9d9b9c64d0c0a3b3d014f0c81ef8675c2b762af"
+    },
+    "spectral_atlas.py": {
+      "bytes": 324,
+      "sha256": "b8535862b1c33d10de37e0d5b2c702e7c5675b61dd8cc28608a4db501f430929"
+    },
+    "shadow-raster.bin": {
+      "bytes": 2097152,
+      "sha256": "600414b1d7b9d704c442138694ca45df37f9ba514ed8eb64bc98cd263c4a5ed8"
+    },
+    "egl-camera.json": {
+      "bytes": 1938,
+      "sha256": "b758b00c6fffdb4694904a74f399a76afef5d09c68f35ef177f8bfbcceb6726c"
+    }
+  },
+  "profiles": {
+    "CP079": {
+      "inputs": {
+        "cp038-transition-template.html": {
+          "bytes": 43081,
+          "sha256": "c600379e48ea19a64340652895f4f73955078f6459655c9d07773c802d480332"
+        },
+        "render_cp038_mixed_candidate.py": {
+          "bytes": 2066,
+          "sha256": "cc94625ae47dcec39a4736fd9951aa37cee5e865fccb459ac3e29ee5543ddca2"
+        },
+        "render_cp079_scree.py": {
+          "bytes": 2955,
+          "sha256": "3d8896f373a74a9482aa6e535c3a9e15356be5ecb1f3e77b7beb560e3a92be5d"
+        },
+        "data/cp038-mixed-surface-report.json": {
+          "bytes": 23124,
+          "sha256": "496fd1798468e1f76ea6128b0ae025fe013c8ff4f788eed22aa75d81e5d8aea3"
+        },
+        "cp079-scree-vb.bin": {
+          "bytes": 66963232,
+          "sha256": "c05461b54e19f48c8867d9ce0bb3ba5150b6f0fb8710a381b9e565bc893d2e66"
+        },
+        "cp079-scree-idx.bin": {
+          "bytes": 47203728,
+          "sha256": "b2f37227080da8f8a72ae616b23bc2451e054597b9dadc175695ce93f018b8ab"
+        },
+        "cp079-scree-color.bin": {
+          "bytes": 8370404,
+          "sha256": "e8eb268b7efb1474ccc25d5ee399bb2797c6c5a14e92c8901f4009d615f47d44"
+        }
+      },
+      "triangles": 3933644,
+      "prior_reference_pngs": {
+        "egl-cp079-candidate-view-1.png": "89ed6fc8b5f20b3eb2fcadf441fdd319728ca3eae3f4555a6e550f5484b5ec6e",
+        "egl-cp079-candidate-view-2.png": "a36567c4cca9d3d3aeb6c2bc5b89630ed8f3bb479633fffc71c8a3ba490794ca",
+        "egl-cp079-candidate-view-3.png": "dd2c3625c03c9e97d6db21e5036e815c8e77dc044962529721dfc93ed89bf1a4",
+        "egl-cp079-candidate-view-4.png": "dafa6911d4268a5c89fd98cdc7380589da2984c058398cf49759f17cb87e5e13",
+        "egl-cp079-candidate-view-5.png": "670295e49177551df3b0f54047a39c327066d0832965557ce37157161cdd4b0d"
+      },
+      "report": "egl-cp079-candidate-report.json",
+      "native_script": "render_cp079_scree.py",
+      "args": [
+        "candidate"
+      ],
+      "max_runtime_s": 45
+    },
+    "CP054": {
+      "inputs": {
+        "cp044-historic-debris-template.html": {
+          "bytes": 46280,
+          "git_blob": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2"
+        },
+        "render_cp054_pleiades_near.py": {
+          "bytes": 1551,
+          "git_blob": "72d85c5558fec08013959da1649fabb0fd30ebeb"
+        },
+        "render_cp042_qa.py": {
+          "bytes": 2615,
+          "git_blob": "1f703e397e3aa8d457152102fc5d61a03a9b924b"
+        },
+        "data/cp054-eye-report.json": {
+          "bytes": 14470,
+          "git_blob": "10bd0532a9cfc5a52dd45e0b5ca5c210c6bdb3a8"
+        },
+        "cp054-pleiades-near-vb.bin": {
+          "bytes": 90225664,
+          "sha256": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8"
+        },
+        "cp054-pleiades-near-idx.bin": {
+          "bytes": 64649448,
+          "sha256": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a"
+        },
+        "cp054-pleiades-near-color.bin": {
+          "bytes": 11278208,
+          "sha256": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+        }
+      },
+      "triangles": 5387454,
+      "prior_reference_pngs": {
+        "egl-cp054-reanchored-view-1.png": "65141e23685a948935fadd99d3c89d5f3e5e732319d855719efec817d0ccc5a5",
+        "egl-cp054-reanchored-view-2.png": "837abe2fd80d7a0db5f921c157b6f8b33043e7cecc79a54b86fd305645816a2d",
+        "egl-cp054-reanchored-view-3.png": "83a8c8b11e00eac235004a847ea7f2c1fdc1a21f71084895e692fb694c83e163",
+        "egl-cp054-reanchored-view-4.png": "7d8528db9ab54fbd33a5ffc9b50db402c95bf6d3fc6b361c1e32ca4e0368bcbd",
+        "egl-cp054-reanchored-view-5.png": "779174ad4f02cd3cf2a135c3b0266bd77df4af2849781a7e2ebfe8d61bac96cc",
+        "egl-cp054-reanchored-view-6.png": "40bcd85ea93a6be9b475547fc6642efb0882820a88d13fac261b053570fbb215"
+      },
+      "report": "egl-cp054-reanchored-report.json",
+      "native_script": "render_cp054_pleiades_near.py",
+      "args": [],
+      "max_runtime_s": 90
+    }
+  },
+  "reference_snapshots": {
+    "CP079": "50e34248247578b554d93ebc7c9e9ce12eaff546",
+    "CP079_renderer": "c748ba5405680205d869675dff1aa16d6111158f",
+    "CP054": "10c2eab74a2676451131321b58224815abe4998e"
+  },
+  "common_restore_adapter_note": "Exact CP019 packed embedded reconstructed texture payloads and local atlas adapter previously verified CP079 native. CP054 original generated context historical equality not assumed; require complete reanchored actual archived SHA parity before any state activation.",
+  "proposed_recovery": {
+    "CP045_harmonic_archive": {
+      "bytes": 70195749,
+      "sha256": "24009ebdcb2615e0efb321abd9148cddf0b43e713d7ee6473d79ea43abc961af",
+      "visibility": "personal owner-only exact previous restart, private identifier not public"
+    },
+    "small_public_dependencies": {
+      "build_cp032_native_terrain.py": {
+        "bytes": 8185,
+        "git_blob": "7024524791284f71ca2d235925b2b57990b77d9a"
+      },
+      "build_cp047_turned_native.py": {
+        "bytes": 3132,
+        "git_blob": "45d879be1cf2749ccbc9ee55e4e300f90013f80f"
+      },
+      "build_cp054_pleiades_near.py": {
+        "bytes": 5625,
+        "git_blob": "b564917e1ac4b0d2af043467209701d3b55edc8b"
+      },
+      "data/cp040-peak-native-views.json": {
+        "bytes": 39532,
+        "git_blob": "8014fa629d91dc56ace11dafb62b0367baac7344"
+      },
+      "data/cp036-scenic-vista.json": {
+        "bytes": 24362,
+        "git_blob": "980cee037d5d638ea34409e500b62aa360ef4013"
+      },
+      "data/cp038-region-report.json": {
+        "bytes": 23149,
+        "git_blob": "b53b7a5854c65081fe678497e58ca8b95993ad17"
+      },
+      "data/cp045-harmonic-eye-report.json": {
+        "bytes": 11945,
+        "git_blob": "b57a04e5376657d3fc8abe965cbb6aaef11c5164"
+      },
+      "data/cp047-turned-source-report.json": {
+        "bytes": 962,
+        "git_blob": "9ff621280bee3489e599b6f7c80a4ee1aed4d6f9"
+      },
+      "data/cp047-visible-source-audit.json": {
+        "bytes": 6006,
+        "git_blob": "430e5dec5286e1d6ea2b68349d78d1df4a1f4756"
+      },
+      "data/cp047-turned-mesh-report.json": {
+        "bytes": 1798,
+        "git_blob": "0fe21e8fc9cbca755ce9ae97836f045a845774d4"
+      },
+      "data/cp054-source-alignment-report.json": {
+        "bytes": 2061,
+        "git_blob": "d57a118dbc42af5db5733dd0a2f94211e0455465"
+      },
+      "data/cp054-pleiades-crop-acquisition.json": {
+        "bytes": 1775,
+        "git_blob": "70d122d9d0e29c054b193455d68565d080d755b0"
+      },
+      "data/cp054-visible-crop-audit.json": {
+        "bytes": 4663,
+        "git_blob": "6f05dc77950acb2036bed7e47a6546cf4f94519a"
+      },
+      "data/cp054-mesh-report.json": {
+        "bytes": 1949,
+        "git_blob": "5f1180877d4e9a86b189740041f256cc5aafc2c0"
+      },
+      "data/cp054-eye-report.json": {
+        "bytes": 14470,
+        "git_blob": "10bd0532a9cfc5a52dd45e0b5ca5c210c6bdb3a8"
+      },
+      "data/cp054-visual-validation.json": {
+        "bytes": 10679,
+        "git_blob": "ac27442a400de954de5151f1d871a2de192fb336"
+      },
+      "cp044-historic-debris-template.html": {
+        "bytes": 46280,
+        "git_blob": "541d961f03fd6dcbd3fe67bf44e12270d2aa72d2"
+      },
+      "render_cp054_pleiades_near.py": {
+        "bytes": 1551,
+        "git_blob": "72d85c5558fec08013959da1649fabb0fd30ebeb"
+      },
+      "render_cp042_qa.py": {
+        "bytes": 2615,
+        "git_blob": "1f703e397e3aa8d457152102fc5d61a03a9b924b"
+      },
+      "data/cp047-turned-dem.tif": {
+        "bytes": 52101,
+        "git_blob": "ef736963f6def19f8bf71dccde42e3fadfaeb041"
+      },
+      "data/cp047-turned-aux.tif": {
+        "bytes": 36186,
+        "git_blob": "2ce8298d56c7c50eccd66de222b5aea8ec225180"
+      }
+    },
+    "small_public_total_bytes": 299026,
+    "already_verified_CP054_native_source": {
+      "bytes": 1500373,
+      "sha256": "6e43da908e06fcd158809c9651f81958a6fdbde98d91981d437b635bc3817beb",
+      "source": "Etienne Berthier CC BY4 DOI10.5281/zenodo.6979691, March2017, separate local alignment"
+    },
+    "already_verified_original_valid_mask": {
+      "bytes": 10045,
+      "sha256": "fa24e16b96a51de001b383a7282a5e33bb9afbaea776fd19837ce1000e1f6142",
+      "git_blob": "2eb2acdb8943dbae159c663459a1b164b38e7b83"
+    },
+    "CP047_expected_mesh_sha256": {
+      "vb": "5854eb729475d5c2ec3bab49814871253643ad7d4d48b09a06399cc31505e6ab",
+      "idx": "dd9c5d36614b15ed366a6059360eace3ddada85ea8320f01197802faf0b24bf7",
+      "color": "746909cb59716fd867c56a06742e520d343b94eb96b8b65eeb4f2c111dee4f79"
+    },
+    "CP054_expected_mesh_sha256": {
+      "vb": "ad314cc689ceeddf47afef4edca625058cd0691f5223eaa22c6d2e1161675bb8",
+      "idx": "29da37f4bd05cedc7e2587b50ff3ac2b028ce85f3f3b2df9a57675a5fff5978a",
+      "color": "632074f2a5748bfd8cef342f6ce2d41e7a456bd640aec11d8efc66a96c6373ac"
+    },
+    "source_rights": "Original rights-verified CC BY4 terrain; generic CC0 material and Sentinel Copernicus notice remain as previously attributed. No private user images."
+  }
+}
