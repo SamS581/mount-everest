@@ -1,0 +1,76 @@
+{
+  "scope": "One source-calibrated generic 90m analog high-frequency terrain residual, 2017/2024 native support; not actual local survey/conditions/access. Existing measured macro geometry/anchors preserved.",
+  "old_local_faces": 15226,
+  "new_local_faces": 179784,
+  "old_vertices": 2010322,
+  "new_vertices": 2092601,
+  "old_triangles": 3769086,
+  "new_triangles": 3933644,
+  "exterior_faces_exact": 3753860,
+  "protected_vertices_exact": 370,
+  "all_source_actual_vertices_qualified": true,
+  "native4m_actual_anchor_count": 385,
+  "native4m_actual_anchor_max_delta_m": 1.405829772238576e-05,
+  "correction_rms_nonzero_m": 0.016364119507092195,
+  "delta_abs_p95_m": 0.3440726643311523,
+  "delta_abs_max_m": 1.274306528500385,
+  "prior_camera_and_motion_support_unchanged": 85,
+  "inherited_shade_unchanged": true,
+  "rounds": [
+    {
+      "round": 1,
+      "split_edges": 18090,
+      "local_triangles": 51406,
+      "minimum_projected_area_twice": 0.034753382205963135
+    },
+    {
+      "round": 2,
+      "split_edges": 37637,
+      "local_triangles": 126680,
+      "minimum_projected_area_twice": 0.03462466597557068
+    },
+    {
+      "round": 3,
+      "split_edges": 22262,
+      "local_triangles": 171204,
+      "minimum_projected_area_twice": 0.01737266778945923
+    },
+    {
+      "round": 4,
+      "split_edges": 2025,
+      "local_triangles": 175254,
+      "minimum_projected_area_twice": 0.01737266778945923
+    },
+    {
+      "round": 5,
+      "split_edges": 893,
+      "local_triangles": 177040,
+      "minimum_projected_area_twice": 0.004341155290603638
+    },
+    {
+      "round": 6,
+      "split_edges": 515,
+      "local_triangles": 178070,
+      "minimum_projected_area_twice": 0.0020599663257598877
+    },
+    {
+      "round": 7,
+      "split_edges": 448,
+      "local_triangles": 178966,
+      "minimum_projected_area_twice": 0.0021102428436279297
+    },
+    {
+      "round": 8,
+      "split_edges": 409,
+      "local_triangles": 179784,
+      "minimum_projected_area_twice": 0.0006517767906188965
+    }
+  ],
+  "hashes": {
+    "vb": "c05461b54e19f48c8867d9ce0bb3ba5150b6f0fb8710a381b9e565bc893d2e66",
+    "idx": "b2f37227080da8f8a72ae616b23bc2451e054597b9dadc175695ce93f018b8ab",
+    "color": "e8eb268b7efb1474ccc25d5ee399bb2797c6c5a14e92c8901f4009d615f47d44"
+  },
+  "elapsed_s": 8.869628551999995,
+  "peak_rss_KiB": 877176
+}
