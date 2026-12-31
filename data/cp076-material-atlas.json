@@ -1,0 +1,29 @@
+{
+  "scope": "Existing CP037 exact 2017 coarse source and 3 autumn2024 source class only, generic CC0 snow surface. 4m atlas all five checks conservatively require native and true class source, not local measured material or current snow. No geometry/real access.",
+  "world_origin_m": [
+    -4420.0,
+    -1680.0
+  ],
+  "cell_m": 4,
+  "width": 44,
+  "height": 44,
+  "centre_model_m": [
+    -4333.432322740505,
+    -1591.066547630528
+  ],
+  "native_snow_qualified_cells": 1348,
+  "scope_cells": 1348,
+  "scope_fraction": 1.0,
+  "source_mask_sha256": "deda9736135ec0ca0607c8a56a82cb9e8db0e625e0e841baa9132f13d8f81ff2",
+  "source_mean_linear_RGB": [
+    0.3790129299243132,
+    0.37855689144617655,
+    0.38863447320894384
+  ],
+  "source_ao_mean": 0.5497585895014743,
+  "source_roughness_mean": 0.8013577779134116,
+  "normal_residual_unclipped_peak": 1.7569727897644043,
+  "normal_residual_sha256": "008ef14e0250a3a5ead68cc88cfa65610cb24c6656da249171b644ffb5aac117",
+  "source_phys_width_m": 2,
+  "gate": true
+}

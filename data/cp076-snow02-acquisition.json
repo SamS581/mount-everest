@@ -1,0 +1,43 @@
+{
+  "asset": "Snow 02, Rob Tuytel / Poly Haven",
+  "asset_url": "https://polyhaven.com/a/snow_02",
+  "licence": "CC0",
+  "physical_width_m": 2,
+  "source_resolution": "official exact 1K JPGs",
+  "source_total": 1700246,
+  "maps": [
+    {
+      "path": "data/cp076-snow02/Diffuse.jpg",
+      "role": "Diffuse",
+      "bytes": 325497,
+      "md5": "fc54766c6b36ff298699115a619d440b",
+      "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg"
+    },
+    {
+      "path": "data/cp076-snow02/nor_gl.jpg",
+      "role": "nor_gl",
+      "bytes": 1081858,
+      "md5": "f16b5701f9ad521cdd6af10c1d6d2b48",
+      "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg"
+    },
+    {
+      "path": "data/cp076-snow02/arm.jpg",
+      "role": "arm",
+      "bytes": 88100,
+      "md5": "701fa0f0fa36bc69f3a8f3cde0ad2d95",
+      "sha256": "1bf5380767702c1ea758f60585c1db1d655d99a2468d359b55d654e6272cc633",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_arm_1k.jpg"
+    },
+    {
+      "path": "data/cp076-snow02/translucent.jpg",
+      "role": "translucent",
+      "bytes": 204791,
+      "md5": "ff54bec6cba5f90346ef017b55d3bbb7",
+      "sha256": "dfddf85338368eda2f0861cb43e3c292df3f27b5ad54c2d0b7def402b1874e5e",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_translucent_1k.jpg"
+    }
+  ],
+  "scope": "Genuine generic scanned material analog, not local Everest snow state or actual terrain depth; no geometry."
+}
