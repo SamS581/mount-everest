@@ -1,0 +1,15 @@
+{
+  "scope": "Actual filesystem malformed/missing input checks in separate staging fixture with copied descriptor, no real active mutation/render",
+  "missing_input_rejected": true,
+  "same_size_wrong_digest_rejected": true,
+  "forbidden_runner_called": false,
+  "actual_cp054_descriptor_sha256": "17a2772bdb2e9de1551bac906dc5ad111d09240b82068310ac4486cb7f449fff",
+  "actual_active_descriptor_unchanged": true,
+  "actual_cp054_prior_six_raws_exact": true,
+  "copied_fixture_descriptor_unchanged": true,
+  "fixture_messages": [
+    "",
+    "wrong digest: lod-report.json"
+  ],
+  "native_executed": false
+}
