@@ -1,0 +1,15 @@
+{
+  "archive_bytes": 1652565,
+  "archive_sha256": "afd894911c2cbc48b9f1c810d19369d0f1237c5acea91807317c4fbad9a4cee6",
+  "archive_md5": "a50c7cda86ce00c82a46b7607e899901",
+  "exact_readback_target_sha256": {
+    "vb": "5854eb729475d5c2ec3bab49814871253643ad7d4d48b09a06399cc31505e6ab",
+    "idx": "dd9c5d36614b15ed366a6059360eace3ddada85ea8320f01197802faf0b24bf7",
+    "color": "746909cb59716fd867c56a06742e520d343b94eb96b8b65eeb4f2c111dee4f79"
+  },
+  "changed_original_vertices": 1201,
+  "removed_original_triangles": 2208,
+  "appended_triangles": 124132,
+  "elapsed_s": 1.0442120779998731,
+  "peak_rss_KiB": 375336
+}

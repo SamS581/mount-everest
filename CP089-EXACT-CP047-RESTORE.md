@@ -1,0 +1,7 @@
+# CP089 — exact CP047 restart recovery (no visual change)
+
+Original selected dated native CP047 turned-landform geometry reproduced from the previous exact CP045 harmonic restart and the 21 frozen public CP088 dependency inputs. CP045 private restart exact SHA and all ten payloads plus internal manifest verified; original CP047 native source crop SHA matched source report. No new geometry design, source acquisition, rendering, conditions or route/access claim.
+
+First wrapper stopped before the original builder (exit127, missing /usr/bin/time), retained exact error log. The sole separately authorized mechanical wrapper retry ran the unchanged original CP047 terrain builder with the same source/parameters and one thread. 8.75545 s builder, peak child RSS 740,300 KiB. Original 2,818,301 vertices / 5,384,952 triangles and all three exact full buffer hashes pass. The regenerated source/geometry report is **byte-identical to the original**, SHA256 4a0b64ef3d4b6fd239207f7f0ecca43a1bcf58cc2ff496450a4b87849ec31446. This is reproduction, not independent accuracy or new realism change.
+
+[Exact rebuild report](data/cp088-cp047-exact-rebuild-report.json), [original wrapper failure](research/cp088-cp047-rebuild.log), [actual corrected builder log](research/cp088-cp047-rebuild-retry.log). No native EGL; original CP022 and all other visual profiles unchanged. Subsequent CP054 replay and any actual cell activation require independent authorization and parity.

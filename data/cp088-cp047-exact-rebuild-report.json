@@ -1,0 +1,26 @@
+{
+  "status": "exact_original_cp047_rebuild",
+  "scope": "original public source native dated geometry; no new terrain/source or access/conditions",
+  "buffers": {
+    "vb": {
+      "bytes": 90185632,
+      "sha256": "5854eb729475d5c2ec3bab49814871253643ad7d4d48b09a06399cc31505e6ab"
+    },
+    "idx": {
+      "bytes": 64619424,
+      "sha256": "dd9c5d36614b15ed366a6059360eace3ddada85ea8320f01197802faf0b24bf7"
+    },
+    "color": {
+      "bytes": 11273204,
+      "sha256": "746909cb59716fd867c56a06742e520d343b94eb96b8b65eeb4f2c111dee4f79"
+    }
+  },
+  "vertices": 2818301,
+  "triangles": 5384952,
+  "actual_report_sha256": "4a0b64ef3d4b6fd239207f7f0ecca43a1bcf58cc2ff496450a4b87849ec31446",
+  "prior_expected_report_sha256": "4a0b64ef3d4b6fd239207f7f0ecca43a1bcf58cc2ff496450a4b87849ec31446",
+  "elapsed_builder_s": 8.755450699999983,
+  "peak_child_rss_KiB": 740300,
+  "prior_exit127_wrapper_log_sha256": "3e737f6a9117cec194b02103b357f8668fae9adb86a8a8cd0bf25efab8948548",
+  "native_executed": false
+}
