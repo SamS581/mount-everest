@@ -1,0 +1,59 @@
+{
+  "selection": "candidate optional dated scene only",
+  "registered_vertical_offset_to_previous_scene_m": 39.185546875,
+  "offset_scope": "2017 local independent relative alignment, plus prior HMA scene offset; no geoid correction or current claim",
+  "horizontal_source_sampling_offset_m": [
+    -4,
+    -4
+  ],
+  "mesh_original_vertices": 3155338,
+  "vertices": 3156589,
+  "triangles": 6061528,
+  "original_changed_vertices": 131993,
+  "unchanged_original_vertices": 3023120,
+  "new_vertices": 1251,
+  "rounds": [
+    {
+      "round": 1,
+      "split_shared_edges": 596,
+      "removed_faces": 897,
+      "replacement_faces": 2089,
+      "exact_local_boundary_edges": 1203,
+      "positive_projected_min_double_area_m2": 0.5561184883117676
+    },
+    {
+      "round": 2,
+      "split_shared_edges": 655,
+      "removed_faces": 578,
+      "replacement_faces": 1888,
+      "exact_local_boundary_edges": 220,
+      "positive_projected_min_double_area_m2": 1.1106922626495361
+    }
+  ],
+  "source_near_full_weight_vertices": 65496,
+  "source_near_full_weight_registered_surface_MAE_m": 0.00898082833737135,
+  "same_vertices_previous_interpolation_MAE_m": 3.1075234413146973,
+  "source_fit_only_not_independent_survey": true,
+  "unrelated_scenic_eye_and_90m_support_exact": true,
+  "target_scene_eyes_require_reanchor": true,
+  "geometry_only_original_scene_box": [
+    484400.0,
+    3094100.0,
+    486800.0,
+    3095900.0
+  ],
+  "control_strip_never_changed": true,
+  "exact_cp051_predecessor": true,
+  "cp054_mask_reused_exact": true,
+  "combined_optional_not_identical_cp054": true,
+  "source_expected_error_max_m_for_8m_independent_mask": 10,
+  "native_Pleiades_posting_m": 4,
+  "qualified_4m_native_source_cells": 230392,
+  "scene_source_cells": 268951,
+  "cross_sensor_smoothed_residual_limit_m": 18,
+  "mesh_hashes": {
+    "vb": "0b8414a93a30fdc62f6faba5da960cd481b5f39b8c03958348bc5bcb9ca2316c",
+    "idx": "a01c54acf218889133d79229478439a94a62495472423347a148a949e0f9e7b3",
+    "color": "14c6830c93b92915bd8684ff901f407838978c67804bbb9b5e98cfafba71dd3d"
+  }
+}
