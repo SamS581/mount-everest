@@ -1,0 +1,39 @@
+{
+  "scope": "Same absolute camera, original geometry, source material only; no photographic or physical site accuracy metric.",
+  "rows": [
+    {
+      "view": 1,
+      "eligible": 0.2191722222222222,
+      "changed": 0.21855833333333333,
+      "changed_outside_pixels": 0,
+      "outside_max": 0,
+      "inside_mean_abs_rgb": 49.50680168648027,
+      "prior_sha256": "18b94648cfa83ca36fbd064362de760f6d0ebca4a256f1d10471fdac05d0f693",
+      "candidate_sha256": "eee7c63d8354895810c1e1ccdd0fa5d29e0c10fdda97e5144c5c9ac2994cf199",
+      "mask_sha256": "9d737193a33a872efefe77964a4a29dc38bf250dcbccc5dc87ff38fe6edd225e"
+    },
+    {
+      "view": 2,
+      "eligible": 0.21863333333333335,
+      "changed": 0.21786666666666665,
+      "changed_outside_pixels": 0,
+      "outside_max": 0,
+      "inside_mean_abs_rgb": 50.92194779014416,
+      "prior_sha256": "a33fc709f4090bd2e8c39c3ee12ecae28cab49aa5d07951883fcfee66af9feeb",
+      "candidate_sha256": "8d66e96ebebd4edb54cc95b47b141931fd211962747d2f900330e4aa98a07902",
+      "mask_sha256": "0426d720c84991061e767611e626027f8a725f05842002f95e867012effecd79"
+    },
+    {
+      "view": 3,
+      "eligible": 0.22700555555555554,
+      "changed": 0.22618611111111112,
+      "changed_outside_pixels": 0,
+      "outside_max": 0,
+      "inside_mean_abs_rgb": 48.33695944788429,
+      "prior_sha256": "4844712cc2d074c4ab29fb47f7d37d0ffa29c3d72762f5fb2dd37c8d68aee26e",
+      "candidate_sha256": "4583b3a69142f32be51ad077b4442657cd71bc5ebe9202790debecc7166dd130",
+      "mask_sha256": "a36c571726047c84d132780c35c6abfdd9eae99b1c2c9b92faf43b34aa5be0de"
+    }
+  ],
+  "outside_exact": true
+}
