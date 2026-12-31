@@ -1,0 +1,54 @@
+{
+  "scope": "Prior CP047 actual three forward ray support preflight against exact CP054 later 2017 4m geometry qualification and separately dated 2024 optical classes. Not actual CP054 pose/ray match, current condition, actual material/rock position, or safe access.",
+  "source_registration_held_MAE_m": 0.7828717827796936,
+  "near_distance_bounds_m": [
+    15,
+    250
+  ],
+  "qualified_source_margin_m": 65,
+  "optical_class": "SCL5 first two source dates + entire third date confirmation, class not measured submeter lithology",
+  "training_bare_cells": 433,
+  "held_bare_agreement": 0.9930715935334873,
+  "three_date_bare_cells": 430,
+  "source_full_margin_cells": 70286,
+  "three_date_snow_cells": 4171,
+  "views": [
+    {
+      "view": 1,
+      "near_pixels": 127622,
+      "fully_source_qualified": 10057,
+      "training_bare_pixels": 872,
+      "held_bare_agreement": 1.0,
+      "three_date_bare_interior": 872,
+      "bare_near_fraction": 0.006832677751484854,
+      "bare_frame_fraction": 0.0024222222222222223,
+      "three_date_snow": 0
+    },
+    {
+      "view": 2,
+      "near_pixels": 124772,
+      "fully_source_qualified": 11189,
+      "training_bare_pixels": 821,
+      "held_bare_agreement": 1.0,
+      "three_date_bare_interior": 821,
+      "bare_near_fraction": 0.006580001923508479,
+      "bare_frame_fraction": 0.0022805555555555556,
+      "three_date_snow": 0
+    },
+    {
+      "view": 3,
+      "near_pixels": 130978,
+      "fully_source_qualified": 8835,
+      "training_bare_pixels": 932,
+      "held_bare_agreement": 1.0,
+      "three_date_bare_interior": 932,
+      "bare_near_fraction": 0.007115698819649101,
+      "bare_frame_fraction": 0.002588888888888889,
+      "three_date_snow": 0
+    }
+  ],
+  "gate": "All three actual prior forward views: \u22652% frame and \u226510% near fully qualified corroborated bare; \u226580% held agreement. If failed, no texture/mesh candidate.",
+  "candidate_gate_pass": false,
+  "elapsed_s": 0.6918632839999646,
+  "peak_rss_KiB": 128764
+}
