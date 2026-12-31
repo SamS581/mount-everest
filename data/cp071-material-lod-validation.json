@@ -1,0 +1,42 @@
+{
+  "scope": "Same absolute camera, original geometry, source material only; no photographic or physical site accuracy metric.",
+  "rows": [
+    {
+      "view": 1,
+      "eligible": 0.25878055555555557,
+      "changed": 0.25878055555555557,
+      "changed_outside_pixels": 0,
+      "outside_max": 0,
+      "inside_mean_abs_rgb": 49.38469960605833,
+      "outside_previous_detail_pixels": 14259,
+      "prior_sha256": "18b94648cfa83ca36fbd064362de760f6d0ebca4a256f1d10471fdac05d0f693",
+      "candidate_sha256": "2845ab08f7926c37b4bbb43a5ebf0c78407733350d09171add8ea21c28ce4e80",
+      "mask_sha256": "9d737193a33a872efefe77964a4a29dc38bf250dcbccc5dc87ff38fe6edd225e"
+    },
+    {
+      "view": 2,
+      "eligible": 0.2596027777777778,
+      "changed": 0.2596027777777778,
+      "changed_outside_pixels": 0,
+      "outside_max": 0,
+      "inside_mean_abs_rgb": 50.63316462829608,
+      "outside_previous_detail_pixels": 14749,
+      "prior_sha256": "a33fc709f4090bd2e8c39c3ee12ecae28cab49aa5d07951883fcfee66af9feeb",
+      "candidate_sha256": "a55c8702dede1504e62d84793d77024f2c23fbec504b2e2b36e936824866a3a6",
+      "mask_sha256": "0426d720c84991061e767611e626027f8a725f05842002f95e867012effecd79"
+    },
+    {
+      "view": 3,
+      "eligible": 0.2654611111111111,
+      "changed": 0.2654611111111111,
+      "changed_outside_pixels": 0,
+      "outside_max": 0,
+      "inside_mean_abs_rgb": 48.242708355133274,
+      "outside_previous_detail_pixels": 13844,
+      "prior_sha256": "4844712cc2d074c4ab29fb47f7d37d0ffa29c3d72762f5fb2dd37c8d68aee26e",
+      "candidate_sha256": "13c41875f52bc5ac2f280d6332fb17edd02f465460ed4a370323701cb9fbd003",
+      "mask_sha256": "a36c571726047c84d132780c35c6abfdd9eae99b1c2c9b92faf43b34aa5be0de"
+    }
+  ],
+  "outside_exact": true
+}
