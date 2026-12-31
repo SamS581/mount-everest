@@ -1,0 +1,40 @@
+{
+  "scope": "Exact actual generic low-sun depth proof on immutable dated CP051 model; no current conditions, survey accuracy, real access or scene render.",
+  "previous_png_hash_parity": [
+    true,
+    true
+  ],
+  "files": [
+    {
+      "path": "data/cp064-near-sun-depth.png",
+      "sha256": "1e376ba95cd6c7d46aa2f10c37fa99eec6058a9423221f8010ff1c6a0bd5d72a",
+      "bytes": 7272815
+    },
+    {
+      "path": "data/cp064-far-sun-depth.png",
+      "sha256": "21576881fe63baccaf7c4ecfcb33856bb4b9a1d19f3e75aa380282976725e64a",
+      "bytes": 942903
+    },
+    {
+      "path": "data/cp064-near-depth-report.json",
+      "sha256": "79c34ae565687c6d72cfbf7957acd60a960ac3b1f7863ece2b65eb31cd27e1b9",
+      "bytes": 1448
+    },
+    {
+      "path": "data/cp064-far-depth-report.json",
+      "sha256": "c6012ce11795a53455cbda17bb0815fcc8ccc30be0e1df159ad3a7cff0f59dbd",
+      "bytes": 1441
+    },
+    {
+      "path": "data/cp064-held-low-sun-validation.json",
+      "sha256": "c043c344bbe4bc3981679c91b3627d1dcb4f349c9a43f0d7e21613fc4bb8c232",
+      "bytes": 191969
+    },
+    {
+      "path": "data/cp064-coordinate-raw-restore.json",
+      "sha256": "d4fe49015586193a8a30c6507fb3a6ccde5070dbf8ae7d03a0b4601298bdd4fa",
+      "bytes": 1480
+    }
+  ],
+  "held_gate_passed": true
+}
